@@ -71,7 +71,7 @@ onBeforeMount(() => {
                     class="relative flex flex-1 items-center justify-center px-2 sm:absolute sm:inset-0"
                 >
                     <div class="grid w-full grid-cols-1 sm:max-w-xs">
-                        <Search />
+                        <!--<Search />-->
                     </div>
                 </div>
                 <div class="relative z-10 flex items-center lg:hidden">
