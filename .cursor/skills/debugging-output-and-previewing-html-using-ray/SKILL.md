@@ -252,22 +252,38 @@ Send multiple payloads in one request. Use the same `uuid` to apply modifiers (c
         {
             "type": "log",
             "content": { "values": ["Important message"] },
-            "origin": { "file": "test.php", "line_number": 1, "hostname": "localhost" }
+            "origin": {
+                "file": "test.php",
+                "line_number": 1,
+                "hostname": "localhost"
+            }
         },
         {
             "type": "color",
             "content": { "color": "red" },
-            "origin": { "file": "test.php", "line_number": 1, "hostname": "localhost" }
+            "origin": {
+                "file": "test.php",
+                "line_number": 1,
+                "hostname": "localhost"
+            }
         },
         {
             "type": "label",
             "content": { "label": "ERROR" },
-            "origin": { "file": "test.php", "line_number": 1, "hostname": "localhost" }
+            "origin": {
+                "file": "test.php",
+                "line_number": 1,
+                "hostname": "localhost"
+            }
         },
         {
             "type": "size",
             "content": { "size": "lg" },
-            "origin": { "file": "test.php", "line_number": 1, "hostname": "localhost" }
+            "origin": {
+                "file": "test.php",
+                "line_number": 1,
+                "hostname": "localhost"
+            }
         }
     ],
     "meta": {}

@@ -1,6 +1,6 @@
 ---
 name: inertia-vue-development
-description: 'Develops Inertia.js v2 Vue client-side applications. Activates when creating Vue pages, forms, or navigation; using <Link>, <Form>, useForm, or router; working with deferred props, prefetching, or polling; or when user mentions Vue with Inertia, Vue pages, Vue forms, or Vue navigation.'
+description: 'Develops Inertia.js v3 Vue client-side applications. Activates when creating Vue pages, forms, or navigation; using <Link>, <Form>, useForm, useHttp, setLayoutProps, or router; working with deferred props, prefetching, optimistic updates, instant visits, or polling; or when user mentions Vue with Inertia, Vue pages, Vue forms, or Vue navigation.'
 license: MIT
 metadata:
     author: laravel
@@ -13,14 +13,14 @@ metadata:
 Activate this skill when:
 
 - Creating or modifying Vue page components for Inertia
-- Working with forms in Vue (using `<Form>` or `useForm`)
+- Working with forms in Vue (using `<Form>`, `useForm`, or `useHttp`)
 - Implementing client-side navigation with `<Link>` or `router`
-- Using v2 features: deferred props, prefetching, WhenVisible, InfiniteScroll, once props, flash data, or polling
+- Using v3 features: deferred props, prefetching, optimistic updates, instant visits, layout props, HTTP requests, WhenVisible, InfiniteScroll, once props, flash data, or polling
 - Building Vue-specific features with the Inertia protocol
 
 ## Documentation
 
-Use `search-docs` for detailed Inertia v2 Vue patterns and documentation.
+Use `search-docs` for detailed Inertia v3 Vue patterns and documentation.
 
 ## Basic Usage
 
@@ -30,15 +30,13 @@ Vue page components should be placed in the `resources/js/pages` directory.
 
 ### Page Component Structure
 
-Important: Vue components must have a single root element.
-
 <!-- Basic Vue Page Component -->
 
 ```vue
 <script setup>
 defineProps({
     users: Array,
-})
+});
 </script>
 
 <template>
@@ -63,7 +61,7 @@ Use `<Link>` for client-side navigation instead of traditional `<a>` tags:
 
 ```vue
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
@@ -81,11 +79,11 @@ import { Link } from '@inertiajs/vue3'
 
 ```vue
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <Link href="/logout" method="post" as="button">Logout</Link>
+    <Link href="/logout" method="post" as="button"> Logout </Link>
 </template>
 ```
 
@@ -97,11 +95,11 @@ Prefetch pages to improve perceived performance:
 
 ```vue
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <Link href="/users" prefetch>Users</Link>
+    <Link href="/users" prefetch> Users </Link>
 </template>
 ```
 
@@ -111,10 +109,10 @@ import { Link } from '@inertiajs/vue3'
 
 ```vue
 <script setup>
-import { router } from '@inertiajs/vue3'
+import { router } from '@inertiajs/vue3';
 
 function handleClick() {
-    router.visit('/users')
+    router.visit('/users');
 }
 
 // Or with options
@@ -123,7 +121,7 @@ function createUser() {
         method: 'post',
         data: { name: 'John' },
         onSuccess: () => console.log('Done'),
-    })
+    });
 }
 </script>
 
@@ -143,11 +141,15 @@ The recommended way to build forms is with the `<Form>` component:
 
 ```vue
 <script setup>
-import { Form } from '@inertiajs/vue3'
+import { Form } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <Form action="/users" method="post" #default="{ errors, processing, wasSuccessful }">
+    <Form
+        action="/users"
+        method="post"
+        #default="{ errors, processing, wasSuccessful }"
+    >
         <input type="text" name="name" />
         <div v-if="errors.name">{{ errors.name }}</div>
 
@@ -169,7 +171,7 @@ import { Form } from '@inertiajs/vue3'
 
 ```vue
 <script setup>
-import { Form } from '@inertiajs/vue3'
+import { Form } from '@inertiajs/vue3';
 </script>
 
 <template>
@@ -222,7 +224,7 @@ Use the `search-docs` tool with a query of `form component resetting` for detail
 
 ```vue
 <script setup>
-import { Form } from '@inertiajs/vue3'
+import { Form } from '@inertiajs/vue3';
 </script>
 
 <template>
@@ -251,18 +253,18 @@ For more programmatic control or to follow existing conventions, use the `useFor
 
 ```vue
 <script setup>
-import { useForm } from '@inertiajs/vue3'
+import { useForm } from '@inertiajs/vue3';
 
 const form = useForm({
     name: '',
     email: '',
     password: '',
-})
+});
 
 function submit() {
     form.post('/users', {
         onSuccess: () => form.reset('password'),
-    })
+    });
 }
 </script>
 
@@ -282,7 +284,153 @@ function submit() {
 </template>
 ```
 
-## Inertia v2 Features
+## Inertia v3 Features
+
+### HTTP Requests
+
+Use the `useHttp` hook for standalone HTTP requests that do not trigger Inertia page visits. It provides the same developer experience as `useForm`, but for plain JSON endpoints.
+
+<!-- useHttp Example -->
+
+```vue
+<script setup>
+import { useHttp } from '@inertiajs/vue3';
+
+const http = useHttp({
+    query: '',
+});
+
+function search() {
+    http.get('/api/search', {
+        onSuccess: (response) => {
+            console.log(response);
+        },
+    });
+}
+</script>
+
+<template>
+    <input v-model="http.query" @input="search" />
+    <div v-if="http.processing">Searching...</div>
+</template>
+```
+
+### Optimistic Updates
+
+Apply data changes instantly before the server responds, with automatic rollback on failure:
+
+<!-- Optimistic Update with Router -->
+
+```vue
+<script setup>
+import { router } from '@inertiajs/vue3';
+
+function like(post) {
+    router
+        .optimistic((props) => ({
+            post: {
+                ...props.post,
+                likes: props.post.likes + 1,
+            },
+        }))
+        .post(`/posts/${post.id}/like`);
+}
+</script>
+```
+
+Optimistic updates also work with `useForm` and the `<Form>` component:
+
+<!-- Optimistic Update with Form Component -->
+
+```vue
+<template>
+    <Form
+        action="/todos"
+        method="post"
+        :optimistic="
+            (props, data) => ({
+                todos: [
+                    ...props.todos,
+                    { id: Date.now(), name: data.name, done: false },
+                ],
+            })
+        "
+    >
+        <input type="text" name="name" />
+        <button type="submit">Add Todo</button>
+    </Form>
+</template>
+```
+
+### Instant Visits
+
+Navigate to a new page immediately without waiting for the server response. The target component renders right away with shared props, while page-specific props load in the background.
+
+<!-- Instant Visit with Link -->
+
+```vue
+<script setup>
+import { Link } from '@inertiajs/vue3';
+</script>
+
+<template>
+    <Link href="/dashboard" component="Dashboard">Dashboard</Link>
+
+    <Link
+        href="/posts/1"
+        component="Posts/Show"
+        :page-props="{ post: { id: 1, title: 'My Post' } }"
+    >
+        View Post
+    </Link>
+</template>
+```
+
+### Layout Props
+
+Share dynamic data between pages and persistent layouts:
+
+<!-- Layout Props in Layout -->
+
+```vue
+<script setup>
+withDefaults(
+    defineProps({
+        title: String,
+        showSidebar: Boolean,
+    }),
+    {
+        title: 'My App',
+        showSidebar: true,
+    },
+);
+</script>
+
+<template>
+    <header>{{ title }}</header>
+    <aside v-if="showSidebar">Sidebar</aside>
+    <main>
+        <slot />
+    </main>
+</template>
+```
+
+<!-- Setting Layout Props from Page -->
+
+```vue
+<script setup>
+import { setLayoutProps } from '@inertiajs/vue3';
+
+setLayoutProps({
+    title: 'Dashboard',
+    showSidebar: false,
+});
+</script>
+
+<template>
+    <h1>Dashboard</h1>
+</template>
+```
 
 ### Deferred Props
 
@@ -294,7 +442,7 @@ Use deferred props to load data after initial page render:
 <script setup>
 defineProps({
     users: Array,
-})
+});
 </script>
 
 <template>
@@ -321,13 +469,13 @@ Use the `usePoll` composable to automatically refresh data at intervals. It hand
 
 ```vue
 <script setup>
-import { usePoll } from '@inertiajs/vue3'
+import { usePoll } from '@inertiajs/vue3';
 
 defineProps({
     stats: Object,
-})
+});
 
-usePoll(5000)
+usePoll(5000);
 </script>
 
 <template>
@@ -342,28 +490,28 @@ usePoll(5000)
 
 ```vue
 <script setup>
-import { usePoll } from '@inertiajs/vue3'
+import { usePoll } from '@inertiajs/vue3';
 
 defineProps({
     stats: Object,
-})
+});
 
 const { start, stop } = usePoll(
     5000,
     {
         only: ['stats'],
         onStart() {
-            console.log('Polling request started')
+            console.log('Polling request started');
         },
         onFinish() {
-            console.log('Polling request finished')
+            console.log('Polling request finished');
         },
     },
     {
         autoStart: false,
         keepAlive: true,
     },
-)
+);
 </script>
 
 <template>
@@ -376,8 +524,8 @@ const { start, stop } = usePoll(
 </template>
 ```
 
-- `autoStart` (default `true`) — set to `false` to start polling manually via the returned `start()` function
-- `keepAlive` (default `false`) — set to `true` to prevent throttling when the browser tab is inactive
+- `autoStart` (default `true`) - set to `false` to start polling manually via the returned `start()` function
+- `keepAlive` (default `false`) - set to `true` to prevent throttling when the browser tab is inactive
 
 ### WhenVisible
 
@@ -387,11 +535,11 @@ Lazy-load a prop when an element scrolls into view. Useful for deferring expensi
 
 ```vue
 <script setup>
-import { WhenVisible } from '@inertiajs/vue3'
+import { WhenVisible } from '@inertiajs/vue3';
 
 defineProps({
     stats: Object,
-})
+});
 </script>
 
 <template>
@@ -423,11 +571,11 @@ Automatically load additional pages of paginated data as users scroll:
 
 ```vue
 <script setup>
-import { InfiniteScroll } from '@inertiajs/vue3'
+import { InfiniteScroll } from '@inertiajs/vue3';
 
 defineProps({
     users: Object,
-})
+});
 </script>
 
 <template>
@@ -453,3 +601,5 @@ Server-side patterns (Inertia::render, props, middleware) are covered in inertia
 - Not handling the `undefined` state of deferred props before data loads
 - Using `<form>` without preventing default submission (use `<Form>` component or `@submit.prevent`)
 - Forgetting to check if `<Form>` component is available in your Inertia version
+- Using `router.cancel()` instead of `router.cancelAll()` (v3 breaking change)
+- Using `router.on('invalid', ...)` or `router.on('exception', ...)` instead of the renamed `httpException` and `networkError` events

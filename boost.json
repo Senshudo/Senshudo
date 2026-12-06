@@ -5,7 +5,11 @@
     "herd_mcp": false,
     "mcp": true,
     "nightwatch_mcp": true,
-    "packages": ["filament/filament", "spatie/laravel-medialibrary", "spatie/laravel-ray"],
+    "packages": [
+        "filament/filament",
+        "spatie/laravel-medialibrary",
+        "spatie/laravel-ray"
+    ],
     "sail": false,
     "skills": [
         "infer-conventions",
@@ -16,8 +20,12 @@
         "configure-nightwatch",
         "octane-development",
         "scout-development",
+        "wayfinder-development",
         "inertia-vue-development",
+        "echo-vue-development",
         "tailwindcss-development",
+        "echo-development",
+        "filament-development",
         "medialibrary-development",
         "debugging-output-and-previewing-html-using-ray"
     ]
