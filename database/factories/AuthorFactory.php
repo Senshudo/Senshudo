@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Author;
@@ -19,12 +21,12 @@ class AuthorFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory()->create()->id,
-            'name' => faker()->name(),
-            'slug' => faker()->unique()->slug(),
-            'is_active' => faker()->boolean(),
-            'position' => faker()->jobTitle(),
-            'twitter' => faker()->optional()->userName(),
+            'user_id' => User::factory(),
+            'name' => fake()->name(),
+            'slug' => fake()->unique()->slug(),
+            'is_active' => fake()->boolean(),
+            'position' => fake()->jobTitle(),
+            'twitter' => fake()->optional()->userName(),
         ];
     }
 }

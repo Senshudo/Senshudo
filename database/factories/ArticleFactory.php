@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Article;
+use App\Models\Author;
 use App\Models\Event;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,18 +22,18 @@ class ArticleFactory extends Factory
     public function definition(): array
     {
         return [
-            'author_id' => User::factory()->create()->id,
-            'event_id' => Event::factory()->create()->id,
-            'title' => faker()->sentence(),
-            'slug' => faker()->unique()->slug(),
-            'excerpt' => faker()->paragraph(),
-            'content' => faker()->paragraphs(3, true),
-            'keywords' => faker()->words(3, true),
+            'author_id' => Author::factory(),
+            'event_id' => Event::factory(),
+            'title' => fake()->sentence(),
+            'slug' => fake()->unique()->slug(),
+            'excerpt' => fake()->paragraph(),
+            'content' => fake()->paragraphs(3, true),
+            'keywords' => fake()->words(3, true),
             'sources' => ['https://example.com/source1', 'https://example.com/source2'],
-            'is_featured' => faker()->boolean(),
-            'status' => faker()->randomElement(['draft', 'review', 'published', 'archived']),
-            'published_at' => faker()->dateTimeBetween('-1 year', 'now'),
-            'scheduled_for' => faker()->dateTimeBetween('now', '+1 year'),
+            'is_featured' => fake()->boolean(),
+            'status' => fake()->randomElement(['draft', 'review', 'published', 'scheduled']),
+            'published_at' => fake()->dateTimeBetween('-1 year', 'now'),
+            'scheduled_for' => fake()->dateTimeBetween('now', '+1 year'),
         ];
     }
 }

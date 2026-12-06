@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Category;
@@ -18,9 +20,9 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => faker()->word(),
-            'slug' => faker()->unique()->slug(),
-            'is_parent' => faker()->boolean(),
+            'name' => fake()->word(),
+            'slug' => fake()->unique()->slug(),
+            'is_parent' => fake()->boolean(),
             'parent_id' => null,
         ];
     }

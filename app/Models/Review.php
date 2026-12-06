@@ -5,11 +5,13 @@ namespace App\Models;
 use Carbon\CarbonImmutable;
 use Database\Factories\ReviewFactory;
 use Filament\Forms\Components\TextInput;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
+use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
 /**
  * @property int $id
@@ -25,36 +27,35 @@ use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
  * @property-read Article $article
  *
  * @method static \Database\Factories\ReviewFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereArticleId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereGameplay($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereGraphics($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereOneliner($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereOverall($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereQuote($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereStory($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Review whereUpdatedAt($value)
+ * @method static Builder<static>|Review newModelQuery()
+ * @method static Builder<static>|Review newQuery()
+ * @method static Builder<static>|Review query()
+ * @method static Builder<static>|Review whereArticleId($value)
+ * @method static Builder<static>|Review whereCreatedAt($value)
+ * @method static Builder<static>|Review whereGameplay($value)
+ * @method static Builder<static>|Review whereGraphics($value)
+ * @method static Builder<static>|Review whereId($value)
+ * @method static Builder<static>|Review whereOneliner($value)
+ * @method static Builder<static>|Review whereOverall($value)
+ * @method static Builder<static>|Review whereQuote($value)
+ * @method static Builder<static>|Review whereStory($value)
+ * @method static Builder<static>|Review whereUpdatedAt($value)
  *
  * @mixin Model
  */
 #[UseFactory(ReviewFactory::class)]
+#[Fillable([
+    'article_id',
+    'oneliner',
+    'quote',
+    'overall',
+    'graphics',
+    'story',
+    'gameplay',
+])]
 class Review extends Model
 {
     use HasFactory;
-
-    protected $fillable = [
-        'article_id',
-        'oneliner',
-        'quote',
-        'overall',
-        'graphics',
-        'story',
-        'gameplay',
-    ];
 
     protected function casts(): array
     {
@@ -79,7 +80,7 @@ class Review extends Model
                 ->maxLength(255)
                 ->default(fn () => $model?->oneliner),
 
-            TinyEditor::make('quote')
+            AdvancedRichEditor::make('quote')
                 ->columnSpanFull(),
 
             TextInput::make('overall')

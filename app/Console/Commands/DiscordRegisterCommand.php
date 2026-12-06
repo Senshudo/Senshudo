@@ -9,15 +9,15 @@ namespace App\Console\Commands;
 use Discord\Discord;
 use Discord\Parts\Guild\Guild;
 use Discord\WebSockets\Intents;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Psr\Log\NullLogger;
 
+#[Description('Register the bot with the Discord server.')]
+#[Signature('app:discord:register')]
 class DiscordRegisterCommand extends Command
 {
-    protected $signature = 'app:discord:register';
-
-    protected $description = 'Register the bot with the Discord server.';
-
     public function handle(): void
     {
         if (! config('services.discord.bot_token') || ! config('services.discord.server_id') || ! config('services.discord.permissions')) {

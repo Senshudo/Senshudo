@@ -5,24 +5,14 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use App\Events\LiveStreamUpdated;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Description('Command description')]
+#[Signature('app:test-webhook-command')]
 class TestWebhookCommand extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'app:test-webhook-command';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Command description';
-
     /**
      * Execute the console command.
      */

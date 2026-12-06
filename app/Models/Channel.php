@@ -6,7 +6,9 @@ namespace App\Models;
 
 use Carbon\CarbonImmutable;
 use Database\Factories\ChannelFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,34 +23,36 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonImmutable|null $updated_at
  *
  * @method static \Database\Factories\ChannelFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereChannelName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereIsOnline($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereOfflineWebhookId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereOnlineWebhookId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereTwitchId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Channel whereUpdatedAt($value)
+ * @method static Builder<static>|Channel newModelQuery()
+ * @method static Builder<static>|Channel newQuery()
+ * @method static Builder<static>|Channel query()
+ * @method static Builder<static>|Channel whereChannelName($value)
+ * @method static Builder<static>|Channel whereCreatedAt($value)
+ * @method static Builder<static>|Channel whereId($value)
+ * @method static Builder<static>|Channel whereIsOnline($value)
+ * @method static Builder<static>|Channel whereOfflineWebhookId($value)
+ * @method static Builder<static>|Channel whereOnlineWebhookId($value)
+ * @method static Builder<static>|Channel whereTwitchId($value)
+ * @method static Builder<static>|Channel whereUpdatedAt($value)
  *
  * @mixin Model
  */
 #[UseFactory(ChannelFactory::class)]
+#[Fillable([
+    'twitch_id',
+    'channel_name',
+    'is_online',
+    'online_webhook_id',
+    'offline_webhook_id',
+])]
 class Channel extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'twitch_id',
-        'channel_name',
-        'is_online',
-        'online_webhook_id',
-        'offline_webhook_id',
-    ];
-
-    protected $casts = [
-        'is_online' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'is_online' => 'boolean',
+        ];
+    }
 }

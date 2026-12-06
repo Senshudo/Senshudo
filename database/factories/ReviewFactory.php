@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Article;
@@ -19,13 +21,13 @@ class ReviewFactory extends Factory
     public function definition(): array
     {
         return [
-            'article_id' => Article::factory()->create()->id,
-            'oneliner' => faker()->sentence(),
-            'quote' => faker()->sentence(),
-            'overall' => faker()->numberBetween(1, 10),
-            'graphics' => faker()->numberBetween(1, 10),
-            'story' => faker()->numberBetween(1, 10),
-            'gameplay' => faker()->numberBetween(1, 10),
+            'article_id' => Article::factory(),
+            'oneliner' => fake()->sentence(),
+            'quote' => fake()->sentence(),
+            'overall' => fake()->numberBetween(1, 10),
+            'graphics' => fake()->numberBetween(1, 10),
+            'story' => fake()->numberBetween(1, 10),
+            'gameplay' => fake()->numberBetween(1, 10),
         ];
     }
 }
