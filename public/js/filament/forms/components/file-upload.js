@@ -1,45 +1,45 @@
-var mr = Object.defineProperty
-var ur = (e, t) => {
-    for (var i in t) mr(e, i, { get: t[i], enumerable: !0 })
-}
-var la = {}
-ur(la, {
-    FileOrigin: () => Ct,
-    FileStatus: () => Et,
-    OptionTypes: () => Ui,
-    Status: () => ll,
-    create: () => gt,
-    destroy: () => ft,
-    find: () => Hi,
-    getOptions: () => ji,
-    parse: () => Wi,
-    registerPlugin: () => ve,
-    setOptions: () => Ft,
-    supported: () => Gi,
-})
-var gr = (e) => e instanceof HTMLElement,
-    fr = (e, t = [], i = []) => {
+var kr = Object.defineProperty;
+var Nr = (e, t) => {
+    for (var i in t) kr(e, i, { get: t[i], enumerable: !0 });
+};
+var fa = {};
+Nr(fa, {
+    FileOrigin: () => Yt,
+    FileStatus: () => Tt,
+    OptionTypes: () => Zi,
+    Status: () => Tl,
+    create: () => Mt,
+    destroy: () => At,
+    find: () => Ji,
+    getOptions: () => ea,
+    parse: () => Qi,
+    registerPlugin: () => xe,
+    setOptions: () => ta,
+    supported: () => Ki,
+});
+var Vr = (e) => e instanceof HTMLElement,
+    Gr = (e, t = [], i = []) => {
         let a = { ...e },
             n = [],
             l = [],
             o = () => ({ ...a }),
             r = () => {
-                let g = [...n]
-                return ((n.length = 0), g)
+                let g = [...n];
+                return ((n.length = 0), g);
             },
             s = () => {
-                let g = [...l]
-                ;((l.length = 0),
+                let g = [...l];
+                ((l.length = 0),
                     g.forEach(({ type: f, data: h }) => {
-                        p(f, h)
-                    }))
+                        p(f, h);
+                    }));
             },
             p = (g, f, h) => {
                 if (h && !document.hidden) {
-                    l.push({ type: g, data: f })
-                    return
+                    l.push({ type: g, data: f });
+                    return;
                 }
-                ;(u[g] && u[g](f), n.push({ type: g, data: f }))
+                (u[g] && u[g](f), n.push({ type: g, data: f }));
             },
             c = (g, ...f) => (m[g] ? m[g](...f) : null),
             d = {
@@ -49,155 +49,174 @@ var gr = (e) => e instanceof HTMLElement,
                 dispatch: p,
                 query: c,
             },
-            m = {}
+            m = {};
         t.forEach((g) => {
-            m = { ...g(a), ...m }
-        })
-        let u = {}
+            m = { ...g(a), ...m };
+        });
+        let u = {};
         return (
             i.forEach((g) => {
-                u = { ...g(p, c, a), ...u }
+                u = { ...g(p, c, a), ...u };
             }),
             d
-        )
+        );
     },
-    hr = (e, t, i) => {
+    Ur = (e, t, i) => {
         if (typeof i == 'function') {
-            e[t] = i
-            return
+            e[t] = i;
+            return;
         }
-        Object.defineProperty(e, t, { ...i })
+        Object.defineProperty(e, t, { ...i });
     },
-    te = (e, t) => {
-        for (let i in e) e.hasOwnProperty(i) && t(i, e[i])
+    ae = (e, t) => {
+        for (let i in e) e.hasOwnProperty(i) && t(i, e[i]);
     },
-    We = (e) => {
-        let t = {}
+    at = (e) => {
+        let t = {};
         return (
-            te(e, (i) => {
-                hr(t, i, e[i])
+            ae(e, (i) => {
+                Ur(t, i, e[i]);
             }),
             t
-        )
+        );
     },
-    se = (e, t, i = null) => {
-        if (i === null) return e.getAttribute(t) || e.hasAttribute(t)
-        e.setAttribute(t, i)
+    me = (e, t, i = null) => {
+        if (i === null) return e.getAttribute(t) || e.hasAttribute(t);
+        e.setAttribute(t, i);
     },
-    br = 'http://www.w3.org/2000/svg',
-    Er = ['svg', 'path'],
-    za = (e) => Er.includes(e),
-    li = (e, t, i = {}) => {
-        typeof t == 'object' && ((i = t), (t = null))
-        let a = za(e) ? document.createElementNS(br, e) : document.createElement(e)
+    Hr = 'http://www.w3.org/2000/svg',
+    Wr = ['svg', 'path'],
+    Ya = (e) => Wr.includes(e),
+    di = (e, t, i = {}) => {
+        typeof t == 'object' && ((i = t), (t = null));
+        let a = Ya(e)
+            ? document.createElementNS(Hr, e)
+            : document.createElement(e);
         return (
-            t && (za(e) ? se(a, 'class', t) : (a.className = t)),
-            te(i, (n, l) => {
-                se(a, n, l)
+            t && (Ya(e) ? me(a, 'class', t) : (a.className = t)),
+            ae(i, (n, l) => {
+                me(a, n, l);
             }),
             a
-        )
+        );
     },
-    Tr = (e) => (t, i) => {
-        typeof i < 'u' && e.children[i] ? e.insertBefore(t, e.children[i]) : e.appendChild(t)
+    jr = (e) => (t, i) => {
+        typeof i < 'u' && e.children[i]
+            ? e.insertBefore(t, e.children[i])
+            : e.appendChild(t);
     },
-    Ir = (e, t) => (i, a) => (typeof a < 'u' ? t.splice(a, 0, i) : t.push(i), i),
-    vr = (e, t) => (i) => (
+    Yr = (e, t) => (i, a) => (
+        typeof a < 'u' ? t.splice(a, 0, i) : t.push(i),
+        i
+    ),
+    qr = (e, t) => (i) => (
         t.splice(t.indexOf(i), 1),
         i.element.parentNode && e.removeChild(i.element),
         i
     ),
-    xr = typeof window < 'u' && typeof window.document < 'u',
-    En = () => xr,
-    yr = En() ? li('svg') : {},
-    Rr = 'children' in yr ? (e) => e.children.length : (e) => e.childNodes.length,
-    Tn = (e, t, i, a) => {
+    $r = typeof window < 'u' && typeof window.document < 'u',
+    zn = () => $r,
+    Xr = zn() ? di('svg') : {},
+    Kr =
+        'children' in Xr
+            ? (e) => e.children.length
+            : (e) => e.childNodes.length,
+    Fn = (e, t, i, a) => {
         let n = i[0] || e.left,
             l = i[1] || e.top,
             o = n + e.width,
             r = l + e.height * (a[1] || 1),
             s = {
                 element: { ...e },
-                inner: { left: e.left, top: e.top, right: e.right, bottom: e.bottom },
+                inner: {
+                    left: e.left,
+                    top: e.top,
+                    right: e.right,
+                    bottom: e.bottom,
+                },
                 outer: { left: n, top: l, right: o, bottom: r },
-            }
+            };
         return (
             t
                 .filter((p) => !p.isRectIgnored())
                 .map((p) => p.rect)
                 .forEach((p) => {
-                    ;(Oa(s.inner, { ...p.inner }), Oa(s.outer, { ...p.outer }))
+                    (qa(s.inner, { ...p.inner }), qa(s.outer, { ...p.outer }));
                 }),
-            Fa(s.inner),
+            $a(s.inner),
             (s.outer.bottom += s.element.marginBottom),
             (s.outer.right += s.element.marginRight),
-            Fa(s.outer),
+            $a(s.outer),
             s
-        )
+        );
     },
-    Oa = (e, t) => {
-        ;((t.top += e.top),
+    qa = (e, t) => {
+        ((t.top += e.top),
             (t.right += e.left),
             (t.bottom += e.top),
             (t.left += e.left),
             t.bottom > e.bottom && (e.bottom = t.bottom),
-            t.right > e.right && (e.right = t.right))
+            t.right > e.right && (e.right = t.right));
     },
-    Fa = (e) => {
-        ;((e.width = e.right - e.left), (e.height = e.bottom - e.top))
+    $a = (e) => {
+        ((e.width = e.right - e.left), (e.height = e.bottom - e.top));
     },
-    $e = (e) => typeof e == 'number',
-    Sr = (e, t, i, a = 0.001) => Math.abs(e - t) < a && Math.abs(i) < a,
-    _r = ({ stiffness: e = 0.5, damping: t = 0.75, mass: i = 10 } = {}) => {
+    dt = (e) => typeof e == 'number',
+    Zr = (e, t, i, a = 0.001) => Math.abs(e - t) < a && Math.abs(i) < a,
+    Qr = ({ stiffness: e = 0.5, damping: t = 0.75, mass: i = 10 } = {}) => {
         let a = null,
             n = null,
             l = 0,
             o = !1,
-            p = We({
+            p = at({
                 interpolate: (c, d) => {
-                    if (o) return
-                    if (!($e(a) && $e(n))) {
-                        ;((o = !0), (l = 0))
-                        return
+                    if (o) return;
+                    if (!(dt(a) && dt(n))) {
+                        ((o = !0), (l = 0));
+                        return;
                     }
-                    let m = -(n - a) * e
-                    ;((l += m / i),
+                    let m = -(n - a) * e;
+                    ((l += m / i),
                         (n += l),
                         (l *= t),
-                        Sr(n, a, l) || d
-                            ? ((n = a), (l = 0), (o = !0), p.onupdate(n), p.oncomplete(n))
-                            : p.onupdate(n))
+                        Zr(n, a, l) || d
+                            ? ((n = a),
+                              (l = 0),
+                              (o = !0),
+                              p.onupdate(n),
+                              p.oncomplete(n))
+                            : p.onupdate(n));
                 },
                 target: {
                     set: (c) => {
                         if (
-                            ($e(c) && !$e(n) && (n = c),
+                            (dt(c) && !dt(n) && (n = c),
                             a === null && ((a = c), (n = c)),
                             (a = c),
                             n === a || typeof a > 'u')
                         ) {
-                            ;((o = !0), (l = 0), p.onupdate(n), p.oncomplete(n))
-                            return
+                            ((o = !0), (l = 0), p.onupdate(n), p.oncomplete(n));
+                            return;
                         }
-                        o = !1
+                        o = !1;
                     },
                     get: () => a,
                 },
                 resting: { get: () => o },
                 onupdate: (c) => {},
                 oncomplete: (c) => {},
-            })
-        return p
-    }
-var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
-    Lr = ({ duration: e = 500, easing: t = wr, delay: i = 0 } = {}) => {
+            });
+        return p;
+    };
+var Jr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
+    es = ({ duration: e = 500, easing: t = Jr, delay: i = 0 } = {}) => {
         let a = null,
             n,
             l,
             o = !0,
             r = !1,
             s = null,
-            c = We({
+            c = at({
                 interpolate: (d, m) => {
                     o ||
                         s === null ||
@@ -210,61 +229,71 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                                   c.onupdate(l * s),
                                   c.oncomplete(l * s),
                                   (o = !0))
-                                : ((l = n / e), c.onupdate((n >= 0 ? t(r ? 1 - l : l) : 0) * s))))
+                                : ((l = n / e),
+                                  c.onupdate(
+                                      (n >= 0 ? t(r ? 1 - l : l) : 0) * s,
+                                  ))));
                 },
                 target: {
                     get: () => (r ? 0 : s),
                     set: (d) => {
                         if (s === null) {
-                            ;((s = d), c.onupdate(d), c.oncomplete(d))
-                            return
+                            ((s = d), c.onupdate(d), c.oncomplete(d));
+                            return;
                         }
-                        ;(d < s ? ((s = 1), (r = !0)) : ((r = !1), (s = d)), (o = !1), (a = null))
+                        (d < s ? ((s = 1), (r = !0)) : ((r = !1), (s = d)),
+                            (o = !1),
+                            (a = null));
                     },
                 },
                 resting: { get: () => o },
                 onupdate: (d) => {},
                 oncomplete: (d) => {},
-            })
-        return c
+            });
+        return c;
     },
-    Da = { spring: _r, tween: Lr },
-    Mr = (e, t, i) => {
+    Xa = { spring: Qr, tween: es },
+    ts = (e, t, i) => {
         let a = e[t] && typeof e[t][i] == 'object' ? e[t][i] : e[t] || e,
             n = typeof a == 'string' ? a : a.type,
-            l = typeof a == 'object' ? { ...a } : {}
-        return Da[n] ? Da[n](l) : null
+            l = typeof a == 'object' ? { ...a } : {};
+        return Xa[n] ? Xa[n](l) : null;
     },
-    Yi = (e, t, i, a = !1) => {
-        ;((t = Array.isArray(t) ? t : [t]),
+    ia = (e, t, i, a = !1) => {
+        ((t = Array.isArray(t) ? t : [t]),
             t.forEach((n) => {
                 e.forEach((l) => {
                     let o = l,
                         r = () => i[l],
-                        s = (p) => (i[l] = p)
-                    ;(typeof l == 'object' &&
+                        s = (p) => (i[l] = p);
+                    (typeof l == 'object' &&
                         ((o = l.key), (r = l.getter || r), (s = l.setter || s)),
-                        !(n[o] && !a) && (n[o] = { get: r, set: s }))
-                })
-            }))
+                        !(n[o] && !a) && (n[o] = { get: r, set: s }));
+                });
+            }));
     },
-    Ar = ({ mixinConfig: e, viewProps: t, viewInternalAPI: i, viewExternalAPI: a }) => {
+    is = ({
+        mixinConfig: e,
+        viewProps: t,
+        viewInternalAPI: i,
+        viewExternalAPI: a,
+    }) => {
         let n = { ...t },
-            l = []
+            l = [];
         return (
-            te(e, (o, r) => {
-                let s = Mr(r)
-                if (!s) return
-                ;((s.onupdate = (c) => {
-                    t[o] = c
+            ae(e, (o, r) => {
+                let s = ts(r);
+                if (!s) return;
+                ((s.onupdate = (c) => {
+                    t[o] = c;
                 }),
                     (s.target = n[o]),
-                    Yi(
+                    ia(
                         [
                             {
                                 key: o,
                                 setter: (c) => {
-                                    s.target !== c && (s.target = c)
+                                    s.target !== c && (s.target = c);
                                 },
                                 getter: () => t[o],
                             },
@@ -273,30 +302,30 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                         t,
                         !0,
                     ),
-                    l.push(s))
+                    l.push(s));
             }),
             {
                 write: (o) => {
                     let r = document.hidden,
-                        s = !0
+                        s = !0;
                     return (
                         l.forEach((p) => {
-                            ;(p.resting || (s = !1), p.interpolate(o, r))
+                            (p.resting || (s = !1), p.interpolate(o, r));
                         }),
                         s
-                    )
+                    );
                 },
                 destroy: () => {},
             }
-        )
+        );
     },
-    Pr = (e) => (t, i) => {
-        e.addEventListener(t, i)
+    as = (e) => (t, i) => {
+        e.addEventListener(t, i);
     },
-    zr = (e) => (t, i) => {
-        e.removeEventListener(t, i)
+    ns = (e) => (t, i) => {
+        e.removeEventListener(t, i);
     },
-    Or = ({
+    ls = ({
         mixinConfig: e,
         viewProps: t,
         viewInternalAPI: i,
@@ -305,34 +334,34 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         view: l,
     }) => {
         let o = [],
-            r = Pr(l.element),
-            s = zr(l.element)
+            r = as(l.element),
+            s = ns(l.element);
         return (
             (a.on = (p, c) => {
-                ;(o.push({ type: p, fn: c }), r(p, c))
+                (o.push({ type: p, fn: c }), r(p, c));
             }),
             (a.off = (p, c) => {
-                ;(o.splice(
+                (o.splice(
                     o.findIndex((d) => d.type === p && d.fn === c),
                     1,
                 ),
-                    s(p, c))
+                    s(p, c));
             }),
             {
                 write: () => !0,
                 destroy: () => {
                     o.forEach((p) => {
-                        s(p.type, p.fn)
-                    })
+                        s(p.type, p.fn);
+                    });
                 },
             }
-        )
+        );
     },
-    Fr = ({ mixinConfig: e, viewProps: t, viewExternalAPI: i }) => {
-        Yi(e, i, t)
+    os = ({ mixinConfig: e, viewProps: t, viewExternalAPI: i }) => {
+        ia(e, i, t);
     },
-    ue = (e) => e != null,
-    Dr = {
+    Ee = (e) => e != null,
+    rs = {
         opacity: 1,
         scaleX: 1,
         scaleY: 1,
@@ -344,33 +373,42 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         originX: 0,
         originY: 0,
     },
-    Cr = ({ mixinConfig: e, viewProps: t, viewInternalAPI: i, viewExternalAPI: a, view: n }) => {
+    ss = ({
+        mixinConfig: e,
+        viewProps: t,
+        viewInternalAPI: i,
+        viewExternalAPI: a,
+        view: n,
+    }) => {
         let l = { ...t },
-            o = {}
-        Yi(e, [i, a], t)
+            o = {};
+        ia(e, [i, a], t);
         let r = () => [t.translateX || 0, t.translateY || 0],
             s = () => [t.scaleX || 0, t.scaleY || 0],
-            p = () => (n.rect ? Tn(n.rect, n.childViews, r(), s()) : null)
+            p = () => (n.rect ? Fn(n.rect, n.childViews, r(), s()) : null);
         return (
             (i.rect = { get: p }),
             (a.rect = { get: p }),
             e.forEach((c) => {
-                t[c] = typeof l[c] > 'u' ? Dr[c] : l[c]
+                t[c] = typeof l[c] > 'u' ? rs[c] : l[c];
             }),
             {
                 write: () => {
-                    if (Br(o, t)) return (Nr(n.element, t), Object.assign(o, { ...t }), !0)
+                    if (cs(o, t))
+                        return (
+                            ds(n.element, t), Object.assign(o, { ...t }), !0
+                        );
                 },
                 destroy: () => {},
             }
-        )
+        );
     },
-    Br = (e, t) => {
-        if (Object.keys(e).length !== Object.keys(t).length) return !0
-        for (let i in t) if (t[i] !== e[i]) return !0
-        return !1
+    cs = (e, t) => {
+        if (Object.keys(e).length !== Object.keys(t).length) return !0;
+        for (let i in t) if (t[i] !== e[i]) return !0;
+        return !1;
     },
-    Nr = (
+    ds = (
         e,
         {
             opacity: t,
@@ -389,26 +427,30 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         },
     ) => {
         let g = '',
-            f = ''
-        ;((ue(c) || ue(d)) && (f += `transform-origin: ${c || 0}px ${d || 0}px;`),
-            ue(i) && (g += `perspective(${i}px) `),
-            (ue(a) || ue(n)) && (g += `translate3d(${a || 0}px, ${n || 0}px, 0) `),
-            (ue(l) || ue(o)) && (g += `scale3d(${ue(l) ? l : 1}, ${ue(o) ? o : 1}, 1) `),
-            ue(p) && (g += `rotateZ(${p}rad) `),
-            ue(r) && (g += `rotateX(${r}rad) `),
-            ue(s) && (g += `rotateY(${s}rad) `),
+            f = '';
+        ((Ee(c) || Ee(d)) &&
+            (f += `transform-origin: ${c || 0}px ${d || 0}px;`),
+            Ee(i) && (g += `perspective(${i}px) `),
+            (Ee(a) || Ee(n)) &&
+                (g += `translate3d(${a || 0}px, ${n || 0}px, 0) `),
+            (Ee(l) || Ee(o)) &&
+                (g += `scale3d(${Ee(l) ? l : 1}, ${Ee(o) ? o : 1}, 1) `),
+            Ee(p) && (g += `rotateZ(${p}rad) `),
+            Ee(r) && (g += `rotateX(${r}rad) `),
+            Ee(s) && (g += `rotateY(${s}rad) `),
             g.length && (f += `transform:${g};`),
-            ue(t) &&
+            Ee(t) &&
                 ((f += `opacity:${t};`),
                 t === 0 && (f += 'visibility:hidden;'),
                 t < 1 && (f += 'pointer-events:none;')),
-            ue(u) && (f += `height:${u}px;`),
-            ue(m) && (f += `width:${m}px;`))
-        let h = e.elementCurrentStyle || ''
-        ;(f.length !== h.length || f !== h) && ((e.style.cssText = f), (e.elementCurrentStyle = f))
+            Ee(u) && (f += `height:${u}px;`),
+            Ee(m) && (f += `width:${m}px;`));
+        let h = e.elementCurrentStyle || '';
+        (f.length !== h.length || f !== h) &&
+            ((e.style.cssText = f), (e.elementCurrentStyle = f));
     },
-    kr = { styles: Cr, listeners: Or, animations: Ar, apis: Fr },
-    Ca = (e = {}, t = {}, i = {}) => (
+    ps = { styles: ss, listeners: ls, animations: is, apis: os },
+    Ka = (e = {}, t = {}, i = {}) => (
         t.layoutCalculated ||
             ((e.paddingTop = parseInt(i.paddingTop, 10) || 0),
             (e.marginTop = parseInt(i.marginTop, 10) || 0),
@@ -426,7 +468,7 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         (e.hidden = t.offsetParent === null),
         e
     ),
-    ne =
+    ce =
         ({
             tag: e = 'div',
             name: t = null,
@@ -443,133 +485,137 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             mixins: m = [],
         } = {}) =>
         (u, g = {}) => {
-            let f = li(e, `filepond--${t}`, i),
+            let f = di(e, `filepond--${t}`, i),
                 h = window.getComputedStyle(f, null),
-                I = Ca(),
+                v = Ka(),
                 b = null,
-                T = !1,
-                v = [],
-                y = [],
-                E = {},
-                _ = {},
+                E = !1,
+                I = [],
+                R = [],
+                w = {},
+                T = {},
                 x = [n],
-                R = [a],
-                z = [o],
-                P = () => f,
-                A = () => v.concat(),
-                B = () => E,
-                w = (k) => (H, Y) => H(k, Y),
-                O = () => b || ((b = Tn(I, v, [0, 0], [1, 1])), b),
+                y = [a],
+                P = [o],
+                z = () => f,
+                A = () => I.concat(),
+                B = () => w,
+                _ = (k) => (j, q) => j(k, q),
+                F = () => b || ((b = Fn(v, I, [0, 0], [1, 1])), b),
                 S = () => h,
                 L = () => {
-                    ;((b = null),
-                        v.forEach((Y) => Y._read()),
-                        !(d && I.width && I.height) && Ca(I, f, h))
-                    let H = { root: K, props: g, rect: I }
-                    R.forEach((Y) => Y(H))
+                    ((b = null),
+                        I.forEach((q) => q._read()),
+                        !(d && v.width && v.height) && Ka(v, f, h));
+                    let j = { root: K, props: g, rect: v };
+                    y.forEach((q) => q(j));
                 },
-                D = (k, H, Y) => {
-                    let oe = H.length === 0
+                D = (k, j, q) => {
+                    let de = j.length === 0;
                     return (
                         x.forEach((ee) => {
                             ee({
                                 props: g,
                                 root: K,
-                                actions: H,
+                                actions: j,
                                 timestamp: k,
-                                shouldOptimize: Y,
-                            }) === !1 && (oe = !1)
+                                shouldOptimize: q,
+                            }) === !1 && (de = !1);
                         }),
-                        y.forEach((ee) => {
-                            ee.write(k) === !1 && (oe = !1)
+                        R.forEach((ee) => {
+                            ee.write(k) === !1 && (de = !1);
                         }),
-                        v
-                            .filter((ee) => !!ee.element.parentNode)
-                            .forEach((ee) => {
-                                ee._write(k, r(ee, H), Y) || (oe = !1)
-                            }),
-                        v.forEach((ee, dt) => {
+                        I.filter((ee) => !!ee.element.parentNode).forEach(
+                            (ee) => {
+                                ee._write(k, r(ee, j), q) || (de = !1);
+                            },
+                        ),
+                        I.forEach((ee, ct) => {
                             ee.element.parentNode ||
-                                (K.appendChild(ee.element, dt),
+                                (K.appendChild(ee.element, ct),
                                 ee._read(),
-                                ee._write(k, r(ee, H), Y),
-                                (oe = !1))
+                                ee._write(k, r(ee, j), q),
+                                (de = !1));
                         }),
-                        (T = oe),
-                        p({ props: g, root: K, actions: H, timestamp: k }),
-                        oe
-                    )
+                        (E = de),
+                        p({ props: g, root: K, actions: j, timestamp: k }),
+                        de
+                    );
                 },
-                F = () => {
-                    ;(y.forEach((k) => k.destroy()),
-                        z.forEach((k) => {
-                            k({ root: K, props: g })
+                O = () => {
+                    (R.forEach((k) => k.destroy()),
+                        P.forEach((k) => {
+                            k({ root: K, props: g });
                         }),
-                        v.forEach((k) => k._destroy()))
+                        I.forEach((k) => k._destroy()));
                 },
-                G = { element: { get: P }, style: { get: S }, childViews: { get: A } },
+                U = {
+                    element: { get: z },
+                    style: { get: S },
+                    childViews: { get: A },
+                },
                 C = {
-                    ...G,
-                    rect: { get: O },
+                    ...U,
+                    rect: { get: F },
                     ref: { get: B },
                     is: (k) => t === k,
-                    appendChild: Tr(f),
-                    createChildView: w(u),
-                    linkView: (k) => (v.push(k), k),
+                    appendChild: jr(f),
+                    createChildView: _(u),
+                    linkView: (k) => (I.push(k), k),
                     unlinkView: (k) => {
-                        v.splice(v.indexOf(k), 1)
+                        I.splice(I.indexOf(k), 1);
                     },
-                    appendChildView: Ir(f, v),
-                    removeChildView: vr(f, v),
+                    appendChildView: Yr(f, I),
+                    removeChildView: qr(f, I),
                     registerWriter: (k) => x.push(k),
-                    registerReader: (k) => R.push(k),
-                    registerDestroyer: (k) => z.push(k),
+                    registerReader: (k) => y.push(k),
+                    registerDestroyer: (k) => P.push(k),
                     invalidateLayout: () => (f.layoutCalculated = !1),
                     dispatch: u.dispatch,
                     query: u.query,
                 },
-                q = {
-                    element: { get: P },
+                $ = {
+                    element: { get: z },
                     childViews: { get: A },
-                    rect: { get: O },
-                    resting: { get: () => T },
+                    rect: { get: F },
+                    resting: { get: () => E },
                     isRectIgnored: () => c,
                     _read: L,
                     _write: D,
-                    _destroy: F,
+                    _destroy: O,
                 },
-                X = { ...G, rect: { get: () => I } }
+                X = { ...U, rect: { get: () => v } };
             Object.keys(m)
-                .sort((k, H) => (k === 'styles' ? 1 : H === 'styles' ? -1 : 0))
+                .sort((k, j) => (k === 'styles' ? 1 : j === 'styles' ? -1 : 0))
                 .forEach((k) => {
-                    let H = kr[k]({
+                    let j = ps[k]({
                         mixinConfig: m[k],
                         viewProps: g,
-                        viewState: _,
+                        viewState: T,
                         viewInternalAPI: C,
-                        viewExternalAPI: q,
-                        view: We(X),
-                    })
-                    H && y.push(H)
-                })
-            let K = We(C)
-            l({ root: K, props: g })
-            let pe = Rr(f)
+                        viewExternalAPI: $,
+                        view: at(X),
+                    });
+                    j && R.push(j);
+                });
+            let K = at(C);
+            l({ root: K, props: g });
+            let fe = Kr(f);
             return (
-                v.forEach((k, H) => {
-                    K.appendChild(k.element, pe + H)
+                I.forEach((k, j) => {
+                    K.appendChild(k.element, fe + j);
                 }),
                 s(K),
-                We(q)
-            )
+                at($)
+            );
         },
-    Vr = (e, t, i = 60) => {
-        let a = '__framePainter'
+    ms = (e, t, i = 60) => {
+        let a = '__framePainter';
         if (window[a]) {
-            ;(window[a].readers.push(e), window[a].writers.push(t))
-            return
+            (window[a].readers.push(e), window[a].writers.push(t));
+            return;
         }
-        window[a] = { readers: [e], writers: [t] }
+        window[a] = { readers: [e], writers: [t] };
         let n = window[a],
             l = 1e3 / i,
             o = null,
@@ -578,34 +624,43 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             p = null,
             c = () => {
                 document.hidden
-                    ? ((s = () => window.setTimeout(() => d(performance.now()), l)),
+                    ? ((s = () =>
+                          window.setTimeout(() => d(performance.now()), l)),
                       (p = () => window.clearTimeout(r)))
                     : ((s = () => window.requestAnimationFrame(d)),
-                      (p = () => window.cancelAnimationFrame(r)))
-            }
+                      (p = () => window.cancelAnimationFrame(r)));
+            };
         document.addEventListener('visibilitychange', () => {
-            ;(p && p(), c(), d(performance.now()))
-        })
+            (p && p(), c(), d(performance.now()));
+        });
         let d = (m) => {
-            ;((r = s(d)), o || (o = m))
-            let u = m - o
+            ((r = s(d)), o || (o = m));
+            let u = m - o;
             u <= l ||
-                ((o = m - (u % l)), n.readers.forEach((g) => g()), n.writers.forEach((g) => g(m)))
-        }
+                ((o = m - (u % l)),
+                n.readers.forEach((g) => g()),
+                n.writers.forEach((g) => g(m)));
+        };
         return (
             c(),
             d(performance.now()),
             {
                 pause: () => {
-                    p(r)
+                    p(r);
                 },
             }
-        )
+        );
     },
-    fe =
+    ve =
         (e, t) =>
-        ({ root: i, props: a, actions: n = [], timestamp: l, shouldOptimize: o }) => {
-            ;(n
+        ({
+            root: i,
+            props: a,
+            actions: n = [],
+            timestamp: l,
+            shouldOptimize: o,
+        }) => {
+            (n
                 .filter((r) => e[r.type])
                 .forEach((r) =>
                     e[r.type]({
@@ -616,48 +671,55 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                         shouldOptimize: o,
                     }),
                 ),
-                t && t({ root: i, props: a, actions: n, timestamp: l, shouldOptimize: o }))
+                t &&
+                    t({
+                        root: i,
+                        props: a,
+                        actions: n,
+                        timestamp: l,
+                        shouldOptimize: o,
+                    }));
         },
-    Ba = (e, t) => t.parentNode.insertBefore(e, t),
-    Na = (e, t) => t.parentNode.insertBefore(e, t.nextSibling),
-    ci = (e) => Array.isArray(e),
-    ke = (e) => e == null,
-    Gr = (e) => e.trim(),
-    di = (e) => '' + e,
-    Ur = (e, t = ',') =>
-        ke(e)
+    Za = (e, t) => t.parentNode.insertBefore(e, t),
+    Qa = (e, t) => t.parentNode.insertBefore(e, t.nextSibling),
+    gi = (e) => Array.isArray(e),
+    Ze = (e) => e == null,
+    us = (e) => e.trim(),
+    fi = (e) => '' + e,
+    gs = (e, t = ',') =>
+        Ze(e)
             ? []
-            : ci(e)
+            : gi(e)
               ? e
-              : di(e)
+              : fi(e)
                     .split(t)
-                    .map(Gr)
+                    .map(us)
                     .filter((i) => i.length),
-    In = (e) => typeof e == 'boolean',
-    vn = (e) => (In(e) ? e : e === 'true'),
-    ge = (e) => typeof e == 'string',
-    xn = (e) => ($e(e) ? e : ge(e) ? di(e).replace(/[a-z]+/gi, '') : 0),
-    ni = (e) => parseInt(xn(e), 10),
-    ka = (e) => parseFloat(xn(e)),
-    bt = (e) => $e(e) && isFinite(e) && Math.floor(e) === e,
-    Va = (e, t = 1e3) => {
-        if (bt(e)) return e
-        let i = di(e).trim()
+    On = (e) => typeof e == 'boolean',
+    Dn = (e) => (On(e) ? e : e === 'true'),
+    Te = (e) => typeof e == 'string',
+    Cn = (e) => (dt(e) ? e : Te(e) ? fi(e).replace(/[a-z]+/gi, '') : 0),
+    ci = (e) => parseInt(Cn(e), 10),
+    Ja = (e) => parseFloat(Cn(e)),
+    zt = (e) => dt(e) && isFinite(e) && Math.floor(e) === e,
+    en = (e, t = 1e3) => {
+        if (zt(e)) return e;
+        let i = fi(e).trim();
         return /MB$/i.test(i)
-            ? ((i = i.replace(/MB$i/, '').trim()), ni(i) * t * t)
+            ? ((i = i.replace(/MB$i/, '').trim()), ci(i) * t * t)
             : /KB/i.test(i)
-              ? ((i = i.replace(/KB$i/, '').trim()), ni(i) * t)
-              : ni(i)
+              ? ((i = i.replace(/KB$i/, '').trim()), ci(i) * t)
+              : ci(i);
     },
-    Xe = (e) => typeof e == 'function',
-    Wr = (e) => {
+    pt = (e) => typeof e == 'function',
+    fs = (e) => {
         let t = self,
             i = e.split('.'),
-            a = null
-        for (; (a = i.shift());) if (((t = t[a]), !t)) return null
-        return t
+            a = null;
+        for (; (a = i.shift());) if (((t = t[a]), !t)) return null;
+        return t;
     },
-    Ga = {
+    tn = {
         process: 'POST',
         patch: 'PATCH',
         revert: 'DELETE',
@@ -665,24 +727,24 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         restore: 'GET',
         load: 'GET',
     },
-    Hr = (e) => {
-        let t = {}
+    hs = (e) => {
+        let t = {};
         return (
-            (t.url = ge(e) ? e : e.url || ''),
+            (t.url = Te(e) ? e : e.url || ''),
             (t.timeout = e.timeout ? parseInt(e.timeout, 10) : 0),
             (t.headers = e.headers ? e.headers : {}),
-            te(Ga, (i) => {
-                t[i] = jr(i, e[i], Ga[i], t.timeout, t.headers)
+            ae(tn, (i) => {
+                t[i] = bs(i, e[i], tn[i], t.timeout, t.headers);
             }),
-            (t.process = e.process || ge(e) || e.url ? t.process : null),
+            (t.process = e.process || Te(e) || e.url ? t.process : null),
             (t.remove = e.remove || null),
             delete t.headers,
             t
-        )
+        );
     },
-    jr = (e, t, i, a, n) => {
-        if (t === null) return null
-        if (typeof t == 'function') return t
+    bs = (e, t, i, a, n) => {
+        if (t === null) return null;
+        if (typeof t == 'function') return t;
         let l = {
             url: i === 'GET' || i === 'PATCH' ? `?${e}=` : '',
             method: i,
@@ -692,31 +754,37 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             onload: null,
             ondata: null,
             onerror: null,
+        };
+        if (Te(t)) return ((l.url = t), l);
+        if ((Object.assign(l, t), Te(l.headers))) {
+            let o = l.headers.split(/:(.+)/);
+            l.headers = { header: o[0], value: o[1] };
         }
-        if (ge(t)) return ((l.url = t), l)
-        if ((Object.assign(l, t), ge(l.headers))) {
-            let o = l.headers.split(/:(.+)/)
-            l.headers = { header: o[0], value: o[1] }
-        }
-        return ((l.withCredentials = vn(l.withCredentials)), l)
+        return ((l.withCredentials = Dn(l.withCredentials)), l);
     },
-    Yr = (e) => Hr(e),
-    qr = (e) => e === null,
-    ce = (e) => typeof e == 'object' && e !== null,
-    $r = (e) => ce(e) && ge(e.url) && ce(e.process) && ce(e.revert) && ce(e.restore) && ce(e.fetch),
-    Oi = (e) =>
-        ci(e)
+    Es = (e) => hs(e),
+    Ts = (e) => e === null,
+    ue = (e) => typeof e == 'object' && e !== null,
+    vs = (e) =>
+        ue(e) &&
+        Te(e.url) &&
+        ue(e.process) &&
+        ue(e.revert) &&
+        ue(e.restore) &&
+        ue(e.fetch),
+    Ui = (e) =>
+        gi(e)
             ? 'array'
-            : qr(e)
+            : Ts(e)
               ? 'null'
-              : bt(e)
+              : zt(e)
                 ? 'int'
                 : /^[0-9]+ ?(?:GB|MB|KB)$/gi.test(e)
                   ? 'bytes'
-                  : $r(e)
+                  : vs(e)
                     ? 'api'
                     : typeof e,
-    Xr = (e) =>
+    Is = (e) =>
         e
             .replace(/{\s*'/g, '{"')
             .replace(/'\s*}/g, '"}')
@@ -724,152 +792,164 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             .replace(/:\s*'/g, ':"')
             .replace(/,\s*'/g, ',"')
             .replace(/'\s*,/g, '",'),
-    Kr = {
-        array: Ur,
-        boolean: vn,
-        int: (e) => (Oi(e) === 'bytes' ? Va(e) : ni(e)),
-        number: ka,
-        float: ka,
-        bytes: Va,
-        string: (e) => (Xe(e) ? e : di(e)),
-        function: (e) => Wr(e),
-        serverapi: Yr,
+    xs = {
+        array: gs,
+        boolean: Dn,
+        int: (e) => (Ui(e) === 'bytes' ? en(e) : ci(e)),
+        number: Ja,
+        float: Ja,
+        bytes: en,
+        string: (e) => (pt(e) ? e : fi(e)),
+        function: (e) => fs(e),
+        serverapi: Es,
         object: (e) => {
             try {
-                return JSON.parse(Xr(e))
+                return JSON.parse(Is(e));
             } catch {
-                return null
+                return null;
             }
         },
     },
-    Zr = (e, t) => Kr[t](e),
-    yn = (e, t, i) => {
-        if (e === t) return e
-        let a = Oi(e)
+    ys = (e, t) => xs[t](e),
+    Bn = (e, t, i) => {
+        if (e === t) return e;
+        let a = Ui(e);
         if (a !== i) {
-            let n = Zr(e, i)
-            if (((a = Oi(n)), n === null))
-                throw `Trying to assign value with incorrect type to "${option}", allowed type: "${i}"`
-            e = n
+            let n = ys(e, i);
+            if (((a = Ui(n)), n === null))
+                throw `Trying to assign value with incorrect type to "${option}", allowed type: "${i}"`;
+            e = n;
         }
-        return e
+        return e;
     },
-    Qr = (e, t) => {
-        let i = e
+    Rs = (e, t) => {
+        let i = e;
         return {
             enumerable: !0,
             get: () => i,
             set: (a) => {
-                i = yn(a, e, t)
+                i = Bn(a, e, t);
             },
-        }
+        };
     },
-    Jr = (e) => {
-        let t = {}
+    Ss = (e) => {
+        let t = {};
         return (
-            te(e, (i) => {
-                let a = e[i]
-                t[i] = Qr(a[0], a[1])
+            ae(e, (i) => {
+                let a = e[i];
+                t[i] = Rs(a[0], a[1]);
             }),
-            We(t)
-        )
+            at(t)
+        );
     },
-    es = (e) => ({
+    _s = (e) => ({
         items: [],
         listUpdateTimeout: null,
         itemUpdateTimeout: null,
         processingQueue: [],
-        options: Jr(e),
+        options: Ss(e),
     }),
-    pi = (e, t = '-') =>
+    hi = (e, t = '-') =>
         e
             .split(/(?=[A-Z])/)
             .map((i) => i.toLowerCase())
             .join(t),
-    ts = (e, t) => {
-        let i = {}
+    ws = (e, t) => {
+        let i = {};
         return (
-            te(t, (a) => {
+            ae(t, (a) => {
                 i[a] = {
                     get: () => e.getState().options[a],
                     set: (n) => {
-                        e.dispatch(`SET_${pi(a, '_').toUpperCase()}`, { value: n })
+                        e.dispatch(`SET_${hi(a, '_').toUpperCase()}`, {
+                            value: n,
+                        });
                     },
-                }
+                };
             }),
             i
-        )
+        );
     },
-    is = (e) => (t, i, a) => {
-        let n = {}
+    Ls = (e) => (t, i, a) => {
+        let n = {};
         return (
-            te(e, (l) => {
-                let o = pi(l, '_').toUpperCase()
+            ae(e, (l) => {
+                let o = hi(l, '_').toUpperCase();
                 n[`SET_${o}`] = (r) => {
                     try {
-                        a.options[l] = r.value
+                        a.options[l] = r.value;
                     } catch {}
-                    t(`DID_SET_${o}`, { value: a.options[l] })
-                }
+                    t(`DID_SET_${o}`, { value: a.options[l] });
+                };
             }),
             n
-        )
+        );
     },
-    as = (e) => (t) => {
-        let i = {}
+    Ms = (e) => (t) => {
+        let i = {};
         return (
-            te(e, (a) => {
-                i[`GET_${pi(a, '_').toUpperCase()}`] = (n) => t.options[a]
+            ae(e, (a) => {
+                i[`GET_${hi(a, '_').toUpperCase()}`] = (n) => t.options[a];
             }),
             i
-        )
+        );
     },
-    Re = { API: 1, DROP: 2, BROWSE: 3, PASTE: 4, NONE: 5 },
-    qi = () => Math.random().toString(36).substring(2, 11),
-    $i = (e, t) => e.splice(t, 1),
-    ns = (e, t) => {
-        t ? e() : document.hidden ? Promise.resolve(1).then(e) : setTimeout(e, 0)
+    Pe = { API: 1, DROP: 2, BROWSE: 3, PASTE: 4, NONE: 5 },
+    aa = () => Math.random().toString(36).substring(2, 11),
+    na = (e, t) => e.splice(t, 1),
+    As = (e, t) => {
+        t
+            ? e()
+            : document.hidden
+              ? Promise.resolve(1).then(e)
+              : setTimeout(e, 0);
     },
-    mi = () => {
+    bi = () => {
         let e = [],
             t = (a, n) => {
-                $i(
+                na(
                     e,
                     e.findIndex((l) => l.event === a && (l.cb === n || !n)),
-                )
+                );
             },
             i = (a, n, l) => {
                 e.filter((o) => o.event === a)
                     .map((o) => o.cb)
-                    .forEach((o) => ns(() => o(...n), l))
-            }
+                    .forEach((o) => As(() => o(...n), l));
+            };
         return {
             fireSync: (a, ...n) => {
-                i(a, n, !0)
+                i(a, n, !0);
             },
             fire: (a, ...n) => {
-                i(a, n, !1)
+                i(a, n, !1);
             },
             on: (a, n) => {
-                e.push({ event: a, cb: n })
+                e.push({ event: a, cb: n });
             },
             onOnce: (a, n) => {
                 e.push({
                     event: a,
                     cb: (...l) => {
-                        ;(t(a, n), n(...l))
+                        (t(a, n), n(...l));
                     },
-                })
+                });
             },
             off: t,
-        }
+        };
     },
-    Rn = (e, t, i) => {
+    kn = (e, t, i) => {
         Object.getOwnPropertyNames(e)
             .filter((a) => !i.includes(a))
-            .forEach((a) => Object.defineProperty(t, a, Object.getOwnPropertyDescriptor(e, a)))
+            .forEach((a) =>
+                Object.defineProperty(
+                    t,
+                    a,
+                    Object.getOwnPropertyDescriptor(e, a),
+                ),
+            );
     },
-    ls = [
+    Ps = [
         'fire',
         'process',
         'revert',
@@ -886,16 +966,16 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         'requestProcessing',
         'freeze',
     ],
-    he = (e) => {
-        let t = {}
-        return (Rn(e, t, ls), t)
+    Ie = (e) => {
+        let t = {};
+        return (kn(e, t, Ps), t);
     },
-    os = (e) => {
+    zs = (e) => {
         e.forEach((t, i) => {
-            t.released && $i(e, i)
-        })
+            t.released && na(e, i);
+        });
     },
-    U = {
+    H = {
         INIT: 1,
         IDLE: 2,
         PROCESSING_QUEUED: 9,
@@ -906,13 +986,13 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         LOADING: 7,
         LOAD_ERROR: 8,
     },
-    re = { INPUT: 1, LIMBO: 2, LOCAL: 3 },
-    Sn = (e) => /[^0-9]+/.exec(e),
-    _n = () => Sn((1.1).toLocaleString())[0],
-    rs = () => {
-        let e = _n(),
-            t = (1e3).toLocaleString()
-        return t !== '1000' ? Sn(t)[0] : e === '.' ? ',' : '.'
+    pe = { INPUT: 1, LIMBO: 2, LOCAL: 3 },
+    Nn = (e) => /[^0-9]+/.exec(e),
+    Vn = () => Nn((1.1).toLocaleString())[0],
+    Fs = () => {
+        let e = Vn(),
+            t = (1e3).toLocaleString();
+        return t !== '1000' ? Nn(t)[0] : e === '.' ? ',' : '.';
     },
     M = {
         BOOLEAN: 'boolean',
@@ -926,29 +1006,29 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         SERVER_API: 'serverapi',
         REGEX: 'regex',
     },
-    Xi = [],
-    Ae = (e, t, i) =>
+    la = [],
+    Be = (e, t, i) =>
         new Promise((a, n) => {
-            let l = Xi.filter((r) => r.key === e).map((r) => r.cb)
+            let l = la.filter((r) => r.key === e).map((r) => r.cb);
             if (l.length === 0) {
-                a(t)
-                return
+                a(t);
+                return;
             }
-            let o = l.shift()
+            let o = l.shift();
             l.reduce((r, s) => r.then((p) => s(p, i)), o(t, i))
                 .then((r) => a(r))
-                .catch((r) => n(r))
+                .catch((r) => n(r));
         }),
-    tt = (e, t, i) => Xi.filter((a) => a.key === e).map((a) => a.cb(t, i)),
-    ss = (e, t) => Xi.push({ key: e, cb: t }),
-    cs = (e) => Object.assign(pt, e),
-    oi = () => ({ ...pt }),
-    ds = (e) => {
-        te(e, (t, i) => {
-            pt[t] && (pt[t][0] = yn(i, pt[t][0], pt[t][1]))
-        })
+    bt = (e, t, i) => la.filter((a) => a.key === e).map((a) => a.cb(t, i)),
+    Os = (e, t) => la.push({ key: e, cb: t }),
+    Ds = (e) => Object.assign(_t, e),
+    pi = () => ({ ..._t }),
+    Cs = (e) => {
+        ae(e, (t, i) => {
+            _t[t] && (_t[t][0] = Bn(i, _t[t][0], _t[t][1]));
+        });
     },
-    pt = {
+    _t = {
         id: [null, M.STRING],
         name: ['filepond', M.STRING],
         disabled: [!1, M.BOOLEAN],
@@ -990,8 +1070,8 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         labelFileSizeKilobytes: ['KB', M.STRING],
         labelFileSizeMegabytes: ['MB', M.STRING],
         labelFileSizeGigabytes: ['GB', M.STRING],
-        labelDecimalSeparator: [_n(), M.STRING],
-        labelThousandsSeparator: [rs(), M.STRING],
+        labelDecimalSeparator: [Vn(), M.STRING],
+        labelThousandsSeparator: [Fs(), M.STRING],
         labelIdle: [
             'Drag & Drop your files or <span class="filepond--label-action">Browse</span>',
             M.STRING,
@@ -1074,72 +1154,86 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
         files: [[], M.ARRAY],
         credits: [['https://filepond.com', 'Powered by FilePond'], M.ARRAY],
     },
-    Ke = (e, t) =>
-        ke(t)
+    mt = (e, t) =>
+        Ze(t)
             ? e[0] || null
-            : bt(t)
+            : zt(t)
               ? e[t] || null
-              : (typeof t == 'object' && (t = t.id), e.find((i) => i.id === t) || null),
-    wn = (e) => {
-        if (ke(e)) return e
+              : (typeof t == 'object' && (t = t.id),
+                e.find((i) => i.id === t) || null),
+    Gn = (e) => {
+        if (Ze(e)) return e;
         if (/:/.test(e)) {
-            let t = e.split(':')
-            return t[1] / t[0]
+            let t = e.split(':');
+            return t[1] / t[0];
         }
-        return parseFloat(e)
+        return parseFloat(e);
     },
-    Pe = (e) => e.filter((t) => !t.archived),
-    Ln = { EMPTY: 0, IDLE: 1, ERROR: 2, BUSY: 3, READY: 4 },
-    Qt = null,
-    ps = () => {
-        if (Qt === null)
+    ke = (e) => e.filter((t) => !t.archived),
+    Un = { EMPTY: 0, IDLE: 1, ERROR: 2, BUSY: 3, READY: 4 },
+    ai = null,
+    Bs = () => {
+        if (ai === null)
             try {
-                let e = new DataTransfer()
-                e.items.add(new File(['hello world'], 'This_Works.txt'))
-                let t = document.createElement('input')
-                ;(t.setAttribute('type', 'file'), (t.files = e.files), (Qt = t.files.length === 1))
+                let e = new DataTransfer();
+                e.items.add(new File(['hello world'], 'This_Works.txt'));
+                let t = document.createElement('input');
+                (t.setAttribute('type', 'file'),
+                    (t.files = e.files),
+                    (ai = t.files.length === 1));
             } catch {
-                Qt = !1
+                ai = !1;
             }
-        return Qt
+        return ai;
     },
-    ms = [U.LOAD_ERROR, U.PROCESSING_ERROR, U.PROCESSING_REVERT_ERROR],
-    us = [U.LOADING, U.PROCESSING, U.PROCESSING_QUEUED, U.INIT],
-    gs = [U.PROCESSING_COMPLETE],
-    fs = (e) => ms.includes(e.status),
-    hs = (e) => us.includes(e.status),
-    bs = (e) => gs.includes(e.status),
-    Ua = (e) =>
-        ce(e.options.server) && (ce(e.options.server.process) || Xe(e.options.server.process)),
-    Es = (e) => ({
+    ks = [H.LOAD_ERROR, H.PROCESSING_ERROR, H.PROCESSING_REVERT_ERROR],
+    Ns = [H.LOADING, H.PROCESSING, H.PROCESSING_QUEUED, H.INIT],
+    Vs = [H.PROCESSING_COMPLETE],
+    Gs = (e) => ks.includes(e.status),
+    Us = (e) => Ns.includes(e.status),
+    Hs = (e) => Vs.includes(e.status),
+    an = (e) =>
+        ue(e.options.server) &&
+        (ue(e.options.server.process) || pt(e.options.server.process)),
+    Ws = (e) => ({
         GET_STATUS: () => {
-            let t = Pe(e.items),
-                { EMPTY: i, ERROR: a, BUSY: n, IDLE: l, READY: o } = Ln
-            return t.length === 0 ? i : t.some(fs) ? a : t.some(hs) ? n : t.some(bs) ? o : l
+            let t = ke(e.items),
+                { EMPTY: i, ERROR: a, BUSY: n, IDLE: l, READY: o } = Un;
+            return t.length === 0
+                ? i
+                : t.some(Gs)
+                  ? a
+                  : t.some(Us)
+                    ? n
+                    : t.some(Hs)
+                      ? o
+                      : l;
         },
-        GET_ITEM: (t) => Ke(e.items, t),
-        GET_ACTIVE_ITEM: (t) => Ke(Pe(e.items), t),
-        GET_ACTIVE_ITEMS: () => Pe(e.items),
+        GET_ITEM: (t) => mt(e.items, t),
+        GET_ACTIVE_ITEM: (t) => mt(ke(e.items), t),
+        GET_ACTIVE_ITEMS: () => ke(e.items),
         GET_ITEMS: () => e.items,
         GET_ITEM_NAME: (t) => {
-            let i = Ke(e.items, t)
-            return i ? i.filename : null
+            let i = mt(e.items, t);
+            return i ? i.filename : null;
         },
         GET_ITEM_SIZE: (t) => {
-            let i = Ke(e.items, t)
-            return i ? i.fileSize : null
+            let i = mt(e.items, t);
+            return i ? i.fileSize : null;
         },
         GET_STYLES: () =>
             Object.keys(e.options)
                 .filter((t) => /^style/.test(t))
                 .map((t) => ({ name: t, value: e.options[t] })),
         GET_PANEL_ASPECT_RATIO: () =>
-            /circle/.test(e.options.stylePanelLayout) ? 1 : wn(e.options.stylePanelAspectRatio),
+            /circle/.test(e.options.stylePanelLayout)
+                ? 1
+                : Gn(e.options.stylePanelAspectRatio),
         GET_ITEM_PANEL_ASPECT_RATIO: () => e.options.styleItemPanelAspectRatio,
-        GET_ITEMS_BY_STATUS: (t) => Pe(e.items).filter((i) => i.status === t),
-        GET_TOTAL_ITEMS: () => Pe(e.items).length,
-        SHOULD_UPDATE_FILE_INPUT: () => e.options.storeAsFile && ps() && !Ua(e),
-        IS_ASYNC: () => Ua(e),
+        GET_ITEMS_BY_STATUS: (t) => ke(e.items).filter((i) => i.status === t),
+        GET_TOTAL_ITEMS: () => ke(e.items).length,
+        SHOULD_UPDATE_FILE_INPUT: () => e.options.storeAsFile && Bs() && !an(e),
+        IS_ASYNC: () => an(e),
         GET_FILE_SIZE_LABELS: (t) => ({
             labelBytes: t('GET_LABEL_FILE_SIZE_BYTES') || void 0,
             labelKilobytes: t('GET_LABEL_FILE_SIZE_KILOBYTES') || void 0,
@@ -1147,25 +1241,29 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             labelGigabytes: t('GET_LABEL_FILE_SIZE_GIGABYTES') || void 0,
         }),
     }),
-    Ts = (e) => {
-        let t = Pe(e.items).length
-        if (!e.options.allowMultiple) return t === 0
-        let i = e.options.maxFiles
-        return i === null || t < i
+    js = (e) => {
+        let t = ke(e.items).length;
+        if (!e.options.allowMultiple) return t === 0;
+        let i = e.options.maxFiles;
+        return i === null || t < i;
     },
-    Mn = (e, t, i) => Math.max(Math.min(i, e), t),
-    Is = (e, t, i) => e.splice(t, 0, i),
-    vs = (e, t, i) =>
-        ke(t) ? null : typeof i > 'u' ? (e.push(t), t) : ((i = Mn(i, 0, e.length)), Is(e, i, t), t),
-    Fi = (e) =>
+    Hn = (e, t, i) => Math.max(Math.min(i, e), t),
+    Ys = (e, t, i) => e.splice(t, 0, i),
+    qs = (e, t, i) =>
+        Ze(t)
+            ? null
+            : typeof i > 'u'
+              ? (e.push(t), t)
+              : ((i = Hn(i, 0, e.length)), Ys(e, i, t), t),
+    Hi = (e) =>
         /^\s*data:([a-z]+\/[a-z0-9-+.]+(;[a-z-]+=[a-z0-9-]+)?)?(;base64)?,([a-z0-9!$&',()*+;=\-._~:@\/?%\s]*)\s*$/i.test(
             e,
         ),
-    Dt = (e) => `${e}`.split('/').pop().split('?').shift(),
-    ui = (e) => e.split('.').pop(),
-    xs = (e) => {
-        if (typeof e != 'string') return ''
-        let t = e.split('/').pop()
+    jt = (e) => `${e}`.split('/').pop().split('?').shift(),
+    Ei = (e) => e.split('.').pop(),
+    $s = (e) => {
+        if (typeof e != 'string') return '';
+        let t = e.split('/').pop();
         return /svg/.test(t)
             ? 'svg'
             : /zip|compressed/.test(t)
@@ -1178,93 +1276,98 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                     ? t === 'jpeg'
                         ? 'jpg'
                         : t
-                    : ''
+                    : '';
     },
-    At = (e, t = '') => (t + e).slice(-t.length),
-    An = (e = new Date()) =>
-        `${e.getFullYear()}-${At(e.getMonth() + 1, '00')}-${At(e.getDate(), '00')}_${At(e.getHours(), '00')}-${At(e.getMinutes(), '00')}-${At(e.getSeconds(), '00')}`,
-    ht = (e, t, i = null, a = null) => {
-        let n = typeof i == 'string' ? e.slice(0, e.size, i) : e.slice(0, e.size, e.type)
+    Gt = (e, t = '') => (t + e).slice(-t.length),
+    Wn = (e = new Date()) =>
+        `${e.getFullYear()}-${Gt(e.getMonth() + 1, '00')}-${Gt(e.getDate(), '00')}_${Gt(e.getHours(), '00')}-${Gt(e.getMinutes(), '00')}-${Gt(e.getSeconds(), '00')}`,
+    Pt = (e, t, i = null, a = null) => {
+        let n =
+            typeof i == 'string'
+                ? e.slice(0, e.size, i)
+                : e.slice(0, e.size, e.type);
         return (
             (n.lastModifiedDate = new Date()),
             e._relativePath && (n._relativePath = e._relativePath),
-            ge(t) || (t = An()),
-            t && a === null && ui(t)
+            Te(t) || (t = Wn()),
+            t && a === null && Ei(t)
                 ? (n.name = t)
-                : ((a = a || xs(n.type)), (n.name = t + (a ? '.' + a : ''))),
+                : ((a = a || $s(n.type)), (n.name = t + (a ? '.' + a : ''))),
             n
-        )
+        );
     },
-    ys = () =>
+    Xs = () =>
         (window.BlobBuilder =
             window.BlobBuilder ||
             window.WebKitBlobBuilder ||
             window.MozBlobBuilder ||
             window.MSBlobBuilder),
-    Pn = (e, t) => {
-        let i = ys()
+    jn = (e, t) => {
+        let i = Xs();
         if (i) {
-            let a = new i()
-            return (a.append(e), a.getBlob(t))
+            let a = new i();
+            return (a.append(e), a.getBlob(t));
         }
-        return new Blob([e], { type: t })
+        return new Blob([e], { type: t });
     },
-    Rs = (e, t) => {
+    Ks = (e, t) => {
         let i = new ArrayBuffer(e.length),
-            a = new Uint8Array(i)
-        for (let n = 0; n < e.length; n++) a[n] = e.charCodeAt(n)
-        return Pn(i, t)
+            a = new Uint8Array(i);
+        for (let n = 0; n < e.length; n++) a[n] = e.charCodeAt(n);
+        return jn(i, t);
     },
-    zn = (e) => (/^data:(.+);/.exec(e) || [])[1] || null,
-    Ss = (e) => e.split(',')[1].replace(/\s/g, ''),
-    _s = (e) => atob(Ss(e)),
-    ws = (e) => {
-        let t = zn(e),
-            i = _s(e)
-        return Rs(i, t)
+    Yn = (e) => (/^data:(.+);/.exec(e) || [])[1] || null,
+    Zs = (e) => e.split(',')[1].replace(/\s/g, ''),
+    Qs = (e) => atob(Zs(e)),
+    Js = (e) => {
+        let t = Yn(e),
+            i = Qs(e);
+        return Ks(i, t);
     },
-    Ls = (e, t, i) => ht(ws(e), t, null, i),
-    Ms = (e) => {
-        if (!/^content-disposition:/i.test(e)) return null
+    ec = (e, t, i) => Pt(Js(e), t, null, i),
+    tc = (e) => {
+        if (!/^content-disposition:/i.test(e)) return null;
         let t = e
             .split(/filename=|filename\*=.+''/)
             .splice(1)
             .map((i) => i.trim().replace(/^["']|[;"']{0,2}$/g, ''))
-            .filter((i) => i.length)
-        return t.length ? decodeURI(t[t.length - 1]) : null
+            .filter((i) => i.length);
+        return t.length ? decodeURI(t[t.length - 1]) : null;
     },
-    As = (e) => {
+    ic = (e) => {
         if (/content-length:/i.test(e)) {
-            let t = e.match(/[0-9]+/)[0]
-            return t ? parseInt(t, 10) : null
+            let t = e.match(/[0-9]+/)[0];
+            return t ? parseInt(t, 10) : null;
         }
-        return null
+        return null;
     },
-    Ps = (e) => (/x-content-transfer-id:/i.test(e) && (e.split(':')[1] || '').trim()) || null,
-    Ki = (e) => {
+    ac = (e) =>
+        (/x-content-transfer-id:/i.test(e) && (e.split(':')[1] || '').trim()) ||
+        null,
+    oa = (e) => {
         let t = { source: null, name: null, size: null },
             i = e.split(`
-`)
+`);
         for (let a of i) {
-            let n = Ms(a)
+            let n = tc(a);
             if (n) {
-                t.name = n
-                continue
+                t.name = n;
+                continue;
             }
-            let l = As(a)
+            let l = ic(a);
             if (l) {
-                t.size = l
-                continue
+                t.size = l;
+                continue;
             }
-            let o = Ps(a)
+            let o = ac(a);
             if (o) {
-                t.source = o
-                continue
+                t.source = o;
+                continue;
             }
         }
-        return t
+        return t;
     },
-    zs = (e) => {
+    nc = (e) => {
         let t = {
                 source: null,
                 complete: !1,
@@ -1276,64 +1379,85 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             },
             i = () => t.progress,
             a = () => {
-                t.request && t.request.abort && t.request.abort()
+                t.request && t.request.abort && t.request.abort();
             },
             n = () => {
-                let r = t.source
-                ;(o.fire('init', r),
+                let r = t.source;
+                (o.fire('init', r),
                     r instanceof File
                         ? o.fire('load', r)
                         : r instanceof Blob
-                          ? o.fire('load', ht(r, r.name))
-                          : Fi(r)
-                            ? o.fire('load', Ls(r))
-                            : l(r))
+                          ? o.fire('load', Pt(r, r.name))
+                          : Hi(r)
+                            ? o.fire('load', ec(r))
+                            : l(r));
             },
             l = (r) => {
                 if (!e) {
-                    o.fire('error', { type: 'error', body: "Can't load URL", code: 400 })
-                    return
+                    o.fire('error', {
+                        type: 'error',
+                        body: "Can't load URL",
+                        code: 400,
+                    });
+                    return;
                 }
-                ;((t.timestamp = Date.now()),
+                ((t.timestamp = Date.now()),
                     (t.request = e(
                         r,
                         (s) => {
-                            ;((t.duration = Date.now() - t.timestamp),
+                            ((t.duration = Date.now() - t.timestamp),
                                 (t.complete = !0),
-                                s instanceof Blob && (s = ht(s, s.name || Dt(r))),
-                                o.fire('load', s instanceof Blob ? s : s ? s.body : null))
+                                s instanceof Blob &&
+                                    (s = Pt(s, s.name || jt(r))),
+                                o.fire(
+                                    'load',
+                                    s instanceof Blob ? s : s ? s.body : null,
+                                ));
                         },
                         (s) => {
                             o.fire(
                                 'error',
-                                typeof s == 'string' ? { type: 'error', code: 0, body: s } : s,
-                            )
+                                typeof s == 'string'
+                                    ? { type: 'error', code: 0, body: s }
+                                    : s,
+                            );
                         },
                         (s, p, c) => {
-                            if ((c && (t.size = c), (t.duration = Date.now() - t.timestamp), !s)) {
-                                t.progress = null
-                                return
+                            if (
+                                (c && (t.size = c),
+                                (t.duration = Date.now() - t.timestamp),
+                                !s)
+                            ) {
+                                t.progress = null;
+                                return;
                             }
-                            ;((t.progress = p / c), o.fire('progress', t.progress))
+                            ((t.progress = p / c),
+                                o.fire('progress', t.progress));
                         },
                         () => {
-                            o.fire('abort')
+                            o.fire('abort');
                         },
                         (s) => {
-                            let p = Ki(typeof s == 'string' ? s : s.headers)
+                            let p = oa(typeof s == 'string' ? s : s.headers);
                             o.fire('meta', {
                                 size: t.size || p.size,
                                 filename: p.name,
                                 source: p.source,
-                            })
+                            });
                         },
-                    )))
+                    )));
             },
-            o = { ...mi(), setSource: (r) => (t.source = r), getProgress: i, abort: a, load: n }
-        return o
+            o = {
+                ...bi(),
+                setSource: (r) => (t.source = r),
+                getProgress: i,
+                abort: a,
+                load: n,
+            };
+        return o;
     },
-    Wa = (e) => /GET|HEAD/.test(e),
-    Ze = (e, t, i) => {
+    nn = (e) => /GET|HEAD/.test(e),
+    ut = (e, t, i) => {
         let a = {
                 onheaders: () => {},
                 onprogress: () => {},
@@ -1342,128 +1466,143 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                 onerror: () => {},
                 onabort: () => {},
                 abort: () => {
-                    ;((n = !0), o.abort())
+                    ((n = !0), o.abort());
                 },
             },
             n = !1,
-            l = !1
-        ;((i = { method: 'POST', headers: {}, withCredentials: !1, ...i }),
+            l = !1;
+        ((i = { method: 'POST', headers: {}, withCredentials: !1, ...i }),
             (t = encodeURI(t)),
-            Wa(i.method) &&
+            nn(i.method) &&
                 e &&
-                (t = `${t}${encodeURIComponent(typeof e == 'string' ? e : JSON.stringify(e))}`))
+                (t = `${t}${encodeURIComponent(typeof e == 'string' ? e : JSON.stringify(e))}`));
         let o = new XMLHttpRequest(),
-            r = Wa(i.method) ? o : o.upload
+            r = nn(i.method) ? o : o.upload;
         return (
             (r.onprogress = (s) => {
-                n || a.onprogress(s.lengthComputable, s.loaded, s.total)
+                n || a.onprogress(s.lengthComputable, s.loaded, s.total);
             }),
             (o.onreadystatechange = () => {
                 o.readyState < 2 ||
                     (o.readyState === 4 && o.status === 0) ||
                     l ||
-                    ((l = !0), a.onheaders(o))
+                    ((l = !0), a.onheaders(o));
             }),
             (o.onload = () => {
-                o.status >= 200 && o.status < 300 ? a.onload(o) : a.onerror(o)
+                o.status >= 200 && o.status < 300 ? a.onload(o) : a.onerror(o);
             }),
             (o.onerror = () => a.onerror(o)),
             (o.onabort = () => {
-                ;((n = !0), a.onabort())
+                ((n = !0), a.onabort());
             }),
             (o.ontimeout = () => a.ontimeout(o)),
             o.open(i.method, t, !0),
-            bt(i.timeout) && (o.timeout = i.timeout),
+            zt(i.timeout) && (o.timeout = i.timeout),
             Object.keys(i.headers).forEach((s) => {
-                let p = unescape(encodeURIComponent(i.headers[s]))
-                o.setRequestHeader(s, p)
+                let p = unescape(encodeURIComponent(i.headers[s]));
+                o.setRequestHeader(s, p);
             }),
             i.responseType && (o.responseType = i.responseType),
             i.withCredentials && (o.withCredentials = !0),
             o.send(e),
             a
-        )
+        );
     },
-    ie = (e, t, i, a) => ({ type: e, code: t, body: i, headers: a }),
-    Qe = (e) => (t) => {
-        e(ie('error', 0, 'Timeout', t.getAllResponseHeaders()))
+    le = (e, t, i, a) => ({ type: e, code: t, body: i, headers: a }),
+    gt = (e) => (t) => {
+        e(le('error', 0, 'Timeout', t.getAllResponseHeaders()));
     },
-    Ha = (e) => /\?/.test(e),
-    Ot = (...e) => {
-        let t = ''
+    ln = (e) => /\?/.test(e),
+    Wt = (...e) => {
+        let t = '';
         return (
             e.forEach((i) => {
-                t += Ha(t) && Ha(i) ? i.replace(/\?/, '&') : i
+                t += ln(t) && ln(i) ? i.replace(/\?/, '&') : i;
             }),
             t
-        )
+        );
     },
-    wi = (e = '', t) => {
-        if (typeof t == 'function') return t
-        if (!t || !ge(t.url)) return null
+    Ci = (e = '', t) => {
+        if (typeof t == 'function') return t;
+        if (!t || !Te(t.url)) return null;
         let i = t.onload || ((n) => n),
-            a = t.onerror || ((n) => null)
+            a = t.onerror || ((n) => null);
         return (n, l, o, r, s, p) => {
-            let c = Ze(n, Ot(e, t.url), { ...t, responseType: 'blob' })
+            let c = ut(n, Wt(e, t.url), { ...t, responseType: 'blob' });
             return (
                 (c.onload = (d) => {
                     let m = d.getAllResponseHeaders(),
-                        u = Ki(m).name || Dt(n)
-                    l(ie('load', d.status, t.method === 'HEAD' ? null : ht(i(d.response), u), m))
+                        u = oa(m).name || jt(n);
+                    l(
+                        le(
+                            'load',
+                            d.status,
+                            t.method === 'HEAD' ? null : Pt(i(d.response), u),
+                            m,
+                        ),
+                    );
                 }),
                 (c.onerror = (d) => {
                     o(
-                        ie(
+                        le(
                             'error',
                             d.status,
                             a(d.response) || d.statusText,
                             d.getAllResponseHeaders(),
                         ),
-                    )
+                    );
                 }),
                 (c.onheaders = (d) => {
-                    p(ie('headers', d.status, null, d.getAllResponseHeaders()))
+                    p(le('headers', d.status, null, d.getAllResponseHeaders()));
                 }),
-                (c.ontimeout = Qe(o)),
+                (c.ontimeout = gt(o)),
                 (c.onprogress = r),
                 (c.onabort = s),
                 c
-            )
-        }
+            );
+        };
     },
-    xe = { QUEUED: 0, COMPLETE: 1, PROCESSING: 2, ERROR: 3, WAITING: 4 },
-    Os = (e, t, i, a, n, l, o, r, s, p, c) => {
+    Me = { QUEUED: 0, COMPLETE: 1, PROCESSING: 2, ERROR: 3, WAITING: 4 },
+    lc = (e, t, i, a, n, l, o, r, s, p, c) => {
         let d = [],
-            { chunkTransferId: m, chunkServer: u, chunkSize: g, chunkRetryDelays: f } = c,
+            {
+                chunkTransferId: m,
+                chunkServer: u,
+                chunkSize: g,
+                chunkRetryDelays: f,
+            } = c,
             h = { serverId: m, aborted: !1 },
-            I = t.ondata || ((w) => w),
+            v = t.ondata || ((_) => _),
             b =
                 t.onload ||
-                ((w, O) => (O === 'HEAD' ? w.getResponseHeader('Upload-Offset') : w.response)),
-            T = t.onerror || ((w) => null),
-            v = (w) => {
-                let O = new FormData()
-                ce(n) && O.append(i, JSON.stringify(n))
+                ((_, F) =>
+                    F === 'HEAD'
+                        ? _.getResponseHeader('Upload-Offset')
+                        : _.response),
+            E = t.onerror || ((_) => null),
+            I = (_) => {
+                let F = new FormData();
+                ue(n) && F.append(i, JSON.stringify(n));
                 let S =
                         typeof t.headers == 'function'
                             ? t.headers(a, n)
                             : { ...t.headers, 'Upload-Length': a.size },
                     L = { ...t, headers: S },
-                    D = Ze(I(O), Ot(e, t.url), L)
-                ;((D.onload = (F) => w(b(F, L.method))),
-                    (D.onerror = (F) =>
+                    D = ut(v(F), Wt(e, t.url), L);
+                ((D.onload = (O) => _(b(O, L.method))),
+                    (D.onerror = (O) =>
                         o(
-                            ie(
+                            le(
                                 'error',
-                                F.status,
-                                T(F.response) || F.statusText,
-                                F.getAllResponseHeaders(),
+                                O.status,
+                                E(O.response) || O.statusText,
+                                O.getAllResponseHeaders(),
                             ),
                         )),
-                    (D.ontimeout = Qe(o)))
+                    (D.ontimeout = gt(o)));
             },
-            y = (w) => {
-                let O = Ot(e, u.url, h.serverId),
+            R = (_) => {
+                let F = Wt(e, u.url, h.serverId),
                     L = {
                         headers:
                             typeof t.headers == 'function'
@@ -1471,218 +1610,260 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                                 : { ...t.headers },
                         method: 'HEAD',
                     },
-                    D = Ze(null, O, L)
-                ;((D.onload = (F) => w(b(F, L.method))),
-                    (D.onerror = (F) =>
+                    D = ut(null, F, L);
+                ((D.onload = (O) => _(b(O, L.method))),
+                    (D.onerror = (O) =>
                         o(
-                            ie(
+                            le(
                                 'error',
-                                F.status,
-                                T(F.response) || F.statusText,
-                                F.getAllResponseHeaders(),
+                                O.status,
+                                E(O.response) || O.statusText,
+                                O.getAllResponseHeaders(),
                             ),
                         )),
-                    (D.ontimeout = Qe(o)))
+                    (D.ontimeout = gt(o)));
             },
-            E = Math.floor(a.size / g)
-        for (let w = 0; w <= E; w++) {
-            let O = w * g,
-                S = a.slice(O, O + g, 'application/offset+octet-stream')
-            d[w] = {
-                index: w,
+            w = Math.floor(a.size / g);
+        for (let _ = 0; _ <= w; _++) {
+            let F = _ * g,
+                S = a.slice(F, F + g, 'application/offset+octet-stream');
+            d[_] = {
+                index: _,
                 size: S.size,
-                offset: O,
+                offset: F,
                 data: S,
                 file: a,
                 progress: 0,
                 retries: [...f],
-                status: xe.QUEUED,
+                status: Me.QUEUED,
                 error: null,
                 request: null,
                 timeout: null,
-            }
+            };
         }
-        let _ = () => l(h.serverId),
-            x = (w) => w.status === xe.QUEUED || w.status === xe.ERROR,
-            R = (w) => {
-                if (h.aborted) return
-                if (((w = w || d.find(x)), !w)) {
-                    d.every((C) => C.status === xe.COMPLETE) && _()
-                    return
+        let T = () => l(h.serverId),
+            x = (_) => _.status === Me.QUEUED || _.status === Me.ERROR,
+            y = (_) => {
+                if (h.aborted) return;
+                if (((_ = _ || d.find(x)), !_)) {
+                    d.every((C) => C.status === Me.COMPLETE) && T();
+                    return;
                 }
-                ;((w.status = xe.PROCESSING), (w.progress = null))
-                let O = u.ondata || ((C) => C),
+                ((_.status = Me.PROCESSING), (_.progress = null));
+                let F = u.ondata || ((C) => C),
                     S = u.onerror || ((C) => null),
                     L = u.onload || (() => {}),
-                    D = Ot(e, u.url, h.serverId),
-                    F =
+                    D = Wt(e, u.url, h.serverId),
+                    O =
                         typeof u.headers == 'function'
-                            ? u.headers(w)
+                            ? u.headers(_)
                             : {
                                   ...u.headers,
-                                  'Content-Type': 'application/offset+octet-stream',
-                                  'Upload-Offset': w.offset,
+                                  'Content-Type':
+                                      'application/offset+octet-stream',
+                                  'Upload-Offset': _.offset,
                                   'Upload-Length': a.size,
                                   'Upload-Name': a.name,
                               },
-                    G = (w.request = Ze(O(w.data), D, { ...u, headers: F }))
-                ;((G.onload = (C) => {
-                    ;(L(C, w.index, d.length), (w.status = xe.COMPLETE), (w.request = null), A())
+                    U = (_.request = ut(F(_.data), D, { ...u, headers: O }));
+                ((U.onload = (C) => {
+                    (L(C, _.index, d.length),
+                        (_.status = Me.COMPLETE),
+                        (_.request = null),
+                        A());
                 }),
-                    (G.onprogress = (C, q, X) => {
-                        ;((w.progress = C ? q : null), P())
+                    (U.onprogress = (C, $, X) => {
+                        ((_.progress = C ? $ : null), z());
                     }),
-                    (G.onerror = (C) => {
-                        ;((w.status = xe.ERROR),
-                            (w.request = null),
-                            (w.error = S(C.response) || C.statusText),
-                            z(w) ||
+                    (U.onerror = (C) => {
+                        ((_.status = Me.ERROR),
+                            (_.request = null),
+                            (_.error = S(C.response) || C.statusText),
+                            P(_) ||
                                 o(
-                                    ie(
+                                    le(
                                         'error',
                                         C.status,
                                         S(C.response) || C.statusText,
                                         C.getAllResponseHeaders(),
                                     ),
-                                ))
+                                ));
                     }),
-                    (G.ontimeout = (C) => {
-                        ;((w.status = xe.ERROR), (w.request = null), z(w) || Qe(o)(C))
+                    (U.ontimeout = (C) => {
+                        ((_.status = Me.ERROR),
+                            (_.request = null),
+                            P(_) || gt(o)(C));
                     }),
-                    (G.onabort = () => {
-                        ;((w.status = xe.QUEUED), (w.request = null), s())
-                    }))
+                    (U.onabort = () => {
+                        ((_.status = Me.QUEUED), (_.request = null), s());
+                    }));
             },
-            z = (w) =>
-                w.retries.length === 0
+            P = (_) =>
+                _.retries.length === 0
                     ? !1
-                    : ((w.status = xe.WAITING),
-                      clearTimeout(w.timeout),
-                      (w.timeout = setTimeout(() => {
-                          R(w)
-                      }, w.retries.shift())),
+                    : ((_.status = Me.WAITING),
+                      clearTimeout(_.timeout),
+                      (_.timeout = setTimeout(() => {
+                          y(_);
+                      }, _.retries.shift())),
                       !0),
-            P = () => {
-                let w = d.reduce(
-                    (S, L) => (S === null || L.progress === null ? null : S + L.progress),
+            z = () => {
+                let _ = d.reduce(
+                    (S, L) =>
+                        S === null || L.progress === null
+                            ? null
+                            : S + L.progress,
                     0,
-                )
-                if (w === null) return r(!1, 0, 0)
-                let O = d.reduce((S, L) => S + L.size, 0)
-                r(!0, w, O)
+                );
+                if (_ === null) return r(!1, 0, 0);
+                let F = d.reduce((S, L) => S + L.size, 0);
+                r(!0, _, F);
             },
             A = () => {
-                d.filter((O) => O.status === xe.PROCESSING).length >= 1 || R()
+                d.filter((F) => F.status === Me.PROCESSING).length >= 1 || y();
             },
             B = () => {
-                d.forEach((w) => {
-                    ;(clearTimeout(w.timeout), w.request && w.request.abort())
-                })
-            }
+                d.forEach((_) => {
+                    (clearTimeout(_.timeout), _.request && _.request.abort());
+                });
+            };
         return (
             h.serverId
-                ? y((w) => {
+                ? R((_) => {
                       h.aborted ||
                           (d
-                              .filter((O) => O.offset < w)
-                              .forEach((O) => {
-                                  ;((O.status = xe.COMPLETE), (O.progress = O.size))
+                              .filter((F) => F.offset < _)
+                              .forEach((F) => {
+                                  ((F.status = Me.COMPLETE),
+                                      (F.progress = F.size));
                               }),
-                          A())
+                          A());
                   })
-                : v((w) => {
-                      h.aborted || (p(w), (h.serverId = w), A())
+                : I((_) => {
+                      h.aborted || (p(_), (h.serverId = _), A());
                   }),
             {
                 abort: () => {
-                    ;((h.aborted = !0), B())
+                    ((h.aborted = !0), B());
                 },
             }
-        )
+        );
     },
-    Fs = (e, t, i, a) => (n, l, o, r, s, p, c) => {
-        if (!n) return
+    oc = (e, t, i, a) => (n, l, o, r, s, p, c) => {
+        if (!n) return;
         let d = a.chunkUploads,
             m = d && n.size > a.chunkSize,
-            u = d && (m || a.chunkForce)
-        if (n instanceof Blob && u) return Os(e, t, i, n, l, o, r, s, p, c, a)
-        let g = t.ondata || ((y) => y),
-            f = t.onload || ((y) => y),
-            h = t.onerror || ((y) => null),
-            I = typeof t.headers == 'function' ? t.headers(n, l) || {} : { ...t.headers },
-            b = { ...t, headers: I }
-        var T = new FormData()
-        ;(ce(l) && T.append(i, JSON.stringify(l)),
-            (n instanceof Blob ? [{ name: null, file: n }] : n).forEach((y) => {
-                T.append(i, y.file, y.name === null ? y.file.name : `${y.name}${y.file.name}`)
-            }))
-        let v = Ze(g(T), Ot(e, t.url), b)
+            u = d && (m || a.chunkForce);
+        if (n instanceof Blob && u) return lc(e, t, i, n, l, o, r, s, p, c, a);
+        let g = t.ondata || ((R) => R),
+            f = t.onload || ((R) => R),
+            h = t.onerror || ((R) => null),
+            v =
+                typeof t.headers == 'function'
+                    ? t.headers(n, l) || {}
+                    : { ...t.headers },
+            b = { ...t, headers: v };
+        var E = new FormData();
+        (ue(l) && E.append(i, JSON.stringify(l)),
+            (n instanceof Blob ? [{ name: null, file: n }] : n).forEach((R) => {
+                E.append(
+                    i,
+                    R.file,
+                    R.name === null ? R.file.name : `${R.name}${R.file.name}`,
+                );
+            }));
+        let I = ut(g(E), Wt(e, t.url), b);
         return (
-            (v.onload = (y) => {
-                o(ie('load', y.status, f(y.response), y.getAllResponseHeaders()))
+            (I.onload = (R) => {
+                o(
+                    le(
+                        'load',
+                        R.status,
+                        f(R.response),
+                        R.getAllResponseHeaders(),
+                    ),
+                );
             }),
-            (v.onerror = (y) => {
-                r(ie('error', y.status, h(y.response) || y.statusText, y.getAllResponseHeaders()))
+            (I.onerror = (R) => {
+                r(
+                    le(
+                        'error',
+                        R.status,
+                        h(R.response) || R.statusText,
+                        R.getAllResponseHeaders(),
+                    ),
+                );
             }),
-            (v.ontimeout = Qe(r)),
-            (v.onprogress = s),
-            (v.onabort = p),
-            v
-        )
+            (I.ontimeout = gt(r)),
+            (I.onprogress = s),
+            (I.onabort = p),
+            I
+        );
     },
-    Ds = (e = '', t, i, a) =>
-        typeof t == 'function' ? (...n) => t(i, ...n, a) : !t || !ge(t.url) ? null : Fs(e, t, i, a),
-    Pt = (e = '', t) => {
-        if (typeof t == 'function') return t
-        if (!t || !ge(t.url)) return (n, l) => l()
+    rc = (e = '', t, i, a) =>
+        typeof t == 'function'
+            ? (...n) => t(i, ...n, a)
+            : !t || !Te(t.url)
+              ? null
+              : oc(e, t, i, a),
+    Ut = (e = '', t) => {
+        if (typeof t == 'function') return t;
+        if (!t || !Te(t.url)) return (n, l) => l();
         let i = t.onload || ((n) => n),
-            a = t.onerror || ((n) => null)
+            a = t.onerror || ((n) => null);
         return (n, l, o) => {
-            let r = Ze(n, e + t.url, t)
+            let r = ut(n, e + t.url, t);
             return (
                 (r.onload = (s) => {
-                    l(ie('load', s.status, i(s.response), s.getAllResponseHeaders()))
+                    l(
+                        le(
+                            'load',
+                            s.status,
+                            i(s.response),
+                            s.getAllResponseHeaders(),
+                        ),
+                    );
                 }),
                 (r.onerror = (s) => {
                     o(
-                        ie(
+                        le(
                             'error',
                             s.status,
                             a(s.response) || s.statusText,
                             s.getAllResponseHeaders(),
                         ),
-                    )
+                    );
                 }),
-                (r.ontimeout = Qe(o)),
+                (r.ontimeout = gt(o)),
                 r
-            )
-        }
+            );
+        };
     },
-    On = (e = 0, t = 1) => e + Math.random() * (t - e),
-    Cs = (e, t = 1e3, i = 0, a = 25, n = 250) => {
+    qn = (e = 0, t = 1) => e + Math.random() * (t - e),
+    sc = (e, t = 1e3, i = 0, a = 25, n = 250) => {
         let l = null,
             o = Date.now(),
             r = () => {
                 let s = Date.now() - o,
-                    p = On(a, n)
-                s + p > t && (p = s + p - t)
-                let c = s / t
+                    p = qn(a, n);
+                s + p > t && (p = s + p - t);
+                let c = s / t;
                 if (c >= 1 || document.hidden) {
-                    e(1)
-                    return
+                    e(1);
+                    return;
                 }
-                ;(e(c), (l = setTimeout(r, p)))
-            }
+                (e(c), (l = setTimeout(r, p)));
+            };
         return (
             t > 0 && r(),
             {
                 clear: () => {
-                    clearTimeout(l)
+                    clearTimeout(l);
                 },
             }
-        )
+        );
     },
-    Bs = (e, t) => {
+    cc = (e, t) => {
         let i = {
                 complete: !1,
                 perceivedProgress: 0,
@@ -1699,63 +1880,83 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                 let m = () => {
                         i.duration === 0 ||
                             i.progress === null ||
-                            p.fire('progress', p.getProgress())
+                            p.fire('progress', p.getProgress());
                     },
                     u = () => {
-                        ;((i.complete = !0), p.fire('load-perceived', i.response.body))
-                    }
-                ;(p.fire('start'),
+                        ((i.complete = !0),
+                            p.fire('load-perceived', i.response.body));
+                    };
+                (p.fire('start'),
                     (i.timestamp = Date.now()),
-                    (i.perceivedPerformanceUpdater = Cs(
+                    (i.perceivedPerformanceUpdater = sc(
                         (g) => {
-                            ;((i.perceivedProgress = g),
-                                (i.perceivedDuration = Date.now() - i.timestamp),
+                            ((i.perceivedProgress = g),
+                                (i.perceivedDuration =
+                                    Date.now() - i.timestamp),
                                 m(),
-                                i.response && i.perceivedProgress === 1 && !i.complete && u())
+                                i.response &&
+                                    i.perceivedProgress === 1 &&
+                                    !i.complete &&
+                                    u());
                         },
-                        a ? On(750, 1500) : 0,
+                        a ? qn(750, 1500) : 0,
                     )),
                     (i.request = e(
                         c,
                         d,
                         (g) => {
-                            ;((i.response = ce(g)
+                            ((i.response = ue(g)
                                 ? g
-                                : { type: 'load', code: 200, body: `${g}`, headers: {} }),
+                                : {
+                                      type: 'load',
+                                      code: 200,
+                                      body: `${g}`,
+                                      headers: {},
+                                  }),
                                 (i.duration = Date.now() - i.timestamp),
                                 (i.progress = 1),
                                 p.fire('load', i.response.body),
-                                (!a || (a && i.perceivedProgress === 1)) && u())
+                                (!a || (a && i.perceivedProgress === 1)) &&
+                                    u());
                         },
                         (g) => {
-                            ;(i.perceivedPerformanceUpdater.clear(),
+                            (i.perceivedPerformanceUpdater.clear(),
                                 p.fire(
                                     'error',
-                                    ce(g) ? g : { type: 'error', code: 0, body: `${g}` },
-                                ))
+                                    ue(g)
+                                        ? g
+                                        : {
+                                              type: 'error',
+                                              code: 0,
+                                              body: `${g}`,
+                                          },
+                                ));
                         },
                         (g, f, h) => {
-                            ;((i.duration = Date.now() - i.timestamp),
+                            ((i.duration = Date.now() - i.timestamp),
                                 (i.progress = g ? f / h : null),
-                                m())
+                                m());
                         },
                         () => {
-                            ;(i.perceivedPerformanceUpdater.clear(),
-                                p.fire('abort', i.response ? i.response.body : null))
+                            (i.perceivedPerformanceUpdater.clear(),
+                                p.fire(
+                                    'abort',
+                                    i.response ? i.response.body : null,
+                                ));
                         },
                         (g) => {
-                            p.fire('transfer', g)
+                            p.fire('transfer', g);
                         },
-                    )))
+                    )));
             },
             l = () => {
                 i.request &&
                     (i.perceivedPerformanceUpdater.clear(),
                     i.request.abort && i.request.abort(),
-                    (i.complete = !0))
+                    (i.complete = !0));
             },
             o = () => {
-                ;(l(),
+                (l(),
                     (i.complete = !1),
                     (i.perceivedProgress = 0),
                     (i.progress = 0),
@@ -1763,40 +1964,55 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                     (i.perceivedDuration = 0),
                     (i.duration = 0),
                     (i.request = null),
-                    (i.response = null))
+                    (i.response = null));
             },
             r = a
-                ? () => (i.progress ? Math.min(i.progress, i.perceivedProgress) : null)
+                ? () =>
+                      i.progress
+                          ? Math.min(i.progress, i.perceivedProgress)
+                          : null
                 : () => i.progress || null,
-            s = a ? () => Math.min(i.duration, i.perceivedDuration) : () => i.duration,
-            p = { ...mi(), process: n, abort: l, getProgress: r, getDuration: s, reset: o }
-        return p
+            s = a
+                ? () => Math.min(i.duration, i.perceivedDuration)
+                : () => i.duration,
+            p = {
+                ...bi(),
+                process: n,
+                abort: l,
+                getProgress: r,
+                getDuration: s,
+                reset: o,
+            };
+        return p;
     },
-    Fn = (e) => e.substring(0, e.lastIndexOf('.')) || e,
-    Ns = (e) => {
-        let t = [e.name, e.size, e.type]
+    $n = (e) => e.substring(0, e.lastIndexOf('.')) || e,
+    dc = (e) => {
+        let t = [e.name, e.size, e.type];
         return (
-            e instanceof Blob || Fi(e)
-                ? (t[0] = e.name || An())
-                : Fi(e)
-                  ? ((t[1] = e.length), (t[2] = zn(e)))
-                  : ge(e) && ((t[0] = Dt(e)), (t[1] = 0), (t[2] = 'application/octet-stream')),
+            e instanceof Blob || Hi(e)
+                ? (t[0] = e.name || Wn())
+                : Hi(e)
+                  ? ((t[1] = e.length), (t[2] = Yn(e)))
+                  : Te(e) &&
+                    ((t[0] = jt(e)),
+                    (t[1] = 0),
+                    (t[2] = 'application/octet-stream')),
             { name: t[0], size: t[1], type: t[2] }
-        )
+        );
     },
-    Je = (e) => !!(e instanceof File || (e instanceof Blob && e.name)),
-    Dn = (e) => {
-        if (!ce(e)) return e
-        let t = ci(e) ? [] : {}
+    ft = (e) => !!(e instanceof File || (e instanceof Blob && e.name)),
+    Xn = (e) => {
+        if (!ue(e)) return e;
+        let t = gi(e) ? [] : {};
         for (let i in e) {
-            if (!e.hasOwnProperty(i)) continue
-            let a = e[i]
-            t[i] = a && ce(a) ? Dn(a) : a
+            if (!e.hasOwnProperty(i)) continue;
+            let a = e[i];
+            t[i] = a && ue(a) ? Xn(a) : a;
         }
-        return t
+        return t;
     },
-    ks = (e = null, t = null, i = null) => {
-        let a = qi(),
+    pc = (e = null, t = null, i = null) => {
+        let a = aa(),
             n = {
                 archived: !1,
                 frozen: !1,
@@ -1806,210 +2022,227 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                 serverFileReference: t,
                 transferId: null,
                 processingAborted: !1,
-                status: t ? U.PROCESSING_COMPLETE : U.INIT,
+                status: t ? H.PROCESSING_COMPLETE : H.INIT,
                 activeLoader: null,
                 activeProcessor: null,
             },
             l = null,
             o = {},
             r = (x) => (n.status = x),
-            s = (x, ...R) => {
-                n.released || n.frozen || E.fire(x, ...R)
+            s = (x, ...y) => {
+                n.released || n.frozen || w.fire(x, ...y);
             },
-            p = () => ui(n.file.name),
+            p = () => Ei(n.file.name),
             c = () => n.file.type,
             d = () => n.file.size,
             m = () => n.file,
-            u = (x, R, z) => {
-                if (((n.source = x), E.fireSync('init'), n.file)) {
-                    E.fireSync('load-skip')
-                    return
+            u = (x, y, P) => {
+                if (((n.source = x), w.fireSync('init'), n.file)) {
+                    w.fireSync('load-skip');
+                    return;
                 }
-                ;((n.file = Ns(x)),
-                    R.on('init', () => {
-                        s('load-init')
+                ((n.file = dc(x)),
+                    y.on('init', () => {
+                        s('load-init');
                     }),
-                    R.on('meta', (P) => {
-                        ;((n.file.size = P.size),
-                            (n.file.filename = P.filename),
-                            P.source &&
-                                ((e = re.LIMBO),
-                                (n.serverFileReference = P.source),
-                                (n.status = U.PROCESSING_COMPLETE)),
-                            s('load-meta'))
+                    y.on('meta', (z) => {
+                        ((n.file.size = z.size),
+                            (n.file.filename = z.filename),
+                            z.source &&
+                                ((e = pe.LIMBO),
+                                (n.serverFileReference = z.source),
+                                (n.status = H.PROCESSING_COMPLETE)),
+                            s('load-meta'));
                     }),
-                    R.on('progress', (P) => {
-                        ;(r(U.LOADING), s('load-progress', P))
+                    y.on('progress', (z) => {
+                        (r(H.LOADING), s('load-progress', z));
                     }),
-                    R.on('error', (P) => {
-                        ;(r(U.LOAD_ERROR), s('load-request-error', P))
+                    y.on('error', (z) => {
+                        (r(H.LOAD_ERROR), s('load-request-error', z));
                     }),
-                    R.on('abort', () => {
-                        ;(r(U.INIT), s('load-abort'))
+                    y.on('abort', () => {
+                        (r(H.INIT), s('load-abort'));
                     }),
-                    R.on('load', (P) => {
-                        n.activeLoader = null
-                        let A = (w) => {
-                                ;((n.file = Je(w) ? w : n.file),
-                                    e === re.LIMBO && n.serverFileReference
-                                        ? r(U.PROCESSING_COMPLETE)
-                                        : r(U.IDLE),
-                                    s('load'))
+                    y.on('load', (z) => {
+                        n.activeLoader = null;
+                        let A = (_) => {
+                                ((n.file = ft(_) ? _ : n.file),
+                                    e === pe.LIMBO && n.serverFileReference
+                                        ? r(H.PROCESSING_COMPLETE)
+                                        : r(H.IDLE),
+                                    s('load'));
                             },
-                            B = (w) => {
-                                ;((n.file = P),
+                            B = (_) => {
+                                ((n.file = z),
                                     s('load-meta'),
-                                    r(U.LOAD_ERROR),
-                                    s('load-file-error', w))
-                            }
+                                    r(H.LOAD_ERROR),
+                                    s('load-file-error', _));
+                            };
                         if (n.serverFileReference) {
-                            A(P)
-                            return
+                            A(z);
+                            return;
                         }
-                        z(P, A, B)
+                        P(z, A, B);
                     }),
-                    R.setSource(x),
-                    (n.activeLoader = R),
-                    R.load())
+                    y.setSource(x),
+                    (n.activeLoader = y),
+                    y.load());
             },
             g = () => {
-                n.activeLoader && n.activeLoader.load()
+                n.activeLoader && n.activeLoader.load();
             },
             f = () => {
                 if (n.activeLoader) {
-                    n.activeLoader.abort()
-                    return
+                    n.activeLoader.abort();
+                    return;
                 }
-                ;(r(U.INIT), s('load-abort'))
+                (r(H.INIT), s('load-abort'));
             },
-            h = (x, R) => {
+            h = (x, y) => {
                 if (n.processingAborted) {
-                    n.processingAborted = !1
-                    return
+                    n.processingAborted = !1;
+                    return;
                 }
-                if ((r(U.PROCESSING), (l = null), !(n.file instanceof Blob))) {
-                    E.on('load', () => {
-                        h(x, R)
-                    })
-                    return
+                if ((r(H.PROCESSING), (l = null), !(n.file instanceof Blob))) {
+                    w.on('load', () => {
+                        h(x, y);
+                    });
+                    return;
                 }
-                ;(x.on('load', (A) => {
-                    ;((n.transferId = null), (n.serverFileReference = A))
+                (x.on('load', (A) => {
+                    ((n.transferId = null), (n.serverFileReference = A));
                 }),
                     x.on('transfer', (A) => {
-                        n.transferId = A
+                        n.transferId = A;
                     }),
                     x.on('load-perceived', (A) => {
-                        ;((n.activeProcessor = null),
+                        ((n.activeProcessor = null),
                             (n.transferId = null),
                             (n.serverFileReference = A),
-                            r(U.PROCESSING_COMPLETE),
-                            s('process-complete', A))
+                            r(H.PROCESSING_COMPLETE),
+                            s('process-complete', A));
                     }),
                     x.on('start', () => {
-                        s('process-start')
+                        s('process-start');
                     }),
                     x.on('error', (A) => {
-                        ;((n.activeProcessor = null), r(U.PROCESSING_ERROR), s('process-error', A))
+                        ((n.activeProcessor = null),
+                            r(H.PROCESSING_ERROR),
+                            s('process-error', A));
                     }),
                     x.on('abort', (A) => {
-                        ;((n.activeProcessor = null),
+                        ((n.activeProcessor = null),
                             (n.serverFileReference = A),
-                            r(U.IDLE),
+                            r(H.IDLE),
                             s('process-abort'),
-                            l && l())
+                            l && l());
                     }),
                     x.on('progress', (A) => {
-                        s('process-progress', A)
-                    }))
-                let z = (A) => {
-                        n.archived || x.process(A, { ...o })
+                        s('process-progress', A);
+                    }));
+                let P = (A) => {
+                        n.archived || x.process(A, { ...o });
                     },
-                    P = console.error
-                ;(R(n.file, z, P), (n.activeProcessor = x))
+                    z = console.error;
+                (y(n.file, P, z), (n.activeProcessor = x));
             },
-            I = () => {
-                ;((n.processingAborted = !1), r(U.PROCESSING_QUEUED))
+            v = () => {
+                ((n.processingAborted = !1), r(H.PROCESSING_QUEUED));
             },
             b = () =>
                 new Promise((x) => {
                     if (!n.activeProcessor) {
-                        ;((n.processingAborted = !0), r(U.IDLE), s('process-abort'), x())
-                        return
+                        ((n.processingAborted = !0),
+                            r(H.IDLE),
+                            s('process-abort'),
+                            x());
+                        return;
                     }
-                    ;((l = () => {
-                        x()
+                    ((l = () => {
+                        x();
                     }),
-                        n.activeProcessor.abort())
+                        n.activeProcessor.abort());
                 }),
-            T = (x, R) =>
-                new Promise((z, P) => {
-                    let A = n.serverFileReference !== null ? n.serverFileReference : n.transferId
+            E = (x, y) =>
+                new Promise((P, z) => {
+                    let A =
+                        n.serverFileReference !== null
+                            ? n.serverFileReference
+                            : n.transferId;
                     if (A === null) {
-                        z()
-                        return
+                        P();
+                        return;
                     }
-                    ;(x(
+                    (x(
                         A,
                         () => {
-                            ;((n.serverFileReference = null), (n.transferId = null), z())
+                            ((n.serverFileReference = null),
+                                (n.transferId = null),
+                                P());
                         },
                         (B) => {
-                            if (!R) {
-                                z()
-                                return
+                            if (!y) {
+                                P();
+                                return;
                             }
-                            ;(r(U.PROCESSING_REVERT_ERROR), s('process-revert-error'), P(B))
+                            (r(H.PROCESSING_REVERT_ERROR),
+                                s('process-revert-error'),
+                                z(B));
                         },
                     ),
-                        r(U.IDLE),
-                        s('process-revert'))
+                        r(H.IDLE),
+                        s('process-revert'));
                 }),
-            v = (x, R, z) => {
-                let P = x.split('.'),
-                    A = P[0],
-                    B = P.pop(),
-                    w = o
-                ;(P.forEach((O) => (w = w[O])),
-                    JSON.stringify(w[B]) !== JSON.stringify(R) &&
-                        ((w[B] = R), s('metadata-update', { key: A, value: o[A], silent: z })))
+            I = (x, y, P) => {
+                let z = x.split('.'),
+                    A = z[0],
+                    B = z.pop(),
+                    _ = o;
+                (z.forEach((F) => (_ = _[F])),
+                    JSON.stringify(_[B]) !== JSON.stringify(y) &&
+                        ((_[B] = y),
+                        s('metadata-update', {
+                            key: A,
+                            value: o[A],
+                            silent: P,
+                        })));
             },
-            E = {
+            w = {
                 id: { get: () => a },
                 origin: { get: () => e, set: (x) => (e = x) },
                 serverId: { get: () => n.serverFileReference },
                 transferId: { get: () => n.transferId },
                 status: { get: () => n.status },
                 filename: { get: () => n.file.name },
-                filenameWithoutExtension: { get: () => Fn(n.file.name) },
+                filenameWithoutExtension: { get: () => $n(n.file.name) },
                 fileExtension: { get: p },
                 fileType: { get: c },
                 fileSize: { get: d },
                 file: { get: m },
                 relativePath: { get: () => n.file._relativePath },
                 source: { get: () => n.source },
-                getMetadata: (x) => Dn(x ? o[x] : o),
-                setMetadata: (x, R, z) => {
-                    if (ce(x)) {
-                        let P = x
+                getMetadata: (x) => Xn(x ? o[x] : o),
+                setMetadata: (x, y, P) => {
+                    if (ue(x)) {
+                        let z = x;
                         return (
-                            Object.keys(P).forEach((A) => {
-                                v(A, P[A], R)
+                            Object.keys(z).forEach((A) => {
+                                I(A, z[A], y);
                             }),
                             x
-                        )
+                        );
                     }
-                    return (v(x, R, z), R)
+                    return (I(x, y, P), y);
                 },
-                extend: (x, R) => (_[x] = R),
+                extend: (x, y) => (T[x] = y),
                 abortLoad: f,
                 retryLoad: g,
-                requestProcessing: I,
+                requestProcessing: v,
                 abortProcessing: b,
                 load: u,
                 process: h,
-                revert: T,
-                ...mi(),
+                revert: E,
+                ...bi(),
                 freeze: () => (n.frozen = !0),
                 release: () => (n.released = !0),
                 released: { get: () => n.released },
@@ -2017,35 +2250,42 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                 archived: { get: () => n.archived },
                 setFile: (x) => (n.file = x),
             },
-            _ = We(E)
-        return _
+            T = at(w);
+        return T;
     },
-    Vs = (e, t) => (ke(t) ? 0 : ge(t) ? e.findIndex((i) => i.id === t) : -1),
-    ja = (e, t) => {
-        let i = Vs(e, t)
-        if (!(i < 0)) return e[i] || null
+    mc = (e, t) => (Ze(t) ? 0 : Te(t) ? e.findIndex((i) => i.id === t) : -1),
+    on = (e, t) => {
+        let i = mc(e, t);
+        if (!(i < 0)) return e[i] || null;
     },
-    Ya = (e, t, i, a, n, l) => {
-        let o = Ze(null, e, { method: 'GET', responseType: 'blob' })
+    rn = (e, t, i, a, n, l) => {
+        let o = ut(null, e, { method: 'GET', responseType: 'blob' });
         return (
             (o.onload = (r) => {
                 let s = r.getAllResponseHeaders(),
-                    p = Ki(s).name || Dt(e)
-                t(ie('load', r.status, ht(r.response, p), s))
+                    p = oa(s).name || jt(e);
+                t(le('load', r.status, Pt(r.response, p), s));
             }),
             (o.onerror = (r) => {
-                i(ie('error', r.status, r.statusText, r.getAllResponseHeaders()))
+                i(
+                    le(
+                        'error',
+                        r.status,
+                        r.statusText,
+                        r.getAllResponseHeaders(),
+                    ),
+                );
             }),
             (o.onheaders = (r) => {
-                l(ie('headers', r.status, null, r.getAllResponseHeaders()))
+                l(le('headers', r.status, null, r.getAllResponseHeaders()));
             }),
-            (o.ontimeout = Qe(i)),
+            (o.ontimeout = gt(i)),
             (o.onprogress = a),
             (o.onabort = n),
             o
-        )
+        );
     },
-    qa = (e) => (
+    sn = (e) => (
         e.indexOf('//') === 0 && (e = location.protocol + e),
         e
             .toLowerCase()
@@ -2053,72 +2293,88 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             .replace(/([a-z])?:\/\//, '$1')
             .split('/')[0]
     ),
-    Gs = (e) => (e.indexOf(':') > -1 || e.indexOf('//') > -1) && qa(location.href) !== qa(e),
-    Jt =
+    uc = (e) =>
+        (e.indexOf(':') > -1 || e.indexOf('//') > -1) &&
+        sn(location.href) !== sn(e),
+    ni =
         (e) =>
         (...t) =>
-            Xe(e) ? e(...t) : e,
-    Us = (e) => !Je(e.file),
-    Li = (e, t) => {
-        ;(clearTimeout(t.listUpdateTimeout),
+            pt(e) ? e(...t) : e,
+    gc = (e) => !ft(e.file),
+    Bi = (e, t) => {
+        (clearTimeout(t.listUpdateTimeout),
             (t.listUpdateTimeout = setTimeout(() => {
-                e('DID_UPDATE_ITEMS', { items: Pe(t.items) })
-            }, 0)))
+                e('DID_UPDATE_ITEMS', { items: ke(t.items) });
+            }, 0)));
     },
-    $a = (e, ...t) =>
+    cn = (e, ...t) =>
         new Promise((i) => {
-            if (!e) return i(!0)
-            let a = e(...t)
-            if (a == null) return i(!0)
-            if (typeof a == 'boolean') return i(a)
-            typeof a.then == 'function' && a.then(i)
+            if (!e) return i(!0);
+            let a = e(...t);
+            if (a == null) return i(!0);
+            if (typeof a == 'boolean') return i(a);
+            typeof a.then == 'function' && a.then(i);
         }),
-    Mi = (e, t) => {
-        e.items.sort((i, a) => t(he(i), he(a)))
+    ki = (e, t) => {
+        e.items.sort((i, a) => t(Ie(i), Ie(a)));
     },
-    ye =
+    Ae =
         (e, t) =>
-        ({ query: i, success: a = () => {}, failure: n = () => {}, ...l } = {}) => {
-            let o = Ke(e.items, i)
+        ({
+            query: i,
+            success: a = () => {},
+            failure: n = () => {},
+            ...l
+        } = {}) => {
+            let o = mt(e.items, i);
             if (!o) {
-                n({ error: ie('error', 0, 'Item not found'), file: null })
-                return
+                n({ error: le('error', 0, 'Item not found'), file: null });
+                return;
             }
-            t(o, a, n, l || {})
+            t(o, a, n, l || {});
         },
-    Ws = (e, t, i) => ({
+    fc = (e, t, i) => ({
         ABORT_ALL: () => {
-            Pe(i.items).forEach((a) => {
-                ;(a.freeze(), a.abortLoad(), a.abortProcessing())
-            })
+            ke(i.items).forEach((a) => {
+                (a.freeze(), a.abortLoad(), a.abortProcessing());
+            });
         },
         DID_SET_FILES: ({ value: a = [] }) => {
-            let n = a.map((o) => ({ source: o.source ? o.source : o, options: o.options })),
-                l = Pe(i.items)
-            ;(l.forEach((o) => {
+            let n = a.map((o) => ({
+                    source: o.source ? o.source : o,
+                    options: o.options,
+                })),
+                l = ke(i.items);
+            (l.forEach((o) => {
                 n.find((r) => r.source === o.source || r.source === o.file) ||
-                    e('REMOVE_ITEM', { query: o, remove: !1 })
+                    e('REMOVE_ITEM', { query: o, remove: !1 });
             }),
-                (l = Pe(i.items)),
+                (l = ke(i.items)),
                 n.forEach((o, r) => {
-                    l.find((s) => s.source === o.source || s.file === o.source) ||
-                        e('ADD_ITEM', { ...o, interactionMethod: Re.NONE, index: r })
-                }))
+                    l.find(
+                        (s) => s.source === o.source || s.file === o.source,
+                    ) ||
+                        e('ADD_ITEM', {
+                            ...o,
+                            interactionMethod: Pe.NONE,
+                            index: r,
+                        });
+                }));
         },
         DID_UPDATE_ITEM_METADATA: ({ id: a, action: n, change: l }) => {
             l.silent ||
                 (clearTimeout(i.itemUpdateTimeout),
                 (i.itemUpdateTimeout = setTimeout(() => {
-                    let o = ja(i.items, a)
+                    let o = on(i.items, a);
                     if (!t('IS_ASYNC')) {
-                        Ae('SHOULD_PREPARE_OUTPUT', !1, {
+                        Be('SHOULD_PREPARE_OUTPUT', !1, {
                             item: o,
                             query: t,
                             action: n,
                             change: l,
                         }).then((c) => {
-                            let d = t('GET_BEFORE_PREPARE_FILE')
-                            ;(d && (c = d(o, c)),
+                            let d = t('GET_BEFORE_PREPARE_FILE');
+                            (d && (c = d(o, c)),
                                 c &&
                                     e(
                                         'REQUEST_PREPARE_OUTPUT',
@@ -2126,46 +2382,58 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                                             query: a,
                                             item: o,
                                             success: (m) => {
-                                                e('DID_PREPARE_OUTPUT', { id: a, file: m })
+                                                e('DID_PREPARE_OUTPUT', {
+                                                    id: a,
+                                                    file: m,
+                                                });
                                             },
                                         },
                                         !0,
-                                    ))
-                        })
-                        return
+                                    ));
+                        });
+                        return;
                     }
-                    o.origin === re.LOCAL &&
-                        e('DID_LOAD_ITEM', { id: o.id, error: null, serverFileReference: o.source })
+                    o.origin === pe.LOCAL &&
+                        e('DID_LOAD_ITEM', {
+                            id: o.id,
+                            error: null,
+                            serverFileReference: o.source,
+                        });
                     let r = () => {
                             setTimeout(() => {
-                                e('REQUEST_ITEM_PROCESSING', { query: a })
-                            }, 32)
+                                e('REQUEST_ITEM_PROCESSING', { query: a });
+                            }, 32);
                         },
                         s = (c) => {
                             o.revert(
-                                Pt(i.options.server.url, i.options.server.revert),
+                                Ut(
+                                    i.options.server.url,
+                                    i.options.server.revert,
+                                ),
                                 t('GET_FORCE_REVERT'),
                             )
                                 .then(c ? r : () => {})
-                                .catch(() => {})
+                                .catch(() => {});
                         },
                         p = (c) => {
-                            o.abortProcessing().then(c ? r : () => {})
-                        }
-                    if (o.status === U.PROCESSING_COMPLETE) return s(i.options.instantUpload)
-                    if (o.status === U.PROCESSING) return p(i.options.instantUpload)
-                    i.options.instantUpload && r()
-                }, 0)))
+                            o.abortProcessing().then(c ? r : () => {});
+                        };
+                    if (o.status === H.PROCESSING_COMPLETE)
+                        return s(i.options.instantUpload);
+                    if (o.status === H.PROCESSING)
+                        return p(i.options.instantUpload);
+                    i.options.instantUpload && r();
+                }, 0)));
         },
         MOVE_ITEM: ({ query: a, index: n }) => {
-            let l = Ke(i.items, a)
-            if (!l) return
-            let o = i.items.indexOf(l)
-            ;((n = Mn(n, 0, i.items.length - 1)),
-                o !== n && i.items.splice(n, 0, i.items.splice(o, 1)[0]))
+            let l = mt(i.items, a);
+            if (!l) return;
+            let o = i.items.indexOf(l);
+            ((n = Hn(n, 0, i.items.length - 1)),
+                o !== n && i.items.splice(n, 0, i.items.splice(o, 1)[0]));
         },
         SORT: ({ compare: a }) => {
-            ;(Mi(i, a), e('DID_SORT_ITEMS', { items: t('GET_ACTIVE_ITEMS') }))
+            (ki(i, a), e('DID_SORT_ITEMS', { items: t('GET_ACTIVE_ITEMS') }));
         },
         ADD_ITEMS: ({
             items: a,
@@ -2174,14 +2442,14 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             success: o = () => {},
             failure: r = () => {},
         }) => {
-            let s = n
+            let s = n;
             if (n === -1 || typeof n > 'u') {
                 let u = t('GET_ITEM_INSERT_LOCATION'),
-                    g = t('GET_TOTAL_ITEMS')
-                s = u === 'before' ? 0 : g
+                    g = t('GET_TOTAL_ITEMS');
+                s = u === 'before' ? 0 : g;
             }
             let p = t('GET_IGNORED_FILES'),
-                c = (u) => (Je(u) ? !p.includes(u.name.toLowerCase()) : !ke(u)),
+                c = (u) => (ft(u) ? !p.includes(u.name.toLowerCase()) : !Ze(u)),
                 m = a.filter(c).map(
                     (u) =>
                         new Promise((g, f) => {
@@ -2192,10 +2460,10 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                                 failure: f,
                                 index: s++,
                                 options: u.options || {},
-                            })
+                            });
                         }),
-                )
-            Promise.all(m).then(o).catch(r)
+                );
+            Promise.all(m).then(o).catch(r);
         },
         ADD_ITEM: ({
             source: a,
@@ -2205,26 +2473,37 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             failure: r = () => {},
             options: s = {},
         }) => {
-            if (ke(a)) {
-                r({ error: ie('error', 0, 'No source'), file: null })
-                return
+            if (Ze(a)) {
+                r({ error: le('error', 0, 'No source'), file: null });
+                return;
             }
-            if (Je(a) && i.options.ignoredFiles.includes(a.name.toLowerCase())) return
-            if (!Ts(i)) {
+            if (ft(a) && i.options.ignoredFiles.includes(a.name.toLowerCase()))
+                return;
+            if (!js(i)) {
                 if (
                     i.options.allowMultiple ||
                     (!i.options.allowMultiple && !i.options.allowReplace)
                 ) {
-                    let b = ie('warning', 0, 'Max files')
-                    ;(e('DID_THROW_MAX_FILES', { source: a, error: b }),
-                        r({ error: b, file: null }))
-                    return
+                    let b = le('warning', 0, 'Max files');
+                    (e('DID_THROW_MAX_FILES', { source: a, error: b }),
+                        r({ error: b, file: null }));
+                    return;
                 }
-                let I = Pe(i.items)[0]
-                if (I.status === U.PROCESSING_COMPLETE || I.status === U.PROCESSING_REVERT_ERROR) {
-                    let b = t('GET_FORCE_REVERT')
+                let v = ke(i.items)[0];
+                if (
+                    v.status === H.PROCESSING_COMPLETE ||
+                    v.status === H.PROCESSING_REVERT_ERROR
+                ) {
+                    let b = t('GET_FORCE_REVERT');
                     if (
-                        (I.revert(Pt(i.options.server.url, i.options.server.revert), b)
+                        (v
+                            .revert(
+                                Ut(
+                                    i.options.server.url,
+                                    i.options.server.revert,
+                                ),
+                                b,
+                            )
                             .then(() => {
                                 b &&
                                     e('ADD_ITEM', {
@@ -2234,292 +2513,345 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                                         success: o,
                                         failure: r,
                                         options: s,
-                                    })
+                                    });
                             })
                             .catch(() => {}),
                         b)
                     )
-                        return
+                        return;
                 }
-                e('REMOVE_ITEM', { query: I.id })
+                e('REMOVE_ITEM', { query: v.id });
             }
-            let p = s.type === 'local' ? re.LOCAL : s.type === 'limbo' ? re.LIMBO : re.INPUT,
-                c = ks(p, p === re.INPUT ? null : a, s.file)
-            ;(Object.keys(s.metadata || {}).forEach((I) => {
-                c.setMetadata(I, s.metadata[I])
+            let p =
+                    s.type === 'local'
+                        ? pe.LOCAL
+                        : s.type === 'limbo'
+                          ? pe.LIMBO
+                          : pe.INPUT,
+                c = pc(p, p === pe.INPUT ? null : a, s.file);
+            (Object.keys(s.metadata || {}).forEach((v) => {
+                c.setMetadata(v, s.metadata[v]);
             }),
-                tt('DID_CREATE_ITEM', c, { query: t, dispatch: e }))
-            let d = t('GET_ITEM_INSERT_LOCATION')
-            ;(i.options.itemInsertLocationFreedom || (n = d === 'before' ? -1 : i.items.length),
-                vs(i.items, c, n),
-                Xe(d) && a && Mi(i, d))
-            let m = c.id
-            ;(c.on('init', () => {
-                e('DID_INIT_ITEM', { id: m })
+                bt('DID_CREATE_ITEM', c, { query: t, dispatch: e }));
+            let d = t('GET_ITEM_INSERT_LOCATION');
+            (i.options.itemInsertLocationFreedom ||
+                (n = d === 'before' ? -1 : i.items.length),
+                qs(i.items, c, n),
+                pt(d) && a && ki(i, d));
+            let m = c.id;
+            (c.on('init', () => {
+                e('DID_INIT_ITEM', { id: m });
             }),
                 c.on('load-init', () => {
-                    e('DID_START_ITEM_LOAD', { id: m })
+                    e('DID_START_ITEM_LOAD', { id: m });
                 }),
                 c.on('load-meta', () => {
-                    e('DID_UPDATE_ITEM_META', { id: m })
+                    e('DID_UPDATE_ITEM_META', { id: m });
                 }),
-                c.on('load-progress', (I) => {
-                    e('DID_UPDATE_ITEM_LOAD_PROGRESS', { id: m, progress: I })
+                c.on('load-progress', (v) => {
+                    e('DID_UPDATE_ITEM_LOAD_PROGRESS', { id: m, progress: v });
                 }),
-                c.on('load-request-error', (I) => {
-                    let b = Jt(i.options.labelFileLoadError)(I)
-                    if (I.code >= 400 && I.code < 500) {
-                        ;(e('DID_THROW_ITEM_INVALID', {
+                c.on('load-request-error', (v) => {
+                    let b = ni(i.options.labelFileLoadError)(v);
+                    if (v.code >= 400 && v.code < 500) {
+                        (e('DID_THROW_ITEM_INVALID', {
                             id: m,
-                            error: I,
-                            status: { main: b, sub: `${I.code} (${I.body})` },
+                            error: v,
+                            status: { main: b, sub: `${v.code} (${v.body})` },
                         }),
-                            r({ error: I, file: he(c) }))
-                        return
+                            r({ error: v, file: Ie(c) }));
+                        return;
                     }
                     e('DID_THROW_ITEM_LOAD_ERROR', {
                         id: m,
-                        error: I,
+                        error: v,
                         status: { main: b, sub: i.options.labelTapToRetry },
-                    })
+                    });
                 }),
-                c.on('load-file-error', (I) => {
-                    ;(e('DID_THROW_ITEM_INVALID', { id: m, error: I.status, status: I.status }),
-                        r({ error: I.status, file: he(c) }))
+                c.on('load-file-error', (v) => {
+                    (e('DID_THROW_ITEM_INVALID', {
+                        id: m,
+                        error: v.status,
+                        status: v.status,
+                    }),
+                        r({ error: v.status, file: Ie(c) }));
                 }),
                 c.on('load-abort', () => {
-                    e('REMOVE_ITEM', { query: m })
+                    e('REMOVE_ITEM', { query: m });
                 }),
                 c.on('load-skip', () => {
-                    ;(c.on('metadata-update', (I) => {
-                        Je(c.file) && e('DID_UPDATE_ITEM_METADATA', { id: m, change: I })
+                    (c.on('metadata-update', (v) => {
+                        ft(c.file) &&
+                            e('DID_UPDATE_ITEM_METADATA', { id: m, change: v });
                     }),
                         e('COMPLETE_LOAD_ITEM', {
                             query: m,
                             item: c,
                             data: { source: a, success: o },
-                        }))
+                        }));
                 }),
                 c.on('load', () => {
-                    let I = (b) => {
+                    let v = (b) => {
                         if (!b) {
-                            e('REMOVE_ITEM', { query: m })
-                            return
+                            e('REMOVE_ITEM', { query: m });
+                            return;
                         }
-                        ;(c.on('metadata-update', (T) => {
-                            e('DID_UPDATE_ITEM_METADATA', { id: m, change: T })
+                        (c.on('metadata-update', (E) => {
+                            e('DID_UPDATE_ITEM_METADATA', { id: m, change: E });
                         }),
-                            Ae('SHOULD_PREPARE_OUTPUT', !1, { item: c, query: t }).then((T) => {
-                                let v = t('GET_BEFORE_PREPARE_FILE')
-                                v && (T = v(c, T))
-                                let y = () => {
-                                    ;(e('COMPLETE_LOAD_ITEM', {
+                            Be('SHOULD_PREPARE_OUTPUT', !1, {
+                                item: c,
+                                query: t,
+                            }).then((E) => {
+                                let I = t('GET_BEFORE_PREPARE_FILE');
+                                I && (E = I(c, E));
+                                let R = () => {
+                                    (e('COMPLETE_LOAD_ITEM', {
                                         query: m,
                                         item: c,
                                         data: { source: a, success: o },
                                     }),
-                                        Li(e, i))
-                                }
-                                if (T) {
+                                        Bi(e, i));
+                                };
+                                if (E) {
                                     e(
                                         'REQUEST_PREPARE_OUTPUT',
                                         {
                                             query: m,
                                             item: c,
-                                            success: (E) => {
-                                                ;(e('DID_PREPARE_OUTPUT', { id: m, file: E }), y())
+                                            success: (w) => {
+                                                (e('DID_PREPARE_OUTPUT', {
+                                                    id: m,
+                                                    file: w,
+                                                }),
+                                                    R());
                                             },
                                         },
                                         !0,
-                                    )
-                                    return
+                                    );
+                                    return;
                                 }
-                                y()
-                            }))
-                    }
-                    Ae('DID_LOAD_ITEM', c, { query: t, dispatch: e })
+                                R();
+                            }));
+                    };
+                    Be('DID_LOAD_ITEM', c, { query: t, dispatch: e })
                         .then(() => {
-                            $a(t('GET_BEFORE_ADD_FILE'), he(c)).then(I)
+                            cn(t('GET_BEFORE_ADD_FILE'), Ie(c)).then(v);
                         })
                         .catch((b) => {
-                            if (!b || !b.error || !b.status) return I(!1)
-                            e('DID_THROW_ITEM_INVALID', { id: m, error: b.error, status: b.status })
-                        })
+                            if (!b || !b.error || !b.status) return v(!1);
+                            e('DID_THROW_ITEM_INVALID', {
+                                id: m,
+                                error: b.error,
+                                status: b.status,
+                            });
+                        });
                 }),
                 c.on('process-start', () => {
-                    e('DID_START_ITEM_PROCESSING', { id: m })
+                    e('DID_START_ITEM_PROCESSING', { id: m });
                 }),
-                c.on('process-progress', (I) => {
-                    e('DID_UPDATE_ITEM_PROCESS_PROGRESS', { id: m, progress: I })
+                c.on('process-progress', (v) => {
+                    e('DID_UPDATE_ITEM_PROCESS_PROGRESS', {
+                        id: m,
+                        progress: v,
+                    });
                 }),
-                c.on('process-error', (I) => {
+                c.on('process-error', (v) => {
                     e('DID_THROW_ITEM_PROCESSING_ERROR', {
                         id: m,
-                        error: I,
+                        error: v,
                         status: {
-                            main: Jt(i.options.labelFileProcessingError)(I),
+                            main: ni(i.options.labelFileProcessingError)(v),
                             sub: i.options.labelTapToRetry,
                         },
-                    })
+                    });
                 }),
-                c.on('process-revert-error', (I) => {
+                c.on('process-revert-error', (v) => {
                     e('DID_THROW_ITEM_PROCESSING_REVERT_ERROR', {
                         id: m,
-                        error: I,
+                        error: v,
                         status: {
-                            main: Jt(i.options.labelFileProcessingRevertError)(I),
+                            main: ni(i.options.labelFileProcessingRevertError)(
+                                v,
+                            ),
                             sub: i.options.labelTapToRetry,
                         },
-                    })
+                    });
                 }),
-                c.on('process-complete', (I) => {
-                    ;(e('DID_COMPLETE_ITEM_PROCESSING', {
+                c.on('process-complete', (v) => {
+                    (e('DID_COMPLETE_ITEM_PROCESSING', {
                         id: m,
                         error: null,
-                        serverFileReference: I,
+                        serverFileReference: v,
                     }),
-                        e('DID_DEFINE_VALUE', { id: m, value: I }))
+                        e('DID_DEFINE_VALUE', { id: m, value: v }));
                 }),
                 c.on('process-abort', () => {
-                    e('DID_ABORT_ITEM_PROCESSING', { id: m })
+                    e('DID_ABORT_ITEM_PROCESSING', { id: m });
                 }),
                 c.on('process-revert', () => {
-                    ;(e('DID_REVERT_ITEM_PROCESSING', { id: m }),
-                        e('DID_DEFINE_VALUE', { id: m, value: null }))
+                    (e('DID_REVERT_ITEM_PROCESSING', { id: m }),
+                        e('DID_DEFINE_VALUE', { id: m, value: null }));
                 }),
                 e('DID_ADD_ITEM', { id: m, index: n, interactionMethod: l }),
-                Li(e, i))
-            let { url: u, load: g, restore: f, fetch: h } = i.options.server || {}
+                Bi(e, i));
+            let {
+                url: u,
+                load: g,
+                restore: f,
+                fetch: h,
+            } = i.options.server || {};
             c.load(
                 a,
-                zs(
-                    p === re.INPUT
-                        ? ge(a) && Gs(a) && h
-                            ? wi(u, h)
-                            : Ya
-                        : p === re.LIMBO
-                          ? wi(u, f)
-                          : wi(u, g),
+                nc(
+                    p === pe.INPUT
+                        ? Te(a) && uc(a) && h
+                            ? Ci(u, h)
+                            : rn
+                        : p === pe.LIMBO
+                          ? Ci(u, f)
+                          : Ci(u, g),
                 ),
-                (I, b, T) => {
-                    Ae('LOAD_FILE', I, { query: t }).then(b).catch(T)
+                (v, b, E) => {
+                    Be('LOAD_FILE', v, { query: t }).then(b).catch(E);
                 },
-            )
+            );
         },
-        REQUEST_PREPARE_OUTPUT: ({ item: a, success: n, failure: l = () => {} }) => {
-            let o = { error: ie('error', 0, 'Item not found'), file: null }
-            if (a.archived) return l(o)
-            Ae('PREPARE_OUTPUT', a.file, { query: t, item: a }).then((r) => {
-                Ae('COMPLETE_PREPARE_OUTPUT', r, { query: t, item: a }).then((s) => {
-                    if (a.archived) return l(o)
-                    n(s)
-                })
-            })
+        REQUEST_PREPARE_OUTPUT: ({
+            item: a,
+            success: n,
+            failure: l = () => {},
+        }) => {
+            let o = { error: le('error', 0, 'Item not found'), file: null };
+            if (a.archived) return l(o);
+            Be('PREPARE_OUTPUT', a.file, { query: t, item: a }).then((r) => {
+                Be('COMPLETE_PREPARE_OUTPUT', r, { query: t, item: a }).then(
+                    (s) => {
+                        if (a.archived) return l(o);
+                        n(s);
+                    },
+                );
+            });
         },
         COMPLETE_LOAD_ITEM: ({ item: a, data: n }) => {
             let { success: l, source: o } = n,
-                r = t('GET_ITEM_INSERT_LOCATION')
+                r = t('GET_ITEM_INSERT_LOCATION');
             if (
-                (Xe(r) && o && Mi(i, r),
+                (pt(r) && o && ki(i, r),
                 e('DID_LOAD_ITEM', {
                     id: a.id,
                     error: null,
-                    serverFileReference: a.origin === re.INPUT ? null : o,
+                    serverFileReference: a.origin === pe.INPUT ? null : o,
                 }),
-                l(he(a)),
-                a.origin === re.LOCAL)
+                l(Ie(a)),
+                a.origin === pe.LOCAL)
             ) {
-                e('DID_LOAD_LOCAL_ITEM', { id: a.id })
-                return
+                e('DID_LOAD_LOCAL_ITEM', { id: a.id });
+                return;
             }
-            if (a.origin === re.LIMBO) {
-                ;(e('DID_COMPLETE_ITEM_PROCESSING', {
+            if (a.origin === pe.LIMBO) {
+                (e('DID_COMPLETE_ITEM_PROCESSING', {
                     id: a.id,
                     error: null,
                     serverFileReference: o,
                 }),
-                    e('DID_DEFINE_VALUE', { id: a.id, value: a.serverId || o }))
-                return
+                    e('DID_DEFINE_VALUE', {
+                        id: a.id,
+                        value: a.serverId || o,
+                    }));
+                return;
             }
             t('IS_ASYNC') &&
                 i.options.instantUpload &&
-                e('REQUEST_ITEM_PROCESSING', { query: a.id })
+                e('REQUEST_ITEM_PROCESSING', { query: a.id });
         },
-        RETRY_ITEM_LOAD: ye(i, (a) => {
-            a.retryLoad()
+        RETRY_ITEM_LOAD: Ae(i, (a) => {
+            a.retryLoad();
         }),
-        REQUEST_ITEM_PREPARE: ye(i, (a, n, l) => {
+        REQUEST_ITEM_PREPARE: Ae(i, (a, n, l) => {
             e(
                 'REQUEST_PREPARE_OUTPUT',
                 {
                     query: a.id,
                     item: a,
                     success: (o) => {
-                        ;(e('DID_PREPARE_OUTPUT', { id: a.id, file: o }), n({ file: a, output: o }))
+                        (e('DID_PREPARE_OUTPUT', { id: a.id, file: o }),
+                            n({ file: a, output: o }));
                     },
                     failure: l,
                 },
                 !0,
-            )
+            );
         }),
-        REQUEST_ITEM_PROCESSING: ye(i, (a, n, l) => {
-            if (!(a.status === U.IDLE || a.status === U.PROCESSING_ERROR)) {
-                let r = () => e('REQUEST_ITEM_PROCESSING', { query: a, success: n, failure: l }),
-                    s = () => (document.hidden ? r() : setTimeout(r, 32))
-                a.status === U.PROCESSING_COMPLETE || a.status === U.PROCESSING_REVERT_ERROR
+        REQUEST_ITEM_PROCESSING: Ae(i, (a, n, l) => {
+            if (!(a.status === H.IDLE || a.status === H.PROCESSING_ERROR)) {
+                let r = () =>
+                        e('REQUEST_ITEM_PROCESSING', {
+                            query: a,
+                            success: n,
+                            failure: l,
+                        }),
+                    s = () => (document.hidden ? r() : setTimeout(r, 32));
+                a.status === H.PROCESSING_COMPLETE ||
+                a.status === H.PROCESSING_REVERT_ERROR
                     ? a
                           .revert(
-                              Pt(i.options.server.url, i.options.server.revert),
+                              Ut(i.options.server.url, i.options.server.revert),
                               t('GET_FORCE_REVERT'),
                           )
                           .then(s)
                           .catch(() => {})
-                    : a.status === U.PROCESSING && a.abortProcessing().then(s)
-                return
+                    : a.status === H.PROCESSING && a.abortProcessing().then(s);
+                return;
             }
-            a.status !== U.PROCESSING_QUEUED &&
+            a.status !== H.PROCESSING_QUEUED &&
                 (a.requestProcessing(),
                 e('DID_REQUEST_ITEM_PROCESSING', { id: a.id }),
-                e('PROCESS_ITEM', { query: a, success: n, failure: l }, !0))
+                e('PROCESS_ITEM', { query: a, success: n, failure: l }, !0));
         }),
-        PROCESS_ITEM: ye(i, (a, n, l) => {
-            let o = t('GET_MAX_PARALLEL_UPLOADS')
-            if (t('GET_ITEMS_BY_STATUS', U.PROCESSING).length === o) {
-                i.processingQueue.push({ id: a.id, success: n, failure: l })
-                return
+        PROCESS_ITEM: Ae(i, (a, n, l) => {
+            let o = t('GET_MAX_PARALLEL_UPLOADS');
+            if (t('GET_ITEMS_BY_STATUS', H.PROCESSING).length === o) {
+                i.processingQueue.push({ id: a.id, success: n, failure: l });
+                return;
             }
-            if (a.status === U.PROCESSING) return
+            if (a.status === H.PROCESSING) return;
             let s = () => {
-                let c = i.processingQueue.shift()
-                if (!c) return
+                let c = i.processingQueue.shift();
+                if (!c) return;
                 let { id: d, success: m, failure: u } = c,
-                    g = Ke(i.items, d)
+                    g = mt(i.items, d);
                 if (!g || g.archived) {
-                    s()
-                    return
+                    s();
+                    return;
                 }
-                e('PROCESS_ITEM', { query: d, success: m, failure: u }, !0)
-            }
-            ;(a.onOnce('process-complete', () => {
-                ;(n(he(a)), s())
-                let c = i.options.server
-                if (i.options.instantUpload && a.origin === re.LOCAL && Xe(c.remove)) {
-                    let u = () => {}
-                    ;((a.origin = re.LIMBO), i.options.server.remove(a.source, u, u))
+                e('PROCESS_ITEM', { query: d, success: m, failure: u }, !0);
+            };
+            (a.onOnce('process-complete', () => {
+                (n(Ie(a)), s());
+                let c = i.options.server;
+                if (
+                    i.options.instantUpload &&
+                    a.origin === pe.LOCAL &&
+                    pt(c.remove)
+                ) {
+                    let u = () => {};
+                    ((a.origin = pe.LIMBO),
+                        i.options.server.remove(a.source, u, u));
                 }
-                t('GET_ITEMS_BY_STATUS', U.PROCESSING_COMPLETE).length === i.items.length &&
-                    e('DID_COMPLETE_ITEM_PROCESSING_ALL')
+                t('GET_ITEMS_BY_STATUS', H.PROCESSING_COMPLETE).length ===
+                    i.items.length && e('DID_COMPLETE_ITEM_PROCESSING_ALL');
             }),
                 a.onOnce('process-error', (c) => {
-                    ;(l({ error: c, file: he(a) }), s())
+                    (l({ error: c, file: Ie(a) }), s());
                 }),
                 a.onOnce('process-abort', () => {
-                    s()
-                }))
-            let p = i.options
+                    s();
+                }));
+            let p = i.options;
             a.process(
-                Bs(
-                    Ds(p.server.url, p.server.process, p.name, {
+                cc(
+                    rc(p.server.url, p.server.process, p.name, {
                         chunkTransferId: a.transferId,
                         chunkServer: p.server.patch,
                         chunkUploads: p.chunkUploads,
@@ -2527,38 +2859,43 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                         chunkSize: p.chunkSize,
                         chunkRetryDelays: p.chunkRetryDelays,
                     }),
-                    { allowMinimumUploadDuration: t('GET_ALLOW_MINIMUM_UPLOAD_DURATION') },
+                    {
+                        allowMinimumUploadDuration: t(
+                            'GET_ALLOW_MINIMUM_UPLOAD_DURATION',
+                        ),
+                    },
                 ),
                 (c, d, m) => {
-                    Ae('PREPARE_OUTPUT', c, { query: t, item: a })
+                    Be('PREPARE_OUTPUT', c, { query: t, item: a })
                         .then((u) => {
-                            ;(e('DID_PREPARE_OUTPUT', { id: a.id, file: u }), d(u))
+                            (e('DID_PREPARE_OUTPUT', { id: a.id, file: u }),
+                                d(u));
                         })
-                        .catch(m)
+                        .catch(m);
                 },
-            )
+            );
         }),
-        RETRY_ITEM_PROCESSING: ye(i, (a) => {
-            e('REQUEST_ITEM_PROCESSING', { query: a })
+        RETRY_ITEM_PROCESSING: Ae(i, (a) => {
+            e('REQUEST_ITEM_PROCESSING', { query: a });
         }),
-        REQUEST_REMOVE_ITEM: ye(i, (a) => {
-            $a(t('GET_BEFORE_REMOVE_FILE'), he(a)).then((n) => {
-                n && e('REMOVE_ITEM', { query: a })
-            })
+        REQUEST_REMOVE_ITEM: Ae(i, (a) => {
+            cn(t('GET_BEFORE_REMOVE_FILE'), Ie(a)).then((n) => {
+                n && e('REMOVE_ITEM', { query: a });
+            });
         }),
-        RELEASE_ITEM: ye(i, (a) => {
-            a.release()
+        RELEASE_ITEM: Ae(i, (a) => {
+            a.release();
         }),
-        REMOVE_ITEM: ye(i, (a, n, l, o) => {
+        REMOVE_ITEM: Ae(i, (a, n, l, o) => {
             let r = () => {
-                    let p = a.id
-                    ;(ja(i.items, p).archive(),
+                    let p = a.id;
+                    (on(i.items, p).archive(),
                         e('DID_REMOVE_ITEM', { error: null, id: p, item: a }),
-                        Li(e, i),
-                        n(he(a)))
+                        Bi(e, i),
+                        n(Ie(a)));
                 },
-                s = i.options.server
-            a.origin === re.LOCAL && s && Xe(s.remove) && o.remove !== !1
+                s = i.options.server;
+            a.origin === pe.LOCAL && s && pt(s.remove) && o.remove !== !1
                 ? (e('DID_START_ITEM_REMOVE', { id: a.id }),
                   s.remove(
                       a.source,
@@ -2566,138 +2903,158 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
                       (p) => {
                           e('DID_THROW_ITEM_REMOVE_ERROR', {
                               id: a.id,
-                              error: ie('error', 0, p, null),
+                              error: le('error', 0, p, null),
                               status: {
-                                  main: Jt(i.options.labelFileRemoveError)(p),
+                                  main: ni(i.options.labelFileRemoveError)(p),
                                   sub: i.options.labelTapToRetry,
                               },
-                          })
+                          });
                       },
                   ))
-                : (((o.revert && a.origin !== re.LOCAL && a.serverId !== null) ||
-                      (i.options.chunkUploads && a.file.size > i.options.chunkSize) ||
+                : (((o.revert &&
+                      a.origin !== pe.LOCAL &&
+                      a.serverId !== null) ||
+                      (i.options.chunkUploads &&
+                          a.file.size > i.options.chunkSize) ||
                       (i.options.chunkUploads && i.options.chunkForce)) &&
                       a.revert(
-                          Pt(i.options.server.url, i.options.server.revert),
+                          Ut(i.options.server.url, i.options.server.revert),
                           t('GET_FORCE_REVERT'),
                       ),
-                  r())
+                  r());
         }),
-        ABORT_ITEM_LOAD: ye(i, (a) => {
-            a.abortLoad()
+        ABORT_ITEM_LOAD: Ae(i, (a) => {
+            a.abortLoad();
         }),
-        ABORT_ITEM_PROCESSING: ye(i, (a) => {
+        ABORT_ITEM_PROCESSING: Ae(i, (a) => {
             if (a.serverId) {
-                e('REVERT_ITEM_PROCESSING', { id: a.id })
-                return
+                e('REVERT_ITEM_PROCESSING', { id: a.id });
+                return;
             }
             a.abortProcessing().then(() => {
-                i.options.instantUpload && e('REMOVE_ITEM', { query: a.id })
-            })
+                i.options.instantUpload && e('REMOVE_ITEM', { query: a.id });
+            });
         }),
-        REQUEST_REVERT_ITEM_PROCESSING: ye(i, (a) => {
+        REQUEST_REVERT_ITEM_PROCESSING: Ae(i, (a) => {
             if (!i.options.instantUpload) {
-                e('REVERT_ITEM_PROCESSING', { query: a })
-                return
+                e('REVERT_ITEM_PROCESSING', { query: a });
+                return;
             }
             let n = (r) => {
-                    r && e('REVERT_ITEM_PROCESSING', { query: a })
+                    r && e('REVERT_ITEM_PROCESSING', { query: a });
                 },
-                l = t('GET_BEFORE_REMOVE_FILE')
-            if (!l) return n(!0)
-            let o = l(he(a))
-            if (o == null) return n(!0)
-            if (typeof o == 'boolean') return n(o)
-            typeof o.then == 'function' && o.then(n)
+                l = t('GET_BEFORE_REMOVE_FILE');
+            if (!l) return n(!0);
+            let o = l(Ie(a));
+            if (o == null) return n(!0);
+            if (typeof o == 'boolean') return n(o);
+            typeof o.then == 'function' && o.then(n);
         }),
-        REVERT_ITEM_PROCESSING: ye(i, (a) => {
-            a.revert(Pt(i.options.server.url, i.options.server.revert), t('GET_FORCE_REVERT'))
+        REVERT_ITEM_PROCESSING: Ae(i, (a) => {
+            a.revert(
+                Ut(i.options.server.url, i.options.server.revert),
+                t('GET_FORCE_REVERT'),
+            )
                 .then(() => {
-                    ;(i.options.instantUpload || Us(a)) && e('REMOVE_ITEM', { query: a.id })
+                    (i.options.instantUpload || gc(a)) &&
+                        e('REMOVE_ITEM', { query: a.id });
                 })
-                .catch(() => {})
+                .catch(() => {});
         }),
         SET_OPTIONS: ({ options: a }) => {
             let n = Object.keys(a),
-                l = Hs.filter((r) => n.includes(r))
-            ;[...l, ...Object.keys(a).filter((r) => !l.includes(r))].forEach((r) => {
-                e(`SET_${pi(r, '_').toUpperCase()}`, { value: a[r] })
-            })
+                l = hc.filter((r) => n.includes(r));
+            [...l, ...Object.keys(a).filter((r) => !l.includes(r))].forEach(
+                (r) => {
+                    e(`SET_${hi(r, '_').toUpperCase()}`, { value: a[r] });
+                },
+            );
         },
     }),
-    Hs = ['server'],
-    Zi = (e) => e,
-    Ve = (e) => document.createElement(e),
-    ae = (e, t) => {
-        let i = e.childNodes[0]
+    hc = ['server'],
+    ra = (e) => e,
+    Qe = (e) => document.createElement(e),
+    oe = (e, t) => {
+        let i = e.childNodes[0];
         i
             ? t !== i.nodeValue && (i.nodeValue = t)
-            : ((i = document.createTextNode(t)), e.appendChild(i))
+            : ((i = document.createTextNode(t)), e.appendChild(i));
     },
-    Xa = (e, t, i, a) => {
-        let n = (((a % 360) - 90) * Math.PI) / 180
-        return { x: e + i * Math.cos(n), y: t + i * Math.sin(n) }
+    dn = (e, t, i, a) => {
+        let n = (((a % 360) - 90) * Math.PI) / 180;
+        return { x: e + i * Math.cos(n), y: t + i * Math.sin(n) };
     },
-    js = (e, t, i, a, n, l) => {
-        let o = Xa(e, t, i, n),
-            r = Xa(e, t, i, a)
-        return ['M', o.x, o.y, 'A', i, i, 0, l, 0, r.x, r.y].join(' ')
+    bc = (e, t, i, a, n, l) => {
+        let o = dn(e, t, i, n),
+            r = dn(e, t, i, a);
+        return ['M', o.x, o.y, 'A', i, i, 0, l, 0, r.x, r.y].join(' ');
     },
-    Ys = (e, t, i, a, n) => {
-        let l = 1
+    Ec = (e, t, i, a, n) => {
+        let l = 1;
         return (
             n > a && n - a <= 0.5 && (l = 0),
             a > n && a - n >= 0.5 && (l = 0),
-            js(e, t, i, Math.min(0.9999, a) * 360, Math.min(0.9999, n) * 360, l)
-        )
+            bc(e, t, i, Math.min(0.9999, a) * 360, Math.min(0.9999, n) * 360, l)
+        );
     },
-    qs = ({ root: e, props: t }) => {
-        ;((t.spin = !1), (t.progress = 0), (t.opacity = 0))
-        let i = li('svg')
-        ;((e.ref.path = li('path', { 'stroke-width': 2, 'stroke-linecap': 'round' })),
+    Tc = ({ root: e, props: t }) => {
+        ((t.spin = !1), (t.progress = 0), (t.opacity = 0));
+        let i = di('svg');
+        ((e.ref.path = di('path', {
+            'stroke-width': 2,
+            'stroke-linecap': 'round',
+        })),
             i.appendChild(e.ref.path),
             (e.ref.svg = i),
-            e.appendChild(i))
+            e.appendChild(i));
     },
-    $s = ({ root: e, props: t }) => {
-        if (t.opacity === 0) return
-        t.align && (e.element.dataset.align = t.align)
-        let i = parseInt(se(e.ref.path, 'stroke-width'), 10),
+    vc = ({ root: e, props: t }) => {
+        if (t.opacity === 0) return;
+        t.align && (e.element.dataset.align = t.align);
+        let i = parseInt(me(e.ref.path, 'stroke-width'), 10),
             a = e.rect.element.width * 0.5,
             n = 0,
-            l = 0
-        t.spin ? ((n = 0), (l = 0.5)) : ((n = 0), (l = t.progress))
-        let o = Ys(a, a, a - i, n, l)
-        ;(se(e.ref.path, 'd', o),
-            se(e.ref.path, 'stroke-opacity', t.spin || t.progress > 0 ? 1 : 0))
+            l = 0;
+        t.spin ? ((n = 0), (l = 0.5)) : ((n = 0), (l = t.progress));
+        let o = Ec(a, a, a - i, n, l);
+        (me(e.ref.path, 'd', o),
+            me(e.ref.path, 'stroke-opacity', t.spin || t.progress > 0 ? 1 : 0));
     },
-    Ka = ne({
+    pn = ce({
         tag: 'div',
         name: 'progress-indicator',
         ignoreRectUpdate: !0,
         ignoreRect: !0,
-        create: qs,
-        write: $s,
+        create: Tc,
+        write: vc,
         mixins: {
             apis: ['progress', 'spin', 'align'],
             styles: ['opacity'],
             animations: {
                 opacity: { type: 'tween', duration: 500 },
-                progress: { type: 'spring', stiffness: 0.95, damping: 0.65, mass: 10 },
+                progress: {
+                    type: 'spring',
+                    stiffness: 0.95,
+                    damping: 0.65,
+                    mass: 10,
+                },
             },
         },
     }),
-    Xs = ({ root: e, props: t }) => {
-        ;((e.element.innerHTML = (t.icon || '') + `<span>${t.label}</span>`), (t.isDisabled = !1))
+    Ic = ({ root: e, props: t }) => {
+        ((e.element.innerHTML = (t.icon || '') + `<span>${t.label}</span>`),
+            (t.isDisabled = !1));
     },
-    Ks = ({ root: e, props: t }) => {
+    xc = ({ root: e, props: t }) => {
         let { isDisabled: i } = t,
-            a = e.query('GET_DISABLED') || t.opacity === 0
+            a = e.query('GET_DISABLED') || t.opacity === 0;
         a && !i
-            ? ((t.isDisabled = !0), se(e.element, 'disabled', 'disabled'))
-            : !a && i && ((t.isDisabled = !1), e.element.removeAttribute('disabled'))
+            ? ((t.isDisabled = !0), me(e.element, 'disabled', 'disabled'))
+            : !a &&
+              i &&
+              ((t.isDisabled = !1), e.element.removeAttribute('disabled'));
     },
-    Cn = ne({
+    Kn = ce({
         tag: 'button',
         attributes: { type: 'button' },
         ignoreRect: !0,
@@ -2715,149 +3072,151 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             },
             listeners: !0,
         },
-        create: Xs,
-        write: Ks,
+        create: Ic,
+        write: xc,
     }),
-    Bn = (e, t = '.', i = 1e3, a = {}) => {
+    Zn = (e, t = '.', i = 1e3, a = {}) => {
         let {
             labelBytes: n = 'bytes',
             labelKilobytes: l = 'KB',
             labelMegabytes: o = 'MB',
             labelGigabytes: r = 'GB',
-        } = a
-        e = Math.round(Math.abs(e))
+        } = a;
+        e = Math.round(Math.abs(e));
         let s = i,
             p = i * i,
-            c = i * i * i
+            c = i * i * i;
         return e < s
             ? `${e} ${n}`
             : e < p
               ? `${Math.floor(e / s)} ${l}`
               : e < c
-                ? `${Za(e / p, 1, t)} ${o}`
-                : `${Za(e / c, 2, t)} ${r}`
+                ? `${mn(e / p, 1, t)} ${o}`
+                : `${mn(e / c, 2, t)} ${r}`;
     },
-    Za = (e, t, i) =>
+    mn = (e, t, i) =>
         e
             .toFixed(t)
             .split('.')
             .filter((a) => a !== '0')
             .join(i),
-    Zs = ({ root: e, props: t }) => {
-        let i = Ve('span')
-        ;((i.className = 'filepond--file-info-main'),
-            se(i, 'aria-hidden', 'true'),
+    yc = ({ root: e, props: t }) => {
+        let i = Qe('span');
+        ((i.className = 'filepond--file-info-main'),
+            me(i, 'aria-hidden', 'true'),
             e.appendChild(i),
-            (e.ref.fileName = i))
-        let a = Ve('span')
-        ;((a.className = 'filepond--file-info-sub'),
+            (e.ref.fileName = i));
+        let a = Qe('span');
+        ((a.className = 'filepond--file-info-sub'),
             e.appendChild(a),
             (e.ref.fileSize = a),
-            ae(a, e.query('GET_LABEL_FILE_WAITING_FOR_SIZE')),
-            ae(i, Zi(e.query('GET_ITEM_NAME', t.id))))
+            oe(a, e.query('GET_LABEL_FILE_WAITING_FOR_SIZE')),
+            oe(i, ra(e.query('GET_ITEM_NAME', t.id))));
     },
-    Di = ({ root: e, props: t }) => {
-        ;(ae(
+    Wi = ({ root: e, props: t }) => {
+        (oe(
             e.ref.fileSize,
-            Bn(
+            Zn(
                 e.query('GET_ITEM_SIZE', t.id),
                 '.',
                 e.query('GET_FILE_SIZE_BASE'),
                 e.query('GET_FILE_SIZE_LABELS', e.query),
             ),
         ),
-            ae(e.ref.fileName, Zi(e.query('GET_ITEM_NAME', t.id))))
+            oe(e.ref.fileName, ra(e.query('GET_ITEM_NAME', t.id))));
     },
-    Qa = ({ root: e, props: t }) => {
-        if (bt(e.query('GET_ITEM_SIZE', t.id))) {
-            Di({ root: e, props: t })
-            return
+    un = ({ root: e, props: t }) => {
+        if (zt(e.query('GET_ITEM_SIZE', t.id))) {
+            Wi({ root: e, props: t });
+            return;
         }
-        ae(e.ref.fileSize, e.query('GET_LABEL_FILE_SIZE_NOT_AVAILABLE'))
+        oe(e.ref.fileSize, e.query('GET_LABEL_FILE_SIZE_NOT_AVAILABLE'));
     },
-    Qs = ne({
+    Rc = ce({
         name: 'file-info',
         ignoreRect: !0,
         ignoreRectUpdate: !0,
-        write: fe({
-            DID_LOAD_ITEM: Di,
-            DID_UPDATE_ITEM_META: Di,
-            DID_THROW_ITEM_LOAD_ERROR: Qa,
-            DID_THROW_ITEM_INVALID: Qa,
+        write: ve({
+            DID_LOAD_ITEM: Wi,
+            DID_UPDATE_ITEM_META: Wi,
+            DID_THROW_ITEM_LOAD_ERROR: un,
+            DID_THROW_ITEM_INVALID: un,
         }),
         didCreateView: (e) => {
-            tt('CREATE_VIEW', { ...e, view: e })
+            bt('CREATE_VIEW', { ...e, view: e });
         },
-        create: Zs,
+        create: yc,
         mixins: {
             styles: ['translateX', 'translateY'],
             animations: { translateX: 'spring', translateY: 'spring' },
         },
     }),
-    Nn = (e) => Math.round(e * 100),
-    Js = ({ root: e }) => {
-        let t = Ve('span')
-        ;((t.className = 'filepond--file-status-main'), e.appendChild(t), (e.ref.main = t))
-        let i = Ve('span')
-        ;((i.className = 'filepond--file-status-sub'),
+    Qn = (e) => Math.round(e * 100),
+    Sc = ({ root: e }) => {
+        let t = Qe('span');
+        ((t.className = 'filepond--file-status-main'),
+            e.appendChild(t),
+            (e.ref.main = t));
+        let i = Qe('span');
+        ((i.className = 'filepond--file-status-sub'),
             e.appendChild(i),
             (e.ref.sub = i),
-            kn({ root: e, action: { progress: null } }))
+            Jn({ root: e, action: { progress: null } }));
     },
-    kn = ({ root: e, action: t }) => {
+    Jn = ({ root: e, action: t }) => {
         let i =
             t.progress === null
                 ? e.query('GET_LABEL_FILE_LOADING')
-                : `${e.query('GET_LABEL_FILE_LOADING')} ${Nn(t.progress)}%`
-        ;(ae(e.ref.main, i), ae(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')))
+                : `${e.query('GET_LABEL_FILE_LOADING')} ${Qn(t.progress)}%`;
+        (oe(e.ref.main, i), oe(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')));
     },
-    ec = ({ root: e, action: t }) => {
+    _c = ({ root: e, action: t }) => {
         let i =
             t.progress === null
                 ? e.query('GET_LABEL_FILE_PROCESSING')
-                : `${e.query('GET_LABEL_FILE_PROCESSING')} ${Nn(t.progress)}%`
-        ;(ae(e.ref.main, i), ae(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')))
+                : `${e.query('GET_LABEL_FILE_PROCESSING')} ${Qn(t.progress)}%`;
+        (oe(e.ref.main, i), oe(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')));
     },
-    tc = ({ root: e }) => {
-        ;(ae(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING')),
-            ae(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')))
+    wc = ({ root: e }) => {
+        (oe(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING')),
+            oe(e.ref.sub, e.query('GET_LABEL_TAP_TO_CANCEL')));
     },
-    ic = ({ root: e }) => {
-        ;(ae(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING_ABORTED')),
-            ae(e.ref.sub, e.query('GET_LABEL_TAP_TO_RETRY')))
+    Lc = ({ root: e }) => {
+        (oe(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING_ABORTED')),
+            oe(e.ref.sub, e.query('GET_LABEL_TAP_TO_RETRY')));
     },
-    ac = ({ root: e }) => {
-        ;(ae(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING_COMPLETE')),
-            ae(e.ref.sub, e.query('GET_LABEL_TAP_TO_UNDO')))
+    Mc = ({ root: e }) => {
+        (oe(e.ref.main, e.query('GET_LABEL_FILE_PROCESSING_COMPLETE')),
+            oe(e.ref.sub, e.query('GET_LABEL_TAP_TO_UNDO')));
     },
-    Ja = ({ root: e }) => {
-        ;(ae(e.ref.main, ''), ae(e.ref.sub, ''))
+    gn = ({ root: e }) => {
+        (oe(e.ref.main, ''), oe(e.ref.sub, ''));
     },
-    zt = ({ root: e, action: t }) => {
-        ;(ae(e.ref.main, t.status.main), ae(e.ref.sub, t.status.sub))
+    Ht = ({ root: e, action: t }) => {
+        (oe(e.ref.main, t.status.main), oe(e.ref.sub, t.status.sub));
     },
-    nc = ne({
+    Ac = ce({
         name: 'file-status',
         ignoreRect: !0,
         ignoreRectUpdate: !0,
-        write: fe({
-            DID_LOAD_ITEM: Ja,
-            DID_REVERT_ITEM_PROCESSING: Ja,
-            DID_REQUEST_ITEM_PROCESSING: tc,
-            DID_ABORT_ITEM_PROCESSING: ic,
-            DID_COMPLETE_ITEM_PROCESSING: ac,
-            DID_UPDATE_ITEM_PROCESS_PROGRESS: ec,
-            DID_UPDATE_ITEM_LOAD_PROGRESS: kn,
-            DID_THROW_ITEM_LOAD_ERROR: zt,
-            DID_THROW_ITEM_INVALID: zt,
-            DID_THROW_ITEM_PROCESSING_ERROR: zt,
-            DID_THROW_ITEM_PROCESSING_REVERT_ERROR: zt,
-            DID_THROW_ITEM_REMOVE_ERROR: zt,
+        write: ve({
+            DID_LOAD_ITEM: gn,
+            DID_REVERT_ITEM_PROCESSING: gn,
+            DID_REQUEST_ITEM_PROCESSING: wc,
+            DID_ABORT_ITEM_PROCESSING: Lc,
+            DID_COMPLETE_ITEM_PROCESSING: Mc,
+            DID_UPDATE_ITEM_PROCESS_PROGRESS: _c,
+            DID_UPDATE_ITEM_LOAD_PROGRESS: Jn,
+            DID_THROW_ITEM_LOAD_ERROR: Ht,
+            DID_THROW_ITEM_INVALID: Ht,
+            DID_THROW_ITEM_PROCESSING_ERROR: Ht,
+            DID_THROW_ITEM_PROCESSING_REVERT_ERROR: Ht,
+            DID_THROW_ITEM_REMOVE_ERROR: Ht,
         }),
         didCreateView: (e) => {
-            tt('CREATE_VIEW', { ...e, view: e })
+            bt('CREATE_VIEW', { ...e, view: e });
         },
-        create: Js,
+        create: Sc,
         mixins: {
             styles: ['translateX', 'translateY', 'opacity'],
             animations: {
@@ -2867,7 +3226,7 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             },
         },
     }),
-    Ci = {
+    ji = {
         AbortItemLoad: {
             label: 'GET_LABEL_BUTTON_ABORT_ITEM_LOAD',
             action: 'ABORT_ITEM_LOAD',
@@ -2916,22 +3275,22 @@ var wr = (e) => (e < 0.5 ? 2 * e * e : -1 + (4 - 2 * e) * e),
             align: 'BUTTON_PROCESS_ITEM_POSITION',
         },
     },
-    Bi = []
-te(Ci, (e) => {
-    Bi.push(e)
-})
-var Ie = (e) => {
-        if (Ni(e) === 'right') return 0
-        let t = e.ref.buttonRemoveItem.rect.element
-        return t.hidden ? null : t.width + t.left
+    Yi = [];
+ae(ji, (e) => {
+    Yi.push(e);
+});
+var we = (e) => {
+        if (qi(e) === 'right') return 0;
+        let t = e.ref.buttonRemoveItem.rect.element;
+        return t.hidden ? null : t.width + t.left;
     },
-    lc = (e) => e.ref.buttonAbortItemLoad.rect.element.width,
-    ei = (e) => Math.floor(e.ref.buttonRemoveItem.rect.element.height / 4),
-    oc = (e) => Math.floor(e.ref.buttonRemoveItem.rect.element.left / 2),
-    rc = (e) => e.query('GET_STYLE_LOAD_INDICATOR_POSITION'),
-    sc = (e) => e.query('GET_STYLE_PROGRESS_INDICATOR_POSITION'),
-    Ni = (e) => e.query('GET_STYLE_BUTTON_REMOVE_ITEM_POSITION'),
-    cc = {
+    Pc = (e) => e.ref.buttonAbortItemLoad.rect.element.width,
+    li = (e) => Math.floor(e.ref.buttonRemoveItem.rect.element.height / 4),
+    zc = (e) => Math.floor(e.ref.buttonRemoveItem.rect.element.left / 2),
+    Fc = (e) => e.query('GET_STYLE_LOAD_INDICATOR_POSITION'),
+    Oc = (e) => e.query('GET_STYLE_PROGRESS_INDICATOR_POSITION'),
+    qi = (e) => e.query('GET_STYLE_BUTTON_REMOVE_ITEM_POSITION'),
+    Dc = {
         buttonAbortItemLoad: { opacity: 0 },
         buttonRetryItemLoad: { opacity: 0 },
         buttonRemoveItem: { opacity: 0 },
@@ -2939,28 +3298,28 @@ var Ie = (e) => {
         buttonAbortItemProcessing: { opacity: 0 },
         buttonRetryItemProcessing: { opacity: 0 },
         buttonRevertItemProcessing: { opacity: 0 },
-        loadProgressIndicator: { opacity: 0, align: rc },
-        processProgressIndicator: { opacity: 0, align: sc },
+        loadProgressIndicator: { opacity: 0, align: Fc },
+        processProgressIndicator: { opacity: 0, align: Oc },
         processingCompleteIndicator: { opacity: 0, scaleX: 0.75, scaleY: 0.75 },
         info: { translateX: 0, translateY: 0, opacity: 0 },
         status: { translateX: 0, translateY: 0, opacity: 0 },
     },
-    en = {
+    fn = {
         buttonRemoveItem: { opacity: 1 },
         buttonProcessItem: { opacity: 1 },
-        info: { translateX: Ie },
-        status: { translateX: Ie },
+        info: { translateX: we },
+        status: { translateX: we },
     },
-    Ai = {
+    Ni = {
         buttonAbortItemProcessing: { opacity: 1 },
         processProgressIndicator: { opacity: 1 },
         status: { opacity: 1 },
     },
-    mt = {
+    wt = {
         DID_THROW_ITEM_INVALID: {
             buttonRemoveItem: { opacity: 1 },
-            info: { translateX: Ie },
-            status: { translateX: Ie, opacity: 1 },
+            info: { translateX: we },
+            status: { translateX: we, opacity: 1 },
         },
         DID_START_ITEM_LOAD: {
             buttonAbortItemLoad: { opacity: 1 },
@@ -2970,29 +3329,29 @@ var Ie = (e) => {
         DID_THROW_ITEM_LOAD_ERROR: {
             buttonRetryItemLoad: { opacity: 1 },
             buttonRemoveItem: { opacity: 1 },
-            info: { translateX: Ie },
+            info: { translateX: we },
             status: { opacity: 1 },
         },
         DID_START_ITEM_REMOVE: {
-            processProgressIndicator: { opacity: 1, align: Ni },
-            info: { translateX: Ie },
+            processProgressIndicator: { opacity: 1, align: qi },
+            info: { translateX: we },
             status: { opacity: 0 },
         },
         DID_THROW_ITEM_REMOVE_ERROR: {
-            processProgressIndicator: { opacity: 0, align: Ni },
+            processProgressIndicator: { opacity: 0, align: qi },
             buttonRemoveItem: { opacity: 1 },
-            info: { translateX: Ie },
-            status: { opacity: 1, translateX: Ie },
+            info: { translateX: we },
+            status: { opacity: 1, translateX: we },
         },
-        DID_LOAD_ITEM: en,
+        DID_LOAD_ITEM: fn,
         DID_LOAD_LOCAL_ITEM: {
             buttonRemoveItem: { opacity: 1 },
-            info: { translateX: Ie },
-            status: { translateX: Ie },
+            info: { translateX: we },
+            status: { translateX: we },
         },
-        DID_START_ITEM_PROCESSING: Ai,
-        DID_REQUEST_ITEM_PROCESSING: Ai,
-        DID_UPDATE_ITEM_PROCESS_PROGRESS: Ai,
+        DID_START_ITEM_PROCESSING: Ni,
+        DID_REQUEST_ITEM_PROCESSING: Ni,
+        DID_UPDATE_ITEM_PROCESS_PROGRESS: Ni,
         DID_COMPLETE_ITEM_PROCESSING: {
             buttonRevertItemProcessing: { opacity: 1 },
             info: { opacity: 1 },
@@ -3002,7 +3361,7 @@ var Ie = (e) => {
             buttonRemoveItem: { opacity: 1 },
             buttonRetryItemProcessing: { opacity: 1 },
             status: { opacity: 1 },
-            info: { translateX: Ie },
+            info: { translateX: we },
         },
         DID_THROW_ITEM_PROCESSING_REVERT_ERROR: {
             buttonRevertItemProcessing: { opacity: 1 },
@@ -3012,14 +3371,14 @@ var Ie = (e) => {
         DID_ABORT_ITEM_PROCESSING: {
             buttonRemoveItem: { opacity: 1 },
             buttonProcessItem: { opacity: 1 },
-            info: { translateX: Ie },
+            info: { translateX: we },
             status: { opacity: 1 },
         },
-        DID_REVERT_ITEM_PROCESSING: en,
+        DID_REVERT_ITEM_PROCESSING: fn,
     },
-    dc = ne({
+    Cc = ce({
         create: ({ root: e }) => {
-            e.element.innerHTML = e.query('GET_ICON_DONE')
+            e.element.innerHTML = e.query('GET_ICON_DONE');
         },
         name: 'processing-complete-indicator',
         ignoreRect: !0,
@@ -3032,8 +3391,11 @@ var Ie = (e) => {
             },
         },
     }),
-    pc = ({ root: e, props: t }) => {
-        let i = Object.keys(Ci).reduce((g, f) => ((g[f] = { ...Ci[f] }), g), {}),
+    Bc = ({ root: e, props: t }) => {
+        let i = Object.keys(ji).reduce(
+                (g, f) => ((g[f] = { ...ji[f] }), g),
+                {},
+            ),
             { id: a } = t,
             n = e.query('GET_ALLOW_REVERT'),
             l = e.query('GET_ALLOW_REMOVE'),
@@ -3041,27 +3403,35 @@ var Ie = (e) => {
             r = e.query('GET_INSTANT_UPLOAD'),
             s = e.query('IS_ASYNC'),
             p = e.query('GET_STYLE_BUTTON_REMOVE_ITEM_ALIGN'),
-            c
+            c;
         s
             ? o && !n
                 ? (c = (g) => !/RevertItemProcessing/.test(g))
                 : !o && n
-                  ? (c = (g) => !/ProcessItem|RetryItemProcessing|AbortItemProcessing/.test(g))
+                  ? (c = (g) =>
+                        !/ProcessItem|RetryItemProcessing|AbortItemProcessing/.test(
+                            g,
+                        ))
                   : !o && !n && (c = (g) => !/Process/.test(g))
-            : (c = (g) => !/Process/.test(g))
-        let d = c ? Bi.filter(c) : Bi.concat()
+            : (c = (g) => !/Process/.test(g));
+        let d = c ? Yi.filter(c) : Yi.concat();
         if (
             (r &&
                 n &&
-                ((i.RevertItemProcessing.label = 'GET_LABEL_BUTTON_REMOVE_ITEM'),
+                ((i.RevertItemProcessing.label =
+                    'GET_LABEL_BUTTON_REMOVE_ITEM'),
                 (i.RevertItemProcessing.icon = 'GET_ICON_REMOVE')),
             s && !n)
         ) {
-            let g = mt.DID_COMPLETE_ITEM_PROCESSING
-            ;((g.info.translateX = oc),
-                (g.info.translateY = ei),
-                (g.status.translateY = ei),
-                (g.processingCompleteIndicator = { opacity: 1, scaleX: 1, scaleY: 1 }))
+            let g = wt.DID_COMPLETE_ITEM_PROCESSING;
+            ((g.info.translateX = zc),
+                (g.info.translateY = li),
+                (g.status.translateY = li),
+                (g.processingCompleteIndicator = {
+                    opacity: 1,
+                    scaleX: 1,
+                    scaleY: 1,
+                }));
         }
         if (
             (s &&
@@ -3072,203 +3442,226 @@ var Ie = (e) => {
                     'DID_UPDATE_ITEM_PROCESS_PROGRESS',
                     'DID_THROW_ITEM_PROCESSING_ERROR',
                 ].forEach((g) => {
-                    mt[g].status.translateY = ei
+                    wt[g].status.translateY = li;
                 }),
-                (mt.DID_THROW_ITEM_PROCESSING_ERROR.status.translateX = lc)),
+                (wt.DID_THROW_ITEM_PROCESSING_ERROR.status.translateX = Pc)),
             p && n)
         ) {
-            i.RevertItemProcessing.align = 'BUTTON_REMOVE_ITEM_POSITION'
-            let g = mt.DID_COMPLETE_ITEM_PROCESSING
-            ;((g.info.translateX = Ie),
-                (g.status.translateY = ei),
-                (g.processingCompleteIndicator = { opacity: 1, scaleX: 1, scaleY: 1 }))
+            i.RevertItemProcessing.align = 'BUTTON_REMOVE_ITEM_POSITION';
+            let g = wt.DID_COMPLETE_ITEM_PROCESSING;
+            ((g.info.translateX = we),
+                (g.status.translateY = li),
+                (g.processingCompleteIndicator = {
+                    opacity: 1,
+                    scaleX: 1,
+                    scaleY: 1,
+                }));
         }
-        ;(l || (i.RemoveItem.disabled = !0),
-            te(i, (g, f) => {
-                let h = e.createChildView(Cn, {
+        (l || (i.RemoveItem.disabled = !0),
+            ae(i, (g, f) => {
+                let h = e.createChildView(Kn, {
                     label: e.query(f.label),
                     icon: e.query(f.icon),
                     opacity: 0,
-                })
-                ;(d.includes(g) && e.appendChildView(h),
+                });
+                (d.includes(g) && e.appendChildView(h),
                     f.disabled &&
                         (h.element.setAttribute('disabled', 'disabled'),
                         h.element.setAttribute('hidden', 'hidden')),
                     (h.element.dataset.align = e.query(`GET_STYLE_${f.align}`)),
                     h.element.classList.add(f.className),
-                    h.on('click', (I) => {
-                        ;(I.stopPropagation(), !f.disabled && e.dispatch(f.action, { query: a }))
+                    h.on('click', (v) => {
+                        (v.stopPropagation(),
+                            !f.disabled && e.dispatch(f.action, { query: a }));
                     }),
-                    (e.ref[`button${g}`] = h))
+                    (e.ref[`button${g}`] = h));
             }),
-            (e.ref.processingCompleteIndicator = e.appendChildView(e.createChildView(dc))),
+            (e.ref.processingCompleteIndicator = e.appendChildView(
+                e.createChildView(Cc),
+            )),
             (e.ref.processingCompleteIndicator.element.dataset.align = e.query(
                 'GET_STYLE_BUTTON_PROCESS_ITEM_POSITION',
             )),
-            (e.ref.info = e.appendChildView(e.createChildView(Qs, { id: a }))),
-            (e.ref.status = e.appendChildView(e.createChildView(nc, { id: a }))))
+            (e.ref.info = e.appendChildView(e.createChildView(Rc, { id: a }))),
+            (e.ref.status = e.appendChildView(
+                e.createChildView(Ac, { id: a }),
+            )));
         let m = e.appendChildView(
-            e.createChildView(Ka, {
+            e.createChildView(pn, {
                 opacity: 0,
                 align: e.query('GET_STYLE_LOAD_INDICATOR_POSITION'),
             }),
-        )
-        ;(m.element.classList.add('filepond--load-indicator'), (e.ref.loadProgressIndicator = m))
+        );
+        (m.element.classList.add('filepond--load-indicator'),
+            (e.ref.loadProgressIndicator = m));
         let u = e.appendChildView(
-            e.createChildView(Ka, {
+            e.createChildView(pn, {
                 opacity: 0,
                 align: e.query('GET_STYLE_PROGRESS_INDICATOR_POSITION'),
             }),
-        )
-        ;(u.element.classList.add('filepond--process-indicator'),
+        );
+        (u.element.classList.add('filepond--process-indicator'),
             (e.ref.processProgressIndicator = u),
-            (e.ref.activeStyles = []))
+            (e.ref.activeStyles = []));
     },
-    mc = ({ root: e, actions: t, props: i }) => {
-        uc({ root: e, actions: t, props: i })
+    kc = ({ root: e, actions: t, props: i }) => {
+        Nc({ root: e, actions: t, props: i });
         let a = t
             .concat()
             .filter((n) => /^DID_/.test(n.type))
             .reverse()
-            .find((n) => mt[n.type])
+            .find((n) => wt[n.type]);
         if (a) {
-            e.ref.activeStyles = []
-            let n = mt[a.type]
-            te(cc, (l, o) => {
-                let r = e.ref[l]
-                te(o, (s, p) => {
-                    let c = n[l] && typeof n[l][s] < 'u' ? n[l][s] : p
-                    e.ref.activeStyles.push({ control: r, key: s, value: c })
-                })
-            })
+            e.ref.activeStyles = [];
+            let n = wt[a.type];
+            ae(Dc, (l, o) => {
+                let r = e.ref[l];
+                ae(o, (s, p) => {
+                    let c = n[l] && typeof n[l][s] < 'u' ? n[l][s] : p;
+                    e.ref.activeStyles.push({ control: r, key: s, value: c });
+                });
+            });
         }
         e.ref.activeStyles.forEach(({ control: n, key: l, value: o }) => {
-            n[l] = typeof o == 'function' ? o(e) : o
-        })
+            n[l] = typeof o == 'function' ? o(e) : o;
+        });
     },
-    uc = fe({
-        DID_SET_LABEL_BUTTON_ABORT_ITEM_PROCESSING: ({ root: e, action: t }) => {
-            e.ref.buttonAbortItemProcessing.label = t.value
+    Nc = ve({
+        DID_SET_LABEL_BUTTON_ABORT_ITEM_PROCESSING: ({
+            root: e,
+            action: t,
+        }) => {
+            e.ref.buttonAbortItemProcessing.label = t.value;
         },
         DID_SET_LABEL_BUTTON_ABORT_ITEM_LOAD: ({ root: e, action: t }) => {
-            e.ref.buttonAbortItemLoad.label = t.value
+            e.ref.buttonAbortItemLoad.label = t.value;
         },
         DID_SET_LABEL_BUTTON_ABORT_ITEM_REMOVAL: ({ root: e, action: t }) => {
-            e.ref.buttonAbortItemRemoval.label = t.value
+            e.ref.buttonAbortItemRemoval.label = t.value;
         },
         DID_REQUEST_ITEM_PROCESSING: ({ root: e }) => {
-            ;((e.ref.processProgressIndicator.spin = !0),
-                (e.ref.processProgressIndicator.progress = 0))
+            ((e.ref.processProgressIndicator.spin = !0),
+                (e.ref.processProgressIndicator.progress = 0));
         },
         DID_START_ITEM_LOAD: ({ root: e }) => {
-            ;((e.ref.loadProgressIndicator.spin = !0), (e.ref.loadProgressIndicator.progress = 0))
+            ((e.ref.loadProgressIndicator.spin = !0),
+                (e.ref.loadProgressIndicator.progress = 0));
         },
         DID_START_ITEM_REMOVE: ({ root: e }) => {
-            ;((e.ref.processProgressIndicator.spin = !0),
-                (e.ref.processProgressIndicator.progress = 0))
+            ((e.ref.processProgressIndicator.spin = !0),
+                (e.ref.processProgressIndicator.progress = 0));
         },
         DID_UPDATE_ITEM_LOAD_PROGRESS: ({ root: e, action: t }) => {
-            ;((e.ref.loadProgressIndicator.spin = !1),
-                (e.ref.loadProgressIndicator.progress = t.progress))
+            ((e.ref.loadProgressIndicator.spin = !1),
+                (e.ref.loadProgressIndicator.progress = t.progress));
         },
         DID_UPDATE_ITEM_PROCESS_PROGRESS: ({ root: e, action: t }) => {
-            ;((e.ref.processProgressIndicator.spin = !1),
-                (e.ref.processProgressIndicator.progress = t.progress))
+            ((e.ref.processProgressIndicator.spin = !1),
+                (e.ref.processProgressIndicator.progress = t.progress));
         },
     }),
-    gc = ne({
-        create: pc,
-        write: mc,
+    Vc = ce({
+        create: Bc,
+        write: kc,
         didCreateView: (e) => {
-            tt('CREATE_VIEW', { ...e, view: e })
+            bt('CREATE_VIEW', { ...e, view: e });
         },
         name: 'file',
     }),
-    fc = ({ root: e, props: t }) => {
-        ;((e.ref.fileName = Ve('legend')),
+    Gc = ({ root: e, props: t }) => {
+        ((e.ref.fileName = Qe('legend')),
             e.appendChild(e.ref.fileName),
-            (e.ref.file = e.appendChildView(e.createChildView(gc, { id: t.id }))),
-            (e.ref.data = !1))
+            (e.ref.file = e.appendChildView(
+                e.createChildView(Vc, { id: t.id }),
+            )),
+            (e.ref.data = !1));
     },
-    hc = ({ root: e, props: t }) => {
-        ae(e.ref.fileName, Zi(e.query('GET_ITEM_NAME', t.id)))
+    Uc = ({ root: e, props: t }) => {
+        oe(e.ref.fileName, ra(e.query('GET_ITEM_NAME', t.id)));
     },
-    bc = ne({
-        create: fc,
+    Hc = ce({
+        create: Gc,
         ignoreRect: !0,
-        write: fe({ DID_LOAD_ITEM: hc }),
+        write: ve({ DID_LOAD_ITEM: Uc }),
         didCreateView: (e) => {
-            tt('CREATE_VIEW', { ...e, view: e })
+            bt('CREATE_VIEW', { ...e, view: e });
         },
         tag: 'fieldset',
         name: 'file-wrapper',
     }),
-    tn = { type: 'spring', damping: 0.6, mass: 7 },
-    Ec = ({ root: e, props: t }) => {
-        ;([
+    hn = { type: 'spring', damping: 0.6, mass: 7 },
+    Wc = ({ root: e, props: t }) => {
+        ([
             { name: 'top' },
             {
                 name: 'center',
                 props: { translateY: null, scaleY: null },
-                mixins: { animations: { scaleY: tn }, styles: ['translateY', 'scaleY'] },
+                mixins: {
+                    animations: { scaleY: hn },
+                    styles: ['translateY', 'scaleY'],
+                },
             },
             {
                 name: 'bottom',
                 props: { translateY: null },
-                mixins: { animations: { translateY: tn }, styles: ['translateY'] },
+                mixins: {
+                    animations: { translateY: hn },
+                    styles: ['translateY'],
+                },
             },
         ].forEach((i) => {
-            Tc(e, i, t.name)
+            jc(e, i, t.name);
         }),
             e.element.classList.add(`filepond--${t.name}`),
-            (e.ref.scalable = null))
+            (e.ref.scalable = null));
     },
-    Tc = (e, t, i) => {
-        let a = ne({
+    jc = (e, t, i) => {
+        let a = ce({
                 name: `panel-${t.name} filepond--${i}`,
                 mixins: t.mixins,
                 ignoreRectUpdate: !0,
             }),
-            n = e.createChildView(a, t.props)
-        e.ref[t.name] = e.appendChildView(n)
+            n = e.createChildView(a, t.props);
+        e.ref[t.name] = e.appendChildView(n);
     },
-    Ic = ({ root: e, props: t }) => {
+    Yc = ({ root: e, props: t }) => {
         if (
             ((e.ref.scalable === null || t.scalable !== e.ref.scalable) &&
-                ((e.ref.scalable = In(t.scalable) ? t.scalable : !0),
+                ((e.ref.scalable = On(t.scalable) ? t.scalable : !0),
                 (e.element.dataset.scalable = e.ref.scalable)),
             !t.height)
         )
-            return
+            return;
         let i = e.ref.top.rect.element,
             a = e.ref.bottom.rect.element,
-            n = Math.max(i.height + a.height, t.height)
-        ;((e.ref.center.translateY = i.height),
+            n = Math.max(i.height + a.height, t.height);
+        ((e.ref.center.translateY = i.height),
             (e.ref.center.scaleY = (n - i.height - a.height) / 100),
-            (e.ref.bottom.translateY = n - a.height))
+            (e.ref.bottom.translateY = n - a.height));
     },
-    Vn = ne({
+    el = ce({
         name: 'panel',
-        read: ({ root: e, props: t }) => (t.heightCurrent = e.ref.bottom.translateY),
-        write: Ic,
-        create: Ec,
+        read: ({ root: e, props: t }) =>
+            (t.heightCurrent = e.ref.bottom.translateY),
+        write: Yc,
+        create: Wc,
         ignoreRect: !0,
         mixins: { apis: ['height', 'heightCurrent', 'scalable'] },
     }),
-    vc = (e) => {
+    qc = (e) => {
         let t = e.map((a) => a.id),
-            i
+            i;
         return {
             setIndex: (a) => {
-                i = a
+                i = a;
             },
             getIndex: () => i,
             getItemIndex: (a) => t.indexOf(a.id),
-        }
+        };
     },
-    an = { type: 'spring', stiffness: 0.75, damping: 0.45, mass: 10 },
-    nn = 'spring',
-    ln = {
+    bn = { type: 'spring', stiffness: 0.75, damping: 0.45, mass: 10 },
+    En = 'spring',
+    Tn = {
         DID_START_ITEM_LOAD: 'busy',
         DID_UPDATE_ITEM_LOAD_PROGRESS: 'loading',
         DID_THROW_ITEM_INVALID: 'load-invalid',
@@ -3285,109 +3678,135 @@ var Ie = (e) => {
         DID_ABORT_ITEM_PROCESSING: 'cancelled',
         DID_REVERT_ITEM_PROCESSING: 'idle',
     },
-    xc = ({ root: e, props: t }) => {
+    $c = ({ root: e, props: t }) => {
         if (
-            ((e.ref.handleClick = (a) => e.dispatch('DID_ACTIVATE_ITEM', { id: t.id })),
+            ((e.ref.handleClick = (a) =>
+                e.dispatch('DID_ACTIVATE_ITEM', { id: t.id })),
             (e.element.id = `filepond--item-${t.id}`),
             e.element.addEventListener('click', e.ref.handleClick),
-            (e.ref.container = e.appendChildView(e.createChildView(bc, { id: t.id }))),
-            (e.ref.panel = e.appendChildView(e.createChildView(Vn, { name: 'item-panel' }))),
+            (e.ref.container = e.appendChildView(
+                e.createChildView(Hc, { id: t.id }),
+            )),
+            (e.ref.panel = e.appendChildView(
+                e.createChildView(el, { name: 'item-panel' }),
+            )),
             (e.ref.panel.height = null),
             (t.markedForRemoval = !1),
             !e.query('GET_ALLOW_REORDER'))
         )
-            return
-        e.element.dataset.dragState = 'idle'
+            return;
+        e.element.dataset.dragState = 'idle';
         let i = (a) => {
-            if (!a.isPrimary) return
+            if (!a.isPrimary) return;
             let n = !1,
-                l = { x: a.pageX, y: a.pageY }
-            ;((t.dragOrigin = { x: e.translateX, y: e.translateY }),
-                (t.dragCenter = { x: a.offsetX, y: a.offsetY }))
-            let o = vc(e.query('GET_ACTIVE_ITEMS'))
-            e.dispatch('DID_GRAB_ITEM', { id: t.id, dragState: o })
+                l = { x: a.pageX, y: a.pageY };
+            ((t.dragOrigin = { x: e.translateX, y: e.translateY }),
+                (t.dragCenter = { x: a.offsetX, y: a.offsetY }));
+            let o = qc(e.query('GET_ACTIVE_ITEMS'));
+            e.dispatch('DID_GRAB_ITEM', { id: t.id, dragState: o });
             let r = (d) => {
-                    if (!d.isPrimary) return
-                    ;(d.stopPropagation(),
+                    if (!d.isPrimary) return;
+                    (d.stopPropagation(),
                         d.preventDefault(),
                         (t.dragOffset = { x: d.pageX - l.x, y: d.pageY - l.y }),
-                        t.dragOffset.x * t.dragOffset.x + t.dragOffset.y * t.dragOffset.y > 16 &&
+                        t.dragOffset.x * t.dragOffset.x +
+                            t.dragOffset.y * t.dragOffset.y >
+                            16 &&
                             !n &&
-                            ((n = !0), e.element.removeEventListener('click', e.ref.handleClick)),
-                        e.dispatch('DID_DRAG_ITEM', { id: t.id, dragState: o }))
+                            ((n = !0),
+                            e.element.removeEventListener(
+                                'click',
+                                e.ref.handleClick,
+                            )),
+                        e.dispatch('DID_DRAG_ITEM', {
+                            id: t.id,
+                            dragState: o,
+                        }));
                 },
                 s = (d) => {
-                    d.isPrimary && ((t.dragOffset = { x: d.pageX - l.x, y: d.pageY - l.y }), c())
+                    d.isPrimary &&
+                        ((t.dragOffset = {
+                            x: d.pageX - l.x,
+                            y: d.pageY - l.y,
+                        }),
+                        c());
                 },
                 p = () => {
-                    c()
+                    c();
                 },
                 c = () => {
-                    ;(document.removeEventListener('pointercancel', p),
+                    (document.removeEventListener('pointercancel', p),
                         document.removeEventListener('pointermove', r),
                         document.removeEventListener('pointerup', s),
                         e.dispatch('DID_DROP_ITEM', { id: t.id, dragState: o }),
                         n &&
                             setTimeout(
-                                () => e.element.addEventListener('click', e.ref.handleClick),
+                                () =>
+                                    e.element.addEventListener(
+                                        'click',
+                                        e.ref.handleClick,
+                                    ),
                                 0,
-                            ))
-                }
-            ;(document.addEventListener('pointercancel', p),
+                            ));
+                };
+            (document.addEventListener('pointercancel', p),
                 document.addEventListener('pointermove', r),
-                document.addEventListener('pointerup', s))
-        }
-        e.element.addEventListener('pointerdown', i)
+                document.addEventListener('pointerup', s));
+        };
+        e.element.addEventListener('pointerdown', i);
     },
-    yc = fe({
+    Xc = ve({
         DID_UPDATE_PANEL_HEIGHT: ({ root: e, action: t }) => {
-            e.height = t.height
+            e.height = t.height;
         },
     }),
-    Rc = fe(
+    Kc = ve(
         {
             DID_GRAB_ITEM: ({ root: e, props: t }) => {
-                t.dragOrigin = { x: e.translateX, y: e.translateY }
+                t.dragOrigin = { x: e.translateX, y: e.translateY };
             },
             DID_DRAG_ITEM: ({ root: e }) => {
-                e.element.dataset.dragState = 'drag'
+                e.element.dataset.dragState = 'drag';
             },
             DID_DROP_ITEM: ({ root: e, props: t }) => {
-                ;((t.dragOffset = null),
+                ((t.dragOffset = null),
                     (t.dragOrigin = null),
-                    (e.element.dataset.dragState = 'drop'))
+                    (e.element.dataset.dragState = 'drop'));
             },
         },
         ({ root: e, actions: t, props: i, shouldOptimize: a }) => {
             e.element.dataset.dragState === 'drop' &&
                 e.scaleX <= 1 &&
-                (e.element.dataset.dragState = 'idle')
+                (e.element.dataset.dragState = 'idle');
             let n = t
                 .concat()
                 .filter((o) => /^DID_/.test(o.type))
                 .reverse()
-                .find((o) => ln[o.type])
+                .find((o) => Tn[o.type]);
             n &&
                 n.type !== i.currentState &&
                 ((i.currentState = n.type),
-                (e.element.dataset.filepondItemState = ln[i.currentState] || ''))
-            let l = e.query('GET_ITEM_PANEL_ASPECT_RATIO') || e.query('GET_PANEL_ASPECT_RATIO')
-            ;(l
+                (e.element.dataset.filepondItemState =
+                    Tn[i.currentState] || ''));
+            let l =
+                e.query('GET_ITEM_PANEL_ASPECT_RATIO') ||
+                e.query('GET_PANEL_ASPECT_RATIO');
+            (l
                 ? a || (e.height = e.rect.element.width * l)
-                : (yc({ root: e, actions: t, props: i }),
+                : (Xc({ root: e, actions: t, props: i }),
                   !e.height &&
                       e.ref.container.rect.element.height > 0 &&
                       (e.height = e.ref.container.rect.element.height)),
                 a && (e.ref.panel.height = null),
-                (e.ref.panel.height = e.height))
+                (e.ref.panel.height = e.height));
         },
     ),
-    Sc = ne({
-        create: xc,
-        write: Rc,
+    Zc = ce({
+        create: $c,
+        write: Kc,
         destroy: ({ root: e, props: t }) => {
-            ;(e.element.removeEventListener('click', e.ref.handleClick),
-                e.dispatch('RELEASE_ITEM', { query: t.id }))
+            (e.element.removeEventListener('click', e.ref.handleClick),
+                e.dispatch('RELEASE_ITEM', { query: t.id }));
         },
         tag: 'li',
         name: 'item',
@@ -3401,94 +3820,106 @@ var Ie = (e) => {
                 'dragOrigin',
                 'dragOffset',
             ],
-            styles: ['translateX', 'translateY', 'scaleX', 'scaleY', 'opacity', 'height'],
+            styles: [
+                'translateX',
+                'translateY',
+                'scaleX',
+                'scaleY',
+                'opacity',
+                'height',
+            ],
             animations: {
-                scaleX: nn,
-                scaleY: nn,
-                translateX: an,
-                translateY: an,
+                scaleX: En,
+                scaleY: En,
+                translateX: bn,
+                translateY: bn,
                 opacity: { type: 'tween', duration: 150 },
             },
         },
     }),
-    Qi = (e, t) => Math.max(1, Math.floor((e + 1) / t)),
-    Ji = (e, t, i) => {
-        if (!i) return
+    sa = (e, t) => Math.max(1, Math.floor((e + 1) / t)),
+    ca = (e, t, i) => {
+        if (!i) return;
         let a = e.rect.element.width,
             n = t.length,
-            l = null
-        if (n === 0 || i.top < t[0].rect.element.top) return -1
+            l = null;
+        if (n === 0 || i.top < t[0].rect.element.top) return -1;
         let r = t[0].rect.element,
             s = r.marginLeft + r.marginRight,
             p = r.width + s,
-            c = Qi(a, p)
+            c = sa(a, p);
         if (c === 1) {
             for (let u = 0; u < n; u++) {
                 let g = t[u],
-                    f = g.rect.outer.top + g.rect.element.height * 0.5
-                if (i.top < f) return u
+                    f = g.rect.outer.top + g.rect.element.height * 0.5;
+                if (i.top < f) return u;
             }
-            return n
+            return n;
         }
         let d = r.marginTop + r.marginBottom,
-            m = r.height + d
+            m = r.height + d;
         for (let u = 0; u < n; u++) {
             let g = u % c,
                 f = Math.floor(u / c),
                 h = g * p,
-                I = f * m,
-                b = I - r.marginTop,
-                T = h + p,
-                v = I + m + r.marginBottom
-            if (i.top < v && i.top > b) {
-                if (i.left < T) return u
-                u !== n - 1 ? (l = u) : (l = null)
+                v = f * m,
+                b = v - r.marginTop,
+                E = h + p,
+                I = v + m + r.marginBottom;
+            if (i.top < I && i.top > b) {
+                if (i.left < E) return u;
+                u !== n - 1 ? (l = u) : (l = null);
             }
         }
-        return l !== null ? l : n
+        return l !== null ? l : n;
     },
-    ti = {
+    oi = {
         height: 0,
         width: 0,
         get getHeight() {
-            return this.height
+            return this.height;
         },
         set setHeight(e) {
-            ;(this.height === 0 || e === 0) && (this.height = e)
+            (this.height === 0 || e === 0) && (this.height = e);
         },
         get getWidth() {
-            return this.width
+            return this.width;
         },
         set setWidth(e) {
-            ;(this.width === 0 || e === 0) && (this.width = e)
+            (this.width === 0 || e === 0) && (this.width = e);
         },
         setDimensions: function (e, t) {
-            ;((this.height === 0 || e === 0) && (this.height = e),
-                (this.width === 0 || t === 0) && (this.width = t))
+            ((this.height === 0 || e === 0) && (this.height = e),
+                (this.width === 0 || t === 0) && (this.width = t));
         },
     },
-    _c = ({ root: e }) => {
-        ;(se(e.element, 'role', 'list'), (e.ref.lastItemSpanwDate = Date.now()))
+    Qc = ({ root: e }) => {
+        (me(e.element, 'role', 'list'), (e.ref.lastItemSpanwDate = Date.now()));
     },
-    wc = ({ root: e, action: t }) => {
-        let { id: i, index: a, interactionMethod: n } = t
-        e.ref.addIndex = a
+    Jc = ({ root: e, action: t }) => {
+        let { id: i, index: a, interactionMethod: n } = t;
+        e.ref.addIndex = a;
         let l = Date.now(),
             o = l,
-            r = 1
-        if (n !== Re.NONE) {
-            r = 0
+            r = 1;
+        if (n !== Pe.NONE) {
+            r = 0;
             let s = e.query('GET_ITEM_INSERT_INTERVAL'),
-                p = l - e.ref.lastItemSpanwDate
-            o = p < s ? l + (s - p) : l
+                p = l - e.ref.lastItemSpanwDate;
+            o = p < s ? l + (s - p) : l;
         }
-        ;((e.ref.lastItemSpanwDate = o),
+        ((e.ref.lastItemSpanwDate = o),
             e.appendChildView(
-                e.createChildView(Sc, { spawnDate: o, id: i, opacity: r, interactionMethod: n }),
+                e.createChildView(Zc, {
+                    spawnDate: o,
+                    id: i,
+                    opacity: r,
+                    interactionMethod: n,
+                }),
                 a,
-            ))
+            ));
     },
-    on = (e, t, i, a = 0, n = 1) => {
+    vn = (e, t, i, a = 0, n = 1) => {
         e.dragOffset
             ? ((e.translateX = null),
               (e.translateY = null),
@@ -3499,213 +3930,242 @@ var Ie = (e) => {
             : ((e.translateX = t),
               (e.translateY = i),
               Date.now() > e.spawnDate &&
-                  (e.opacity === 0 && Lc(e, t, i, a, n),
+                  (e.opacity === 0 && ed(e, t, i, a, n),
                   (e.scaleX = 1),
                   (e.scaleY = 1),
-                  (e.opacity = 1)))
+                  (e.opacity = 1)));
     },
-    Lc = (e, t, i, a, n) => {
-        e.interactionMethod === Re.NONE
-            ? ((e.translateX = null), (e.translateX = t), (e.translateY = null), (e.translateY = i))
-            : e.interactionMethod === Re.DROP
+    ed = (e, t, i, a, n) => {
+        e.interactionMethod === Pe.NONE
+            ? ((e.translateX = null),
+              (e.translateX = t),
+              (e.translateY = null),
+              (e.translateY = i))
+            : e.interactionMethod === Pe.DROP
               ? ((e.translateX = null),
                 (e.translateX = t - a * 20),
                 (e.translateY = null),
                 (e.translateY = i - n * 10),
                 (e.scaleX = 0.8),
                 (e.scaleY = 0.8))
-              : e.interactionMethod === Re.BROWSE
+              : e.interactionMethod === Pe.BROWSE
                 ? ((e.translateY = null), (e.translateY = i - 30))
-                : e.interactionMethod === Re.API &&
-                  ((e.translateX = null), (e.translateX = t - 30), (e.translateY = null))
+                : e.interactionMethod === Pe.API &&
+                  ((e.translateX = null),
+                  (e.translateX = t - 30),
+                  (e.translateY = null));
     },
-    Mc = ({ root: e, action: t }) => {
+    td = ({ root: e, action: t }) => {
         let { id: i } = t,
-            a = e.childViews.find((n) => n.id === i)
-        a && ((a.scaleX = 0.9), (a.scaleY = 0.9), (a.opacity = 0), (a.markedForRemoval = !0))
+            a = e.childViews.find((n) => n.id === i);
+        a &&
+            ((a.scaleX = 0.9),
+            (a.scaleY = 0.9),
+            (a.opacity = 0),
+            (a.markedForRemoval = !0));
     },
-    Pi = (e) => e.rect.element.height + e.rect.element.marginBottom + e.rect.element.marginTop,
-    Ac = (e) =>
-        e.rect.element.width + e.rect.element.marginLeft * 0.5 + e.rect.element.marginRight * 0.5,
-    Pc = ({ root: e, action: t }) => {
+    Vi = (e) =>
+        e.rect.element.height +
+        e.rect.element.marginBottom +
+        e.rect.element.marginTop,
+    id = (e) =>
+        e.rect.element.width +
+        e.rect.element.marginLeft * 0.5 +
+        e.rect.element.marginRight * 0.5,
+    ad = ({ root: e, action: t }) => {
         let { id: i, dragState: a } = t,
             n = e.query('GET_ITEM', { id: i }),
             l = e.childViews.find((h) => h.id === i),
             o = e.childViews.length,
-            r = a.getItemIndex(n)
-        if (!l) return
+            r = a.getItemIndex(n);
+        if (!l) return;
         let s = {
                 x: l.dragOrigin.x + l.dragOffset.x + l.dragCenter.x,
                 y: l.dragOrigin.y + l.dragOffset.y + l.dragCenter.y,
             },
-            p = Pi(l),
-            c = Ac(l),
-            d = Math.floor(e.rect.outer.width / c)
-        d > o && (d = o)
-        let m = Math.floor(o / d + 1)
-        ;((ti.setHeight = p * m), (ti.setWidth = c * d))
+            p = Vi(l),
+            c = id(l),
+            d = Math.floor(e.rect.outer.width / c);
+        d > o && (d = o);
+        let m = Math.floor(o / d + 1);
+        ((oi.setHeight = p * m), (oi.setWidth = c * d));
         var u = {
             y: Math.floor(s.y / p),
             x: Math.floor(s.x / c),
             getGridIndex: function () {
-                return s.y > ti.getHeight || s.y < 0 || s.x > ti.getWidth || s.x < 0
+                return s.y > oi.getHeight ||
+                    s.y < 0 ||
+                    s.x > oi.getWidth ||
+                    s.x < 0
                     ? r
-                    : this.y * d + this.x
+                    : this.y * d + this.x;
             },
             getColIndex: function () {
-                let I = e.query('GET_ACTIVE_ITEMS'),
-                    b = e.childViews.filter((P) => P.rect.element.height),
-                    T = I.map((P) => b.find((A) => A.id === P.id)),
-                    v = T.findIndex((P) => P === l),
-                    y = Pi(l),
-                    E = T.length,
-                    _ = E,
+                let v = e.query('GET_ACTIVE_ITEMS'),
+                    b = e.childViews.filter((z) => z.rect.element.height),
+                    E = v.map((z) => b.find((A) => A.id === z.id)),
+                    I = E.findIndex((z) => z === l),
+                    R = Vi(l),
+                    w = E.length,
+                    T = w,
                     x = 0,
-                    R = 0,
-                    z = 0
-                for (let P = 0; P < E; P++)
-                    if (((x = Pi(T[P])), (z = R), (R = z + x), s.y < R)) {
-                        if (v > P) {
-                            if (s.y < z + y) {
-                                _ = P
-                                break
+                    y = 0,
+                    P = 0;
+                for (let z = 0; z < w; z++)
+                    if (((x = Vi(E[z])), (P = y), (y = P + x), s.y < y)) {
+                        if (I > z) {
+                            if (s.y < P + R) {
+                                T = z;
+                                break;
                             }
-                            continue
+                            continue;
                         }
-                        _ = P
-                        break
+                        T = z;
+                        break;
                     }
-                return _
+                return T;
             },
-        }
-        let g = d > 1 ? u.getGridIndex() : u.getColIndex()
-        e.dispatch('MOVE_ITEM', { query: l, index: g })
-        let f = a.getIndex()
+        };
+        let g = d > 1 ? u.getGridIndex() : u.getColIndex();
+        e.dispatch('MOVE_ITEM', { query: l, index: g });
+        let f = a.getIndex();
         if (f === void 0 || f !== g) {
-            if ((a.setIndex(g), f === void 0)) return
+            if ((a.setIndex(g), f === void 0)) return;
             e.dispatch('DID_REORDER_ITEMS', {
                 items: e.query('GET_ACTIVE_ITEMS'),
                 origin: r,
                 target: g,
-            })
+            });
         }
     },
-    zc = fe({ DID_ADD_ITEM: wc, DID_REMOVE_ITEM: Mc, DID_DRAG_ITEM: Pc }),
-    Oc = ({ root: e, props: t, actions: i, shouldOptimize: a }) => {
-        zc({ root: e, props: t, actions: i })
+    nd = ve({ DID_ADD_ITEM: Jc, DID_REMOVE_ITEM: td, DID_DRAG_ITEM: ad }),
+    ld = ({ root: e, props: t, actions: i, shouldOptimize: a }) => {
+        nd({ root: e, props: t, actions: i });
         let { dragCoordinates: n } = t,
             l = e.rect.element.width,
-            o = e.childViews.filter((T) => T.rect.element.height),
+            o = e.childViews.filter((E) => E.rect.element.height),
             r = e
                 .query('GET_ACTIVE_ITEMS')
-                .map((T) => o.find((v) => v.id === T.id))
-                .filter((T) => T),
-            s = n ? Ji(e, r, n) : null,
-            p = e.ref.addIndex || null
-        e.ref.addIndex = null
+                .map((E) => o.find((I) => I.id === E.id))
+                .filter((E) => E),
+            s = n ? ca(e, r, n) : null,
+            p = e.ref.addIndex || null;
+        e.ref.addIndex = null;
         let c = 0,
             d = 0,
-            m = 0
-        if (r.length === 0) return
+            m = 0;
+        if (r.length === 0) return;
         let u = r[0].rect.element,
             g = u.marginTop + u.marginBottom,
             f = u.marginLeft + u.marginRight,
             h = u.width + f,
-            I = u.height + g,
-            b = Qi(l, h)
+            v = u.height + g,
+            b = sa(l, h);
         if (b === 1) {
-            let T = 0,
-                v = 0
-            r.forEach((y, E) => {
+            let E = 0,
+                I = 0;
+            r.forEach((R, w) => {
                 if (s) {
-                    let R = E - s
-                    R === -2
-                        ? (v = -g * 0.25)
-                        : R === -1
-                          ? (v = -g * 0.75)
-                          : R === 0
-                            ? (v = g * 0.75)
-                            : R === 1
-                              ? (v = g * 0.25)
-                              : (v = 0)
+                    let y = w - s;
+                    y === -2
+                        ? (I = -g * 0.25)
+                        : y === -1
+                          ? (I = -g * 0.75)
+                          : y === 0
+                            ? (I = g * 0.75)
+                            : y === 1
+                              ? (I = g * 0.25)
+                              : (I = 0);
                 }
-                ;(a && ((y.translateX = null), (y.translateY = null)),
-                    y.markedForRemoval || on(y, 0, T + v))
-                let x = (y.rect.element.height + g) * (y.markedForRemoval ? y.opacity : 1)
-                T += x
-            })
+                (a && ((R.translateX = null), (R.translateY = null)),
+                    R.markedForRemoval || vn(R, 0, E + I));
+                let x =
+                    (R.rect.element.height + g) *
+                    (R.markedForRemoval ? R.opacity : 1);
+                E += x;
+            });
         } else {
-            let T = 0,
-                v = 0
-            r.forEach((y, E) => {
-                ;(E === s && (c = 1),
-                    E === p && (m += 1),
-                    y.markedForRemoval && y.opacity < 0.5 && (d -= 1))
-                let _ = E + m + c + d,
-                    x = _ % b,
-                    R = Math.floor(_ / b),
-                    z = x * h,
-                    P = R * I,
-                    A = Math.sign(z - T),
-                    B = Math.sign(P - v)
-                ;((T = z),
-                    (v = P),
-                    !y.markedForRemoval &&
-                        (a && ((y.translateX = null), (y.translateY = null)), on(y, z, P, A, B)))
-            })
+            let E = 0,
+                I = 0;
+            r.forEach((R, w) => {
+                (w === s && (c = 1),
+                    w === p && (m += 1),
+                    R.markedForRemoval && R.opacity < 0.5 && (d -= 1));
+                let T = w + m + c + d,
+                    x = T % b,
+                    y = Math.floor(T / b),
+                    P = x * h,
+                    z = y * v,
+                    A = Math.sign(P - E),
+                    B = Math.sign(z - I);
+                ((E = P),
+                    (I = z),
+                    !R.markedForRemoval &&
+                        (a && ((R.translateX = null), (R.translateY = null)),
+                        vn(R, P, z, A, B)));
+            });
         }
     },
-    Fc = (e, t) => t.filter((i) => (i.data && i.data.id ? e.id === i.data.id : !0)),
-    Dc = ne({
-        create: _c,
-        write: Oc,
+    od = (e, t) =>
+        t.filter((i) => (i.data && i.data.id ? e.id === i.data.id : !0)),
+    rd = ce({
+        create: Qc,
+        write: ld,
         tag: 'ul',
         name: 'list',
         didWriteView: ({ root: e }) => {
             e.childViews
-                .filter((t) => t.markedForRemoval && t.opacity === 0 && t.resting)
+                .filter(
+                    (t) => t.markedForRemoval && t.opacity === 0 && t.resting,
+                )
                 .forEach((t) => {
-                    ;(t._destroy(), e.removeChildView(t))
-                })
+                    (t._destroy(), e.removeChildView(t));
+                });
         },
-        filterFrameActionsForChild: Fc,
+        filterFrameActionsForChild: od,
         mixins: { apis: ['dragCoordinates'] },
     }),
-    Cc = ({ root: e, props: t }) => {
-        ;((e.ref.list = e.appendChildView(e.createChildView(Dc))),
+    sd = ({ root: e, props: t }) => {
+        ((e.ref.list = e.appendChildView(e.createChildView(rd))),
             (t.dragCoordinates = null),
-            (t.overflowing = !1))
+            (t.overflowing = !1));
     },
-    Bc = ({ root: e, props: t, action: i }) => {
+    cd = ({ root: e, props: t, action: i }) => {
         e.query('GET_ITEM_INSERT_LOCATION_FREEDOM') &&
             (t.dragCoordinates = {
                 left: i.position.scopeLeft - e.ref.list.rect.element.left,
                 top:
                     i.position.scopeTop -
-                    (e.rect.outer.top + e.rect.element.marginTop + e.rect.element.scrollTop),
-            })
+                    (e.rect.outer.top +
+                        e.rect.element.marginTop +
+                        e.rect.element.scrollTop),
+            });
     },
-    Nc = ({ props: e }) => {
-        e.dragCoordinates = null
+    dd = ({ props: e }) => {
+        e.dragCoordinates = null;
     },
-    kc = fe({ DID_DRAG: Bc, DID_END_DRAG: Nc }),
-    Vc = ({ root: e, props: t, actions: i }) => {
+    pd = ve({ DID_DRAG: cd, DID_END_DRAG: dd }),
+    md = ({ root: e, props: t, actions: i }) => {
         if (
-            (kc({ root: e, props: t, actions: i }),
+            (pd({ root: e, props: t, actions: i }),
             (e.ref.list.dragCoordinates = t.dragCoordinates),
             t.overflowing &&
                 !t.overflow &&
-                ((t.overflowing = !1), (e.element.dataset.state = ''), (e.height = null)),
+                ((t.overflowing = !1),
+                (e.element.dataset.state = ''),
+                (e.height = null)),
             t.overflow)
         ) {
-            let a = Math.round(t.overflow)
+            let a = Math.round(t.overflow);
             a !== e.height &&
-                ((t.overflowing = !0), (e.element.dataset.state = 'overflow'), (e.height = a))
+                ((t.overflowing = !0),
+                (e.element.dataset.state = 'overflow'),
+                (e.height = a));
         }
     },
-    Gc = ne({
-        create: Cc,
-        write: Vc,
+    ud = ce({
+        create: sd,
+        write: md,
         name: 'list-scroller',
         mixins: {
             apis: ['overflow', 'dragCoordinates'],
@@ -3713,142 +4173,158 @@ var Ie = (e) => {
             animations: { translateY: 'spring' },
         },
     }),
-    ze = (e, t, i, a = '') => {
-        i ? se(e, t, a) : e.removeAttribute(t)
+    Ne = (e, t, i, a = '') => {
+        i ? me(e, t, a) : e.removeAttribute(t);
     },
-    Uc = (e) => {
+    gd = (e) => {
         if (!(!e || e.value === '')) {
             try {
-                e.value = ''
+                e.value = '';
             } catch {}
             if (e.value) {
-                let t = Ve('form'),
+                let t = Qe('form'),
                     i = e.parentNode,
-                    a = e.nextSibling
-                ;(t.appendChild(e), t.reset(), a ? i.insertBefore(e, a) : i.appendChild(e))
+                    a = e.nextSibling;
+                (t.appendChild(e),
+                    t.reset(),
+                    a ? i.insertBefore(e, a) : i.appendChild(e));
             }
         }
     },
-    Wc = ({ root: e, props: t }) => {
-        ;((e.element.id = `filepond--browser-${t.id}`),
-            se(e.element, 'name', e.query('GET_NAME')),
-            se(e.element, 'aria-controls', `filepond--assistant-${t.id}`),
-            se(e.element, 'aria-labelledby', `filepond--drop-label-${t.id}`),
-            Gn({ root: e, action: { value: e.query('GET_ACCEPTED_FILE_TYPES') } }),
-            Un({ root: e, action: { value: e.query('GET_ALLOW_MULTIPLE') } }),
-            Wn({ root: e, action: { value: e.query('GET_ALLOW_DIRECTORIES_ONLY') } }),
-            ki({ root: e }),
-            Hn({ root: e, action: { value: e.query('GET_REQUIRED') } }),
-            jn({ root: e, action: { value: e.query('GET_CAPTURE_METHOD') } }),
+    fd = ({ root: e, props: t }) => {
+        ((e.element.id = `filepond--browser-${t.id}`),
+            me(e.element, 'name', e.query('GET_NAME')),
+            me(e.element, 'aria-controls', `filepond--assistant-${t.id}`),
+            me(e.element, 'aria-labelledby', `filepond--drop-label-${t.id}`),
+            tl({
+                root: e,
+                action: { value: e.query('GET_ACCEPTED_FILE_TYPES') },
+            }),
+            il({ root: e, action: { value: e.query('GET_ALLOW_MULTIPLE') } }),
+            al({
+                root: e,
+                action: { value: e.query('GET_ALLOW_DIRECTORIES_ONLY') },
+            }),
+            $i({ root: e }),
+            nl({ root: e, action: { value: e.query('GET_REQUIRED') } }),
+            ll({ root: e, action: { value: e.query('GET_CAPTURE_METHOD') } }),
             (e.ref.handleChange = (i) => {
-                if (!e.element.value) return
+                if (!e.element.value) return;
                 let a = Array.from(e.element.files).map(
                     (n) => ((n._relativePath = n.webkitRelativePath), n),
-                )
+                );
                 setTimeout(() => {
-                    ;(t.onload(a), Uc(e.element))
-                }, 250)
+                    (t.onload(a), gd(e.element));
+                }, 250);
             }),
-            e.element.addEventListener('change', e.ref.handleChange))
+            e.element.addEventListener('change', e.ref.handleChange));
     },
-    Gn = ({ root: e, action: t }) => {
+    tl = ({ root: e, action: t }) => {
         e.query('GET_ALLOW_SYNC_ACCEPT_ATTRIBUTE') &&
-            ze(e.element, 'accept', !!t.value, t.value ? t.value.join(',') : '')
+            Ne(
+                e.element,
+                'accept',
+                !!t.value,
+                t.value ? t.value.join(',') : '',
+            );
     },
-    Un = ({ root: e, action: t }) => {
-        ze(e.element, 'multiple', t.value)
+    il = ({ root: e, action: t }) => {
+        Ne(e.element, 'multiple', t.value);
     },
-    Wn = ({ root: e, action: t }) => {
-        ze(e.element, 'webkitdirectory', t.value)
+    al = ({ root: e, action: t }) => {
+        Ne(e.element, 'webkitdirectory', t.value);
     },
-    ki = ({ root: e }) => {
+    $i = ({ root: e }) => {
         let t = e.query('GET_DISABLED'),
             i = e.query('GET_ALLOW_BROWSE'),
-            a = t || !i
-        ze(e.element, 'disabled', a)
+            a = t || !i;
+        Ne(e.element, 'disabled', a);
     },
-    Hn = ({ root: e, action: t }) => {
+    nl = ({ root: e, action: t }) => {
         t.value
-            ? e.query('GET_TOTAL_ITEMS') === 0 && ze(e.element, 'required', !0)
-            : ze(e.element, 'required', !1)
+            ? e.query('GET_TOTAL_ITEMS') === 0 && Ne(e.element, 'required', !0)
+            : Ne(e.element, 'required', !1);
     },
-    jn = ({ root: e, action: t }) => {
-        ze(e.element, 'capture', !!t.value, t.value === !0 ? '' : t.value)
+    ll = ({ root: e, action: t }) => {
+        Ne(e.element, 'capture', !!t.value, t.value === !0 ? '' : t.value);
     },
-    rn = ({ root: e }) => {
-        let { element: t } = e
+    In = ({ root: e }) => {
+        let { element: t } = e;
         if (e.query('GET_TOTAL_ITEMS') > 0) {
-            ;(ze(t, 'required', !1), ze(t, 'name', !1))
+            (Ne(t, 'required', !1), Ne(t, 'name', !1));
             let i = e.query('GET_ACTIVE_ITEMS'),
-                a = !1
-            for (let n = 0; n < i.length; n++) i[n].status === U.LOAD_ERROR && (a = !0)
-            e.element.setCustomValidity(a ? e.query('GET_LABEL_INVALID_FIELD') : '')
+                a = !1;
+            for (let n = 0; n < i.length; n++)
+                i[n].status === H.LOAD_ERROR && (a = !0);
+            e.element.setCustomValidity(
+                a ? e.query('GET_LABEL_INVALID_FIELD') : '',
+            );
         } else
-            (ze(t, 'name', !0, e.query('GET_NAME')),
+            (Ne(t, 'name', !0, e.query('GET_NAME')),
                 e.query('GET_CHECK_VALIDITY') && t.setCustomValidity(''),
-                e.query('GET_REQUIRED') && ze(t, 'required', !0))
+                e.query('GET_REQUIRED') && Ne(t, 'required', !0));
     },
-    Hc = ({ root: e }) => {
+    hd = ({ root: e }) => {
         e.query('GET_CHECK_VALIDITY') &&
-            e.element.setCustomValidity(e.query('GET_LABEL_INVALID_FIELD'))
+            e.element.setCustomValidity(e.query('GET_LABEL_INVALID_FIELD'));
     },
-    jc = ne({
+    bd = ce({
         tag: 'input',
         name: 'browser',
         ignoreRect: !0,
         ignoreRectUpdate: !0,
         attributes: { type: 'file' },
-        create: Wc,
+        create: fd,
         destroy: ({ root: e }) => {
-            e.element.removeEventListener('change', e.ref.handleChange)
+            e.element.removeEventListener('change', e.ref.handleChange);
         },
-        write: fe({
-            DID_LOAD_ITEM: rn,
-            DID_REMOVE_ITEM: rn,
-            DID_THROW_ITEM_INVALID: Hc,
-            DID_SET_DISABLED: ki,
-            DID_SET_ALLOW_BROWSE: ki,
-            DID_SET_ALLOW_DIRECTORIES_ONLY: Wn,
-            DID_SET_ALLOW_MULTIPLE: Un,
-            DID_SET_ACCEPTED_FILE_TYPES: Gn,
-            DID_SET_CAPTURE_METHOD: jn,
-            DID_SET_REQUIRED: Hn,
+        write: ve({
+            DID_LOAD_ITEM: In,
+            DID_REMOVE_ITEM: In,
+            DID_THROW_ITEM_INVALID: hd,
+            DID_SET_DISABLED: $i,
+            DID_SET_ALLOW_BROWSE: $i,
+            DID_SET_ALLOW_DIRECTORIES_ONLY: al,
+            DID_SET_ALLOW_MULTIPLE: il,
+            DID_SET_ACCEPTED_FILE_TYPES: tl,
+            DID_SET_CAPTURE_METHOD: ll,
+            DID_SET_REQUIRED: nl,
         }),
     }),
-    sn = { ENTER: 13, SPACE: 32 },
-    Yc = ({ root: e, props: t }) => {
-        let i = Ve('label')
-        ;(se(i, 'for', `filepond--browser-${t.id}`),
-            se(i, 'id', `filepond--drop-label-${t.id}`),
+    xn = { ENTER: 13, SPACE: 32 },
+    Ed = ({ root: e, props: t }) => {
+        let i = Qe('label');
+        (me(i, 'for', `filepond--browser-${t.id}`),
+            me(i, 'id', `filepond--drop-label-${t.id}`),
             (e.ref.handleKeyDown = (a) => {
-                ;(a.keyCode === sn.ENTER || a.keyCode === sn.SPACE) &&
-                    (a.preventDefault(), e.ref.label.click())
+                (a.keyCode === xn.ENTER || a.keyCode === xn.SPACE) &&
+                    (a.preventDefault(), e.ref.label.click());
             }),
             (e.ref.handleClick = (a) => {
-                a.target === i || i.contains(a.target) || e.ref.label.click()
+                a.target === i || i.contains(a.target) || e.ref.label.click();
             }),
             i.addEventListener('keydown', e.ref.handleKeyDown),
             e.element.addEventListener('click', e.ref.handleClick),
-            Yn(i, t.caption),
+            ol(i, t.caption),
             e.appendChild(i),
-            (e.ref.label = i))
+            (e.ref.label = i));
     },
-    Yn = (e, t) => {
-        e.innerHTML = t
-        let i = e.querySelector('.filepond--label-action')
-        return (i && se(i, 'tabindex', '0'), t)
+    ol = (e, t) => {
+        e.innerHTML = t;
+        let i = e.querySelector('.filepond--label-action');
+        return (i && me(i, 'tabindex', '0'), t);
     },
-    qc = ne({
+    Td = ce({
         name: 'drop-label',
         ignoreRect: !0,
-        create: Yc,
+        create: Ed,
         destroy: ({ root: e }) => {
-            ;(e.ref.label.addEventListener('keydown', e.ref.handleKeyDown),
-                e.element.removeEventListener('click', e.ref.handleClick))
+            (e.ref.label.addEventListener('keydown', e.ref.handleKeyDown),
+                e.element.removeEventListener('click', e.ref.handleClick));
         },
-        write: fe({
+        write: ve({
             DID_SET_LABEL_IDLE: ({ root: e, action: t }) => {
-                Yn(e.ref.label, t.value)
+                ol(e.ref.label, t.value);
             },
         }),
         mixins: {
@@ -3860,7 +4336,7 @@ var Ie = (e) => {
             },
         },
     }),
-    $c = ne({
+    vd = ce({
         name: 'drip-blob',
         ignoreRect: !0,
         mixins: {
@@ -3874,261 +4350,285 @@ var Ie = (e) => {
             },
         },
     }),
-    Xc = ({ root: e }) => {
+    Id = ({ root: e }) => {
         let t = e.rect.element.width * 0.5,
-            i = e.rect.element.height * 0.5
+            i = e.rect.element.height * 0.5;
         e.ref.blob = e.appendChildView(
-            e.createChildView($c, {
+            e.createChildView(vd, {
                 opacity: 0,
                 scaleX: 2.5,
                 scaleY: 2.5,
                 translateX: t,
                 translateY: i,
             }),
-        )
+        );
     },
-    Kc = ({ root: e, action: t }) => {
+    xd = ({ root: e, action: t }) => {
         if (!e.ref.blob) {
-            Xc({ root: e })
-            return
+            Id({ root: e });
+            return;
         }
-        ;((e.ref.blob.translateX = t.position.scopeLeft),
+        ((e.ref.blob.translateX = t.position.scopeLeft),
             (e.ref.blob.translateY = t.position.scopeTop),
             (e.ref.blob.scaleX = 1),
             (e.ref.blob.scaleY = 1),
-            (e.ref.blob.opacity = 1))
+            (e.ref.blob.opacity = 1));
     },
-    Zc = ({ root: e }) => {
-        e.ref.blob && (e.ref.blob.opacity = 0)
+    yd = ({ root: e }) => {
+        e.ref.blob && (e.ref.blob.opacity = 0);
     },
-    Qc = ({ root: e }) => {
+    Rd = ({ root: e }) => {
         e.ref.blob &&
-            ((e.ref.blob.scaleX = 2.5), (e.ref.blob.scaleY = 2.5), (e.ref.blob.opacity = 0))
+            ((e.ref.blob.scaleX = 2.5),
+            (e.ref.blob.scaleY = 2.5),
+            (e.ref.blob.opacity = 0));
     },
-    Jc = ({ root: e, props: t, actions: i }) => {
-        ed({ root: e, props: t, actions: i })
-        let { blob: a } = e.ref
-        i.length === 0 && a && a.opacity === 0 && (e.removeChildView(a), (e.ref.blob = null))
+    Sd = ({ root: e, props: t, actions: i }) => {
+        _d({ root: e, props: t, actions: i });
+        let { blob: a } = e.ref;
+        i.length === 0 &&
+            a &&
+            a.opacity === 0 &&
+            (e.removeChildView(a), (e.ref.blob = null));
     },
-    ed = fe({ DID_DRAG: Kc, DID_DROP: Qc, DID_END_DRAG: Zc }),
-    td = ne({ ignoreRect: !0, ignoreRectUpdate: !0, name: 'drip', write: Jc }),
-    qn = (e, t) => {
+    _d = ve({ DID_DRAG: xd, DID_DROP: Rd, DID_END_DRAG: yd }),
+    wd = ce({ ignoreRect: !0, ignoreRectUpdate: !0, name: 'drip', write: Sd }),
+    rl = (e, t) => {
         try {
-            let i = new DataTransfer()
-            ;(t.forEach((a) => {
+            let i = new DataTransfer();
+            (t.forEach((a) => {
                 a instanceof File
                     ? i.items.add(a)
-                    : i.items.add(new File([a], a.name, { type: a.type }))
+                    : i.items.add(new File([a], a.name, { type: a.type }));
             }),
-                (e.files = i.files))
+                (e.files = i.files));
         } catch {
-            return !1
+            return !1;
         }
-        return !0
+        return !0;
     },
-    id = ({ root: e }) => {
-        e.ref.fields = {}
-        let t = document.createElement('legend')
-        ;((t.textContent = 'Files'), e.element.appendChild(t))
+    Ld = ({ root: e }) => {
+        e.ref.fields = {};
+        let t = document.createElement('legend');
+        ((t.textContent = 'Files'), e.element.appendChild(t));
     },
-    gi = (e, t) => e.ref.fields[t],
-    ea = (e) => {
+    Ti = (e, t) => e.ref.fields[t],
+    da = (e) => {
         e.query('GET_ACTIVE_ITEMS').forEach((t) => {
-            e.ref.fields[t.id] && e.element.appendChild(e.ref.fields[t.id])
-        })
+            e.ref.fields[t.id] && e.element.appendChild(e.ref.fields[t.id]);
+        });
     },
-    cn = ({ root: e }) => ea(e),
-    ad = ({ root: e, action: t }) => {
+    yn = ({ root: e }) => da(e),
+    Md = ({ root: e, action: t }) => {
         let n =
-                !(e.query('GET_ITEM', t.id).origin === re.LOCAL) &&
+                !(e.query('GET_ITEM', t.id).origin === pe.LOCAL) &&
                 e.query('SHOULD_UPDATE_FILE_INPUT'),
-            l = Ve('input')
-        ;((l.type = n ? 'file' : 'hidden'),
+            l = Qe('input');
+        ((l.type = n ? 'file' : 'hidden'),
             (l.name = e.query('GET_NAME')),
             (e.ref.fields[t.id] = l),
-            ea(e))
+            da(e));
     },
-    nd = ({ root: e, action: t }) => {
-        let i = gi(e, t.id)
+    Ad = ({ root: e, action: t }) => {
+        let i = Ti(e, t.id);
         if (
             !i ||
-            (t.serverFileReference !== null && (i.value = t.serverFileReference),
+            (t.serverFileReference !== null &&
+                (i.value = t.serverFileReference),
             !e.query('SHOULD_UPDATE_FILE_INPUT'))
         )
-            return
-        let a = e.query('GET_ITEM', t.id)
-        qn(i, [a.file])
+            return;
+        let a = e.query('GET_ITEM', t.id);
+        rl(i, [a.file]);
     },
-    ld = ({ root: e, action: t }) => {
+    Pd = ({ root: e, action: t }) => {
         e.query('SHOULD_UPDATE_FILE_INPUT') &&
             setTimeout(() => {
-                let i = gi(e, t.id)
-                i && qn(i, [t.file])
-            }, 0)
+                let i = Ti(e, t.id);
+                i && rl(i, [t.file]);
+            }, 0);
     },
-    od = ({ root: e }) => {
-        e.element.disabled = e.query('GET_DISABLED')
+    zd = ({ root: e }) => {
+        e.element.disabled = e.query('GET_DISABLED');
     },
-    rd = ({ root: e, action: t }) => {
-        let i = gi(e, t.id)
-        i && (i.parentNode && i.parentNode.removeChild(i), delete e.ref.fields[t.id])
+    Fd = ({ root: e, action: t }) => {
+        let i = Ti(e, t.id);
+        i &&
+            (i.parentNode && i.parentNode.removeChild(i),
+            delete e.ref.fields[t.id]);
     },
-    sd = ({ root: e, action: t }) => {
-        let i = gi(e, t.id)
+    Od = ({ root: e, action: t }) => {
+        let i = Ti(e, t.id);
         i &&
             (t.value === null
                 ? i.removeAttribute('value')
                 : i.type != 'file' && (i.value = t.value),
-            ea(e))
+            da(e));
     },
-    cd = fe({
-        DID_SET_DISABLED: od,
-        DID_ADD_ITEM: ad,
-        DID_LOAD_ITEM: nd,
-        DID_REMOVE_ITEM: rd,
-        DID_DEFINE_VALUE: sd,
-        DID_PREPARE_OUTPUT: ld,
-        DID_REORDER_ITEMS: cn,
-        DID_SORT_ITEMS: cn,
+    Dd = ve({
+        DID_SET_DISABLED: zd,
+        DID_ADD_ITEM: Md,
+        DID_LOAD_ITEM: Ad,
+        DID_REMOVE_ITEM: Fd,
+        DID_DEFINE_VALUE: Od,
+        DID_PREPARE_OUTPUT: Pd,
+        DID_REORDER_ITEMS: yn,
+        DID_SORT_ITEMS: yn,
     }),
-    dd = ne({ tag: 'fieldset', name: 'data', create: id, write: cd, ignoreRect: !0 }),
-    pd = (e) => ('getRootNode' in e ? e.getRootNode() : document),
-    md = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg', 'tiff'],
-    ud = ['css', 'csv', 'html', 'txt'],
-    gd = { zip: 'zip|compressed', epub: 'application/epub+zip' },
-    $n = (e = '') => (
+    Cd = ce({
+        tag: 'fieldset',
+        name: 'data',
+        create: Ld,
+        write: Dd,
+        ignoreRect: !0,
+    }),
+    Bd = (e) => ('getRootNode' in e ? e.getRootNode() : document),
+    kd = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg', 'tiff'],
+    Nd = ['css', 'csv', 'html', 'txt'],
+    Vd = { zip: 'zip|compressed', epub: 'application/epub+zip' },
+    sl = (e = '') => (
         (e = e.toLowerCase()),
-        md.includes(e)
+        kd.includes(e)
             ? 'image/' + (e === 'jpg' ? 'jpeg' : e === 'svg' ? 'svg+xml' : e)
-            : ud.includes(e)
+            : Nd.includes(e)
               ? 'text/' + e
-              : gd[e] || ''
+              : Vd[e] || ''
     ),
-    ta = (e) =>
+    pa = (e) =>
         new Promise((t, i) => {
-            let a = xd(e)
-            if (a.length && !fd(e)) return t(a)
-            hd(e).then(t)
+            let a = $d(e);
+            if (a.length && !Gd(e)) return t(a);
+            Ud(e).then(t);
         }),
-    fd = (e) => (e.files ? e.files.length > 0 : !1),
-    hd = (e) =>
+    Gd = (e) => (e.files ? e.files.length > 0 : !1),
+    Ud = (e) =>
         new Promise((t, i) => {
-            let a = (e.items ? Array.from(e.items) : []).filter((n) => bd(n)).map((n) => Ed(n))
+            let a = (e.items ? Array.from(e.items) : [])
+                .filter((n) => Hd(n))
+                .map((n) => Wd(n));
             if (!a.length) {
-                t(e.files ? Array.from(e.files) : [])
-                return
+                t(e.files ? Array.from(e.files) : []);
+                return;
             }
             Promise.all(a)
                 .then((n) => {
-                    let l = []
-                    ;(n.forEach((o) => {
-                        l.push.apply(l, o)
+                    let l = [];
+                    (n.forEach((o) => {
+                        l.push.apply(l, o);
                     }),
                         t(
                             l
                                 .filter((o) => o)
                                 .map(
                                     (o) => (
-                                        o._relativePath || (o._relativePath = o.webkitRelativePath),
+                                        o._relativePath ||
+                                            (o._relativePath =
+                                                o.webkitRelativePath),
                                         o
                                     ),
                                 ),
-                        ))
+                        ));
                 })
-                .catch(console.error)
+                .catch(console.error);
         }),
-    bd = (e) => {
-        if (Xn(e)) {
-            let t = ia(e)
-            if (t) return t.isFile || t.isDirectory
+    Hd = (e) => {
+        if (cl(e)) {
+            let t = ma(e);
+            if (t) return t.isFile || t.isDirectory;
         }
-        return e.kind === 'file'
+        return e.kind === 'file';
     },
-    Ed = (e) =>
+    Wd = (e) =>
         new Promise((t, i) => {
-            if (vd(e)) {
-                Td(ia(e)).then(t).catch(i)
-                return
+            if (qd(e)) {
+                jd(ma(e)).then(t).catch(i);
+                return;
             }
-            t([e.getAsFile()])
+            t([e.getAsFile()]);
         }),
-    Td = (e) =>
+    jd = (e) =>
         new Promise((t, i) => {
             let a = [],
                 n = 0,
                 l = 0,
                 o = () => {
-                    l === 0 && n === 0 && t(a)
+                    l === 0 && n === 0 && t(a);
                 },
                 r = (s) => {
-                    n++
+                    n++;
                     let p = s.createReader(),
                         c = () => {
                             p.readEntries((d) => {
                                 if (d.length === 0) {
-                                    ;(n--, o())
-                                    return
+                                    (n--, o());
+                                    return;
                                 }
-                                ;(d.forEach((m) => {
+                                (d.forEach((m) => {
                                     m.isDirectory
                                         ? r(m)
                                         : (l++,
                                           m.file((u) => {
-                                              let g = Id(u)
-                                              ;(m.fullPath && (g._relativePath = m.fullPath),
+                                              let g = Yd(u);
+                                              (m.fullPath &&
+                                                  (g._relativePath =
+                                                      m.fullPath),
                                                   a.push(g),
                                                   l--,
-                                                  o())
-                                          }))
+                                                  o());
+                                          }));
                                 }),
-                                    c())
-                            }, i)
-                        }
-                    c()
-                }
-            r(e)
+                                    c());
+                            }, i);
+                        };
+                    c();
+                };
+            r(e);
         }),
-    Id = (e) => {
-        if (e.type.length) return e
+    Yd = (e) => {
+        if (e.type.length) return e;
         let t = e.lastModifiedDate,
             i = e.name,
-            a = $n(ui(e.name))
+            a = sl(Ei(e.name));
         return (
-            a.length && ((e = e.slice(0, e.size, a)), (e.name = i), (e.lastModifiedDate = t)), e
-        )
+            a.length &&
+                ((e = e.slice(0, e.size, a)),
+                (e.name = i),
+                (e.lastModifiedDate = t)),
+            e
+        );
     },
-    vd = (e) => Xn(e) && (ia(e) || {}).isDirectory,
-    Xn = (e) => 'webkitGetAsEntry' in e,
-    ia = (e) => e.webkitGetAsEntry(),
-    xd = (e) => {
-        let t = []
+    qd = (e) => cl(e) && (ma(e) || {}).isDirectory,
+    cl = (e) => 'webkitGetAsEntry' in e,
+    ma = (e) => e.webkitGetAsEntry(),
+    $d = (e) => {
+        let t = [];
         try {
-            if (((t = Rd(e)), t.length)) return t
-            t = yd(e)
+            if (((t = Kd(e)), t.length)) return t;
+            t = Xd(e);
         } catch {}
-        return t
+        return t;
     },
-    yd = (e) => {
-        let t = e.getData('url')
-        return typeof t == 'string' && t.length ? [t] : []
+    Xd = (e) => {
+        let t = e.getData('url');
+        return typeof t == 'string' && t.length ? [t] : [];
     },
-    Rd = (e) => {
-        let t = e.getData('text/html')
+    Kd = (e) => {
+        let t = e.getData('text/html');
         if (typeof t == 'string' && t.length) {
-            let i = t.match(/src\s*=\s*"(.+?)"/)
-            if (i) return [i[1]]
+            let i = t.match(/src\s*=\s*"(.+?)"/);
+            if (i) return [i[1]];
         }
-        return []
+        return [];
     },
-    ri = [],
-    et = (e) => ({
+    mi = [],
+    ht = (e) => ({
         pageLeft: e.pageX,
         pageTop: e.pageY,
         scopeLeft: e.offsetX || e.layerX,
         scopeTop: e.offsetY || e.layerY,
     }),
-    Sd = (e, t, i) => {
-        let a = _d(t),
+    Zd = (e, t, i) => {
+        let a = Qd(t),
             n = {
                 element: e,
                 filterElement: i,
@@ -4139,63 +4639,69 @@ var Ie = (e) => {
                 onexit: () => {},
                 onload: () => {},
                 allowdrop: () => {},
-            }
-        return ((n.destroy = a.addListener(n)), n)
+            };
+        return ((n.destroy = a.addListener(n)), n);
     },
-    _d = (e) => {
-        let t = ri.find((a) => a.element === e)
-        if (t) return t
-        let i = wd(e)
-        return (ri.push(i), i)
+    Qd = (e) => {
+        let t = mi.find((a) => a.element === e);
+        if (t) return t;
+        let i = Jd(e);
+        return (mi.push(i), i);
     },
-    wd = (e) => {
+    Jd = (e) => {
         let t = [],
-            i = { dragenter: Md, dragover: Ad, dragleave: zd, drop: Pd },
-            a = {}
-        te(i, (l, o) => {
-            ;((a[l] = o(e, t)), e.addEventListener(l, a[l], !1))
-        })
+            i = { dragenter: tp, dragover: ip, dragleave: np, drop: ap },
+            a = {};
+        ae(i, (l, o) => {
+            ((a[l] = o(e, t)), e.addEventListener(l, a[l], !1));
+        });
         let n = {
             element: e,
             addListener: (l) => (
                 t.push(l),
                 () => {
-                    ;(t.splice(t.indexOf(l), 1),
+                    (t.splice(t.indexOf(l), 1),
                         t.length === 0 &&
-                            (ri.splice(ri.indexOf(n), 1),
-                            te(i, (o) => {
-                                e.removeEventListener(o, a[o], !1)
-                            })))
+                            (mi.splice(mi.indexOf(n), 1),
+                            ae(i, (o) => {
+                                e.removeEventListener(o, a[o], !1);
+                            })));
                 }
             ),
-        }
-        return n
+        };
+        return n;
     },
-    Ld = (e, t) => ('elementFromPoint' in e || (e = document), e.elementFromPoint(t.x, t.y)),
-    aa = (e, t) => {
-        let i = pd(t),
-            a = Ld(i, { x: e.pageX - window.pageXOffset, y: e.pageY - window.pageYOffset })
-        return a === t || t.contains(a)
+    ep = (e, t) => (
+        'elementFromPoint' in e || (e = document),
+        e.elementFromPoint(t.x, t.y)
+    ),
+    ua = (e, t) => {
+        let i = Bd(t),
+            a = ep(i, {
+                x: e.pageX - window.pageXOffset,
+                y: e.pageY - window.pageYOffset,
+            });
+        return a === t || t.contains(a);
     },
-    Kn = null,
-    ii = (e, t) => {
+    dl = null,
+    ri = (e, t) => {
         try {
-            e.dropEffect = t
+            e.dropEffect = t;
         } catch {}
     },
-    Md = (e, t) => (i) => {
-        ;(i.preventDefault(),
-            (Kn = i.target),
+    tp = (e, t) => (i) => {
+        (i.preventDefault(),
+            (dl = i.target),
             t.forEach((a) => {
-                let { element: n, onenter: l } = a
-                aa(i, n) && ((a.state = 'enter'), l(et(i)))
-            }))
+                let { element: n, onenter: l } = a;
+                ua(i, n) && ((a.state = 'enter'), l(ht(i)));
+            }));
     },
-    Ad = (e, t) => (i) => {
-        i.preventDefault()
-        let a = i.dataTransfer
-        ta(a).then((n) => {
-            let l = !1
+    ip = (e, t) => (i) => {
+        i.preventDefault();
+        let a = i.dataTransfer;
+        pa(a).then((n) => {
+            let l = !1;
             t.some((o) => {
                 let {
                     filterElement: r,
@@ -4204,89 +4710,101 @@ var Ie = (e) => {
                     onexit: c,
                     ondrag: d,
                     allowdrop: m,
-                } = o
-                ii(a, 'copy')
-                let u = m(n)
+                } = o;
+                ri(a, 'copy');
+                let u = m(n);
                 if (!u) {
-                    ii(a, 'none')
-                    return
+                    ri(a, 'none');
+                    return;
                 }
-                if (aa(i, s)) {
+                if (ua(i, s)) {
                     if (((l = !0), o.state === null)) {
-                        ;((o.state = 'enter'), p(et(i)))
-                        return
+                        ((o.state = 'enter'), p(ht(i)));
+                        return;
                     }
                     if (((o.state = 'over'), r && !u)) {
-                        ii(a, 'none')
-                        return
+                        ri(a, 'none');
+                        return;
                     }
-                    d(et(i))
-                } else (r && !l && ii(a, 'none'), o.state && ((o.state = null), c(et(i))))
-            })
-        })
+                    d(ht(i));
+                } else
+                    (r && !l && ri(a, 'none'),
+                        o.state && ((o.state = null), c(ht(i))));
+            });
+        });
     },
-    Pd = (e, t) => (i) => {
-        i.preventDefault()
-        let a = i.dataTransfer
-        ta(a).then((n) => {
+    ap = (e, t) => (i) => {
+        i.preventDefault();
+        let a = i.dataTransfer;
+        pa(a).then((n) => {
             t.forEach((l) => {
-                let { filterElement: o, element: r, ondrop: s, onexit: p, allowdrop: c } = l
-                if (((l.state = null), !(o && !aa(i, r)))) {
-                    if (!c(n)) return p(et(i))
-                    s(et(i), n)
+                let {
+                    filterElement: o,
+                    element: r,
+                    ondrop: s,
+                    onexit: p,
+                    allowdrop: c,
+                } = l;
+                if (((l.state = null), !(o && !ua(i, r)))) {
+                    if (!c(n)) return p(ht(i));
+                    s(ht(i), n);
                 }
-            })
-        })
+            });
+        });
     },
-    zd = (e, t) => (i) => {
-        Kn === i.target &&
+    np = (e, t) => (i) => {
+        dl === i.target &&
             t.forEach((a) => {
-                let { onexit: n } = a
-                ;((a.state = null), n(et(i)))
-            })
+                let { onexit: n } = a;
+                ((a.state = null), n(ht(i)));
+            });
     },
-    Od = (e, t, i) => {
-        e.classList.add('filepond--hopper')
-        let { catchesDropsOnPage: a, requiresDropOnElement: n, filterItems: l = (c) => c } = i,
-            o = Sd(e, a ? document.documentElement : e, n),
+    lp = (e, t, i) => {
+        e.classList.add('filepond--hopper');
+        let {
+                catchesDropsOnPage: a,
+                requiresDropOnElement: n,
+                filterItems: l = (c) => c,
+            } = i,
+            o = Zd(e, a ? document.documentElement : e, n),
             r = '',
-            s = ''
-        ;((o.allowdrop = (c) => t(l(c))),
+            s = '';
+        ((o.allowdrop = (c) => t(l(c))),
             (o.ondrop = (c, d) => {
-                let m = l(d)
+                let m = l(d);
                 if (!t(m)) {
-                    p.ondragend(c)
-                    return
+                    p.ondragend(c);
+                    return;
                 }
-                ;((s = 'drag-drop'), p.onload(m, c))
+                ((s = 'drag-drop'), p.onload(m, c));
             }),
             (o.ondrag = (c) => {
-                p.ondrag(c)
+                p.ondrag(c);
             }),
             (o.onenter = (c) => {
-                ;((s = 'drag-over'), p.ondragstart(c))
+                ((s = 'drag-over'), p.ondragstart(c));
             }),
             (o.onexit = (c) => {
-                ;((s = 'drag-exit'), p.ondragend(c))
-            }))
+                ((s = 'drag-exit'), p.ondragend(c));
+            }));
         let p = {
             updateHopperState: () => {
-                r !== s && ((e.dataset.hopperState = s), (r = s))
+                r !== s && ((e.dataset.hopperState = s), (r = s));
             },
             onload: () => {},
             ondragstart: () => {},
             ondrag: () => {},
             ondragend: () => {},
             destroy: () => {
-                o.destroy()
+                o.destroy();
             },
-        }
-        return p
+        };
+        return p;
     },
-    Vi = !1,
-    ut = [],
-    Zn = (e) => {
-        let t = document.activeElement
+    Xi = !1,
+    Lt = [],
+    pl = (e) => {
+        let t = document.activeElement;
         if (
             t &&
             (/textarea|input/i.test(t.nodeName) ||
@@ -4294,276 +4812,306 @@ var Ie = (e) => {
                 t.getAttribute('contenteditable') === '')
         ) {
             let a = !1,
-                n = t
+                n = t;
             for (; n !== document.body;) {
                 if (n.classList.contains('filepond--root')) {
-                    a = !0
-                    break
+                    a = !0;
+                    break;
                 }
-                n = n.parentNode
+                n = n.parentNode;
             }
-            if (!a) return
+            if (!a) return;
         }
-        ta(e.clipboardData).then((a) => {
-            a.length && ut.forEach((n) => n(a))
-        })
+        pa(e.clipboardData).then((a) => {
+            a.length && Lt.forEach((n) => n(a));
+        });
     },
-    Fd = (e) => {
-        ut.includes(e) || (ut.push(e), !Vi && ((Vi = !0), document.addEventListener('paste', Zn)))
+    op = (e) => {
+        Lt.includes(e) ||
+            (Lt.push(e),
+            !Xi && ((Xi = !0), document.addEventListener('paste', pl)));
     },
-    Dd = (e) => {
-        ;($i(ut, ut.indexOf(e)),
-            ut.length === 0 && (document.removeEventListener('paste', Zn), (Vi = !1)))
+    rp = (e) => {
+        (na(Lt, Lt.indexOf(e)),
+            Lt.length === 0 &&
+                (document.removeEventListener('paste', pl), (Xi = !1)));
     },
-    Cd = () => {
+    sp = () => {
         let e = (i) => {
-                t.onload(i)
+                t.onload(i);
             },
             t = {
                 destroy: () => {
-                    Dd(e)
+                    rp(e);
                 },
                 onload: () => {},
-            }
-        return (Fd(e), t)
+            };
+        return (op(e), t);
     },
-    Bd = ({ root: e, props: t }) => {
-        ;((e.element.id = `filepond--assistant-${t.id}`),
-            se(e.element, 'role', 'alert'),
-            se(e.element, 'aria-live', 'polite'),
-            se(e.element, 'aria-relevant', 'additions'))
+    cp = ({ root: e, props: t }) => {
+        ((e.element.id = `filepond--assistant-${t.id}`),
+            me(e.element, 'role', 'alert'),
+            me(e.element, 'aria-live', 'polite'),
+            me(e.element, 'aria-relevant', 'additions'));
     },
-    dn = null,
-    pn = null,
-    zi = [],
-    fi = (e, t) => {
-        e.element.textContent = t
+    Rn = null,
+    Sn = null,
+    Gi = [],
+    vi = (e, t) => {
+        e.element.textContent = t;
     },
-    Nd = (e) => {
-        e.element.textContent = ''
+    dp = (e) => {
+        e.element.textContent = '';
     },
-    Qn = (e, t, i) => {
-        let a = e.query('GET_TOTAL_ITEMS')
-        ;(fi(
+    ml = (e, t, i) => {
+        let a = e.query('GET_TOTAL_ITEMS');
+        (vi(
             e,
             `${i} ${t}, ${a} ${a === 1 ? e.query('GET_LABEL_FILE_COUNT_SINGULAR') : e.query('GET_LABEL_FILE_COUNT_PLURAL')}`,
         ),
-            clearTimeout(pn),
-            (pn = setTimeout(() => {
-                Nd(e)
-            }, 1500)))
+            clearTimeout(Sn),
+            (Sn = setTimeout(() => {
+                dp(e);
+            }, 1500)));
     },
-    Jn = (e) => e.element.parentNode.contains(document.activeElement),
-    kd = ({ root: e, action: t }) => {
-        if (!Jn(e)) return
-        e.element.textContent = ''
-        let i = e.query('GET_ITEM', t.id)
-        ;(zi.push(i.filename),
-            clearTimeout(dn),
-            (dn = setTimeout(() => {
-                ;(Qn(e, zi.join(', '), e.query('GET_LABEL_FILE_ADDED')), (zi.length = 0))
-            }, 750)))
+    ul = (e) => e.element.parentNode.contains(document.activeElement),
+    pp = ({ root: e, action: t }) => {
+        if (!ul(e)) return;
+        e.element.textContent = '';
+        let i = e.query('GET_ITEM', t.id);
+        (Gi.push(i.filename),
+            clearTimeout(Rn),
+            (Rn = setTimeout(() => {
+                (ml(e, Gi.join(', '), e.query('GET_LABEL_FILE_ADDED')),
+                    (Gi.length = 0));
+            }, 750)));
     },
-    Vd = ({ root: e, action: t }) => {
-        if (!Jn(e)) return
-        let i = t.item
-        Qn(e, i.filename, e.query('GET_LABEL_FILE_REMOVED'))
+    mp = ({ root: e, action: t }) => {
+        if (!ul(e)) return;
+        let i = t.item;
+        ml(e, i.filename, e.query('GET_LABEL_FILE_REMOVED'));
     },
-    Gd = ({ root: e, action: t }) => {
-        let a = e.query('GET_ITEM', t.id).filename,
-            n = e.query('GET_LABEL_FILE_PROCESSING_COMPLETE')
-        fi(e, `${a} ${n}`)
+    up = ({ root: e, action: t }) => {
+        let i = e.query('GET_ITEM', t.id);
+        if (!i) return;
+        let a = i.filename,
+            n = e.query('GET_LABEL_FILE_PROCESSING_COMPLETE');
+        vi(e, `${a} ${n}`);
     },
-    mn = ({ root: e, action: t }) => {
-        let a = e.query('GET_ITEM', t.id).filename,
-            n = e.query('GET_LABEL_FILE_PROCESSING_ABORTED')
-        fi(e, `${a} ${n}`)
+    _n = ({ root: e, action: t }) => {
+        let i = e.query('GET_ITEM', t.id);
+        if (!i) return;
+        let a = i.filename,
+            n = e.query('GET_LABEL_FILE_PROCESSING_ABORTED');
+        vi(e, `${a} ${n}`);
     },
-    ai = ({ root: e, action: t }) => {
-        let a = e.query('GET_ITEM', t.id).filename
-        fi(e, `${t.status.main} ${a} ${t.status.sub}`)
+    si = ({ root: e, action: t }) => {
+        let i = e.query('GET_ITEM', t.id);
+        if (!i) return;
+        let a = i.filename;
+        vi(e, `${t.status.main} ${a} ${t.status.sub}`);
     },
-    Ud = ne({
-        create: Bd,
+    gp = ce({
+        create: cp,
         ignoreRect: !0,
         ignoreRectUpdate: !0,
-        write: fe({
-            DID_LOAD_ITEM: kd,
-            DID_REMOVE_ITEM: Vd,
-            DID_COMPLETE_ITEM_PROCESSING: Gd,
-            DID_ABORT_ITEM_PROCESSING: mn,
-            DID_REVERT_ITEM_PROCESSING: mn,
-            DID_THROW_ITEM_REMOVE_ERROR: ai,
-            DID_THROW_ITEM_LOAD_ERROR: ai,
-            DID_THROW_ITEM_INVALID: ai,
-            DID_THROW_ITEM_PROCESSING_ERROR: ai,
+        write: ve({
+            DID_LOAD_ITEM: pp,
+            DID_REMOVE_ITEM: mp,
+            DID_COMPLETE_ITEM_PROCESSING: up,
+            DID_ABORT_ITEM_PROCESSING: _n,
+            DID_REVERT_ITEM_PROCESSING: _n,
+            DID_THROW_ITEM_REMOVE_ERROR: si,
+            DID_THROW_ITEM_LOAD_ERROR: si,
+            DID_THROW_ITEM_INVALID: si,
+            DID_THROW_ITEM_PROCESSING_ERROR: si,
         }),
         tag: 'span',
         name: 'assistant',
     }),
-    el = (e, t = '-') => e.replace(new RegExp(`${t}.`, 'g'), (i) => i.charAt(1).toUpperCase()),
-    tl = (e, t = 16, i = !0) => {
+    gl = (e, t = '-') =>
+        e.replace(new RegExp(`${t}.`, 'g'), (i) => i.charAt(1).toUpperCase()),
+    fl = (e, t = 16, i = !0) => {
         let a = Date.now(),
-            n = null
+            n = null;
         return (...l) => {
-            clearTimeout(n)
+            clearTimeout(n);
             let o = Date.now() - a,
                 r = () => {
-                    ;((a = Date.now()), e(...l))
-                }
-            o < t ? i || (n = setTimeout(r, t - o)) : r()
-        }
+                    ((a = Date.now()), e(...l));
+                };
+            o < t ? i || (n = setTimeout(r, t - o)) : r();
+        };
     },
-    Wd = 1e6,
-    si = (e) => e.preventDefault(),
-    Hd = ({ root: e, props: t }) => {
-        let i = e.query('GET_ID')
-        i && (e.element.id = i)
-        let a = e.query('GET_CLASS_NAME')
-        ;(a &&
+    fp = 1e6,
+    ui = (e) => e.preventDefault(),
+    hp = ({ root: e, props: t }) => {
+        let i = e.query('GET_ID');
+        i && (e.element.id = i);
+        let a = e.query('GET_CLASS_NAME');
+        (a &&
             a
                 .split(' ')
                 .filter((s) => s.length)
                 .forEach((s) => {
-                    e.element.classList.add(s)
+                    e.element.classList.add(s);
                 }),
             (e.ref.label = e.appendChildView(
-                e.createChildView(qc, {
+                e.createChildView(Td, {
                     ...t,
                     translateY: null,
                     caption: e.query('GET_LABEL_IDLE'),
                 }),
             )),
-            (e.ref.list = e.appendChildView(e.createChildView(Gc, { translateY: null }))),
-            (e.ref.panel = e.appendChildView(e.createChildView(Vn, { name: 'panel-root' }))),
-            (e.ref.assistant = e.appendChildView(e.createChildView(Ud, { ...t }))),
-            (e.ref.data = e.appendChildView(e.createChildView(dd, { ...t }))),
-            (e.ref.measure = Ve('div')),
+            (e.ref.list = e.appendChildView(
+                e.createChildView(ud, { translateY: null }),
+            )),
+            (e.ref.panel = e.appendChildView(
+                e.createChildView(el, { name: 'panel-root' }),
+            )),
+            (e.ref.assistant = e.appendChildView(
+                e.createChildView(gp, { ...t }),
+            )),
+            (e.ref.data = e.appendChildView(e.createChildView(Cd, { ...t }))),
+            (e.ref.measure = Qe('div')),
             (e.ref.measure.style.height = '100%'),
             e.element.appendChild(e.ref.measure),
             (e.ref.bounds = null),
             e
                 .query('GET_STYLES')
-                .filter((s) => !ke(s.value))
+                .filter((s) => !Ze(s.value))
                 .map(({ name: s, value: p }) => {
-                    e.element.dataset[s] = p
+                    e.element.dataset[s] = p;
                 }),
             (e.ref.widthPrevious = null),
-            (e.ref.widthUpdated = tl(() => {
-                ;((e.ref.updateHistory = []), e.dispatch('DID_RESIZE_ROOT'))
+            (e.ref.widthUpdated = fl(() => {
+                ((e.ref.updateHistory = []), e.dispatch('DID_RESIZE_ROOT'));
             }, 250)),
             (e.ref.previousAspectRatio = null),
-            (e.ref.updateHistory = []))
+            (e.ref.updateHistory = []));
         let n = window.matchMedia('(pointer: fine) and (hover: hover)').matches,
-            l = 'PointerEvent' in window
+            l = 'PointerEvent' in window;
         e.query('GET_ALLOW_REORDER') &&
             l &&
             !n &&
-            (e.element.addEventListener('touchmove', si, { passive: !1 }),
-            e.element.addEventListener('gesturestart', si))
-        let o = e.query('GET_CREDITS')
+            (e.element.addEventListener('touchmove', ui, { passive: !1 }),
+            e.element.addEventListener('gesturestart', ui));
+        let o = e.query('GET_CREDITS');
         if (o.length === 2) {
-            let s = document.createElement('a')
-            ;((s.className = 'filepond--credits'),
+            let s = document.createElement('a');
+            ((s.className = 'filepond--credits'),
                 (s.href = o[0]),
                 (s.tabIndex = -1),
                 (s.target = '_blank'),
                 (s.rel = 'noopener noreferrer nofollow'),
                 (s.textContent = o[1]),
                 e.element.appendChild(s),
-                (e.ref.credits = s))
+                (e.ref.credits = s));
         }
     },
-    jd = ({ root: e, props: t, actions: i }) => {
+    bp = ({ root: e, props: t, actions: i }) => {
         if (
-            (Kd({ root: e, props: t, actions: i }),
+            (xp({ root: e, props: t, actions: i }),
             i
-                .filter((E) => /^DID_SET_STYLE_/.test(E.type))
-                .filter((E) => !ke(E.data.value))
-                .map(({ type: E, data: _ }) => {
-                    let x = el(E.substring(8).toLowerCase(), '_')
-                    ;((e.element.dataset[x] = _.value), e.invalidateLayout())
+                .filter((w) => /^DID_SET_STYLE_/.test(w.type))
+                .filter((w) => !Ze(w.data.value))
+                .map(({ type: w, data: T }) => {
+                    let x = gl(w.substring(8).toLowerCase(), '_');
+                    ((e.element.dataset[x] = T.value), e.invalidateLayout());
                 }),
             e.rect.element.hidden)
         )
-            return
+            return;
         e.rect.element.width !== e.ref.widthPrevious &&
-            ((e.ref.widthPrevious = e.rect.element.width), e.ref.widthUpdated())
-        let a = e.ref.bounds
+            ((e.ref.widthPrevious = e.rect.element.width),
+            e.ref.widthUpdated());
+        let a = e.ref.bounds;
         a ||
-            ((a = e.ref.bounds = $d(e)),
+            ((a = e.ref.bounds = vp(e)),
             e.element.removeChild(e.ref.measure),
-            (e.ref.measure = null))
-        let { hopper: n, label: l, list: o, panel: r } = e.ref
-        n && n.updateHopperState()
+            (e.ref.measure = null));
+        let { hopper: n, label: l, list: o, panel: r } = e.ref;
+        n && n.updateHopperState();
         let s = e.query('GET_PANEL_ASPECT_RATIO'),
             p = e.query('GET_ALLOW_MULTIPLE'),
             c = e.query('GET_TOTAL_ITEMS'),
-            d = p ? e.query('GET_MAX_FILES') || Wd : 1,
+            d = p ? e.query('GET_MAX_FILES') || fp : 1,
             m = c === d,
-            u = i.find((E) => E.type === 'DID_ADD_ITEM')
+            u = i.find((w) => w.type === 'DID_ADD_ITEM');
         if (m && u) {
-            let E = u.data.interactionMethod
-            ;((l.opacity = 0),
+            let w = u.data.interactionMethod;
+            ((l.opacity = 0),
                 p
                     ? (l.translateY = -40)
-                    : E === Re.API
+                    : w === Pe.API
                       ? (l.translateX = 40)
-                      : E === Re.BROWSE
+                      : w === Pe.BROWSE
                         ? (l.translateY = 40)
-                        : (l.translateY = 30))
-        } else m || ((l.opacity = 1), (l.translateX = 0), (l.translateY = 0))
-        let g = Yd(e),
-            f = qd(e),
+                        : (l.translateY = 30));
+        } else m || ((l.opacity = 1), (l.translateX = 0), (l.translateY = 0));
+        let g = Ep(e),
+            f = Tp(e),
             h = l.rect.element.height,
-            I = !p || m ? 0 : h,
+            v = !p || m ? 0 : h,
             b = m ? o.rect.element.marginTop : 0,
-            T = c === 0 ? 0 : o.rect.element.marginBottom,
-            v = I + b + f.visual + T,
-            y = I + b + f.bounds + T
-        if (((o.translateY = Math.max(0, I - o.rect.element.marginTop) - g.top), s)) {
-            let E = e.rect.element.width,
-                _ = E * s
+            E = c === 0 ? 0 : o.rect.element.marginBottom,
+            I = v + b + f.visual + E,
+            R = v + b + f.bounds + E;
+        if (
+            ((o.translateY = Math.max(0, v - o.rect.element.marginTop) - g.top),
+            s)
+        ) {
+            let w = e.rect.element.width,
+                T = w * s;
             s !== e.ref.previousAspectRatio &&
-                ((e.ref.previousAspectRatio = s), (e.ref.updateHistory = []))
-            let x = e.ref.updateHistory
-            x.push(E)
-            let R = 2
-            if (x.length > R * 2) {
-                let P = x.length,
-                    A = P - 10,
-                    B = 0
-                for (let w = P; w >= A; w--) if ((x[w] === x[w - 2] && B++, B >= R)) return
+                ((e.ref.previousAspectRatio = s), (e.ref.updateHistory = []));
+            let x = e.ref.updateHistory;
+            x.push(w);
+            let y = 2;
+            if (x.length > y * 2) {
+                let z = x.length,
+                    A = z - 10,
+                    B = 0;
+                for (let _ = z; _ >= A; _--)
+                    if ((x[_] === x[_ - 2] && B++, B >= y)) return;
             }
-            ;((r.scalable = !1), (r.height = _))
-            let z = _ - I - (T - g.bottom) - (m ? b : 0)
-            ;(f.visual > z ? (o.overflow = z) : (o.overflow = null), (e.height = _))
+            ((r.scalable = !1), (r.height = T));
+            let P = T - v - (E - g.bottom) - (m ? b : 0);
+            (f.visual > P ? (o.overflow = P) : (o.overflow = null),
+                (e.height = T));
         } else if (a.fixedHeight) {
-            r.scalable = !1
-            let E = a.fixedHeight - I - (T - g.bottom) - (m ? b : 0)
-            f.visual > E ? (o.overflow = E) : (o.overflow = null)
+            r.scalable = !1;
+            let w = a.fixedHeight - v - (E - g.bottom) - (m ? b : 0);
+            f.visual > w ? (o.overflow = w) : (o.overflow = null);
         } else if (a.cappedHeight) {
-            let E = v >= a.cappedHeight,
-                _ = Math.min(a.cappedHeight, v)
-            ;((r.scalable = !0), (r.height = E ? _ : _ - g.top - g.bottom))
-            let x = _ - I - (T - g.bottom) - (m ? b : 0)
-            ;(v > a.cappedHeight && f.visual > x ? (o.overflow = x) : (o.overflow = null),
-                (e.height = Math.min(a.cappedHeight, y - g.top - g.bottom)))
+            let w = I >= a.cappedHeight,
+                T = Math.min(a.cappedHeight, I);
+            ((r.scalable = !0), (r.height = w ? T : T - g.top - g.bottom));
+            let x = T - v - (E - g.bottom) - (m ? b : 0);
+            (I > a.cappedHeight && f.visual > x
+                ? (o.overflow = x)
+                : (o.overflow = null),
+                (e.height = Math.min(a.cappedHeight, R - g.top - g.bottom)));
         } else {
-            let E = c > 0 ? g.top + g.bottom : 0
-            ;((r.scalable = !0), (r.height = Math.max(h, v - E)), (e.height = Math.max(h, y - E)))
+            let w = c > 0 ? g.top + g.bottom : 0;
+            ((r.scalable = !0),
+                (r.height = Math.max(h, I - w)),
+                (e.height = Math.max(h, R - w)));
         }
         e.ref.credits &&
             r.heightCurrent &&
-            (e.ref.credits.style.transform = `translateY(${r.heightCurrent}px)`)
+            (e.ref.credits.style.transform = `translateY(${r.heightCurrent}px)`);
     },
-    Yd = (e) => {
-        let t = e.ref.list.childViews[0].childViews[0]
+    Ep = (e) => {
+        let t = e.ref.list.childViews[0].childViews[0];
         return t
-            ? { top: t.rect.element.marginTop, bottom: t.rect.element.marginBottom }
-            : { top: 0, bottom: 0 }
+            ? {
+                  top: t.rect.element.marginTop,
+                  bottom: t.rect.element.marginBottom,
+              }
+            : { top: 0, bottom: 0 };
     },
-    qd = (e) => {
+    Tp = (e) => {
         let t = 0,
             i = 0,
             a = e.ref.list,
@@ -4571,11 +5119,11 @@ var Ie = (e) => {
             l = n.childViews.filter((b) => b.rect.element.height),
             o = e
                 .query('GET_ACTIVE_ITEMS')
-                .map((b) => l.find((T) => T.id === b.id))
-                .filter((b) => b)
-        if (o.length === 0) return { visual: t, bounds: i }
+                .map((b) => l.find((E) => E.id === b.id))
+                .filter((b) => b);
+        if (o.length === 0) return { visual: t, bounds: i };
         let r = n.rect.element.width,
-            s = Ji(n, o, a.dragCoordinates),
+            s = ca(n, o, a.dragCoordinates),
             p = o[0].rect.element,
             c = p.marginTop + p.marginBottom,
             d = p.marginLeft + p.marginRight,
@@ -4584,255 +5132,278 @@ var Ie = (e) => {
             g = typeof s < 'u' && s >= 0 ? 1 : 0,
             f = o.find((b) => b.markedForRemoval && b.opacity < 0.45) ? -1 : 0,
             h = o.length + g + f,
-            I = Qi(r, m)
+            v = sa(r, m);
         return (
-            I === 1
+            v === 1
                 ? o.forEach((b) => {
-                      let T = b.rect.element.height + c
-                      ;((i += T), (t += T * b.opacity))
+                      let E = b.rect.element.height + c;
+                      ((i += E), (t += E * b.opacity));
                   })
-                : ((i = Math.ceil(h / I) * u), (t = i)),
+                : ((i = Math.ceil(h / v) * u), (t = i)),
             { visual: t, bounds: i }
-        )
+        );
     },
-    $d = (e) => {
-        let t = e.ref.measureHeight || null
+    vp = (e) => {
+        let t = e.ref.measureHeight || null;
         return {
             cappedHeight: parseInt(e.style.maxHeight, 10) || null,
             fixedHeight: t === 0 ? null : t,
-        }
+        };
     },
-    na = (e, t) => {
+    ga = (e, t) => {
         let i = e.query('GET_ALLOW_REPLACE'),
             a = e.query('GET_ALLOW_MULTIPLE'),
             n = e.query('GET_TOTAL_ITEMS'),
             l = e.query('GET_MAX_FILES'),
-            o = t.length
+            o = t.length;
         return !a && o > 1
             ? (e.dispatch('DID_THROW_MAX_FILES', {
                   source: t,
-                  error: ie('warning', 0, 'Max files'),
+                  error: le('warning', 0, 'Max files'),
               }),
               !0)
             : ((l = a ? l : 1),
               !a && i
                   ? !1
-                  : bt(l) && n + o > l
+                  : zt(l) && n + o > l
                     ? (e.dispatch('DID_THROW_MAX_FILES', {
                           source: t,
-                          error: ie('warning', 0, 'Max files'),
+                          error: le('warning', 0, 'Max files'),
                       }),
                       !0)
-                    : !1)
+                    : !1);
     },
-    Xd = (e, t, i) => {
-        let a = e.childViews[0]
-        return Ji(a, t, {
+    Ip = (e, t, i) => {
+        let a = e.childViews[0];
+        return ca(a, t, {
             left: i.scopeLeft - a.rect.element.left,
             top:
                 i.scopeTop -
-                (e.rect.outer.top + e.rect.element.marginTop + e.rect.element.scrollTop),
-        })
+                (e.rect.outer.top +
+                    e.rect.element.marginTop +
+                    e.rect.element.scrollTop),
+        });
     },
-    un = (e) => {
+    wn = (e) => {
         let t = e.query('GET_ALLOW_DROP'),
             i = e.query('GET_DISABLED'),
-            a = t && !i
+            a = t && !i;
         if (a && !e.ref.hopper) {
-            let n = Od(
+            let n = lp(
                 e.element,
                 (l) => {
-                    let o = e.query('GET_BEFORE_DROP_FILE') || (() => !0)
+                    let o = e.query('GET_BEFORE_DROP_FILE') || (() => !0);
                     return e.query('GET_DROP_VALIDATION')
                         ? l.every(
                               (s) =>
-                                  tt('ALLOW_HOPPER_ITEM', s, { query: e.query }).every(
-                                      (p) => p === !0,
-                                  ) && o(s),
+                                  bt('ALLOW_HOPPER_ITEM', s, {
+                                      query: e.query,
+                                  }).every((p) => p === !0) && o(s),
                           )
-                        : !0
+                        : !0;
                 },
                 {
                     filterItems: (l) => {
-                        let o = e.query('GET_IGNORED_FILES')
-                        return l.filter((r) => (Je(r) ? !o.includes(r.name.toLowerCase()) : !0))
+                        let o = e.query('GET_IGNORED_FILES');
+                        return l.filter((r) =>
+                            ft(r) ? !o.includes(r.name.toLowerCase()) : !0,
+                        );
                     },
                     catchesDropsOnPage: e.query('GET_DROP_ON_PAGE'),
                     requiresDropOnElement: e.query('GET_DROP_ON_ELEMENT'),
                 },
-            )
-            ;((n.onload = (l, o) => {
-                let s = e.ref.list.childViews[0].childViews.filter((c) => c.rect.element.height),
+            );
+            ((n.onload = (l, o) => {
+                let s = e.ref.list.childViews[0].childViews.filter(
+                        (c) => c.rect.element.height,
+                    ),
                     p = e
                         .query('GET_ACTIVE_ITEMS')
                         .map((c) => s.find((d) => d.id === c.id))
-                        .filter((c) => c)
-                ;(Ae('ADD_ITEMS', l, { dispatch: e.dispatch }).then((c) => {
-                    if (na(e, c)) return !1
+                        .filter((c) => c);
+                (Be('ADD_ITEMS', l, { dispatch: e.dispatch }).then((c) => {
+                    if (ga(e, c)) return !1;
                     e.dispatch('ADD_ITEMS', {
                         items: c,
-                        index: Xd(e.ref.list, p, o),
-                        interactionMethod: Re.DROP,
-                    })
+                        index: Ip(e.ref.list, p, o),
+                        interactionMethod: Pe.DROP,
+                    });
                 }),
                     e.dispatch('DID_DROP', { position: o }),
-                    e.dispatch('DID_END_DRAG', { position: o }))
+                    e.dispatch('DID_END_DRAG', { position: o }));
             }),
                 (n.ondragstart = (l) => {
-                    e.dispatch('DID_START_DRAG', { position: l })
+                    e.dispatch('DID_START_DRAG', { position: l });
                 }),
-                (n.ondrag = tl((l) => {
-                    e.dispatch('DID_DRAG', { position: l })
+                (n.ondrag = fl((l) => {
+                    e.dispatch('DID_DRAG', { position: l });
                 })),
                 (n.ondragend = (l) => {
-                    e.dispatch('DID_END_DRAG', { position: l })
+                    e.dispatch('DID_END_DRAG', { position: l });
                 }),
                 (e.ref.hopper = n),
-                (e.ref.drip = e.appendChildView(e.createChildView(td))))
+                (e.ref.drip = e.appendChildView(e.createChildView(wd))));
         } else
             !a &&
                 e.ref.hopper &&
-                (e.ref.hopper.destroy(), (e.ref.hopper = null), e.removeChildView(e.ref.drip))
+                (e.ref.hopper.destroy(),
+                (e.ref.hopper = null),
+                e.removeChildView(e.ref.drip));
     },
-    gn = (e, t) => {
+    Ln = (e, t) => {
         let i = e.query('GET_ALLOW_BROWSE'),
             a = e.query('GET_DISABLED'),
-            n = i && !a
+            n = i && !a;
         n && !e.ref.browser
             ? (e.ref.browser = e.appendChildView(
-                  e.createChildView(jc, {
+                  e.createChildView(bd, {
                       ...t,
                       onload: (l) => {
-                          Ae('ADD_ITEMS', l, { dispatch: e.dispatch }).then((o) => {
-                              if (na(e, o)) return !1
-                              e.dispatch('ADD_ITEMS', {
-                                  items: o,
-                                  index: -1,
-                                  interactionMethod: Re.BROWSE,
-                              })
-                          })
+                          Be('ADD_ITEMS', l, { dispatch: e.dispatch }).then(
+                              (o) => {
+                                  if (ga(e, o)) return !1;
+                                  e.dispatch('ADD_ITEMS', {
+                                      items: o,
+                                      index: -1,
+                                      interactionMethod: Pe.BROWSE,
+                                  });
+                              },
+                          );
                       },
                   }),
                   0,
               ))
-            : !n && e.ref.browser && (e.removeChildView(e.ref.browser), (e.ref.browser = null))
+            : !n &&
+              e.ref.browser &&
+              (e.removeChildView(e.ref.browser), (e.ref.browser = null));
     },
-    fn = (e) => {
+    Mn = (e) => {
         let t = e.query('GET_ALLOW_PASTE'),
             i = e.query('GET_DISABLED'),
-            a = t && !i
+            a = t && !i;
         a && !e.ref.paster
-            ? ((e.ref.paster = Cd()),
+            ? ((e.ref.paster = sp()),
               (e.ref.paster.onload = (n) => {
-                  Ae('ADD_ITEMS', n, { dispatch: e.dispatch }).then((l) => {
-                      if (na(e, l)) return !1
-                      e.dispatch('ADD_ITEMS', { items: l, index: -1, interactionMethod: Re.PASTE })
-                  })
+                  Be('ADD_ITEMS', n, { dispatch: e.dispatch }).then((l) => {
+                      if (ga(e, l)) return !1;
+                      e.dispatch('ADD_ITEMS', {
+                          items: l,
+                          index: -1,
+                          interactionMethod: Pe.PASTE,
+                      });
+                  });
               }))
-            : !a && e.ref.paster && (e.ref.paster.destroy(), (e.ref.paster = null))
+            : !a &&
+              e.ref.paster &&
+              (e.ref.paster.destroy(), (e.ref.paster = null));
     },
-    Kd = fe({
+    xp = ve({
         DID_SET_ALLOW_BROWSE: ({ root: e, props: t }) => {
-            gn(e, t)
+            Ln(e, t);
         },
         DID_SET_ALLOW_DROP: ({ root: e }) => {
-            un(e)
+            wn(e);
         },
         DID_SET_ALLOW_PASTE: ({ root: e }) => {
-            fn(e)
+            Mn(e);
         },
         DID_SET_DISABLED: ({ root: e, props: t }) => {
-            ;(un(e),
-                fn(e),
-                gn(e, t),
+            (wn(e),
+                Mn(e),
+                Ln(e, t),
                 e.query('GET_DISABLED')
                     ? (e.element.dataset.disabled = 'disabled')
-                    : e.element.removeAttribute('data-disabled'))
+                    : e.element.removeAttribute('data-disabled'));
         },
     }),
-    Zd = ne({
+    yp = ce({
         name: 'root',
         read: ({ root: e }) => {
-            e.ref.measure && (e.ref.measureHeight = e.ref.measure.offsetHeight)
+            e.ref.measure && (e.ref.measureHeight = e.ref.measure.offsetHeight);
         },
-        create: Hd,
-        write: jd,
+        create: hp,
+        write: bp,
         destroy: ({ root: e }) => {
-            ;(e.ref.paster && e.ref.paster.destroy(),
+            (e.ref.paster && e.ref.paster.destroy(),
                 e.ref.hopper && e.ref.hopper.destroy(),
-                e.element.removeEventListener('touchmove', si),
-                e.element.removeEventListener('gesturestart', si))
+                e.element.removeEventListener('touchmove', ui),
+                e.element.removeEventListener('gesturestart', ui));
         },
         mixins: { styles: ['height'] },
     }),
-    Qd = (e = {}) => {
+    Rp = (e = {}) => {
         let t = null,
-            i = oi(),
-            a = fr(es(i), [Es, as(i)], [Ws, is(i)])
-        a.dispatch('SET_OPTIONS', { options: e })
+            i = pi(),
+            a = Gr(_s(i), [Ws, Ms(i)], [fc, Ls(i)]);
+        a.dispatch('SET_OPTIONS', { options: e });
         let n = () => {
-            document.hidden || a.dispatch('KICK')
-        }
-        document.addEventListener('visibilitychange', n)
+            document.hidden || a.dispatch('KICK');
+        };
+        document.addEventListener('visibilitychange', n);
         let l = null,
             o = !1,
             r = !1,
             s = null,
             p = null,
             c = () => {
-                ;(o || (o = !0),
+                (o || (o = !0),
                     clearTimeout(l),
                     (l = setTimeout(() => {
-                        ;((o = !1),
+                        ((o = !1),
                             (s = null),
                             (p = null),
-                            r && ((r = !1), a.dispatch('DID_STOP_RESIZE')))
-                    }, 500)))
-            }
-        window.addEventListener('resize', c)
-        let d = Zd(a, { id: qi() }),
+                            r && ((r = !1), a.dispatch('DID_STOP_RESIZE')));
+                    }, 500)));
+            };
+        window.addEventListener('resize', c);
+        let d = yp(a, { id: aa() }),
             m = !1,
             u = !1,
             g = {
                 _read: () => {
-                    ;(o &&
+                    (o &&
                         ((p = window.innerWidth),
                         s || (s = p),
-                        !r && p !== s && (a.dispatch('DID_START_RESIZE'), (r = !0))),
+                        !r &&
+                            p !== s &&
+                            (a.dispatch('DID_START_RESIZE'), (r = !0))),
                         u && m && (m = d.element.offsetParent === null),
-                        !m && (d._read(), (u = d.rect.element.hidden)))
+                        !m && (d._read(), (u = d.rect.element.hidden)));
                 },
                 _write: (S) => {
-                    let L = a.processActionQueue().filter((D) => !/^SET_/.test(D.type))
-                    ;(m && !L.length) ||
+                    let L = a
+                        .processActionQueue()
+                        .filter((D) => !/^SET_/.test(D.type));
+                    (m && !L.length) ||
                         (b(L),
                         (m = d._write(S, L, r)),
-                        os(a.query('GET_ITEMS')),
-                        m && a.processDispatchQueue())
+                        zs(a.query('GET_ITEMS')),
+                        m && a.processDispatchQueue());
                 },
             },
             f = (S) => (L) => {
-                let D = { type: S }
-                if (!L) return D
+                let D = { type: S };
+                if (!L) return D;
                 if (
-                    (L.hasOwnProperty('error') && (D.error = L.error ? { ...L.error } : null),
+                    (L.hasOwnProperty('error') &&
+                        (D.error = L.error ? { ...L.error } : null),
                     L.status && (D.status = { ...L.status }),
                     L.file && (D.output = L.file),
                     L.source)
                 )
-                    D.file = L.source
+                    D.file = L.source;
                 else if (L.item || L.id) {
-                    let F = L.item ? L.item : a.query('GET_ITEM', L.id)
-                    D.file = F ? he(F) : null
+                    let O = L.item ? L.item : a.query('GET_ITEM', L.id);
+                    D.file = O ? Ie(O) : null;
                 }
                 return (
-                    L.items && (D.items = L.items.map(he)),
+                    L.items && (D.items = L.items.map(Ie)),
                     /progress/.test(S) && (D.progress = L.progress),
                     L.hasOwnProperty('origin') &&
                         L.hasOwnProperty('target') &&
                         ((D.origin = L.origin), (D.target = L.target)),
                     D
-                )
+                );
             },
             h = {
                 DID_DESTROY: f('destroy'),
@@ -4858,9 +5429,9 @@ var Ie = (e) => {
                 DID_ACTIVATE_ITEM: f('activatefile'),
                 DID_REORDER_ITEMS: f('reorderfiles'),
             },
-            I = (S) => {
-                let L = { pond: O, ...S }
-                ;(delete L.type,
+            v = (S) => {
+                let L = { pond: F, ...S };
+                (delete L.type,
                     d.element.dispatchEvent(
                         new CustomEvent(`FilePond:${S.type}`, {
                             detail: L,
@@ -4868,204 +5439,212 @@ var Ie = (e) => {
                             cancelable: !0,
                             composed: !0,
                         }),
-                    ))
-                let D = []
-                ;(S.hasOwnProperty('error') && D.push(S.error),
-                    S.hasOwnProperty('file') && D.push(S.file))
-                let F = ['type', 'error', 'file']
-                ;(Object.keys(S)
-                    .filter((C) => !F.includes(C))
+                    ));
+                let D = [];
+                (S.hasOwnProperty('error') && D.push(S.error),
+                    S.hasOwnProperty('file') && D.push(S.file));
+                let O = ['type', 'error', 'file'];
+                (Object.keys(S)
+                    .filter((C) => !O.includes(C))
                     .forEach((C) => D.push(S[C])),
-                    O.fire(S.type, ...D))
-                let G = a.query(`GET_ON${S.type.toUpperCase()}`)
-                G && G(...D)
+                    F.fire(S.type, ...D));
+                let U = a.query(`GET_ON${S.type.toUpperCase()}`);
+                U && U(...D);
             },
             b = (S) => {
                 S.length &&
                     S.filter((L) => h[L.type]).forEach((L) => {
-                        let D = h[L.type]
-                        ;(Array.isArray(D) ? D : [D]).forEach((F) => {
+                        let D = h[L.type];
+                        (Array.isArray(D) ? D : [D]).forEach((O) => {
                             L.type === 'DID_INIT_ITEM'
-                                ? I(F(L.data))
+                                ? v(O(L.data))
                                 : setTimeout(() => {
-                                      I(F(L.data))
-                                  }, 0)
-                        })
-                    })
+                                      v(O(L.data));
+                                  }, 0);
+                        });
+                    });
             },
-            T = (S) => a.dispatch('SET_OPTIONS', { options: S }),
-            v = (S) => a.query('GET_ACTIVE_ITEM', S),
-            y = (S) =>
+            E = (S) => a.dispatch('SET_OPTIONS', { options: S }),
+            I = (S) => a.query('GET_ACTIVE_ITEM', S),
+            R = (S) =>
                 new Promise((L, D) => {
                     a.dispatch('REQUEST_ITEM_PREPARE', {
                         query: S,
-                        success: (F) => {
-                            L(F)
+                        success: (O) => {
+                            L(O);
                         },
-                        failure: (F) => {
-                            D(F)
+                        failure: (O) => {
+                            D(O);
                         },
-                    })
+                    });
                 }),
-            E = (S, L = {}) =>
-                new Promise((D, F) => {
-                    R([{ source: S, options: L }], { index: L.index })
-                        .then((G) => D(G && G[0]))
-                        .catch(F)
+            w = (S, L = {}) =>
+                new Promise((D, O) => {
+                    y([{ source: S, options: L }], { index: L.index })
+                        .then((U) => D(U && U[0]))
+                        .catch(O);
                 }),
-            _ = (S) => S.file && S.id,
+            T = (S) => S.file && S.id,
             x = (S, L) => (
-                typeof S == 'object' && !_(S) && !L && ((L = S), (S = void 0)),
+                typeof S == 'object' && !T(S) && !L && ((L = S), (S = void 0)),
                 a.dispatch('REMOVE_ITEM', { ...L, query: S }),
                 a.query('GET_ACTIVE_ITEM', S) === null
             ),
-            R = (...S) =>
+            y = (...S) =>
                 new Promise((L, D) => {
-                    let F = [],
-                        G = {}
-                    if (ci(S[0])) (F.push.apply(F, S[0]), Object.assign(G, S[1] || {}))
+                    let O = [],
+                        U = {};
+                    if (gi(S[0]))
+                        (O.push.apply(O, S[0]), Object.assign(U, S[1] || {}));
                     else {
-                        let C = S[S.length - 1]
-                        ;(typeof C == 'object' && !(C instanceof Blob) && Object.assign(G, S.pop()),
-                            F.push(...S))
+                        let C = S[S.length - 1];
+                        (typeof C == 'object' &&
+                            !(C instanceof Blob) &&
+                            Object.assign(U, S.pop()),
+                            O.push(...S));
                     }
                     a.dispatch('ADD_ITEMS', {
-                        items: F,
-                        index: G.index,
-                        interactionMethod: Re.API,
+                        items: O,
+                        index: U.index,
+                        interactionMethod: Pe.API,
                         success: L,
                         failure: D,
-                    })
+                    });
                 }),
-            z = () => a.query('GET_ACTIVE_ITEMS'),
-            P = (S) =>
+            P = () => a.query('GET_ACTIVE_ITEMS'),
+            z = (S) =>
                 new Promise((L, D) => {
                     a.dispatch('REQUEST_ITEM_PROCESSING', {
                         query: S,
-                        success: (F) => {
-                            L(F)
+                        success: (O) => {
+                            L(O);
                         },
-                        failure: (F) => {
-                            D(F)
+                        failure: (O) => {
+                            D(O);
                         },
-                    })
+                    });
                 }),
             A = (...S) => {
                 let L = Array.isArray(S[0]) ? S[0] : S,
-                    D = L.length ? L : z()
-                return Promise.all(D.map(y))
+                    D = L.length ? L : P();
+                return Promise.all(D.map(R));
             },
             B = (...S) => {
-                let L = Array.isArray(S[0]) ? S[0] : S
+                let L = Array.isArray(S[0]) ? S[0] : S;
                 if (!L.length) {
-                    let D = z().filter(
-                        (F) =>
-                            !(F.status === U.IDLE && F.origin === re.LOCAL) &&
-                            F.status !== U.PROCESSING &&
-                            F.status !== U.PROCESSING_COMPLETE &&
-                            F.status !== U.PROCESSING_REVERT_ERROR,
-                    )
-                    return Promise.all(D.map(P))
+                    let D = P().filter(
+                        (O) =>
+                            !(O.status === H.IDLE && O.origin === pe.LOCAL) &&
+                            O.status !== H.PROCESSING &&
+                            O.status !== H.PROCESSING_COMPLETE &&
+                            O.status !== H.PROCESSING_REVERT_ERROR,
+                    );
+                    return Promise.all(D.map(z));
                 }
-                return Promise.all(L.map(P))
+                return Promise.all(L.map(z));
             },
-            w = (...S) => {
+            _ = (...S) => {
                 let L = Array.isArray(S[0]) ? S[0] : S,
-                    D
+                    D;
                 typeof L[L.length - 1] == 'object'
                     ? (D = L.pop())
-                    : Array.isArray(S[0]) && (D = S[1])
-                let F = z()
+                    : Array.isArray(S[0]) && (D = S[1]);
+                let O = P();
                 return L.length
-                    ? L.map((C) => ($e(C) ? (F[C] ? F[C].id : null) : C))
+                    ? L.map((C) => (dt(C) ? (O[C] ? O[C].id : null) : C))
                           .filter((C) => C)
                           .map((C) => x(C, D))
-                    : Promise.all(F.map((C) => x(C, D)))
+                    : Promise.all(O.map((C) => x(C, D)));
             },
-            O = {
-                ...mi(),
+            F = {
+                ...bi(),
                 ...g,
-                ...ts(a, i),
-                setOptions: T,
-                addFile: E,
-                addFiles: R,
-                getFile: v,
-                processFile: P,
-                prepareFile: y,
+                ...ws(a, i),
+                setOptions: E,
+                addFile: w,
+                addFiles: y,
+                getFile: I,
+                processFile: z,
+                prepareFile: R,
                 removeFile: x,
-                moveFile: (S, L) => a.dispatch('MOVE_ITEM', { query: S, index: L }),
-                getFiles: z,
+                moveFile: (S, L) =>
+                    a.dispatch('MOVE_ITEM', { query: S, index: L }),
+                getFiles: P,
                 processFiles: B,
-                removeFiles: w,
+                removeFiles: _,
                 prepareFiles: A,
                 sort: (S) => a.dispatch('SORT', { compare: S }),
                 browse: () => {
-                    var S = d.element.querySelector('input[type=file]')
-                    S && S.click()
+                    var S = d.element.querySelector('input[type=file]');
+                    S && S.click();
                 },
                 destroy: () => {
-                    ;(O.fire('destroy', d.element),
+                    (F.fire('destroy', d.element),
                         a.dispatch('ABORT_ALL'),
                         d._destroy(),
                         window.removeEventListener('resize', c),
                         document.removeEventListener('visibilitychange', n),
-                        a.dispatch('DID_DESTROY'))
+                        a.dispatch('DID_DESTROY'));
                 },
-                insertBefore: (S) => Ba(d.element, S),
-                insertAfter: (S) => Na(d.element, S),
+                insertBefore: (S) => Za(d.element, S),
+                insertAfter: (S) => Qa(d.element, S),
                 appendTo: (S) => S.appendChild(d.element),
                 replaceElement: (S) => {
-                    ;(Ba(d.element, S), S.parentNode.removeChild(S), (t = S))
+                    (Za(d.element, S), S.parentNode.removeChild(S), (t = S));
                 },
                 restoreElement: () => {
-                    t && (Na(t, d.element), d.element.parentNode.removeChild(d.element), (t = null))
+                    t &&
+                        (Qa(t, d.element),
+                        d.element.parentNode.removeChild(d.element),
+                        (t = null));
                 },
                 isAttachedTo: (S) => d.element === S || t === S,
                 element: { get: () => d.element },
                 status: { get: () => a.query('GET_STATUS') },
-            }
-        return (a.dispatch('DID_INIT'), We(O))
+            };
+        return (a.dispatch('DID_INIT'), at(F));
     },
-    il = (e = {}) => {
-        let t = {}
+    hl = (e = {}) => {
+        let t = {};
         return (
-            te(oi(), (a, n) => {
-                t[a] = n[0]
+            ae(pi(), (a, n) => {
+                t[a] = n[0];
             }),
-            Qd({ ...t, ...e })
-        )
+            Rp({ ...t, ...e })
+        );
     },
-    Jd = (e) => e.charAt(0).toLowerCase() + e.slice(1),
-    ep = (e) => el(e.replace(/^data-/, '')),
-    al = (e, t) => {
-        te(t, (i, a) => {
-            ;(te(e, (n, l) => {
-                let o = new RegExp(i)
-                if (!o.test(n) || (delete e[n], a === !1)) return
-                if (ge(a)) {
-                    e[a] = l
-                    return
+    Sp = (e) => e.charAt(0).toLowerCase() + e.slice(1),
+    _p = (e) => gl(e.replace(/^data-/, '')),
+    bl = (e, t) => {
+        ae(t, (i, a) => {
+            (ae(e, (n, l) => {
+                let o = new RegExp(i);
+                if (!o.test(n) || (delete e[n], a === !1)) return;
+                if (Te(a)) {
+                    e[a] = l;
+                    return;
                 }
-                let s = a.group
-                ;(ce(a) && !e[s] && (e[s] = {}), (e[s][Jd(n.replace(o, ''))] = l))
+                let s = a.group;
+                (ue(a) && !e[s] && (e[s] = {}),
+                    (e[s][Sp(n.replace(o, ''))] = l));
             }),
-                a.mapping && al(e[a.group], a.mapping))
-        })
+                a.mapping && bl(e[a.group], a.mapping));
+        });
     },
-    tp = (e, t = {}) => {
-        let i = []
-        te(e.attributes, (n) => {
-            i.push(e.attributes[n])
-        })
+    wp = (e, t = {}) => {
+        let i = [];
+        ae(e.attributes, (n) => {
+            i.push(e.attributes[n]);
+        });
         let a = i
             .filter((n) => n.name)
             .reduce((n, l) => {
-                let o = se(e, l.name)
-                return ((n[ep(l.name)] = o === l.name ? !0 : o), n)
-            }, {})
-        return (al(a, t), a)
+                let o = me(e, l.name);
+                return ((n[_p(l.name)] = o === l.name ? !0 : o), n);
+            }, {});
+        return (bl(a, t), a);
     },
-    ip = (e, t = {}) => {
+    Lp = (e, t = {}) => {
         let i = {
             '^class$': 'className',
             '^multiple$': 'allowMultiple',
@@ -5083,288 +5662,260 @@ var Ie = (e) => {
             },
             '^type$': !1,
             '^files$': !1,
-        }
-        tt('SET_ATTRIBUTE_TO_OPTION_MAP', i)
+        };
+        bt('SET_ATTRIBUTE_TO_OPTION_MAP', i);
         let a = { ...t },
-            n = tp(e.nodeName === 'FIELDSET' ? e.querySelector('input[type=file]') : e, i)
-        ;(Object.keys(n).forEach((o) => {
-            ce(n[o]) ? (ce(a[o]) || (a[o] = {}), Object.assign(a[o], n[o])) : (a[o] = n[o])
+            n = wp(
+                e.nodeName === 'FIELDSET'
+                    ? e.querySelector('input[type=file]')
+                    : e,
+                i,
+            );
+        (Object.keys(n).forEach((o) => {
+            ue(n[o])
+                ? (ue(a[o]) || (a[o] = {}), Object.assign(a[o], n[o]))
+                : (a[o] = n[o]);
         }),
             (a.files = (t.files || []).concat(
-                Array.from(e.querySelectorAll('input:not([type=file])')).map((o) => ({
-                    source: o.value,
-                    options: { type: o.dataset.type },
-                })),
-            )))
-        let l = il(a)
+                Array.from(e.querySelectorAll('input:not([type=file])')).map(
+                    (o) => ({
+                        source: o.value,
+                        options: { type: o.dataset.type },
+                    }),
+                ),
+            )));
+        let l = hl(a);
         return (
             e.files &&
                 Array.from(e.files).forEach((o) => {
-                    l.addFile(o)
+                    l.addFile(o);
                 }),
             l.replaceElement(e),
             l
-        )
+        );
     },
-    ap = (...e) => (gr(e[0]) ? ip(...e) : il(...e)),
-    np = ['fire', '_read', '_write'],
-    hn = (e) => {
-        let t = {}
-        return (Rn(e, t, np), t)
+    Mp = (...e) => (Vr(e[0]) ? Lp(...e) : hl(...e)),
+    Ap = ['fire', '_read', '_write'],
+    An = (e) => {
+        let t = {};
+        return (kn(e, t, Ap), t);
     },
-    lp = (e, t) => e.replace(/(?:{([a-zA-Z]+)})/g, (i, a) => t[a]),
-    op = (e) => {
-        let t = new Blob(['(', e.toString(), ')()'], { type: 'application/javascript' }),
+    Pp = (e, t) => e.replace(/(?:{([a-zA-Z]+)})/g, (i, a) => t[a]),
+    zp = (e) => {
+        let t = new Blob(['(', e.toString(), ')()'], {
+                type: 'application/javascript',
+            }),
             i = URL.createObjectURL(t),
-            a = new Worker(i)
+            a = new Worker(i);
         return {
             transfer: (n, l) => {},
             post: (n, l, o) => {
-                let r = qi()
-                ;((a.onmessage = (s) => {
-                    s.data.id === r && l(s.data.message)
+                let r = aa();
+                ((a.onmessage = (s) => {
+                    s.data.id === r && l(s.data.message);
                 }),
-                    a.postMessage({ id: r, message: n }, o))
+                    a.postMessage({ id: r, message: n }, o));
             },
             terminate: () => {
-                ;(a.terminate(), URL.revokeObjectURL(i))
+                (a.terminate(), URL.revokeObjectURL(i));
             },
-        }
+        };
     },
-    rp = (e) =>
+    Fp = (e) =>
         new Promise((t, i) => {
-            let a = new Image()
-            ;((a.onload = () => {
-                t(a)
+            let a = new Image();
+            ((a.onload = () => {
+                t(a);
             }),
                 (a.onerror = (n) => {
-                    i(n)
+                    i(n);
                 }),
-                (a.src = e))
+                (a.src = e));
         }),
-    nl = (e, t) => {
-        let i = e.slice(0, e.size, e.type)
-        return ((i.lastModifiedDate = e.lastModifiedDate), (i.name = t), i)
+    El = (e, t) => {
+        let i = e.slice(0, e.size, e.type);
+        return ((i.lastModifiedDate = e.lastModifiedDate), (i.name = t), i);
     },
-    sp = (e) => nl(e, e.name),
-    bn = [],
-    cp = (e) => {
-        if (bn.includes(e)) return
-        bn.push(e)
+    Op = (e) => El(e, e.name),
+    Pn = [],
+    Dp = (e) => {
+        if (Pn.includes(e)) return;
+        Pn.push(e);
         let t = e({
-            addFilter: ss,
+            addFilter: Os,
             utils: {
                 Type: M,
-                forin: te,
-                isString: ge,
-                isFile: Je,
-                toNaturalFileSize: Bn,
-                replaceInString: lp,
-                getExtensionFromFilename: ui,
-                getFilenameWithoutExtension: Fn,
-                guesstimateMimeType: $n,
-                getFileFromBlob: ht,
-                getFilenameFromURL: Dt,
-                createRoute: fe,
-                createWorker: op,
-                createView: ne,
-                createItemAPI: he,
-                loadImage: rp,
-                copyFile: sp,
-                renameFile: nl,
-                createBlob: Pn,
-                applyFilterChain: Ae,
-                text: ae,
-                getNumericAspectRatioFromString: wn,
+                forin: ae,
+                isString: Te,
+                isFile: ft,
+                toNaturalFileSize: Zn,
+                replaceInString: Pp,
+                getExtensionFromFilename: Ei,
+                getFilenameWithoutExtension: $n,
+                guesstimateMimeType: sl,
+                getFileFromBlob: Pt,
+                getFilenameFromURL: jt,
+                createRoute: ve,
+                createWorker: zp,
+                createView: ce,
+                createItemAPI: Ie,
+                loadImage: Fp,
+                copyFile: Op,
+                renameFile: El,
+                createBlob: jn,
+                applyFilterChain: Be,
+                text: oe,
+                getNumericAspectRatioFromString: Gn,
             },
-            views: { fileActionButton: Cn },
-        })
-        cs(t.options)
+            views: { fileActionButton: Kn },
+        });
+        Ds(t.options);
     },
-    dp = () => Object.prototype.toString.call(window.operamini) === '[object OperaMini]',
-    pp = () => 'Promise' in window,
-    mp = () => 'slice' in Blob.prototype,
-    up = () => 'URL' in window && 'createObjectURL' in window.URL,
-    gp = () => 'visibilityState' in document,
-    fp = () => 'performance' in window,
-    hp = () => 'supports' in (window.CSS || {}),
-    bp = () => /MSIE|Trident/.test(window.navigator.userAgent),
-    Gi = (() => {
-        let e = En() && !dp() && gp() && pp() && mp() && up() && fp() && (hp() || bp())
-        return () => e
+    Cp = () =>
+        Object.prototype.toString.call(window.operamini) ===
+        '[object OperaMini]',
+    Bp = () => 'Promise' in window,
+    kp = () => 'slice' in Blob.prototype,
+    Np = () => 'URL' in window && 'createObjectURL' in window.URL,
+    Vp = () => 'visibilityState' in document,
+    Gp = () => 'performance' in window,
+    Up = () => 'supports' in (window.CSS || {}),
+    Hp = () => /MSIE|Trident/.test(window.navigator.userAgent),
+    Ki = (() => {
+        let e =
+            zn() &&
+            !Cp() &&
+            Vp() &&
+            Bp() &&
+            kp() &&
+            Np() &&
+            Gp() &&
+            (Up() || Hp());
+        return () => e;
     })(),
-    Ue = { apps: [] },
-    Ep = 'filepond',
-    it = () => {},
-    ll = {},
-    Et = {},
-    Ct = {},
-    Ui = {},
-    gt = it,
-    ft = it,
-    Wi = it,
-    Hi = it,
-    ve = it,
-    ji = it,
-    Ft = it
-if (Gi()) {
-    Vr(
+    it = { apps: [] },
+    Wp = 'filepond',
+    Et = () => {},
+    Tl = {},
+    Tt = {},
+    Yt = {},
+    Zi = {},
+    Mt = Et,
+    At = Et,
+    Qi = Et,
+    Ji = Et,
+    xe = Et,
+    ea = Et,
+    ta = Et;
+if (Ki()) {
+    ms(
         () => {
-            Ue.apps.forEach((i) => i._read())
+            it.apps.forEach((i) => i._read());
         },
         (i) => {
-            Ue.apps.forEach((a) => a._write(i))
+            it.apps.forEach((a) => a._write(i));
         },
-    )
+    );
     let e = () => {
-        ;(document.dispatchEvent(
+        (document.dispatchEvent(
             new CustomEvent('FilePond:loaded', {
                 detail: {
-                    supported: Gi,
-                    create: gt,
-                    destroy: ft,
-                    parse: Wi,
-                    find: Hi,
-                    registerPlugin: ve,
-                    setOptions: Ft,
+                    supported: Ki,
+                    create: Mt,
+                    destroy: At,
+                    parse: Qi,
+                    find: Ji,
+                    registerPlugin: xe,
+                    setOptions: ta,
                 },
             }),
         ),
-            document.removeEventListener('DOMContentLoaded', e))
-    }
+            document.removeEventListener('DOMContentLoaded', e));
+    };
     document.readyState !== 'loading'
         ? setTimeout(() => e(), 0)
-        : document.addEventListener('DOMContentLoaded', e)
+        : document.addEventListener('DOMContentLoaded', e);
     let t = () =>
-        te(oi(), (i, a) => {
-            Ui[i] = a[1]
-        })
-    ;((ll = { ...Ln }),
-        (Ct = { ...re }),
-        (Et = { ...U }),
-        (Ui = {}),
+        ae(pi(), (i, a) => {
+            Zi[i] = a[1];
+        });
+    ((Tl = { ...Un }),
+        (Yt = { ...pe }),
+        (Tt = { ...H }),
+        (Zi = {}),
         t(),
-        (gt = (...i) => {
-            let a = ap(...i)
-            return (a.on('destroy', ft), Ue.apps.push(a), hn(a))
+        (Mt = (...i) => {
+            let a = Mp(...i);
+            return (a.on('destroy', At), it.apps.push(a), An(a));
         }),
-        (ft = (i) => {
-            let a = Ue.apps.findIndex((n) => n.isAttachedTo(i))
-            return a >= 0 ? (Ue.apps.splice(a, 1)[0].restoreElement(), !0) : !1
+        (At = (i) => {
+            let a = it.apps.findIndex((n) => n.isAttachedTo(i));
+            return a >= 0 ? (it.apps.splice(a, 1)[0].restoreElement(), !0) : !1;
         }),
-        (Wi = (i) =>
-            Array.from(i.querySelectorAll(`.${Ep}`))
-                .filter((l) => !Ue.apps.find((o) => o.isAttachedTo(l)))
-                .map((l) => gt(l))),
-        (Hi = (i) => {
-            let a = Ue.apps.find((n) => n.isAttachedTo(i))
-            return a ? hn(a) : null
+        (Qi = (i) =>
+            Array.from(i.querySelectorAll(`.${Wp}`))
+                .filter((l) => !it.apps.find((o) => o.isAttachedTo(l)))
+                .map((l) => Mt(l))),
+        (Ji = (i) => {
+            let a = it.apps.find((n) => n.isAttachedTo(i));
+            return a ? An(a) : null;
         }),
-        (ve = (...i) => {
-            ;(i.forEach(cp), t())
+        (xe = (...i) => {
+            (i.forEach(Dp), t());
         }),
-        (ji = () => {
-            let i = {}
+        (ea = () => {
+            let i = {};
             return (
-                te(oi(), (a, n) => {
-                    i[a] = n[0]
+                ae(pi(), (a, n) => {
+                    i[a] = n[0];
                 }),
                 i
-            )
+            );
         }),
-        (Ft = (i) => (
-            ce(i) &&
-                (Ue.apps.forEach((a) => {
-                    a.setOptions(i)
+        (ta = (i) => (
+            ue(i) &&
+                (it.apps.forEach((a) => {
+                    a.setOptions(i);
                 }),
-                ds(i)),
-            ji()
-        )))
+                Cs(i)),
+            ea()
+        )));
 }
-function ol(e, t) {
-    var i = Object.keys(e)
-    if (Object.getOwnPropertySymbols) {
-        var a = Object.getOwnPropertySymbols(e)
-        ;(t &&
-            (a = a.filter(function (n) {
-                return Object.getOwnPropertyDescriptor(e, n).enumerable
-            })),
-            i.push.apply(i, a))
-    }
-    return i
+function Ta(e, t) {
+    (t == null || t > e.length) && (t = e.length);
+    for (var i = 0, a = Array(t); i < t; i++) a[i] = e[i];
+    return a;
 }
-function xl(e) {
-    for (var t = 1; t < arguments.length; t++) {
-        var i = arguments[t] != null ? arguments[t] : {}
-        t % 2
-            ? ol(Object(i), !0).forEach(function (a) {
-                  xp(e, a, i[a])
-              })
-            : Object.getOwnPropertyDescriptors
-              ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(i))
-              : ol(Object(i)).forEach(function (a) {
-                    Object.defineProperty(e, a, Object.getOwnPropertyDescriptor(i, a))
-                })
-    }
-    return e
+function jp(e) {
+    if (Array.isArray(e)) return e;
 }
-function Tp(e, t) {
-    if (typeof e != 'object' || !e) return e
-    var i = e[Symbol.toPrimitive]
-    if (i !== void 0) {
-        var a = i.call(e, t || 'default')
-        if (typeof a != 'object') return a
-        throw new TypeError('@@toPrimitive must return a primitive value.')
-    }
-    return (t === 'string' ? String : Number)(e)
+function Yp(e) {
+    if (Array.isArray(e)) return Ta(e);
 }
-function yl(e) {
-    var t = Tp(e, 'string')
-    return typeof t == 'symbol' ? t : t + ''
+function qp(e, t) {
+    if (!(e instanceof t))
+        throw new TypeError('Cannot call a class as a function');
 }
-function sa(e) {
-    '@babel/helpers - typeof'
-    return (
-        (sa =
-            typeof Symbol == 'function' && typeof Symbol.iterator == 'symbol'
-                ? function (t) {
-                      return typeof t
-                  }
-                : function (t) {
-                      return t &&
-                          typeof Symbol == 'function' &&
-                          t.constructor === Symbol &&
-                          t !== Symbol.prototype
-                          ? 'symbol'
-                          : typeof t
-                  }),
-        sa(e)
-    )
-}
-function Ip(e, t) {
-    if (!(e instanceof t)) throw new TypeError('Cannot call a class as a function')
-}
-function rl(e, t) {
+function vl(e, t) {
     for (var i = 0; i < t.length; i++) {
-        var a = t[i]
-        ;((a.enumerable = a.enumerable || !1),
+        var a = t[i];
+        ((a.enumerable = a.enumerable || !1),
             (a.configurable = !0),
             'value' in a && (a.writable = !0),
-            Object.defineProperty(e, yl(a.key), a))
+            Object.defineProperty(e, Vl(a.key), a));
     }
 }
-function vp(e, t, i) {
+function $p(e, t, i) {
     return (
-        t && rl(e.prototype, t),
-        i && rl(e, i),
+        t && vl(e.prototype, t),
+        i && vl(e, i),
         Object.defineProperty(e, 'prototype', { writable: !1 }),
         e
-    )
+    );
 }
-function xp(e, t, i) {
+function Xp(e, t, i) {
     return (
-        (t = yl(t)),
-        t in e
+        (t = Vl(t)) in e
             ? Object.defineProperty(e, t, {
                   value: i,
                   enumerable: !0,
@@ -5373,95 +5924,212 @@ function xp(e, t, i) {
               })
             : (e[t] = i),
         e
+    );
+}
+function Kp(e) {
+    if (
+        (typeof Symbol < 'u' && e[Symbol.iterator] != null) ||
+        e['@@iterator'] != null
     )
+        return Array.from(e);
 }
-function Rl(e) {
-    return yp(e) || Rp(e) || Sp(e) || _p()
-}
-function yp(e) {
-    if (Array.isArray(e)) return ca(e)
-}
-function Rp(e) {
-    if ((typeof Symbol < 'u' && e[Symbol.iterator] != null) || e['@@iterator'] != null)
-        return Array.from(e)
-}
-function Sp(e, t) {
-    if (e) {
-        if (typeof e == 'string') return ca(e, t)
-        var i = Object.prototype.toString.call(e).slice(8, -1)
-        if (
-            (i === 'Object' && e.constructor && (i = e.constructor.name),
-            i === 'Map' || i === 'Set')
-        )
-            return Array.from(e)
-        if (i === 'Arguments' || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)) return ca(e, t)
+function Zp(e, t) {
+    var i =
+        e == null
+            ? null
+            : (typeof Symbol < 'u' && e[Symbol.iterator]) || e['@@iterator'];
+    if (i != null) {
+        var a,
+            n,
+            l,
+            o,
+            r = [],
+            s = !0,
+            p = !1;
+        try {
+            if (((l = (i = i.call(e)).next), t === 0)) {
+                if (Object(i) !== i) return;
+                s = !1;
+            } else
+                for (
+                    ;
+                    !(s = (a = l.call(i)).done) &&
+                    (r.push(a.value), r.length !== t);
+                    s = !0
+                );
+        } catch (c) {
+            ((p = !0), (n = c));
+        } finally {
+            try {
+                if (
+                    !s &&
+                    i.return != null &&
+                    ((o = i.return()), Object(o) !== o)
+                )
+                    return;
+            } finally {
+                if (p) throw n;
+            }
+        }
+        return r;
     }
 }
-function ca(e, t) {
-    ;(t == null || t > e.length) && (t = e.length)
-    for (var i = 0, a = new Array(t); i < t; i++) a[i] = e[i]
-    return a
+function Qp() {
+    throw new TypeError(`Invalid attempt to destructure non-iterable instance.
+In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`);
 }
-function _p() {
+function Jp() {
     throw new TypeError(`Invalid attempt to spread non-iterable instance.
-In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)
+In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`);
 }
-var Ti = typeof window < 'u' && typeof window.document < 'u',
-    De = Ti ? window : {},
-    Ea = Ti && De.document.documentElement ? 'ontouchstart' in De.document.documentElement : !1,
-    Ta = Ti ? 'PointerEvent' in De : !1,
+function Il(e, t) {
+    var i = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+        var a = Object.getOwnPropertySymbols(e);
+        (t &&
+            (a = a.filter(function (n) {
+                return Object.getOwnPropertyDescriptor(e, n).enumerable;
+            })),
+            i.push.apply(i, a));
+    }
+    return i;
+}
+function Pa(e) {
+    for (var t = 1; t < arguments.length; t++) {
+        var i = arguments[t] != null ? arguments[t] : {};
+        t % 2
+            ? Il(Object(i), !0).forEach(function (a) {
+                  Xp(e, a, i[a]);
+              })
+            : Object.getOwnPropertyDescriptors
+              ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(i))
+              : Il(Object(i)).forEach(function (a) {
+                    Object.defineProperty(
+                        e,
+                        a,
+                        Object.getOwnPropertyDescriptor(i, a),
+                    );
+                });
+    }
+    return e;
+}
+function em(e, t) {
+    return jp(e) || Zp(e, t) || Gl(e, t) || Qp();
+}
+function Nl(e) {
+    return Yp(e) || Kp(e) || Gl(e) || Jp();
+}
+function tm(e, t) {
+    if (typeof e != 'object' || !e) return e;
+    var i = e[Symbol.toPrimitive];
+    if (i !== void 0) {
+        var a = i.call(e, t || 'default');
+        if (typeof a != 'object') return a;
+        throw new TypeError('@@toPrimitive must return a primitive value.');
+    }
+    return (t === 'string' ? String : Number)(e);
+}
+function Vl(e) {
+    var t = tm(e, 'string');
+    return typeof t == 'symbol' ? t : t + '';
+}
+function va(e) {
+    '@babel/helpers - typeof';
+    return (
+        (va =
+            typeof Symbol == 'function' && typeof Symbol.iterator == 'symbol'
+                ? function (t) {
+                      return typeof t;
+                  }
+                : function (t) {
+                      return t &&
+                          typeof Symbol == 'function' &&
+                          t.constructor === Symbol &&
+                          t !== Symbol.prototype
+                          ? 'symbol'
+                          : typeof t;
+                  }),
+        va(e)
+    );
+}
+function Gl(e, t) {
+    if (e) {
+        if (typeof e == 'string') return Ta(e, t);
+        var i = {}.toString.call(e).slice(8, -1);
+        return (
+            i === 'Object' && e.constructor && (i = e.constructor.name),
+            i === 'Map' || i === 'Set'
+                ? Array.from(e)
+                : i === 'Arguments' ||
+                    /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)
+                  ? Ta(e, t)
+                  : void 0
+        );
+    }
+}
+var _i = typeof window < 'u' && typeof window.document < 'u',
+    Le = _i ? window : {},
+    za =
+        _i && Le.document.documentElement
+            ? 'ontouchstart' in Le.document.documentElement
+            : !1,
+    Fa = _i ? 'PointerEvent' in Le : !1,
     Q = 'cropper',
-    Ia = 'all',
-    Sl = 'crop',
-    _l = 'move',
-    wl = 'zoom',
-    at = 'e',
-    nt = 'w',
-    Tt = 's',
-    He = 'n',
-    Bt = 'ne',
-    Nt = 'nw',
-    kt = 'se',
-    Vt = 'sw',
-    da = ''.concat(Q, '-crop'),
-    sl = ''.concat(Q, '-disabled'),
-    Ee = ''.concat(Q, '-hidden'),
-    cl = ''.concat(Q, '-hide'),
-    wp = ''.concat(Q, '-invisible'),
-    Ei = ''.concat(Q, '-modal'),
-    pa = ''.concat(Q, '-move'),
-    Ut = ''.concat(Q, 'Action'),
-    hi = ''.concat(Q, 'Preview'),
-    va = 'crop',
-    Ll = 'move',
-    Ml = 'none',
-    ma = 'crop',
-    ua = 'cropend',
-    ga = 'cropmove',
-    fa = 'cropstart',
-    dl = 'dblclick',
-    Lp = Ea ? 'touchstart' : 'mousedown',
-    Mp = Ea ? 'touchmove' : 'mousemove',
-    Ap = Ea ? 'touchend touchcancel' : 'mouseup',
-    pl = Ta ? 'pointerdown' : Lp,
-    ml = Ta ? 'pointermove' : Mp,
-    ul = Ta ? 'pointerup pointercancel' : Ap,
-    gl = 'ready',
-    fl = 'resize',
-    hl = 'wheel',
-    ha = 'zoom',
-    bl = 'image/jpeg',
-    Pp = /^e|w|s|n|se|sw|ne|nw|all|crop|move|zoom$/,
-    zp = /^data:/,
-    Op = /^data:image\/jpeg;base64,/,
-    Fp = /^img|canvas$/i,
-    Al = 200,
-    Pl = 100,
-    El = {
+    yi = 'all',
+    Ri = 'crop',
+    Oa = 'move',
+    Ia = 'zoom',
+    Oe = 'e',
+    Ve = 'w',
+    Ge = 's',
+    Fe = 'n',
+    Je = 'ne',
+    nt = 'nw',
+    We = 'se',
+    et = 'sw',
+    xa = ''.concat(Q, '-crop'),
+    xl = ''.concat(Q, '-disabled'),
+    Re = ''.concat(Q, '-hidden'),
+    yl = ''.concat(Q, '-hide'),
+    im = ''.concat(Q, '-invisible'),
+    Si = ''.concat(Q, '-modal'),
+    ya = ''.concat(Q, '-move'),
+    $t = ''.concat(Q, 'Action'),
+    Ii = ''.concat(Q, 'Preview'),
+    Da = 'crop',
+    Ul = 'move',
+    Hl = 'none',
+    Ra = 'blur',
+    Sa = 'crop',
+    _a = 'cropend',
+    wa = 'cropmove',
+    La = 'cropstart',
+    Rl = 'dblclick',
+    Sl = 'error',
+    am = za ? 'touchstart' : 'mousedown',
+    nm = za ? 'touchmove' : 'mousemove',
+    lm = za ? 'touchend touchcancel' : 'mouseup',
+    _l = Fa ? 'pointerdown' : am,
+    wl = Fa ? 'pointermove' : nm,
+    Ll = Fa ? 'pointerup pointercancel' : lm,
+    Ml = 'ready',
+    Al = 'resize',
+    Pl = 'wheel',
+    Ma = 'zoom',
+    zl = 'image/jpeg',
+    om = /^(e|w|s|n|se|sw|ne|nw|all|crop|move|zoom)$/,
+    rm = /^data:/,
+    sm = /^data:image\/jpeg;base64,/,
+    wi = /\s+/,
+    cm = /^(img|canvas)$/i,
+    Wl = 200,
+    jl = 100,
+    Fl = {
         viewMode: 0,
-        dragMode: va,
+        dragMode: Da,
         initialAspectRatio: NaN,
         aspectRatio: NaN,
+        borderRadius: 0,
         data: null,
         preview: '',
         responsive: !0,
@@ -5481,338 +6149,401 @@ var Ti = typeof window < 'u' && typeof window.document < 'u',
         zoomable: !0,
         zoomOnTouch: !0,
         zoomOnWheel: !0,
+        zoomAroundCenter: !1,
         wheelZoomRatio: 0.1,
         cropBoxMovable: !0,
+        cropBoxMoveMode: 'cursor',
         cropBoxResizable: !0,
+        cropBoxResizeAroundCenter: !1,
         toggleDragModeOnDblclick: !0,
         minCanvasWidth: 0,
         minCanvasHeight: 0,
         minCropBoxWidth: 0,
         minCropBoxHeight: 0,
-        minContainerWidth: Al,
-        minContainerHeight: Pl,
+        minContainerWidth: Wl,
+        minContainerHeight: jl,
         ready: null,
+        error: null,
         cropstart: null,
         cropmove: null,
         cropend: null,
         crop: null,
         zoom: null,
     },
-    Dp =
+    dm =
         '<div class="cropper-container" touch-action="none"><div class="cropper-wrap-box"><div class="cropper-canvas"></div></div><div class="cropper-drag-box"></div><div class="cropper-crop-box"><span class="cropper-view-box"></span><span class="cropper-dashed dashed-h"></span><span class="cropper-dashed dashed-v"></span><span class="cropper-center"></span><span class="cropper-face"></span><span class="cropper-line line-e" data-cropper-action="e"></span><span class="cropper-line line-n" data-cropper-action="n"></span><span class="cropper-line line-w" data-cropper-action="w"></span><span class="cropper-line line-s" data-cropper-action="s"></span><span class="cropper-point point-e" data-cropper-action="e"></span><span class="cropper-point point-n" data-cropper-action="n"></span><span class="cropper-point point-w" data-cropper-action="w"></span><span class="cropper-point point-s" data-cropper-action="s"></span><span class="cropper-point point-ne" data-cropper-action="ne"></span><span class="cropper-point point-nw" data-cropper-action="nw"></span><span class="cropper-point point-sw" data-cropper-action="sw"></span><span class="cropper-point point-se" data-cropper-action="se"></span></div></div>',
-    Cp = Number.isNaN || De.isNaN
-function j(e) {
-    return typeof e == 'number' && !Cp(e)
+    pm = Number.isNaN || Le.isNaN,
+    ha = Number.isFinite || Le.isFinite;
+function Y(e) {
+    return typeof e == 'number' && !pm(e);
 }
-var Tl = function (t) {
-    return t > 0 && t < 1 / 0
+var Ol = function (t) {
+    return t > 0 && t < 1 / 0;
+};
+function ba(e) {
+    return typeof e > 'u';
 }
-function oa(e) {
-    return typeof e > 'u'
+function rt(e) {
+    return va(e) === 'object' && e !== null;
 }
-function lt(e) {
-    return sa(e) === 'object' && e !== null
-}
-var Bp = Object.prototype.hasOwnProperty
-function It(e) {
-    if (!lt(e)) return !1
+var mm = Object.prototype.hasOwnProperty;
+function Ot(e) {
+    if (!rt(e)) return !1;
     try {
         var t = e.constructor,
-            i = t.prototype
-        return t && i && Bp.call(i, 'isPrototypeOf')
+            i = t.prototype;
+        return t && i && mm.call(i, 'isPrototypeOf');
     } catch {
-        return !1
+        return !1;
     }
 }
-function be(e) {
-    return typeof e == 'function'
+function ne(e) {
+    return typeof e == 'function';
 }
-var Np = Array.prototype.slice
-function zl(e) {
-    return Array.from ? Array.from(e) : Np.call(e)
+var um = Array.prototype.slice;
+function Yl(e) {
+    return Array.from ? Array.from(e) : um.call(e);
 }
-function le(e, t) {
+function re(e, t) {
     return (
         e &&
-            be(t) &&
-            (Array.isArray(e) || j(e.length)
-                ? zl(e).forEach(function (i, a) {
-                      t.call(e, i, a, e)
+            ne(t) &&
+            (Array.isArray(e) || Y(e.length)
+                ? Yl(e).forEach(function (i, a) {
+                      t.call(e, i, a, e);
                   })
-                : lt(e) &&
+                : rt(e) &&
                   Object.keys(e).forEach(function (i) {
-                      t.call(e, e[i], i, e)
+                      t.call(e, e[i], i, e);
                   })),
         e
-    )
+    );
 }
 var J =
         Object.assign ||
         function (t) {
-            for (var i = arguments.length, a = new Array(i > 1 ? i - 1 : 0), n = 1; n < i; n++)
-                a[n - 1] = arguments[n]
+            for (
+                var i = arguments.length,
+                    a = new Array(i > 1 ? i - 1 : 0),
+                    n = 1;
+                n < i;
+                n++
+            )
+                a[n - 1] = arguments[n];
             return (
-                lt(t) &&
+                rt(t) &&
                     a.length > 0 &&
                     a.forEach(function (l) {
-                        lt(l) &&
+                        rt(l) &&
                             Object.keys(l).forEach(function (o) {
-                                t[o] = l[o]
-                            })
+                                t[o] = l[o];
+                            });
                     }),
                 t
-            )
+            );
         },
-    kp = /\.\d*(?:0|9){12}\d*$/
-function xt(e) {
-    var t = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 1e11
-    return kp.test(e) ? Math.round(e * t) / t : e
+    gm = /\.\d*(?:0|9){12}\d*$/;
+function vt(e) {
+    var t =
+        arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 1e11;
+    return Math.abs(e) < 1 / t || gm.test(e) ? Math.round(e * t) / t : e;
 }
-var Vp = /^width|height|left|top|marginLeft|marginTop$/
+var fm = /^width|height|left|top|marginLeft|marginTop$/;
+function lt(e, t) {
+    var i = e.style;
+    re(t, function (a, n) {
+        (fm.test(n) && Y(a) && (a = ''.concat(a, 'px')), (i[n] = a));
+    });
+}
+function hm(e, t) {
+    return e.classList
+        ? e.classList.contains(t)
+        : e.className.split(wi).indexOf(t) > -1;
+}
+function ge(e, t) {
+    if (t) {
+        if (Y(e.length)) {
+            re(e, function (a) {
+                ge(a, t);
+            });
+            return;
+        }
+        if (e.classList) {
+            e.classList.add(t);
+            return;
+        }
+        var i = e.className.trim();
+        i
+            ? i.indexOf(t) < 0 && (e.className = ''.concat(i, ' ').concat(t))
+            : (e.className = t);
+    }
+}
 function je(e, t) {
-    var i = e.style
-    le(t, function (a, n) {
-        ;(Vp.test(n) && j(a) && (a = ''.concat(a, 'px')), (i[n] = a))
-    })
-}
-function Gp(e, t) {
-    return e.classList ? e.classList.contains(t) : e.className.indexOf(t) > -1
-}
-function de(e, t) {
     if (t) {
-        if (j(e.length)) {
-            le(e, function (a) {
-                de(a, t)
-            })
-            return
+        if (Y(e.length)) {
+            re(e, function (i) {
+                je(i, t);
+            });
+            return;
         }
         if (e.classList) {
-            e.classList.add(t)
-            return
+            e.classList.remove(t);
+            return;
         }
-        var i = e.className.trim()
-        i ? i.indexOf(t) < 0 && (e.className = ''.concat(i, ' ').concat(t)) : (e.className = t)
+        e.className.indexOf(t) >= 0 &&
+            (e.className = e.className
+                .split(wi)
+                .filter(function (i) {
+                    return i && i !== t;
+                })
+                .join(' '));
     }
 }
-function Fe(e, t) {
+function Ft(e, t, i) {
     if (t) {
-        if (j(e.length)) {
-            le(e, function (i) {
-                Fe(i, t)
-            })
-            return
+        if (Y(e.length)) {
+            re(e, function (a) {
+                Ft(a, t, i);
+            });
+            return;
         }
-        if (e.classList) {
-            e.classList.remove(t)
-            return
-        }
-        e.className.indexOf(t) >= 0 && (e.className = e.className.replace(t, ''))
+        i ? ge(e, t) : je(e, t);
     }
 }
-function vt(e, t, i) {
-    if (t) {
-        if (j(e.length)) {
-            le(e, function (a) {
-                vt(a, t, i)
-            })
-            return
-        }
-        i ? de(e, t) : Fe(e, t)
-    }
+var bm = /([a-z\d])([A-Z])/g;
+function Ca(e) {
+    return typeof e == 'string' ? e.replace(bm, '$1-$2').toLowerCase() : '';
 }
-var Up = /([a-z\d])([A-Z])/g
-function xa(e) {
-    return e.replace(Up, '$1-$2').toLowerCase()
+function Aa(e, t) {
+    return rt(e[t])
+        ? e[t]
+        : e.dataset
+          ? e.dataset[t]
+          : e.getAttribute('data-'.concat(Ca(t)));
 }
-function ba(e, t) {
-    return lt(e[t]) ? e[t] : e.dataset ? e.dataset[t] : e.getAttribute('data-'.concat(xa(t)))
+function Xt(e, t, i) {
+    rt(i)
+        ? (e[t] = i)
+        : e.dataset
+          ? (e.dataset[t] = i)
+          : e.setAttribute('data-'.concat(Ca(t)), i);
 }
-function Wt(e, t, i) {
-    lt(i) ? (e[t] = i) : e.dataset ? (e.dataset[t] = i) : e.setAttribute('data-'.concat(xa(t)), i)
-}
-function Wp(e, t) {
-    if (lt(e[t]))
+function Em(e, t) {
+    if (rt(e[t]))
         try {
-            delete e[t]
+            delete e[t];
         } catch {
-            e[t] = void 0
+            e[t] = void 0;
         }
     else if (e.dataset)
         try {
-            delete e.dataset[t]
+            delete e.dataset[t];
         } catch {
-            e.dataset[t] = void 0
+            e.dataset[t] = void 0;
         }
-    else e.removeAttribute('data-'.concat(xa(t)))
+    else e.removeAttribute('data-'.concat(Ca(t)));
 }
-var Ol = /\s\s*/,
-    Fl = (function () {
-        var e = !1
-        if (Ti) {
-            var t = !1,
-                i = function () {},
-                a = Object.defineProperty({}, 'once', {
-                    get: function () {
-                        return ((e = !0), t)
-                    },
-                    set: function (l) {
-                        t = l
-                    },
-                })
-            ;(De.addEventListener('test', i, a), De.removeEventListener('test', i, a))
-        }
-        return e
-    })()
-function Oe(e, t, i) {
-    var a = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {},
-        n = i
-    t.trim()
-        .split(Ol)
-        .forEach(function (l) {
-            if (!Fl) {
-                var o = e.listeners
-                o &&
+var ql = (function () {
+    var e = !1;
+    if (_i) {
+        var t = !1,
+            i = function () {},
+            a = Object.defineProperty({}, 'once', {
+                get: function () {
+                    return ((e = !0), t);
+                },
+                set: function (l) {
+                    t = l;
+                },
+            });
+        (Le.addEventListener('test', i, a),
+            Le.removeEventListener('test', i, a));
+    }
+    return e;
+})();
+function ze(e, t, i) {
+    var a = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {};
+    if (!(!e || !t || !ne(e.removeEventListener))) {
+        var n = i;
+        t.trim()
+            .split(wi)
+            .forEach(function (l) {
+                if (!ql) {
+                    var o = e.__cropperListeners__ || {};
                     o[l] &&
-                    o[l][i] &&
-                    ((n = o[l][i]),
-                    delete o[l][i],
-                    Object.keys(o[l]).length === 0 && delete o[l],
-                    Object.keys(o).length === 0 && delete e.listeners)
-            }
-            e.removeEventListener(l, n, a)
-        })
-}
-function Se(e, t, i) {
-    var a = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {},
-        n = i
-    t.trim()
-        .split(Ol)
-        .forEach(function (l) {
-            if (a.once && !Fl) {
-                var o = e.listeners,
-                    r = o === void 0 ? {} : o
-                ;((n = function () {
-                    ;(delete r[l][i], e.removeEventListener(l, n, a))
-                    for (var p = arguments.length, c = new Array(p), d = 0; d < p; d++)
-                        c[d] = arguments[d]
-                    i.apply(e, c)
-                }),
-                    r[l] || (r[l] = {}),
-                    r[l][i] && e.removeEventListener(l, r[l][i], a),
-                    (r[l][i] = n),
-                    (e.listeners = r))
-            }
-            e.addEventListener(l, n, a)
-        })
-}
-function yt(e, t, i) {
-    var a
-    return (
-        be(Event) && be(CustomEvent)
-            ? (a = new CustomEvent(t, { detail: i, bubbles: !0, cancelable: !0 }))
-            : ((a = document.createEvent('CustomEvent')), a.initCustomEvent(t, !0, !0, i)),
-        e.dispatchEvent(a)
-    )
-}
-function Dl(e) {
-    var t = e.getBoundingClientRect()
-    return {
-        left: t.left + (window.pageXOffset - document.documentElement.clientLeft),
-        top: t.top + (window.pageYOffset - document.documentElement.clientTop),
+                        o[l][i] &&
+                        ((n = o[l][i]),
+                        delete o[l][i],
+                        Object.keys(o[l]).length === 0 && delete o[l],
+                        Object.keys(o).length === 0 &&
+                            delete e.__cropperListeners__);
+                }
+                e.removeEventListener(l, n, a);
+            });
     }
 }
-var ra = De.location,
-    Hp = /^(\w+:)\/\/([^:/?#]*):?(\d*)/i
-function Il(e) {
-    var t = e.match(Hp)
-    return t !== null && (t[1] !== ra.protocol || t[2] !== ra.hostname || t[3] !== ra.port)
+function ye(e, t, i) {
+    var a = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : {};
+    if (!(!e || !t || !ne(e.addEventListener) || !ne(i))) {
+        var n = i;
+        t.trim()
+            .split(wi)
+            .forEach(function (l) {
+                if (a.once && !ql) {
+                    var o = e.__cropperListeners__ || {};
+                    ((n = function () {
+                        (o[l] && o[l][i] && delete o[l][i],
+                            e.removeEventListener(l, n, a));
+                        for (
+                            var s = arguments.length, p = new Array(s), c = 0;
+                            c < s;
+                            c++
+                        )
+                            p[c] = arguments[c];
+                        i.apply(e, p);
+                    }),
+                        o[l] || (o[l] = {}),
+                        o[l][i] && e.removeEventListener(l, o[l][i], a),
+                        (o[l][i] = n),
+                        (e.__cropperListeners__ = o));
+                }
+                e.addEventListener(l, n, a);
+            });
+    }
 }
-function vl(e) {
-    var t = 'timestamp='.concat(new Date().getTime())
-    return e + (e.indexOf('?') === -1 ? '?' : '&') + t
+function It(e, t, i) {
+    if (!e || !t || !ne(e.dispatchEvent)) return !1;
+    var a;
+    if (ne(Event) && ne(CustomEvent))
+        a = new CustomEvent(t, { detail: i, bubbles: !0, cancelable: !0 });
+    else if (rt(document) && ne(document.createEvent))
+        ((a = document.createEvent('CustomEvent')),
+            a.initCustomEvent(t, !0, !0, i));
+    else return !1;
+    return e.dispatchEvent(a);
 }
-function Gt(e) {
+function $l(e) {
+    if (!e || !ne(e.getBoundingClientRect)) return { left: 0, top: 0 };
+    var t = e.getBoundingClientRect(),
+        i = document || {},
+        a = i.documentElement,
+        n = a === void 0 ? {} : a,
+        l = Le.pageXOffset || 0,
+        o = Le.pageYOffset || 0;
+    return {
+        left: t.left + (l - (n.clientLeft || 0)),
+        top: t.top + (o - (n.clientTop || 0)),
+    };
+}
+var Ea = Le.location,
+    Tm = /^(\w+:)\/\/([^:/?#]*):?(\d*)/i;
+function Dl(e) {
+    var t = e.match(Tm);
+    return (
+        t !== null &&
+        (t[1] !== Ea.protocol || t[2] !== Ea.hostname || t[3] !== Ea.port)
+    );
+}
+function Cl(e) {
+    var t = e.indexOf('#'),
+        i = t >= 0 ? e.slice(t) : '',
+        a = t >= 0 ? e.slice(0, t) : e,
+        n = 'timestamp='.concat(new Date().getTime());
+    return ''
+        .concat(a)
+        .concat(a.indexOf('?') === -1 ? '?' : '&')
+        .concat(n)
+        .concat(i);
+}
+function qt(e) {
     var t = e.rotate,
         i = e.scaleX,
         a = e.scaleY,
         n = e.translateX,
         l = e.translateY,
-        o = []
-    ;(j(n) && n !== 0 && o.push('translateX('.concat(n, 'px)')),
-        j(l) && l !== 0 && o.push('translateY('.concat(l, 'px)')),
-        j(t) && t !== 0 && o.push('rotate('.concat(t, 'deg)')),
-        j(i) && i !== 1 && o.push('scaleX('.concat(i, ')')),
-        j(a) && a !== 1 && o.push('scaleY('.concat(a, ')')))
-    var r = o.length ? o.join(' ') : 'none'
-    return { WebkitTransform: r, msTransform: r, transform: r }
+        o = [];
+    (Y(n) && n !== 0 && o.push('translateX('.concat(n, 'px)')),
+        Y(l) && l !== 0 && o.push('translateY('.concat(l, 'px)')),
+        Y(t) && t !== 0 && o.push('rotate('.concat(t, 'deg)')),
+        Y(i) && i !== 1 && o.push('scaleX('.concat(i, ')')),
+        Y(a) && a !== 1 && o.push('scaleY('.concat(a, ')')));
+    var r = o.length ? o.join(' ') : 'none';
+    return { WebkitTransform: r, msTransform: r, transform: r };
 }
-function jp(e) {
-    var t = xl({}, e),
-        i = 0
+function vm(e) {
+    var t = Pa({}, e),
+        i = 0;
     return (
-        le(e, function (a, n) {
-            ;(delete t[n],
-                le(t, function (l) {
+        re(e, function (a, n) {
+            (delete t[n],
+                re(t, function (l) {
                     var o = Math.abs(a.startX - l.startX),
                         r = Math.abs(a.startY - l.startY),
                         s = Math.abs(a.endX - l.endX),
                         p = Math.abs(a.endY - l.endY),
                         c = Math.sqrt(o * o + r * r),
-                        d = Math.sqrt(s * s + p * p),
-                        m = (d - c) / c
-                    Math.abs(m) > Math.abs(i) && (i = m)
-                }))
+                        d = Math.sqrt(s * s + p * p);
+                    if (!(!ha(c) || !ha(d) || c === 0 || d === c)) {
+                        var m = (d - c) / c;
+                        ha(m) && Math.abs(m) > Math.abs(i) && (i = m);
+                    }
+                }));
         }),
         i
-    )
+    );
 }
-function bi(e, t) {
+function xi(e, t) {
     var i = e.pageX,
         a = e.pageY,
-        n = { endX: i, endY: a }
-    return t ? n : xl({ startX: i, startY: a }, n)
+        n = { endX: i, endY: a };
+    return t ? n : Pa({ startX: i, startY: a }, n);
 }
-function Yp(e) {
+function Im(e) {
     var t = 0,
         i = 0,
-        a = 0
+        a = 0;
     return (
-        le(e, function (n) {
+        re(e, function (n) {
             var l = n.startX,
-                o = n.startY
-            ;((t += l), (i += o), (a += 1))
+                o = n.startY;
+            ((t += l), (i += o), (a += 1));
         }),
         (t /= a),
         (i /= a),
         { pageX: t, pageY: i }
-    )
+    );
 }
-function Ye(e) {
+function ot(e) {
     var t = e.aspectRatio,
         i = e.height,
         a = e.width,
-        n = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 'contain',
-        l = Tl(a),
-        o = Tl(i)
+        n =
+            arguments.length > 1 && arguments[1] !== void 0
+                ? arguments[1]
+                : 'contain',
+        l = Ol(a),
+        o = Ol(i);
     if (l && o) {
-        var r = i * t
-        ;(n === 'contain' && r > a) || (n === 'cover' && r < a) ? (i = a / t) : (a = i * t)
-    } else l ? (i = a / t) : o && (a = i * t)
-    return { width: a, height: i }
+        var r = i * t;
+        (n === 'contain' && r > a) || (n === 'cover' && r < a)
+            ? (i = a / t)
+            : (a = i * t);
+    } else l ? (i = a / t) : o && (a = i * t);
+    return { width: a, height: i };
 }
-function qp(e) {
+function xm(e) {
     var t = e.width,
         i = e.height,
-        a = e.degree
-    if (((a = Math.abs(a) % 180), a === 90)) return { width: i, height: t }
+        a = e.degree;
+    if (((a = Math.abs(a) % 180), a === 90)) return { width: i, height: t };
     var n = ((a % 90) * Math.PI) / 180,
         l = Math.sin(n),
         o = Math.cos(n),
         r = t * o + i * l,
-        s = t * l + i * o
-    return a > 90 ? { width: s, height: r } : { width: r, height: s }
+        s = t * l + i * o;
+    return a > 90 ? { width: s, height: r } : { width: r, height: s };
 }
-function $p(e, t, i, a) {
+function ym(e, t, i, a) {
     var n = t.aspectRatio,
         l = t.naturalWidth,
         o = t.naturalHeight,
@@ -5826,155 +6557,158 @@ function $p(e, t, i, a) {
         g = i.naturalWidth,
         f = i.naturalHeight,
         h = a.fillColor,
-        I = h === void 0 ? 'transparent' : h,
+        v = h === void 0 ? 'transparent' : h,
         b = a.imageSmoothingEnabled,
-        T = b === void 0 ? !0 : b,
-        v = a.imageSmoothingQuality,
-        y = v === void 0 ? 'low' : v,
-        E = a.maxWidth,
-        _ = E === void 0 ? 1 / 0 : E,
+        E = b === void 0 ? !0 : b,
+        I = a.imageSmoothingQuality,
+        R = I === void 0 ? 'low' : I,
+        w = a.maxWidth,
+        T = w === void 0 ? 1 / 0 : w,
         x = a.maxHeight,
-        R = x === void 0 ? 1 / 0 : x,
-        z = a.minWidth,
-        P = z === void 0 ? 0 : z,
+        y = x === void 0 ? 1 / 0 : x,
+        P = a.minWidth,
+        z = P === void 0 ? 0 : P,
         A = a.minHeight,
         B = A === void 0 ? 0 : A,
-        w = document.createElement('canvas'),
-        O = w.getContext('2d'),
-        S = Ye({ aspectRatio: u, width: _, height: R }),
-        L = Ye({ aspectRatio: u, width: P, height: B }, 'cover'),
+        _ = document.createElement('canvas'),
+        F = _.getContext('2d'),
+        S = ot({ aspectRatio: u, width: T, height: y }),
+        L = ot({ aspectRatio: u, width: z, height: B }, 'cover'),
         D = Math.min(S.width, Math.max(L.width, g)),
-        F = Math.min(S.height, Math.max(L.height, f)),
-        G = Ye({ aspectRatio: n, width: _, height: R }),
-        C = Ye({ aspectRatio: n, width: P, height: B }, 'cover'),
-        q = Math.min(G.width, Math.max(C.width, l)),
-        X = Math.min(G.height, Math.max(C.height, o)),
-        K = [-q / 2, -X / 2, q, X]
+        O = Math.min(S.height, Math.max(L.height, f)),
+        U = ot({ aspectRatio: n, width: T, height: y }),
+        C = ot({ aspectRatio: n, width: z, height: B }, 'cover'),
+        $ = Math.min(U.width, Math.max(C.width, l)),
+        X = Math.min(U.height, Math.max(C.height, o)),
+        K = [-$ / 2, -X / 2, $, X];
     return (
-        (w.width = xt(D)),
-        (w.height = xt(F)),
-        (O.fillStyle = I),
-        O.fillRect(0, 0, D, F),
-        O.save(),
-        O.translate(D / 2, F / 2),
-        O.rotate((s * Math.PI) / 180),
-        O.scale(c, m),
-        (O.imageSmoothingEnabled = T),
-        (O.imageSmoothingQuality = y),
-        O.drawImage.apply(
-            O,
+        (_.width = vt(D)),
+        (_.height = vt(O)),
+        (F.fillStyle = v),
+        F.fillRect(0, 0, D, O),
+        F.save(),
+        F.translate(D / 2, O / 2),
+        F.rotate((s * Math.PI) / 180),
+        F.scale(c, m),
+        (F.imageSmoothingEnabled = E),
+        (F.imageSmoothingQuality = R),
+        F.drawImage.apply(
+            F,
             [e].concat(
-                Rl(
-                    K.map(function (pe) {
-                        return Math.floor(xt(pe))
+                Nl(
+                    K.map(function (fe) {
+                        return Math.floor(vt(fe));
                     }),
                 ),
             ),
         ),
-        O.restore(),
-        w
-    )
+        F.restore(),
+        _
+    );
 }
-var Cl = String.fromCharCode
-function Xp(e, t, i) {
-    var a = ''
-    i += t
-    for (var n = t; n < i; n += 1) a += Cl(e.getUint8(n))
-    return a
+var Xl = String.fromCharCode;
+function Rm(e, t, i) {
+    var a = '';
+    i += t;
+    for (var n = t; n < i; n += 1) a += Xl(e.getUint8(n));
+    return a;
 }
-var Kp = /^data:.*,/
-function Zp(e) {
-    var t = e.replace(Kp, ''),
+var Sm = /^data:.*,/;
+function _m(e) {
+    var t = e.replace(Sm, ''),
         i = atob(t),
         a = new ArrayBuffer(i.length),
-        n = new Uint8Array(a)
+        n = new Uint8Array(a);
     return (
-        le(n, function (l, o) {
-            n[o] = i.charCodeAt(o)
+        re(n, function (l, o) {
+            n[o] = i.charCodeAt(o);
         }),
         a
-    )
+    );
 }
-function Qp(e, t) {
+function wm(e, t) {
     for (var i = [], a = 8192, n = new Uint8Array(e); n.length > 0;)
-        (i.push(Cl.apply(null, zl(n.subarray(0, a)))), (n = n.subarray(a)))
-    return 'data:'.concat(t, ';base64,').concat(btoa(i.join('')))
+        (i.push(Xl.apply(null, Yl(n.subarray(0, a)))), (n = n.subarray(a)));
+    return 'data:'.concat(t, ';base64,').concat(btoa(i.join('')));
 }
-function Jp(e) {
+function Lm(e) {
     var t = new DataView(e),
-        i
+        i;
     try {
-        var a, n, l
+        var a, n, l;
         if (t.getUint8(0) === 255 && t.getUint8(1) === 216)
             for (var o = t.byteLength, r = 2; r + 1 < o;) {
                 if (t.getUint8(r) === 255 && t.getUint8(r + 1) === 225) {
-                    n = r
-                    break
+                    n = r;
+                    break;
                 }
-                r += 1
+                r += 1;
             }
         if (n) {
             var s = n + 4,
-                p = n + 10
-            if (Xp(t, s, 4) === 'Exif') {
-                var c = t.getUint16(p)
-                if (((a = c === 18761), (a || c === 19789) && t.getUint16(p + 2, a) === 42)) {
-                    var d = t.getUint32(p + 4, a)
-                    d >= 8 && (l = p + d)
+                p = n + 10;
+            if (Rm(t, s, 4) === 'Exif') {
+                var c = t.getUint16(p);
+                if (
+                    ((a = c === 18761),
+                    (a || c === 19789) && t.getUint16(p + 2, a) === 42)
+                ) {
+                    var d = t.getUint32(p + 4, a);
+                    d >= 8 && (l = p + d);
                 }
             }
         }
         if (l) {
             var m = t.getUint16(l, a),
                 u,
-                g
+                g;
             for (g = 0; g < m; g += 1)
                 if (((u = l + g * 12 + 2), t.getUint16(u, a) === 274)) {
-                    ;((u += 8), (i = t.getUint16(u, a)), t.setUint16(u, 1, a))
-                    break
+                    ((u += 8), (i = t.getUint16(u, a)), t.setUint16(u, 1, a));
+                    break;
                 }
         }
     } catch {
-        i = 1
+        i = 1;
     }
-    return i
+    return i;
 }
-function em(e) {
+function Mm(e) {
     var t = 0,
         i = 1,
-        a = 1
+        a = 1;
     switch (e) {
         case 2:
-            i = -1
-            break
+            i = -1;
+            break;
         case 3:
-            t = -180
-            break
+            t = -180;
+            break;
         case 4:
-            a = -1
-            break
+            a = -1;
+            break;
         case 5:
-            ;((t = 90), (a = -1))
-            break
+            ((t = 90), (a = -1));
+            break;
         case 6:
-            t = 90
-            break
+            t = 90;
+            break;
         case 7:
-            ;((t = 90), (i = -1))
-            break
+            ((t = 90), (i = -1));
+            break;
         case 8:
-            t = -90
-            break
+            t = -90;
+            break;
     }
-    return { rotate: t, scaleX: i, scaleY: a }
+    return { rotate: t, scaleX: i, scaleY: a };
 }
-var tm = {
+var Am = {
         render: function () {
-            ;(this.initContainer(),
+            (this.initContainer(),
                 this.initCanvas(),
                 this.initCropBox(),
                 this.renderCanvas(),
-                this.cropped && this.renderCropBox())
+                this.cropped && this.renderCropBox());
         },
         initContainer: function () {
             var t = this.element,
@@ -5982,16 +6716,16 @@ var tm = {
                 a = this.container,
                 n = this.cropper,
                 l = Number(i.minContainerWidth),
-                o = Number(i.minContainerHeight)
-            ;(de(n, Ee), Fe(t, Ee))
+                o = Number(i.minContainerHeight);
+            (ge(n, Re), je(t, Re));
             var r = {
-                width: Math.max(a.offsetWidth, l >= 0 ? l : Al),
-                height: Math.max(a.offsetHeight, o >= 0 ? o : Pl),
-            }
-            ;((this.containerData = r),
-                je(n, { width: r.width, height: r.height }),
-                de(t, Ee),
-                Fe(n, Ee))
+                width: Math.max(a.offsetWidth, l >= 0 ? l : Wl),
+                height: Math.max(a.offsetHeight, o >= 0 ? o : jl),
+            };
+            ((this.containerData = r),
+                lt(n, { width: r.width, height: r.height }),
+                ge(t, Re),
+                je(n, Re));
         },
         initCanvas: function () {
             var t = this.containerData,
@@ -6002,25 +6736,34 @@ var tm = {
                 o = n ? i.naturalWidth : i.naturalHeight,
                 r = l / o,
                 s = t.width,
-                p = t.height
+                p = t.height;
             t.height * r > t.width
                 ? a === 3
                     ? (s = t.height * r)
                     : (p = t.width / r)
                 : a === 3
                   ? (p = t.width / r)
-                  : (s = t.height * r)
-            var c = { aspectRatio: r, naturalWidth: l, naturalHeight: o, width: s, height: p }
-            ;((this.canvasData = c),
+                  : (s = t.height * r);
+            var c = {
+                aspectRatio: r,
+                naturalWidth: l,
+                naturalHeight: o,
+                width: s,
+                height: p,
+            };
+            ((this.canvasData = c),
                 (this.limited = a === 1 || a === 2),
                 this.limitCanvas(!0, !0),
                 (c.width = Math.min(Math.max(c.width, c.minWidth), c.maxWidth)),
-                (c.height = Math.min(Math.max(c.height, c.minHeight), c.maxHeight)),
+                (c.height = Math.min(
+                    Math.max(c.height, c.minHeight),
+                    c.maxHeight,
+                )),
                 (c.left = (t.width - c.width) / 2),
                 (c.top = (t.height - c.height) / 2),
                 (c.oldLeft = c.left),
                 (c.oldTop = c.top),
-                (this.initialCanvasData = J({}, c)))
+                (this.initialCanvasData = J({}, c)));
         },
         limitCanvas: function (t, i) {
             var a = this.options,
@@ -6029,10 +6772,10 @@ var tm = {
                 o = this.cropBoxData,
                 r = a.viewMode,
                 s = l.aspectRatio,
-                p = this.cropped && o
+                p = this.cropped && o;
             if (t) {
                 var c = Number(a.minCanvasWidth) || 0,
-                    d = Number(a.minCanvasHeight) || 0
+                    d = Number(a.minCanvasHeight) || 0;
                 r > 1
                     ? ((c = Math.max(c, n.width)),
                       (d = Math.max(d, n.height)),
@@ -6045,45 +6788,53 @@ var tm = {
                             : p &&
                               ((c = o.width),
                               (d = o.height),
-                              d * s > c ? (c = d * s) : (d = c / s)))
-                var m = Ye({ aspectRatio: s, width: c, height: d })
-                ;((c = m.width),
+                              d * s > c ? (c = d * s) : (d = c / s)));
+                var m = ot({ aspectRatio: s, width: c, height: d });
+                ((c = m.width),
                     (d = m.height),
                     (l.minWidth = c),
                     (l.minHeight = d),
                     (l.maxWidth = 1 / 0),
-                    (l.maxHeight = 1 / 0))
+                    (l.maxHeight = 1 / 0));
             }
             if (i)
                 if (r > (p ? 0 : 1)) {
                     var u = n.width - l.width,
-                        g = n.height - l.height
-                    ;((l.minLeft = Math.min(0, u)),
+                        g = n.height - l.height;
+                    ((l.minLeft = Math.min(0, u)),
                         (l.minTop = Math.min(0, g)),
                         (l.maxLeft = Math.max(0, u)),
                         (l.maxTop = Math.max(0, g)),
                         p &&
                             this.limited &&
-                            ((l.minLeft = Math.min(o.left, o.left + (o.width - l.width))),
-                            (l.minTop = Math.min(o.top, o.top + (o.height - l.height))),
+                            ((l.minLeft = Math.min(
+                                o.left,
+                                o.left + (o.width - l.width),
+                            )),
+                            (l.minTop = Math.min(
+                                o.top,
+                                o.top + (o.height - l.height),
+                            )),
                             (l.maxLeft = o.left),
                             (l.maxTop = o.top),
                             r === 2 &&
                                 (l.width >= n.width &&
-                                    ((l.minLeft = Math.min(0, u)), (l.maxLeft = Math.max(0, u))),
+                                    ((l.minLeft = Math.min(0, u)),
+                                    (l.maxLeft = Math.max(0, u))),
                                 l.height >= n.height &&
-                                    ((l.minTop = Math.min(0, g)), (l.maxTop = Math.max(0, g))))))
+                                    ((l.minTop = Math.min(0, g)),
+                                    (l.maxTop = Math.max(0, g))))));
                 } else
                     ((l.minLeft = -l.width),
                         (l.minTop = -l.height),
                         (l.maxLeft = n.width),
-                        (l.maxTop = n.height))
+                        (l.maxTop = n.height));
         },
         renderCanvas: function (t, i) {
             var a = this.canvasData,
-                n = this.imageData
+                n = this.imageData;
             if (i) {
-                var l = qp({
+                var l = xm({
                         width: n.naturalWidth * Math.abs(n.scaleX || 1),
                         height: n.naturalHeight * Math.abs(n.scaleY || 1),
                         degree: n.rotate || 0,
@@ -6091,68 +6842,84 @@ var tm = {
                     o = l.width,
                     r = l.height,
                     s = a.width * (o / a.naturalWidth),
-                    p = a.height * (r / a.naturalHeight)
-                ;((a.left -= (s - a.width) / 2),
+                    p = a.height * (r / a.naturalHeight);
+                ((a.left -= (s - a.width) / 2),
                     (a.top -= (p - a.height) / 2),
                     (a.width = s),
                     (a.height = p),
                     (a.aspectRatio = o / r),
                     (a.naturalWidth = o),
                     (a.naturalHeight = r),
-                    this.limitCanvas(!0, !1))
+                    this.limitCanvas(!0, !1));
             }
-            ;((a.width > a.maxWidth || a.width < a.minWidth) && (a.left = a.oldLeft),
-                (a.height > a.maxHeight || a.height < a.minHeight) && (a.top = a.oldTop),
+            ((a.width > a.maxWidth || a.width < a.minWidth) &&
+                (a.left = a.oldLeft),
+                (a.height > a.maxHeight || a.height < a.minHeight) &&
+                    (a.top = a.oldTop),
                 (a.width = Math.min(Math.max(a.width, a.minWidth), a.maxWidth)),
-                (a.height = Math.min(Math.max(a.height, a.minHeight), a.maxHeight)),
+                (a.height = Math.min(
+                    Math.max(a.height, a.minHeight),
+                    a.maxHeight,
+                )),
                 this.limitCanvas(!1, !0),
                 (a.left = Math.min(Math.max(a.left, a.minLeft), a.maxLeft)),
                 (a.top = Math.min(Math.max(a.top, a.minTop), a.maxTop)),
                 (a.oldLeft = a.left),
                 (a.oldTop = a.top),
-                je(
+                lt(
                     this.canvas,
                     J(
                         { width: a.width, height: a.height },
-                        Gt({ translateX: a.left, translateY: a.top }),
+                        qt({ translateX: a.left, translateY: a.top }),
                     ),
                 ),
                 this.renderImage(t),
-                this.cropped && this.limited && this.limitCropBox(!0, !0))
+                this.cropped && this.limited && this.limitCropBox(!0, !0));
         },
         renderImage: function (t) {
             var i = this.canvasData,
                 a = this.imageData,
                 n = a.naturalWidth * (i.width / i.naturalWidth),
-                l = a.naturalHeight * (i.height / i.naturalHeight)
-            ;(J(a, { width: n, height: l, left: (i.width - n) / 2, top: (i.height - l) / 2 }),
-                je(
+                l = a.naturalHeight * (i.height / i.naturalHeight);
+            (J(a, {
+                width: n,
+                height: l,
+                left: (i.width - n) / 2,
+                top: (i.height - l) / 2,
+            }),
+                lt(
                     this.image,
                     J(
                         { width: a.width, height: a.height },
-                        Gt(J({ translateX: a.left, translateY: a.top }, a)),
+                        qt(J({ translateX: a.left, translateY: a.top }, a)),
                     ),
                 ),
-                t && this.output())
+                t && this.output());
         },
         initCropBox: function () {
             var t = this.options,
                 i = this.canvasData,
                 a = t.aspectRatio || t.initialAspectRatio,
                 n = Number(t.autoCropArea) || 0.8,
-                l = { width: i.width, height: i.height }
-            ;(a && (i.height * a > i.width ? (l.height = l.width / a) : (l.width = l.height * a)),
+                l = { width: i.width, height: i.height };
+            (a &&
+                (i.height * a > i.width
+                    ? (l.height = l.width / a)
+                    : (l.width = l.height * a)),
                 (this.cropBoxData = l),
                 this.limitCropBox(!0, !0),
                 (l.width = Math.min(Math.max(l.width, l.minWidth), l.maxWidth)),
-                (l.height = Math.min(Math.max(l.height, l.minHeight), l.maxHeight)),
+                (l.height = Math.min(
+                    Math.max(l.height, l.minHeight),
+                    l.maxHeight,
+                )),
                 (l.width = Math.max(l.minWidth, l.width * n)),
                 (l.height = Math.max(l.minHeight, l.height * n)),
                 (l.left = i.left + (i.width - l.width) / 2),
                 (l.top = i.top + (i.height - l.height) / 2),
                 (l.oldLeft = l.left),
                 (l.oldTop = l.top),
-                (this.initialCropBoxData = J({}, l)))
+                (this.initialCropBoxData = J({}, l)));
         },
         limitCropBox: function (t, i) {
             var a = this.options,
@@ -6160,17 +6927,27 @@ var tm = {
                 l = this.canvasData,
                 o = this.cropBoxData,
                 r = this.limited,
-                s = a.aspectRatio
+                s = a.aspectRatio;
             if (t) {
                 var p = Number(a.minCropBoxWidth) || 0,
                     c = Number(a.minCropBoxHeight) || 0,
                     d = r
-                        ? Math.min(n.width, l.width, l.width + l.left, n.width - l.left)
+                        ? Math.min(
+                              n.width,
+                              l.width,
+                              l.width + l.left,
+                              n.width - l.left,
+                          )
                         : n.width,
                     m = r
-                        ? Math.min(n.height, l.height, l.height + l.top, n.height - l.top)
-                        : n.height
-                ;((p = Math.min(p, n.width)),
+                        ? Math.min(
+                              n.height,
+                              l.height,
+                              l.height + l.top,
+                              n.height - l.top,
+                          )
+                        : n.height;
+                ((p = Math.min(p, n.width)),
                     (c = Math.min(c, n.height)),
                     s &&
                         (p && c
@@ -6184,27 +6961,34 @@ var tm = {
                     (o.minWidth = Math.min(p, d)),
                     (o.minHeight = Math.min(c, m)),
                     (o.maxWidth = d),
-                    (o.maxHeight = m))
+                    (o.maxHeight = m));
             }
             i &&
                 (r
                     ? ((o.minLeft = Math.max(0, l.left)),
                       (o.minTop = Math.max(0, l.top)),
-                      (o.maxLeft = Math.min(n.width, l.left + l.width) - o.width),
-                      (o.maxTop = Math.min(n.height, l.top + l.height) - o.height))
+                      (o.maxLeft =
+                          Math.min(n.width, l.left + l.width) - o.width),
+                      (o.maxTop =
+                          Math.min(n.height, l.top + l.height) - o.height))
                     : ((o.minLeft = 0),
                       (o.minTop = 0),
                       (o.maxLeft = n.width - o.width),
-                      (o.maxTop = n.height - o.height)))
+                      (o.maxTop = n.height - o.height)));
         },
         renderCropBox: function () {
             var t = this.options,
                 i = this.containerData,
-                a = this.cropBoxData
-            ;((a.width > a.maxWidth || a.width < a.minWidth) && (a.left = a.oldLeft),
-                (a.height > a.maxHeight || a.height < a.minHeight) && (a.top = a.oldTop),
+                a = this.cropBoxData;
+            ((a.width > a.maxWidth || a.width < a.minWidth) &&
+                (a.left = a.oldLeft),
+                (a.height > a.maxHeight || a.height < a.minHeight) &&
+                    (a.top = a.oldTop),
                 (a.width = Math.min(Math.max(a.width, a.minWidth), a.maxWidth)),
-                (a.height = Math.min(Math.max(a.height, a.minHeight), a.maxHeight)),
+                (a.height = Math.min(
+                    Math.max(a.height, a.minHeight),
+                    a.maxHeight,
+                )),
                 this.limitCropBox(!1, !0),
                 (a.left = Math.min(Math.max(a.left, a.minLeft), a.maxLeft)),
                 (a.top = Math.min(Math.max(a.top, a.minTop), a.maxTop)),
@@ -6212,29 +6996,37 @@ var tm = {
                 (a.oldTop = a.top),
                 t.movable &&
                     t.cropBoxMovable &&
-                    Wt(this.face, Ut, a.width >= i.width && a.height >= i.height ? _l : Ia),
-                je(
+                    Xt(
+                        this.face,
+                        $t,
+                        a.width >= i.width && a.height >= i.height ? Oa : yi,
+                    ),
+                lt(
                     this.cropBox,
                     J(
-                        { width: a.width, height: a.height },
-                        Gt({ translateX: a.left, translateY: a.top }),
+                        {
+                            width: a.width,
+                            height: a.height,
+                            borderRadius: t.borderRadius,
+                        },
+                        qt({ translateX: a.left, translateY: a.top }),
                     ),
                 ),
                 this.cropped && this.limited && this.limitCanvas(!0, !0),
-                this.disabled || this.output())
+                this.disabled || this.output());
         },
         output: function () {
-            ;(this.preview(), yt(this.element, ma, this.getData()))
+            (this.preview(), It(this.element, Sa, this.getData()));
         },
     },
-    im = {
+    Pm = {
         initPreview: function () {
             var t = this.element,
                 i = this.crossOrigin,
                 a = this.options.preview,
                 n = i ? this.crossOriginUrl : this.url,
                 l = t.alt || 'The image to preview',
-                o = document.createElement('img')
+                o = document.createElement('img');
             if (
                 (i && (o.crossOrigin = i),
                 (o.src = n),
@@ -6243,14 +7035,14 @@ var tm = {
                 (this.viewBoxImage = o),
                 !!a)
             ) {
-                var r = a
-                ;(typeof a == 'string'
+                var r = a;
+                (typeof a == 'string'
                     ? (r = t.ownerDocument.querySelectorAll(a))
                     : a.querySelector && (r = [a]),
                     (this.previews = r),
-                    le(r, function (s) {
-                        var p = document.createElement('img')
-                        ;(Wt(s, hi, {
+                    re(r, function (s) {
+                        var p = document.createElement('img');
+                        (Xt(s, Ii, {
                             width: s.offsetWidth,
                             height: s.offsetHeight,
                             html: s.innerHTML,
@@ -6259,17 +7051,19 @@ var tm = {
                             (p.src = n),
                             (p.alt = l),
                             (p.style.cssText =
-                                'display:block;width:100%;height:auto;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;image-orientation:0deg!important;"'),
+                                'display:block;width:100%;height:auto;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;image-orientation:0deg!important;'),
                             (s.innerHTML = ''),
-                            s.appendChild(p))
-                    }))
+                            s.appendChild(p));
+                    }));
             }
         },
         resetPreview: function () {
-            le(this.previews, function (t) {
-                var i = ba(t, hi)
-                ;(je(t, { width: i.width, height: i.height }), (t.innerHTML = i.html), Wp(t, hi))
-            })
+            re(this.previews, function (t) {
+                var i = Aa(t, Ii);
+                (lt(t, { width: i.width, height: i.height }),
+                    (t.innerHTML = i.html),
+                    Em(t, Ii));
+            });
         },
         preview: function () {
             var t = this.imageData,
@@ -6280,73 +7074,676 @@ var tm = {
                 o = t.width,
                 r = t.height,
                 s = a.left - i.left - t.left,
-                p = a.top - i.top - t.top
+                p = a.top - i.top - t.top;
             !this.cropped ||
                 this.disabled ||
-                (je(
+                (lt(
                     this.viewBoxImage,
-                    J({ width: o, height: r }, Gt(J({ translateX: -s, translateY: -p }, t))),
+                    J(
+                        { width: o, height: r },
+                        qt(J({ translateX: -s, translateY: -p }, t)),
+                    ),
                 ),
-                le(this.previews, function (c) {
-                    var d = ba(c, hi),
+                re(this.previews, function (c) {
+                    var d = Aa(c, Ii),
                         m = d.width,
                         u = d.height,
                         g = m,
                         f = u,
-                        h = 1
-                    ;(n && ((h = m / n), (f = l * h)),
+                        h = 1;
+                    (n && ((h = m / n), (f = l * h)),
                         l && f > u && ((h = u / l), (g = n * h), (f = u)),
-                        je(c, { width: g, height: f }),
-                        je(
+                        lt(c, { width: g, height: f }),
+                        lt(
                             c.getElementsByTagName('img')[0],
                             J(
                                 { width: o * h, height: r * h },
-                                Gt(J({ translateX: -s * h, translateY: -p * h }, t)),
+                                qt(
+                                    J(
+                                        {
+                                            translateX: -s * h,
+                                            translateY: -p * h,
+                                        },
+                                        t,
+                                    ),
+                                ),
                             ),
-                        ))
-                }))
+                        ));
+                }));
         },
     },
-    am = {
+    zm = {
         bind: function () {
             var t = this.element,
                 i = this.options,
-                a = this.cropper
-            ;(be(i.cropstart) && Se(t, fa, i.cropstart),
-                be(i.cropmove) && Se(t, ga, i.cropmove),
-                be(i.cropend) && Se(t, ua, i.cropend),
-                be(i.crop) && Se(t, ma, i.crop),
-                be(i.zoom) && Se(t, ha, i.zoom),
-                Se(a, pl, (this.onCropStart = this.cropStart.bind(this))),
+                a = this.cropper;
+            (ne(i.cropstart) && ye(t, La, i.cropstart),
+                ne(i.cropmove) && ye(t, wa, i.cropmove),
+                ne(i.cropend) && ye(t, _a, i.cropend),
+                ne(i.crop) && ye(t, Sa, i.crop),
+                ne(i.zoom) && ye(t, Ma, i.zoom),
+                ye(a, _l, (this.onCropStart = this.cropStart.bind(this))),
                 i.zoomable &&
                     i.zoomOnWheel &&
-                    Se(a, hl, (this.onWheel = this.wheel.bind(this)), { passive: !1, capture: !0 }),
+                    ye(a, Pl, (this.onWheel = this.wheel.bind(this)), {
+                        passive: !1,
+                        capture: !0,
+                    }),
                 i.toggleDragModeOnDblclick &&
-                    Se(a, dl, (this.onDblclick = this.dblclick.bind(this))),
-                Se(t.ownerDocument, ml, (this.onCropMove = this.cropMove.bind(this))),
-                Se(t.ownerDocument, ul, (this.onCropEnd = this.cropEnd.bind(this))),
-                i.responsive && Se(window, fl, (this.onResize = this.resize.bind(this))))
+                    ye(a, Rl, (this.onDblclick = this.dblclick.bind(this))),
+                ye(
+                    t.ownerDocument,
+                    wl,
+                    (this.onCropMove = this.cropMove.bind(this)),
+                ),
+                ye(
+                    t.ownerDocument,
+                    Ll,
+                    (this.onCropEnd = this.cropEnd.bind(this)),
+                ),
+                ye(
+                    t.ownerDocument.defaultView,
+                    Ra,
+                    (this.onCropBlur = this.cropEnd.bind(this)),
+                ),
+                i.responsive &&
+                    ye(window, Al, (this.onResize = this.resize.bind(this))));
         },
         unbind: function () {
             var t = this.element,
                 i = this.options,
-                a = this.cropper
-            ;(be(i.cropstart) && Oe(t, fa, i.cropstart),
-                be(i.cropmove) && Oe(t, ga, i.cropmove),
-                be(i.cropend) && Oe(t, ua, i.cropend),
-                be(i.crop) && Oe(t, ma, i.crop),
-                be(i.zoom) && Oe(t, ha, i.zoom),
-                Oe(a, pl, this.onCropStart),
+                a = this.cropper;
+            (ne(i.cropstart) && ze(t, La, i.cropstart),
+                ne(i.cropmove) && ze(t, wa, i.cropmove),
+                ne(i.cropend) && ze(t, _a, i.cropend),
+                ne(i.crop) && ze(t, Sa, i.crop),
+                ne(i.zoom) && ze(t, Ma, i.zoom),
+                ze(a, _l, this.onCropStart),
                 i.zoomable &&
                     i.zoomOnWheel &&
-                    Oe(a, hl, this.onWheel, { passive: !1, capture: !0 }),
-                i.toggleDragModeOnDblclick && Oe(a, dl, this.onDblclick),
-                Oe(t.ownerDocument, ml, this.onCropMove),
-                Oe(t.ownerDocument, ul, this.onCropEnd),
-                i.responsive && Oe(window, fl, this.onResize))
+                    ze(a, Pl, this.onWheel, { passive: !1, capture: !0 }),
+                i.toggleDragModeOnDblclick && ze(a, Rl, this.onDblclick),
+                ze(t.ownerDocument, wl, this.onCropMove),
+                ze(t.ownerDocument, Ll, this.onCropEnd),
+                ze(t.ownerDocument.defaultView, Ra, this.onCropBlur),
+                i.responsive && ze(window, Al, this.onResize));
         },
     },
-    nm = {
+    Fm = 0.5522848;
+function Bl(e) {
+    return e.length === 1
+        ? [e[0], e[0], e[0], e[0]]
+        : e.length === 2
+          ? [e[0], e[1], e[0], e[1]]
+          : e.length === 3
+            ? [e[0], e[1], e[2], e[1]]
+            : e.slice(0, 4);
+}
+function kl(e, t, i) {
+    return e
+        .trim()
+        .split(/\s+/)
+        .map(function (a) {
+            var n = Number.parseFloat(a);
+            return a.endsWith('%') ? (n * t) / 100 : (n || 0) * i;
+        });
+}
+function Om(e, t, i, a) {
+    var n = String(e || 0).trim(),
+        l = n.split('/'),
+        o = Bl(kl(l[0], t, a)),
+        r = Bl(kl(l[1] || l[0], i, a)),
+        s = [
+            { x: o[0], y: r[0] },
+            { x: o[1], y: r[1] },
+            { x: o[2], y: r[2] },
+            { x: o[3], y: r[3] },
+        ],
+        p = Math.min(
+            1,
+            t / (s[0].x + s[1].x || 1),
+            t / (s[3].x + s[2].x || 1),
+            i / (s[0].y + s[3].y || 1),
+            i / (s[1].y + s[2].y || 1),
+        );
+    return s.map(function (c) {
+        var d = c.x,
+            m = c.y;
+        return { x: d * p, y: m * p };
+    });
+}
+function Dm(e, t, i, a, n) {
+    var l = Om(a, t, i, n),
+        o = em(l, 4),
+        r = o[0],
+        s = o[1],
+        p = o[2],
+        c = o[3],
+        d = Fm;
+    (e.beginPath(),
+        e.moveTo(r.x, 0),
+        e.lineTo(t - s.x, 0),
+        e.bezierCurveTo(t - s.x + s.x * d, 0, t, s.y - s.y * d, t, s.y),
+        e.lineTo(t, i - p.y),
+        e.bezierCurveTo(t, i - p.y + p.y * d, t - p.x + p.x * d, i, t - p.x, i),
+        e.lineTo(c.x, i),
+        e.bezierCurveTo(c.x - c.x * d, i, 0, i - c.y + c.y * d, 0, i - c.y),
+        e.lineTo(0, r.y),
+        e.bezierCurveTo(0, r.y - r.y * d, r.x - r.x * d, 0, r.x, 0),
+        e.closePath(),
+        e.fill());
+}
+function Kl(e, t, i) {
+    var a = this.options,
+        n = this.canvasData,
+        l = this.containerData,
+        o = n.width,
+        r = n.height,
+        s = n.naturalWidth,
+        p = n.naturalHeight;
+    if (
+        ((e = Number(e)), e >= 0 && this.ready && !this.disabled && a.zoomable)
+    ) {
+        var c = s * e,
+            d = p * e;
+        if (
+            It(this.element, Ma, {
+                ratio: e,
+                oldRatio: o / s,
+                originalEvent: i,
+            }) === !1
+        )
+            return this;
+        if (Ot(t) && Y(t.x) && Y(t.y))
+            ((n.left -= (c - o) * ((t.x - n.left) / o)),
+                (n.top -= (d - r) * ((t.y - n.top) / r)));
+        else if (a.zoomAroundCenter) {
+            var m = l.width / 2,
+                u = l.height / 2;
+            ((n.left -= (c - o) * ((m - n.left) / o)),
+                (n.top -= (d - r) * ((u - n.top) / r)));
+        } else if (i) {
+            var g = this.pointers,
+                f = $l(this.cropper),
+                h =
+                    g && Object.keys(g).length
+                        ? Im(g)
+                        : { pageX: i.pageX, pageY: i.pageY };
+            ((n.left -= (c - o) * ((h.pageX - f.left - n.left) / o)),
+                (n.top -= (d - r) * ((h.pageY - f.top - n.top) / r)));
+        } else ((n.left -= (c - o) / 2), (n.top -= (d - r) / 2));
+        ((n.width = c), (n.height = d), this.renderCanvas(!0));
+    }
+    return this;
+}
+function Zl(e, t) {
+    var i = this.canvasData;
+    return (
+        (e = Number(e)),
+        e < 0 ? (e = 1 / (1 - e)) : (e = 1 + e),
+        Kl.call(this, (i.width * e) / i.naturalWidth, null, t)
+    );
+}
+function Ql(e, t) {
+    return Zl.call(this, e, t);
+}
+var Cm = {
+        crop: function () {
+            return (
+                this.ready &&
+                    !this.cropped &&
+                    !this.disabled &&
+                    ((this.cropped = !0),
+                    this.limitCropBox(!0, !0),
+                    this.options.modal && ge(this.dragBox, Si),
+                    je(this.cropBox, Re),
+                    this.setCropBoxData(this.initialCropBoxData)),
+                this
+            );
+        },
+        reset: function () {
+            return (
+                this.ready &&
+                    !this.disabled &&
+                    ((this.imageData = J({}, this.initialImageData)),
+                    (this.canvasData = J({}, this.initialCanvasData)),
+                    (this.cropBoxData = J({}, this.initialCropBoxData)),
+                    this.renderCanvas(),
+                    this.cropped && this.renderCropBox()),
+                this
+            );
+        },
+        clear: function () {
+            return (
+                this.cropped &&
+                    !this.disabled &&
+                    (J(this.cropBoxData, {
+                        left: 0,
+                        top: 0,
+                        width: 0,
+                        height: 0,
+                    }),
+                    (this.cropped = !1),
+                    this.renderCropBox(),
+                    this.limitCanvas(!0, !0),
+                    this.renderCanvas(),
+                    je(this.dragBox, Si),
+                    ge(this.cropBox, Re)),
+                this
+            );
+        },
+        replace: function (t) {
+            var i =
+                arguments.length > 1 && arguments[1] !== void 0
+                    ? arguments[1]
+                    : !1;
+            return (
+                !this.disabled &&
+                    t &&
+                    (this.isImg && (this.element.src = t),
+                    i
+                        ? ((this.url = t),
+                          (this.image.src = t),
+                          this.ready &&
+                              ((this.viewBoxImage.src = t),
+                              re(this.previews, function (a) {
+                                  a.getElementsByTagName('img')[0].src = t;
+                              })))
+                        : (this.isImg && (this.replaced = !0),
+                          (this.options.data = null),
+                          this.uncreate(),
+                          this.load(t))),
+                this
+            );
+        },
+        enable: function () {
+            return (
+                this.ready &&
+                    this.disabled &&
+                    ((this.disabled = !1), je(this.cropper, xl)),
+                this
+            );
+        },
+        disable: function () {
+            return (
+                this.ready &&
+                    !this.disabled &&
+                    ((this.disabled = !0), ge(this.cropper, xl)),
+                this
+            );
+        },
+        destroy: function () {
+            var t = this.element;
+            return t[Q]
+                ? ((t[Q] = void 0),
+                  this.isImg && this.replaced && (t.src = this.originalUrl),
+                  this.uncreate(),
+                  this)
+                : this;
+        },
+        move: function (t) {
+            var i =
+                    arguments.length > 1 && arguments[1] !== void 0
+                        ? arguments[1]
+                        : t,
+                a = this.canvasData,
+                n = a.left,
+                l = a.top;
+            return this.moveTo(
+                ba(t) ? t : n + Number(t),
+                ba(i) ? i : l + Number(i),
+            );
+        },
+        moveTo: function (t) {
+            var i =
+                    arguments.length > 1 && arguments[1] !== void 0
+                        ? arguments[1]
+                        : t,
+                a = this.canvasData,
+                n = !1;
+            return (
+                (t = Number(t)),
+                (i = Number(i)),
+                this.ready &&
+                    !this.disabled &&
+                    this.options.movable &&
+                    (Y(t) && ((a.left = t), (n = !0)),
+                    Y(i) && ((a.top = i), (n = !0)),
+                    n && this.renderCanvas(!0)),
+                this
+            );
+        },
+        zoom: function (t) {
+            return Zl.call(this, t);
+        },
+        zoomTo: function (t, i) {
+            return Kl.call(this, t, i);
+        },
+        rotate: function (t) {
+            return this.rotateTo((this.imageData.rotate || 0) + Number(t));
+        },
+        rotateTo: function (t) {
+            return (
+                (t = Number(t)),
+                Y(t) &&
+                    this.ready &&
+                    !this.disabled &&
+                    this.options.rotatable &&
+                    ((this.imageData.rotate = t % 360),
+                    this.renderCanvas(!0, !0)),
+                this
+            );
+        },
+        scaleX: function (t) {
+            var i = this.imageData.scaleY;
+            return this.scale(t, Y(i) ? i : 1);
+        },
+        scaleY: function (t) {
+            var i = this.imageData.scaleX;
+            return this.scale(Y(i) ? i : 1, t);
+        },
+        scale: function (t) {
+            var i =
+                    arguments.length > 1 && arguments[1] !== void 0
+                        ? arguments[1]
+                        : t,
+                a = this.imageData,
+                n = !1;
+            return (
+                (t = Number(t)),
+                (i = Number(i)),
+                this.ready &&
+                    !this.disabled &&
+                    this.options.scalable &&
+                    (Y(t) && ((a.scaleX = t), (n = !0)),
+                    Y(i) && ((a.scaleY = i), (n = !0)),
+                    n && this.renderCanvas(!0, !0)),
+                this
+            );
+        },
+        getData: function () {
+            var t =
+                    arguments.length > 0 && arguments[0] !== void 0
+                        ? arguments[0]
+                        : !1,
+                i = this.options,
+                a = this.imageData,
+                n = this.canvasData,
+                l = this.cropBoxData,
+                o;
+            if (this.ready && this.cropped) {
+                o = {
+                    x: l.left - n.left,
+                    y: l.top - n.top,
+                    width: l.width,
+                    height: l.height,
+                };
+                var r = a.width / a.naturalWidth;
+                if (
+                    (re(o, function (c, d) {
+                        o[d] = vt(c / r);
+                    }),
+                    t)
+                ) {
+                    var s = Math.round(o.y + o.height),
+                        p = Math.round(o.x + o.width);
+                    ((o.x = Math.round(o.x)),
+                        (o.y = Math.round(o.y)),
+                        (o.width = p - o.x),
+                        (o.height = s - o.y));
+                }
+            } else o = { x: 0, y: 0, width: 0, height: 0 };
+            return (
+                i.rotatable && (o.rotate = a.rotate || 0),
+                i.scalable &&
+                    ((o.scaleX = a.scaleX || 1), (o.scaleY = a.scaleY || 1)),
+                o
+            );
+        },
+        setData: function (t) {
+            var i = this.options,
+                a = this.imageData,
+                n = this.canvasData,
+                l = {};
+            if (this.ready && !this.disabled && Ot(t)) {
+                var o = !1;
+                (i.rotatable &&
+                    Y(t.rotate) &&
+                    t.rotate !== a.rotate &&
+                    ((a.rotate = t.rotate), (o = !0)),
+                    i.scalable &&
+                        (Y(t.scaleX) &&
+                            t.scaleX !== a.scaleX &&
+                            ((a.scaleX = t.scaleX), (o = !0)),
+                        Y(t.scaleY) &&
+                            t.scaleY !== a.scaleY &&
+                            ((a.scaleY = t.scaleY), (o = !0))),
+                    o && this.renderCanvas(!0, !0));
+                var r = a.width / a.naturalWidth;
+                (Y(t.x) && (l.left = t.x * r + n.left),
+                    Y(t.y) && (l.top = t.y * r + n.top),
+                    Y(t.width) && (l.width = t.width * r),
+                    Y(t.height) && (l.height = t.height * r),
+                    this.setCropBoxData(l));
+            }
+            return this;
+        },
+        getContainerData: function () {
+            return this.ready ? J({}, this.containerData) : {};
+        },
+        getImageData: function () {
+            return this.sized ? J({}, this.imageData) : {};
+        },
+        getCanvasData: function () {
+            var t = this.canvasData,
+                i = {};
+            return (
+                this.ready &&
+                    re(
+                        [
+                            'left',
+                            'top',
+                            'width',
+                            'height',
+                            'naturalWidth',
+                            'naturalHeight',
+                        ],
+                        function (a) {
+                            i[a] = t[a];
+                        },
+                    ),
+                i
+            );
+        },
+        setCanvasData: function (t) {
+            var i = this.canvasData,
+                a = i.aspectRatio;
+            return (
+                this.ready &&
+                    !this.disabled &&
+                    Ot(t) &&
+                    (Y(t.left) && (i.left = t.left),
+                    Y(t.top) && (i.top = t.top),
+                    Y(t.width)
+                        ? ((i.width = t.width), (i.height = t.width / a))
+                        : Y(t.height) &&
+                          ((i.height = t.height), (i.width = t.height * a)),
+                    this.renderCanvas(!0)),
+                this
+            );
+        },
+        getCropBoxData: function () {
+            var t = this.cropBoxData,
+                i;
+            return (
+                this.ready &&
+                    this.cropped &&
+                    (i = {
+                        left: t.left,
+                        top: t.top,
+                        width: t.width,
+                        height: t.height,
+                    }),
+                i || {}
+            );
+        },
+        setCropBoxData: function (t) {
+            var i = this.cropBoxData,
+                a = this.options.aspectRatio,
+                n,
+                l;
+            return (
+                this.ready &&
+                    this.cropped &&
+                    !this.disabled &&
+                    Ot(t) &&
+                    (Y(t.left) && (i.left = t.left),
+                    Y(t.top) && (i.top = t.top),
+                    Y(t.width) &&
+                        t.width !== i.width &&
+                        ((n = !0), (i.width = t.width)),
+                    Y(t.height) &&
+                        t.height !== i.height &&
+                        ((l = !0), (i.height = t.height)),
+                    a &&
+                        (n
+                            ? (i.height = i.width / a)
+                            : l && (i.width = i.height * a)),
+                    this.renderCropBox()),
+                this
+            );
+        },
+        getCroppedCanvas: function () {
+            var t =
+                arguments.length > 0 && arguments[0] !== void 0
+                    ? arguments[0]
+                    : {};
+            if (!this.ready || !window.HTMLCanvasElement) return null;
+            var i = this.canvasData,
+                a = ym(this.image, this.imageData, i, t);
+            if (!this.cropped) return a;
+            var n = this.getData(t.rounded),
+                l = n.x,
+                o = n.y,
+                r = n.width,
+                s = n.height,
+                p = a.width / Math.floor(i.naturalWidth);
+            p !== 1 && ((l *= p), (o *= p), (r *= p), (s *= p));
+            var c = r / s,
+                d = ot({
+                    aspectRatio: c,
+                    width: t.maxWidth || 1 / 0,
+                    height: t.maxHeight || 1 / 0,
+                }),
+                m = ot(
+                    {
+                        aspectRatio: c,
+                        width: t.minWidth || 0,
+                        height: t.minHeight || 0,
+                    },
+                    'cover',
+                ),
+                u = ot({
+                    aspectRatio: c,
+                    width: t.width || (p !== 1 ? a.width : r),
+                    height: t.height || (p !== 1 ? a.height : s),
+                }),
+                g = u.width,
+                f = u.height;
+            ((g = Math.min(d.width, Math.max(m.width, g))),
+                (f = Math.min(d.height, Math.max(m.height, f))));
+            var h = document.createElement('canvas'),
+                v = h.getContext('2d');
+            ((h.width = vt(g)),
+                (h.height = vt(f)),
+                (v.fillStyle = t.fillColor || 'transparent'),
+                v.fillRect(0, 0, g, f));
+            var b = t.imageSmoothingEnabled,
+                E = b === void 0 ? !0 : b,
+                I = t.imageSmoothingQuality;
+            ((v.imageSmoothingEnabled = E),
+                I && (v.imageSmoothingQuality = I),
+                ne(t.beforeDraw) && t.beforeDraw.call(this, v, h));
+            var R = a.width,
+                w = a.height,
+                T = l,
+                x = o,
+                y,
+                P,
+                z,
+                A,
+                B,
+                _;
+            (T <= -r || T > R
+                ? ((T = 0), (y = 0), (z = 0), (B = 0))
+                : T <= 0
+                  ? ((z = -T), (T = 0), (y = Math.min(R, r + T)), (B = y))
+                  : T <= R && ((z = 0), (y = Math.min(r, R - T)), (B = y)),
+                y <= 0 || x <= -s || x > w
+                    ? ((x = 0), (P = 0), (A = 0), (_ = 0))
+                    : x <= 0
+                      ? ((A = -x), (x = 0), (P = Math.min(w, s + x)), (_ = P))
+                      : x <= w && ((A = 0), (P = Math.min(s, w - x)), (_ = P)));
+            var F = [T, x, y, P];
+            if (B > 0 && _ > 0) {
+                var S = g / r;
+                F.push(z * S, A * S, B * S, _ * S);
+            }
+            return (
+                v.drawImage.apply(
+                    v,
+                    [a].concat(
+                        Nl(
+                            F.map(function (L) {
+                                return Math.floor(vt(L));
+                            }),
+                        ),
+                    ),
+                ),
+                this.options.borderRadius &&
+                    ((v.globalCompositeOperation = 'destination-in'),
+                    (v.fillStyle = '#000'),
+                    Dm(
+                        v,
+                        g,
+                        f,
+                        this.options.borderRadius,
+                        g / this.cropBoxData.width,
+                    )),
+                h
+            );
+        },
+        setAspectRatio: function (t) {
+            var i = this.options;
+            return (
+                !this.disabled &&
+                    !ba(t) &&
+                    ((i.aspectRatio = Math.max(0, t) || NaN),
+                    this.ready &&
+                        (this.initCropBox(),
+                        this.cropped && this.renderCropBox())),
+                this
+            );
+        },
+        setDragMode: function (t) {
+            var i = this.options,
+                a = this.dragBox,
+                n = this.face;
+            if (this.ready && !this.disabled) {
+                var l = t === Da,
+                    o = i.movable && t === Ul;
+                ((t = l || o ? t : Hl),
+                    (i.dragMode = t),
+                    Xt(a, $t, t),
+                    Ft(a, xa, l),
+                    Ft(a, ya, o),
+                    i.cropBoxMovable ||
+                        (Xt(n, $t, t), Ft(n, xa, l), Ft(n, ya, o)));
+            }
+            return this;
+        },
+    },
+    Bm = {
         resize: function () {
             if (!this.disabled) {
                 var t = this.options,
@@ -6354,112 +7751,169 @@ var tm = {
                     a = this.containerData,
                     n = i.offsetWidth / a.width,
                     l = i.offsetHeight / a.height,
-                    o = Math.abs(n - 1) > Math.abs(l - 1) ? n : l
+                    o = Math.abs(n - 1) > Math.abs(l - 1) ? n : l;
                 if (o !== 1) {
-                    var r, s
-                    ;(t.restore && ((r = this.getCanvasData()), (s = this.getCropBoxData())),
+                    var r, s;
+                    (t.restore &&
+                        ((r = this.getCanvasData()),
+                        (s = this.getCropBoxData())),
                         this.render(),
                         t.restore &&
                             (this.setCanvasData(
-                                le(r, function (p, c) {
-                                    r[c] = p * o
+                                re(r, function (p, c) {
+                                    r[c] = p * o;
                                 }),
                             ),
                             this.setCropBoxData(
-                                le(s, function (p, c) {
-                                    s[c] = p * o
+                                re(s, function (p, c) {
+                                    s[c] = p * o;
                                 }),
-                            )))
+                            )));
                 }
             }
         },
         dblclick: function () {
             this.disabled ||
-                this.options.dragMode === Ml ||
-                this.setDragMode(Gp(this.dragBox, da) ? Ll : va)
+                this.options.dragMode === Hl ||
+                this.setDragMode(hm(this.dragBox, xa) ? Ul : Da);
         },
         wheel: function (t) {
             var i = this,
                 a = Number(this.options.wheelZoomRatio) || 0.1,
-                n = 1
+                n = 1;
             this.disabled ||
                 (t.preventDefault(),
                 !this.wheeling &&
                     ((this.wheeling = !0),
                     setTimeout(function () {
-                        i.wheeling = !1
+                        i.wheeling = !1;
                     }, 50),
                     t.deltaY
                         ? (n = t.deltaY > 0 ? 1 : -1)
                         : t.wheelDelta
                           ? (n = -t.wheelDelta / 120)
                           : t.detail && (n = t.detail > 0 ? 1 : -1),
-                    this.zoom(-n * a, t)))
+                    Ql.call(this, -n * a, t)));
         },
         cropStart: function (t) {
             var i = t.buttons,
-                a = t.button
-            if (
-                !(
-                    this.disabled ||
-                    ((t.type === 'mousedown' ||
-                        (t.type === 'pointerdown' && t.pointerType === 'mouse')) &&
-                        ((j(i) && i !== 1) || (j(a) && a !== 0) || t.ctrlKey))
-                )
-            ) {
+                a = t.button;
+            if (!(
+                this.disabled ||
+                ((t.type === 'mousedown' ||
+                    (t.type === 'pointerdown' && t.pointerType === 'mouse')) &&
+                    ((Y(i) && i !== 1) || (Y(a) && a !== 0) || t.ctrlKey))
+            )) {
                 var n = this.options,
                     l = this.pointers,
-                    o
-                ;(t.changedTouches
-                    ? le(t.changedTouches, function (r) {
-                          l[r.identifier] = bi(r)
+                    o;
+                (t.changedTouches
+                    ? re(t.changedTouches, function (r) {
+                          l[r.identifier] = xi(r);
                       })
-                    : (l[t.pointerId || 0] = bi(t)),
+                    : (l[t.pointerId || 0] = xi(t)),
                     Object.keys(l).length > 1 && n.zoomable && n.zoomOnTouch
-                        ? (o = wl)
-                        : (o = ba(t.target, Ut)),
-                    Pp.test(o) &&
-                        yt(this.element, fa, { originalEvent: t, action: o }) !== !1 &&
+                        ? (o = Ia)
+                        : (o = Aa(t.target, $t)),
+                    om.test(o) &&
+                        It(this.element, La, {
+                            originalEvent: t,
+                            action: o,
+                        }) !== !1 &&
                         (t.preventDefault(),
                         (this.action = o),
                         (this.cropping = !1),
-                        o === Sl && ((this.cropping = !0), de(this.dragBox, Ei))))
+                        (this.cropBoxDragStartData = null),
+                        (this.cropBoxDragStartAction =
+                            n.cropBoxMoveMode === 'dragStart' &&
+                            o !== Ri &&
+                            o !== Oa &&
+                            o !== Ia
+                                ? o
+                                : ''),
+                        o === Ri &&
+                            ((this.cropping = !0), ge(this.dragBox, Si))));
             }
         },
         cropMove: function (t) {
-            var i = this.action
+            var i = this.action;
             if (!(this.disabled || !i)) {
-                var a = this.pointers
-                ;(t.preventDefault(),
-                    yt(this.element, ga, { originalEvent: t, action: i }) !== !1 &&
+                var a = this.pointers;
+                (t.preventDefault(),
+                    It(this.element, wa, { originalEvent: t, action: i }) !==
+                        !1 &&
                         (t.changedTouches
-                            ? le(t.changedTouches, function (n) {
-                                  J(a[n.identifier] || {}, bi(n, !0))
+                            ? re(t.changedTouches, function (n) {
+                                  J(a[n.identifier] || {}, xi(n, !0));
                               })
-                            : J(a[t.pointerId || 0] || {}, bi(t, !0)),
-                        this.change(t)))
+                            : J(a[t.pointerId || 0] || {}, xi(t, !0)),
+                        this.change(t)));
             }
         },
         cropEnd: function (t) {
             if (!this.disabled) {
                 var i = this.action,
-                    a = this.pointers
-                ;(t.changedTouches
-                    ? le(t.changedTouches, function (n) {
-                          delete a[n.identifier]
+                    a = this.pointers;
+                (t.type === Ra
+                    ? Object.keys(a).forEach(function (n) {
+                          delete a[n];
                       })
-                    : delete a[t.pointerId || 0],
+                    : t.changedTouches
+                      ? re(t.changedTouches, function (n) {
+                            delete a[n.identifier];
+                        })
+                      : delete a[t.pointerId || 0],
                     i &&
                         (t.preventDefault(),
-                        Object.keys(a).length || (this.action = ''),
+                        Object.keys(a).length ||
+                            ((this.action = ''),
+                            (this.cropBoxDragStartData = null),
+                            (this.cropBoxDragStartAction = '')),
                         this.cropping &&
                             ((this.cropping = !1),
-                            vt(this.dragBox, Ei, this.cropped && this.options.modal)),
-                        yt(this.element, ua, { originalEvent: t, action: i })))
+                            Ft(
+                                this.dragBox,
+                                Si,
+                                this.cropped && this.options.modal,
+                            )),
+                        It(this.element, _a, { originalEvent: t, action: i })));
             }
         },
-    },
-    lm = {
+    };
+function km(e, t, i, a, n) {
+    var l = a.left + a.width / 2,
+        o = a.top + a.height / 2,
+        r = e === Oe || e === Je || e === We,
+        s = e === Ge || e === We || e === et,
+        p = e === Oe || e === Ve,
+        c = e === Fe || e === Ge,
+        d = a.width,
+        m = a.height;
+    (i
+        ? p || (!c && s)
+            ? ((d += (r ? 2 : -2) * t.x), (m = d / i))
+            : ((m += (s ? 2 : -2) * t.y), (d = m * i))
+        : ((d += (r ? 2 : -2) * t.x), (m += (s ? 2 : -2) * t.y)),
+        d < 0 && ((d = -d), (!i || p || (!c && s)) && (r = !r)),
+        m < 0 && ((m = -m), (!i || c || (!c && !s)) && (s = !s)));
+    var u = Math.max(0, 2 * Math.min(l - n.minLeft, n.maxWidth - l)),
+        g = Math.max(0, 2 * Math.min(o - n.minTop, n.maxHeight - o)),
+        f = Math.min(a.minWidth, u),
+        h = Math.min(a.minHeight, g);
+    if (i) {
+        var v = Math.max(d ? f / d : 0, m ? h / m : 0, 1),
+            b = Math.min(d ? u / d : 0, m ? g / m : 0),
+            E = Math.min(v, b);
+        ((d *= E), (m *= E));
+    } else
+        ((d = Math.min(Math.max(d, f), u)), (m = Math.min(Math.max(m, h), g)));
+    return (
+        r ? (e = s ? We : Je) : (e = s ? et : nt),
+        p ? (e = r ? Oe : Ve) : c && (e = s ? Ge : Fe),
+        { action: e, left: l - d / 2, top: o - m / 2, width: d, height: m }
+    );
+}
+var Nm = {
         change: function (t) {
             var i = this.options,
                 a = this.canvasData,
@@ -6476,619 +7930,292 @@ var tm = {
                 g = c + m,
                 f = 0,
                 h = 0,
-                I = n.width,
+                v = n.width,
                 b = n.height,
-                T = !0,
-                v
-            ;(!s && t.shiftKey && (s = d && m ? d / m : 1),
+                E = !0,
+                I;
+            (!s && t.shiftKey && (s = d && m ? d / m : 1),
                 this.limited &&
                     ((f = l.minLeft),
                     (h = l.minTop),
-                    (I = f + Math.min(n.width, a.width, a.left + a.width)),
-                    (b = h + Math.min(n.height, a.height, a.top + a.height))))
-            var y = o[Object.keys(o)[0]],
-                E = { x: y.endX - y.startX, y: y.endY - y.startY },
-                _ = function (R) {
-                    switch (R) {
-                        case at:
-                            u + E.x > I && (E.x = I - u)
-                            break
-                        case nt:
-                            p + E.x < f && (E.x = f - p)
-                            break
-                        case He:
-                            c + E.y < h && (E.y = h - c)
-                            break
-                        case Tt:
-                            g + E.y > b && (E.y = b - g)
-                            break
-                    }
-                }
-            switch (r) {
-                case Ia:
-                    ;((p += E.x), (c += E.y))
-                    break
-                case at:
-                    if (E.x >= 0 && (u >= I || (s && (c <= h || g >= b)))) {
-                        T = !1
-                        break
-                    }
-                    ;(_(at),
-                        (d += E.x),
-                        d < 0 && ((r = nt), (d = -d), (p -= d)),
-                        s && ((m = d / s), (c += (l.height - m) / 2)))
-                    break
-                case He:
-                    if (E.y <= 0 && (c <= h || (s && (p <= f || u >= I)))) {
-                        T = !1
-                        break
-                    }
-                    ;(_(He),
-                        (m -= E.y),
-                        (c += E.y),
-                        m < 0 && ((r = Tt), (m = -m), (c -= m)),
-                        s && ((d = m * s), (p += (l.width - d) / 2)))
-                    break
-                case nt:
-                    if (E.x <= 0 && (p <= f || (s && (c <= h || g >= b)))) {
-                        T = !1
-                        break
-                    }
-                    ;(_(nt),
-                        (d -= E.x),
-                        (p += E.x),
-                        d < 0 && ((r = at), (d = -d), (p -= d)),
-                        s && ((m = d / s), (c += (l.height - m) / 2)))
-                    break
-                case Tt:
-                    if (E.y >= 0 && (g >= b || (s && (p <= f || u >= I)))) {
-                        T = !1
-                        break
-                    }
-                    ;(_(Tt),
-                        (m += E.y),
-                        m < 0 && ((r = He), (m = -m), (c -= m)),
-                        s && ((d = m * s), (p += (l.width - d) / 2)))
-                    break
-                case Bt:
-                    if (s) {
-                        if (E.y <= 0 && (c <= h || u >= I)) {
-                            T = !1
-                            break
-                        }
-                        ;(_(He), (m -= E.y), (c += E.y), (d = m * s))
-                    } else
-                        (_(He),
-                            _(at),
-                            E.x >= 0
-                                ? u < I
-                                    ? (d += E.x)
-                                    : E.y <= 0 && c <= h && (T = !1)
-                                : (d += E.x),
-                            E.y <= 0 ? c > h && ((m -= E.y), (c += E.y)) : ((m -= E.y), (c += E.y)))
-                    d < 0 && m < 0
-                        ? ((r = Vt), (m = -m), (d = -d), (c -= m), (p -= d))
-                        : d < 0
-                          ? ((r = Nt), (d = -d), (p -= d))
-                          : m < 0 && ((r = kt), (m = -m), (c -= m))
-                    break
-                case Nt:
-                    if (s) {
-                        if (E.y <= 0 && (c <= h || p <= f)) {
-                            T = !1
-                            break
-                        }
-                        ;(_(He), (m -= E.y), (c += E.y), (d = m * s), (p += l.width - d))
-                    } else
-                        (_(He),
-                            _(nt),
-                            E.x <= 0
-                                ? p > f
-                                    ? ((d -= E.x), (p += E.x))
-                                    : E.y <= 0 && c <= h && (T = !1)
-                                : ((d -= E.x), (p += E.x)),
-                            E.y <= 0 ? c > h && ((m -= E.y), (c += E.y)) : ((m -= E.y), (c += E.y)))
-                    d < 0 && m < 0
-                        ? ((r = kt), (m = -m), (d = -d), (c -= m), (p -= d))
-                        : d < 0
-                          ? ((r = Bt), (d = -d), (p -= d))
-                          : m < 0 && ((r = Vt), (m = -m), (c -= m))
-                    break
-                case Vt:
-                    if (s) {
-                        if (E.x <= 0 && (p <= f || g >= b)) {
-                            T = !1
-                            break
-                        }
-                        ;(_(nt), (d -= E.x), (p += E.x), (m = d / s))
-                    } else
-                        (_(Tt),
-                            _(nt),
-                            E.x <= 0
-                                ? p > f
-                                    ? ((d -= E.x), (p += E.x))
-                                    : E.y >= 0 && g >= b && (T = !1)
-                                : ((d -= E.x), (p += E.x)),
-                            E.y >= 0 ? g < b && (m += E.y) : (m += E.y))
-                    d < 0 && m < 0
-                        ? ((r = Bt), (m = -m), (d = -d), (c -= m), (p -= d))
-                        : d < 0
-                          ? ((r = kt), (d = -d), (p -= d))
-                          : m < 0 && ((r = Nt), (m = -m), (c -= m))
-                    break
-                case kt:
-                    if (s) {
-                        if (E.x >= 0 && (u >= I || g >= b)) {
-                            T = !1
-                            break
-                        }
-                        ;(_(at), (d += E.x), (m = d / s))
-                    } else
-                        (_(Tt),
-                            _(at),
-                            E.x >= 0
-                                ? u < I
-                                    ? (d += E.x)
-                                    : E.y >= 0 && g >= b && (T = !1)
-                                : (d += E.x),
-                            E.y >= 0 ? g < b && (m += E.y) : (m += E.y))
-                    d < 0 && m < 0
-                        ? ((r = Nt), (m = -m), (d = -d), (c -= m), (p -= d))
-                        : d < 0
-                          ? ((r = Vt), (d = -d), (p -= d))
-                          : m < 0 && ((r = Bt), (m = -m), (c -= m))
-                    break
-                case _l:
-                    ;(this.move(E.x, E.y), (T = !1))
-                    break
-                case wl:
-                    ;(this.zoom(jp(o), t), (T = !1))
-                    break
-                case Sl:
-                    if (!E.x || !E.y) {
-                        T = !1
-                        break
-                    }
-                    ;((v = Dl(this.cropper)),
-                        (p = y.startX - v.left),
-                        (c = y.startY - v.top),
-                        (d = l.minWidth),
-                        (m = l.minHeight),
-                        E.x > 0
-                            ? (r = E.y > 0 ? kt : Bt)
-                            : E.x < 0 && ((p -= d), (r = E.y > 0 ? Vt : Nt)),
-                        E.y < 0 && (c -= m),
-                        this.cropped ||
-                            (Fe(this.cropBox, Ee),
-                            (this.cropped = !0),
-                            this.limited && this.limitCropBox(!0, !0)))
-                    break
+                    (v = f + Math.min(n.width, a.width, a.left + a.width)),
+                    (b = h + Math.min(n.height, a.height, a.top + a.height))));
+            var R = o[Object.keys(o)[0]],
+                w =
+                    i.cropBoxMoveMode === 'dragStart' &&
+                    this.cropBoxDragStartAction &&
+                    [yi, Oe, Fe, Ge, Ve, Je, nt, We, et].includes(r);
+            w &&
+                (this.cropBoxDragStartData ||
+                    (this.cropBoxDragStartData = Pa({}, l)),
+                Object.assign(l, this.cropBoxDragStartData),
+                (p = l.left),
+                (c = l.top),
+                (d = l.width),
+                (m = l.height),
+                (u = p + d),
+                (g = c + m),
+                (r = this.cropBoxDragStartAction));
+            var T = { x: R.endX - R.startX, y: R.endY - R.startY };
+            if (
+                i.cropBoxResizeAroundCenter &&
+                [Oe, Fe, Ge, Ve, Je, nt, We, et].includes(r)
+            ) {
+                var x = km(r, T, s, l, {
+                    minLeft: f,
+                    minTop: h,
+                    maxWidth: v,
+                    maxHeight: b,
+                });
+                ((l.left = x.left),
+                    (l.top = x.top),
+                    (l.width = x.width),
+                    (l.height = x.height),
+                    (this.action = x.action),
+                    this.renderCropBox(),
+                    w ||
+                        re(o, function (P) {
+                            ((P.startX = P.endX), (P.startY = P.endY));
+                        }));
+                return;
             }
-            ;(T &&
+            var y = function (z) {
+                switch (z) {
+                    case Oe:
+                        u + T.x > v && (T.x = v - u);
+                        break;
+                    case Ve:
+                        p + T.x < f && (T.x = f - p);
+                        break;
+                    case Fe:
+                        c + T.y < h && (T.y = h - c);
+                        break;
+                    case Ge:
+                        g + T.y > b && (T.y = b - g);
+                        break;
+                }
+            };
+            switch (r) {
+                case yi:
+                    ((p += T.x), (c += T.y));
+                    break;
+                case Oe:
+                    if (T.x >= 0 && (u >= v || (s && (c <= h || g >= b)))) {
+                        E = !1;
+                        break;
+                    }
+                    (y(Oe),
+                        (d += T.x),
+                        d < 0 &&
+                            ((r = Ve),
+                            (d = -d),
+                            (p -= d),
+                            d < l.minWidth &&
+                                ((d = l.minWidth), (p = l.left - d))),
+                        s && ((m = d / s), (c += (l.height - m) / 2)));
+                    break;
+                case Fe:
+                    if (T.y <= 0 && (c <= h || (s && (p <= f || u >= v)))) {
+                        E = !1;
+                        break;
+                    }
+                    (y(Fe),
+                        (m -= T.y),
+                        (c += T.y),
+                        m < 0 &&
+                            ((r = Ge),
+                            (m = -m),
+                            (c -= m),
+                            m < l.minHeight && ((m = l.minHeight), (c = g))),
+                        s && ((d = m * s), (p += (l.width - d) / 2)));
+                    break;
+                case Ve:
+                    if (T.x <= 0 && (p <= f || (s && (c <= h || g >= b)))) {
+                        E = !1;
+                        break;
+                    }
+                    (y(Ve),
+                        (d -= T.x),
+                        (p += T.x),
+                        d < 0 &&
+                            ((r = Oe),
+                            (d = -d),
+                            (p -= d),
+                            d < l.minWidth && ((d = l.minWidth), (p = u))),
+                        s && ((m = d / s), (c += (l.height - m) / 2)));
+                    break;
+                case Ge:
+                    if (T.y >= 0 && (g >= b || (s && (p <= f || u >= v)))) {
+                        E = !1;
+                        break;
+                    }
+                    (y(Ge),
+                        (m += T.y),
+                        m < 0 &&
+                            ((r = Fe),
+                            (m = -m),
+                            (c -= m),
+                            m < l.minHeight &&
+                                ((m = l.minHeight), (c = l.top - m))),
+                        s && ((d = m * s), (p += (l.width - d) / 2)));
+                    break;
+                case Je:
+                    if (s) {
+                        if (T.y <= 0 && (c <= h || u >= v)) {
+                            E = !1;
+                            break;
+                        }
+                        (y(Fe), (m -= T.y), (c += T.y), (d = m * s));
+                    } else
+                        (y(Fe),
+                            y(Oe),
+                            T.x >= 0
+                                ? u < v
+                                    ? (d += T.x)
+                                    : T.y <= 0 && c <= h && (E = !1)
+                                : (d += T.x),
+                            T.y <= 0
+                                ? c > h && ((m -= T.y), (c += T.y))
+                                : ((m -= T.y), (c += T.y)));
+                    d < 0 && m < 0
+                        ? ((r = et), (m = -m), (d = -d), (c -= m), (p -= d))
+                        : d < 0
+                          ? ((r = nt), (d = -d), (p -= d))
+                          : m < 0 && ((r = We), (m = -m), (c -= m));
+                    break;
+                case nt:
+                    if (s) {
+                        if (T.y <= 0 && (c <= h || p <= f)) {
+                            E = !1;
+                            break;
+                        }
+                        (y(Fe),
+                            (m -= T.y),
+                            (c += T.y),
+                            (d = m * s),
+                            (p += l.width - d));
+                    } else
+                        (y(Fe),
+                            y(Ve),
+                            T.x <= 0
+                                ? p > f
+                                    ? ((d -= T.x), (p += T.x))
+                                    : T.y <= 0 && c <= h && (E = !1)
+                                : ((d -= T.x), (p += T.x)),
+                            T.y <= 0
+                                ? c > h && ((m -= T.y), (c += T.y))
+                                : ((m -= T.y), (c += T.y)));
+                    d < 0 && m < 0
+                        ? ((r = We), (m = -m), (d = -d), (c -= m), (p -= d))
+                        : d < 0
+                          ? ((r = Je), (d = -d), (p -= d))
+                          : m < 0 && ((r = et), (m = -m), (c -= m));
+                    break;
+                case et:
+                    if (s) {
+                        if (T.x <= 0 && (p <= f || g >= b)) {
+                            E = !1;
+                            break;
+                        }
+                        (y(Ve), (d -= T.x), (p += T.x), (m = d / s));
+                    } else
+                        (y(Ge),
+                            y(Ve),
+                            T.x <= 0
+                                ? p > f
+                                    ? ((d -= T.x), (p += T.x))
+                                    : T.y >= 0 && g >= b && (E = !1)
+                                : ((d -= T.x), (p += T.x)),
+                            T.y >= 0 ? g < b && (m += T.y) : (m += T.y));
+                    d < 0 && m < 0
+                        ? ((r = Je), (m = -m), (d = -d), (c -= m), (p -= d))
+                        : d < 0
+                          ? ((r = We), (d = -d), (p -= d))
+                          : m < 0 && ((r = nt), (m = -m), (c -= m));
+                    break;
+                case We:
+                    if (s) {
+                        if (T.x >= 0 && (u >= v || g >= b)) {
+                            E = !1;
+                            break;
+                        }
+                        (y(Oe), (d += T.x), (m = d / s));
+                    } else
+                        (y(Ge),
+                            y(Oe),
+                            T.x >= 0
+                                ? u < v
+                                    ? (d += T.x)
+                                    : T.y >= 0 && g >= b && (E = !1)
+                                : (d += T.x),
+                            T.y >= 0 ? g < b && (m += T.y) : (m += T.y));
+                    d < 0 && m < 0
+                        ? ((r = nt), (m = -m), (d = -d), (c -= m), (p -= d))
+                        : d < 0
+                          ? ((r = et), (d = -d), (p -= d))
+                          : m < 0 && ((r = Je), (m = -m), (c -= m));
+                    break;
+                case Oa:
+                    (this.move(T.x, T.y), (E = !1));
+                    break;
+                case Ia:
+                    (Ql.call(this, vm(o), t), (E = !1));
+                    break;
+                case Ri:
+                    if (!T.x || !T.y) {
+                        E = !1;
+                        break;
+                    }
+                    ((I = $l(this.cropper)),
+                        (p = R.startX - I.left),
+                        (c = R.startY - I.top),
+                        s
+                            ? ((d = Math.max(
+                                  Math.abs(T.x),
+                                  Math.abs(T.y) * s,
+                                  l.minWidth,
+                                  l.minHeight * s,
+                              )),
+                              (m = d / s))
+                            : ((d = Math.max(Math.abs(T.x), l.minWidth)),
+                              (m = Math.max(Math.abs(T.y), l.minHeight))),
+                        T.x > 0
+                            ? (r = T.y > 0 ? We : Je)
+                            : T.x < 0 && ((p -= d), (r = T.y > 0 ? et : nt)),
+                        T.y < 0 && (c -= m),
+                        this.cropped ||
+                            (je(this.cropBox, Re),
+                            (this.cropped = !0),
+                            this.limited && this.limitCropBox(!0, !0)));
+                    break;
+            }
+            (E &&
                 ((l.width = d),
                 (l.height = m),
                 (l.left = p),
                 (l.top = c),
                 (this.action = r),
                 this.renderCropBox()),
-                le(o, function (x) {
-                    ;((x.startX = x.endX), (x.startY = x.endY))
-                }))
+                re(o, function (P) {
+                    r !== Ri &&
+                        !w &&
+                        ((P.startX = P.endX), (P.startY = P.endY));
+                }));
         },
     },
-    om = {
-        crop: function () {
-            return (
-                this.ready &&
-                    !this.cropped &&
-                    !this.disabled &&
-                    ((this.cropped = !0),
-                    this.limitCropBox(!0, !0),
-                    this.options.modal && de(this.dragBox, Ei),
-                    Fe(this.cropBox, Ee),
-                    this.setCropBoxData(this.initialCropBoxData)),
-                this
-            )
-        },
-        reset: function () {
-            return (
-                this.ready &&
-                    !this.disabled &&
-                    ((this.imageData = J({}, this.initialImageData)),
-                    (this.canvasData = J({}, this.initialCanvasData)),
-                    (this.cropBoxData = J({}, this.initialCropBoxData)),
-                    this.renderCanvas(),
-                    this.cropped && this.renderCropBox()),
-                this
-            )
-        },
-        clear: function () {
-            return (
-                this.cropped &&
-                    !this.disabled &&
-                    (J(this.cropBoxData, { left: 0, top: 0, width: 0, height: 0 }),
-                    (this.cropped = !1),
-                    this.renderCropBox(),
-                    this.limitCanvas(!0, !0),
-                    this.renderCanvas(),
-                    Fe(this.dragBox, Ei),
-                    de(this.cropBox, Ee)),
-                this
-            )
-        },
-        replace: function (t) {
-            var i = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : !1
-            return (
-                !this.disabled &&
-                    t &&
-                    (this.isImg && (this.element.src = t),
-                    i
-                        ? ((this.url = t),
-                          (this.image.src = t),
-                          this.ready &&
-                              ((this.viewBoxImage.src = t),
-                              le(this.previews, function (a) {
-                                  a.getElementsByTagName('img')[0].src = t
-                              })))
-                        : (this.isImg && (this.replaced = !0),
-                          (this.options.data = null),
-                          this.uncreate(),
-                          this.load(t))),
-                this
-            )
-        },
-        enable: function () {
-            return (
-                this.ready && this.disabled && ((this.disabled = !1), Fe(this.cropper, sl)), this
-            )
-        },
-        disable: function () {
-            return (
-                this.ready && !this.disabled && ((this.disabled = !0), de(this.cropper, sl)), this
-            )
-        },
-        destroy: function () {
-            var t = this.element
-            return t[Q]
-                ? ((t[Q] = void 0),
-                  this.isImg && this.replaced && (t.src = this.originalUrl),
-                  this.uncreate(),
-                  this)
-                : this
-        },
-        move: function (t) {
-            var i = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : t,
-                a = this.canvasData,
-                n = a.left,
-                l = a.top
-            return this.moveTo(oa(t) ? t : n + Number(t), oa(i) ? i : l + Number(i))
-        },
-        moveTo: function (t) {
-            var i = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : t,
-                a = this.canvasData,
-                n = !1
-            return (
-                (t = Number(t)),
-                (i = Number(i)),
-                this.ready &&
-                    !this.disabled &&
-                    this.options.movable &&
-                    (j(t) && ((a.left = t), (n = !0)),
-                    j(i) && ((a.top = i), (n = !0)),
-                    n && this.renderCanvas(!0)),
-                this
-            )
-        },
-        zoom: function (t, i) {
-            var a = this.canvasData
-            return (
-                (t = Number(t)),
-                t < 0 ? (t = 1 / (1 - t)) : (t = 1 + t),
-                this.zoomTo((a.width * t) / a.naturalWidth, null, i)
-            )
-        },
-        zoomTo: function (t, i, a) {
-            var n = this.options,
-                l = this.canvasData,
-                o = l.width,
-                r = l.height,
-                s = l.naturalWidth,
-                p = l.naturalHeight
-            if (((t = Number(t)), t >= 0 && this.ready && !this.disabled && n.zoomable)) {
-                var c = s * t,
-                    d = p * t
-                if (yt(this.element, ha, { ratio: t, oldRatio: o / s, originalEvent: a }) === !1)
-                    return this
-                if (a) {
-                    var m = this.pointers,
-                        u = Dl(this.cropper),
-                        g = m && Object.keys(m).length ? Yp(m) : { pageX: a.pageX, pageY: a.pageY }
-                    ;((l.left -= (c - o) * ((g.pageX - u.left - l.left) / o)),
-                        (l.top -= (d - r) * ((g.pageY - u.top - l.top) / r)))
-                } else
-                    It(i) && j(i.x) && j(i.y)
-                        ? ((l.left -= (c - o) * ((i.x - l.left) / o)),
-                          (l.top -= (d - r) * ((i.y - l.top) / r)))
-                        : ((l.left -= (c - o) / 2), (l.top -= (d - r) / 2))
-                ;((l.width = c), (l.height = d), this.renderCanvas(!0))
-            }
-            return this
-        },
-        rotate: function (t) {
-            return this.rotateTo((this.imageData.rotate || 0) + Number(t))
-        },
-        rotateTo: function (t) {
-            return (
-                (t = Number(t)),
-                j(t) &&
-                    this.ready &&
-                    !this.disabled &&
-                    this.options.rotatable &&
-                    ((this.imageData.rotate = t % 360), this.renderCanvas(!0, !0)),
-                this
-            )
-        },
-        scaleX: function (t) {
-            var i = this.imageData.scaleY
-            return this.scale(t, j(i) ? i : 1)
-        },
-        scaleY: function (t) {
-            var i = this.imageData.scaleX
-            return this.scale(j(i) ? i : 1, t)
-        },
-        scale: function (t) {
-            var i = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : t,
-                a = this.imageData,
-                n = !1
-            return (
-                (t = Number(t)),
-                (i = Number(i)),
-                this.ready &&
-                    !this.disabled &&
-                    this.options.scalable &&
-                    (j(t) && ((a.scaleX = t), (n = !0)),
-                    j(i) && ((a.scaleY = i), (n = !0)),
-                    n && this.renderCanvas(!0, !0)),
-                this
-            )
-        },
-        getData: function () {
-            var t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : !1,
-                i = this.options,
-                a = this.imageData,
-                n = this.canvasData,
-                l = this.cropBoxData,
-                o
-            if (this.ready && this.cropped) {
-                o = { x: l.left - n.left, y: l.top - n.top, width: l.width, height: l.height }
-                var r = a.width / a.naturalWidth
-                if (
-                    (le(o, function (c, d) {
-                        o[d] = c / r
-                    }),
-                    t)
-                ) {
-                    var s = Math.round(o.y + o.height),
-                        p = Math.round(o.x + o.width)
-                    ;((o.x = Math.round(o.x)),
-                        (o.y = Math.round(o.y)),
-                        (o.width = p - o.x),
-                        (o.height = s - o.y))
-                }
-            } else o = { x: 0, y: 0, width: 0, height: 0 }
-            return (
-                i.rotatable && (o.rotate = a.rotate || 0),
-                i.scalable && ((o.scaleX = a.scaleX || 1), (o.scaleY = a.scaleY || 1)),
-                o
-            )
-        },
-        setData: function (t) {
-            var i = this.options,
-                a = this.imageData,
-                n = this.canvasData,
-                l = {}
-            if (this.ready && !this.disabled && It(t)) {
-                var o = !1
-                ;(i.rotatable &&
-                    j(t.rotate) &&
-                    t.rotate !== a.rotate &&
-                    ((a.rotate = t.rotate), (o = !0)),
-                    i.scalable &&
-                        (j(t.scaleX) && t.scaleX !== a.scaleX && ((a.scaleX = t.scaleX), (o = !0)),
-                        j(t.scaleY) && t.scaleY !== a.scaleY && ((a.scaleY = t.scaleY), (o = !0))),
-                    o && this.renderCanvas(!0, !0))
-                var r = a.width / a.naturalWidth
-                ;(j(t.x) && (l.left = t.x * r + n.left),
-                    j(t.y) && (l.top = t.y * r + n.top),
-                    j(t.width) && (l.width = t.width * r),
-                    j(t.height) && (l.height = t.height * r),
-                    this.setCropBoxData(l))
-            }
-            return this
-        },
-        getContainerData: function () {
-            return this.ready ? J({}, this.containerData) : {}
-        },
-        getImageData: function () {
-            return this.sized ? J({}, this.imageData) : {}
-        },
-        getCanvasData: function () {
-            var t = this.canvasData,
-                i = {}
-            return (
-                this.ready &&
-                    le(
-                        ['left', 'top', 'width', 'height', 'naturalWidth', 'naturalHeight'],
-                        function (a) {
-                            i[a] = t[a]
-                        },
-                    ),
-                i
-            )
-        },
-        setCanvasData: function (t) {
-            var i = this.canvasData,
-                a = i.aspectRatio
-            return (
-                this.ready &&
-                    !this.disabled &&
-                    It(t) &&
-                    (j(t.left) && (i.left = t.left),
-                    j(t.top) && (i.top = t.top),
-                    j(t.width)
-                        ? ((i.width = t.width), (i.height = t.width / a))
-                        : j(t.height) && ((i.height = t.height), (i.width = t.height * a)),
-                    this.renderCanvas(!0)),
-                this
-            )
-        },
-        getCropBoxData: function () {
-            var t = this.cropBoxData,
-                i
-            return (
-                this.ready &&
-                    this.cropped &&
-                    (i = { left: t.left, top: t.top, width: t.width, height: t.height }),
-                i || {}
-            )
-        },
-        setCropBoxData: function (t) {
-            var i = this.cropBoxData,
-                a = this.options.aspectRatio,
-                n,
-                l
-            return (
-                this.ready &&
-                    this.cropped &&
-                    !this.disabled &&
-                    It(t) &&
-                    (j(t.left) && (i.left = t.left),
-                    j(t.top) && (i.top = t.top),
-                    j(t.width) && t.width !== i.width && ((n = !0), (i.width = t.width)),
-                    j(t.height) && t.height !== i.height && ((l = !0), (i.height = t.height)),
-                    a && (n ? (i.height = i.width / a) : l && (i.width = i.height * a)),
-                    this.renderCropBox()),
-                this
-            )
-        },
-        getCroppedCanvas: function () {
-            var t = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}
-            if (!this.ready || !window.HTMLCanvasElement) return null
-            var i = this.canvasData,
-                a = $p(this.image, this.imageData, i, t)
-            if (!this.cropped) return a
-            var n = this.getData(t.rounded),
-                l = n.x,
-                o = n.y,
-                r = n.width,
-                s = n.height,
-                p = a.width / Math.floor(i.naturalWidth)
-            p !== 1 && ((l *= p), (o *= p), (r *= p), (s *= p))
-            var c = r / s,
-                d = Ye({
-                    aspectRatio: c,
-                    width: t.maxWidth || 1 / 0,
-                    height: t.maxHeight || 1 / 0,
-                }),
-                m = Ye(
-                    { aspectRatio: c, width: t.minWidth || 0, height: t.minHeight || 0 },
-                    'cover',
-                ),
-                u = Ye({
-                    aspectRatio: c,
-                    width: t.width || (p !== 1 ? a.width : r),
-                    height: t.height || (p !== 1 ? a.height : s),
-                }),
-                g = u.width,
-                f = u.height
-            ;((g = Math.min(d.width, Math.max(m.width, g))),
-                (f = Math.min(d.height, Math.max(m.height, f))))
-            var h = document.createElement('canvas'),
-                I = h.getContext('2d')
-            ;((h.width = xt(g)),
-                (h.height = xt(f)),
-                (I.fillStyle = t.fillColor || 'transparent'),
-                I.fillRect(0, 0, g, f))
-            var b = t.imageSmoothingEnabled,
-                T = b === void 0 ? !0 : b,
-                v = t.imageSmoothingQuality
-            ;((I.imageSmoothingEnabled = T), v && (I.imageSmoothingQuality = v))
-            var y = a.width,
-                E = a.height,
-                _ = l,
-                x = o,
-                R,
-                z,
-                P,
-                A,
-                B,
-                w
-            ;(_ <= -r || _ > y
-                ? ((_ = 0), (R = 0), (P = 0), (B = 0))
-                : _ <= 0
-                  ? ((P = -_), (_ = 0), (R = Math.min(y, r + _)), (B = R))
-                  : _ <= y && ((P = 0), (R = Math.min(r, y - _)), (B = R)),
-                R <= 0 || x <= -s || x > E
-                    ? ((x = 0), (z = 0), (A = 0), (w = 0))
-                    : x <= 0
-                      ? ((A = -x), (x = 0), (z = Math.min(E, s + x)), (w = z))
-                      : x <= E && ((A = 0), (z = Math.min(s, E - x)), (w = z)))
-            var O = [_, x, R, z]
-            if (B > 0 && w > 0) {
-                var S = g / r
-                O.push(P * S, A * S, B * S, w * S)
-            }
-            return (
-                I.drawImage.apply(
-                    I,
-                    [a].concat(
-                        Rl(
-                            O.map(function (L) {
-                                return Math.floor(xt(L))
-                            }),
-                        ),
-                    ),
-                ),
-                h
-            )
-        },
-        setAspectRatio: function (t) {
-            var i = this.options
-            return (
-                !this.disabled &&
-                    !oa(t) &&
-                    ((i.aspectRatio = Math.max(0, t) || NaN),
-                    this.ready && (this.initCropBox(), this.cropped && this.renderCropBox())),
-                this
-            )
-        },
-        setDragMode: function (t) {
-            var i = this.options,
-                a = this.dragBox,
-                n = this.face
-            if (this.ready && !this.disabled) {
-                var l = t === va,
-                    o = i.movable && t === Ll
-                ;((t = l || o ? t : Ml),
-                    (i.dragMode = t),
-                    Wt(a, Ut, t),
-                    vt(a, da, l),
-                    vt(a, pa, o),
-                    i.cropBoxMovable || (Wt(n, Ut, t), vt(n, da, l), vt(n, pa, o)))
-            }
-            return this
-        },
-    },
-    rm = De.Cropper,
-    ya = (function () {
+    Vm = Le.Cropper,
+    Ba = (function () {
         function e(t) {
-            var i = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}
-            if ((Ip(this, e), !t || !Fp.test(t.tagName)))
+            var i =
+                arguments.length > 1 && arguments[1] !== void 0
+                    ? arguments[1]
+                    : {};
+            if ((qp(this, e), !t || !cm.test(t.tagName)))
                 throw new Error(
                     'The first argument is required and must be an <img> or <canvas> element.',
-                )
-            ;((this.element = t),
-                (this.options = J({}, El, It(i) && i)),
+                );
+            ((this.element = t),
+                (this.options = J({}, Fl, Ot(i) && i)),
                 (this.cropped = !1),
                 (this.disabled = !1),
                 (this.pointers = {}),
@@ -7097,9 +8224,9 @@ var tm = {
                 (this.replaced = !1),
                 (this.sized = !1),
                 (this.sizing = !1),
-                this.init())
+                this.init());
         }
-        return vp(
+        return $p(
             e,
             [
                 {
@@ -7107,7 +8234,7 @@ var tm = {
                     value: function () {
                         var i = this.element,
                             a = i.tagName.toLowerCase(),
-                            n
+                            n;
                         if (!i[Q]) {
                             if (((i[Q] = this), a === 'img')) {
                                 if (
@@ -7116,53 +8243,63 @@ var tm = {
                                     (this.originalUrl = n),
                                     !n)
                                 )
-                                    return
-                                n = i.src
-                            } else a === 'canvas' && window.HTMLCanvasElement && (n = i.toDataURL())
-                            this.load(n)
+                                    return;
+                                n = i.src;
+                            } else
+                                a === 'canvas' &&
+                                    window.HTMLCanvasElement &&
+                                    (n = i.toDataURL());
+                            this.load(n);
                         }
                     },
                 },
                 {
                     key: 'load',
                     value: function (i) {
-                        var a = this
+                        var a = this;
                         if (i) {
-                            ;((this.url = i), (this.imageData = {}))
+                            ((this.url = i), (this.imageData = {}));
                             var n = this.element,
-                                l = this.options
+                                l = this.options;
                             if (
-                                (!l.rotatable && !l.scalable && (l.checkOrientation = !1),
+                                (!l.rotatable &&
+                                    !l.scalable &&
+                                    (l.checkOrientation = !1),
                                 !l.checkOrientation || !window.ArrayBuffer)
                             ) {
-                                this.clone()
-                                return
+                                this.clone();
+                                return;
                             }
-                            if (zp.test(i)) {
-                                Op.test(i) ? this.read(Zp(i)) : this.clone()
-                                return
+                            if (rm.test(i)) {
+                                sm.test(i) ? this.read(_m(i)) : this.clone();
+                                return;
                             }
                             var o = new XMLHttpRequest(),
-                                r = this.clone.bind(this)
-                            ;((this.reloading = !0),
+                                r = this.clone.bind(this);
+                            ((this.reloading = !0),
                                 (this.xhr = o),
                                 (o.onabort = r),
                                 (o.onerror = r),
                                 (o.ontimeout = r),
                                 (o.onprogress = function () {
-                                    o.getResponseHeader('content-type') !== bl && o.abort()
+                                    o.getResponseHeader('content-type') !==
+                                        zl && o.abort();
                                 }),
                                 (o.onload = function () {
-                                    a.read(o.response)
+                                    a.read(o.response);
                                 }),
                                 (o.onloadend = function () {
-                                    ;((a.reloading = !1), (a.xhr = null))
+                                    ((a.reloading = !1), (a.xhr = null));
                                 }),
-                                l.checkCrossOrigin && Il(i) && n.crossOrigin && (i = vl(i)),
+                                l.checkCrossOrigin &&
+                                    Dl(i) &&
+                                    n.crossOrigin &&
+                                    (i = Cl(i)),
                                 o.open('GET', i, !0),
                                 (o.responseType = 'arraybuffer'),
-                                (o.withCredentials = n.crossOrigin === 'use-credentials'),
-                                o.send())
+                                (o.withCredentials =
+                                    n.crossOrigin === 'use-credentials'),
+                                o.send());
                         }
                     },
                 },
@@ -7171,54 +8308,63 @@ var tm = {
                     value: function (i) {
                         var a = this.options,
                             n = this.imageData,
-                            l = Jp(i),
+                            l = Lm(i),
                             o = 0,
                             r = 1,
-                            s = 1
+                            s = 1;
                         if (l > 1) {
-                            this.url = Qp(i, bl)
-                            var p = em(l)
-                            ;((o = p.rotate), (r = p.scaleX), (s = p.scaleY))
+                            this.url = wm(i, zl);
+                            var p = Mm(l);
+                            ((o = p.rotate), (r = p.scaleX), (s = p.scaleY));
                         }
-                        ;(a.rotatable && (n.rotate = o),
+                        (a.rotatable && (n.rotate = o),
                             a.scalable && ((n.scaleX = r), (n.scaleY = s)),
-                            this.clone())
+                            this.clone());
                     },
                 },
                 {
                     key: 'clone',
                     value: function () {
-                        var i = this.element,
-                            a = this.url,
-                            n = i.crossOrigin,
-                            l = a
-                        ;(this.options.checkCrossOrigin &&
-                            Il(a) &&
-                            (n || (n = 'anonymous'), (l = vl(a))),
-                            (this.crossOrigin = n),
-                            (this.crossOriginUrl = l))
-                        var o = document.createElement('img')
-                        ;(n && (o.crossOrigin = n),
-                            (o.src = l || a),
-                            (o.alt = i.alt || 'The image to crop'),
-                            (this.image = o),
-                            (o.onload = this.start.bind(this)),
-                            (o.onerror = this.stop.bind(this)),
-                            de(o, cl),
-                            i.parentNode.insertBefore(o, i.nextSibling))
+                        var i = this,
+                            a = this.element,
+                            n = this.options,
+                            l = this.url,
+                            o = a.crossOrigin,
+                            r = l;
+                        (this.options.checkCrossOrigin &&
+                            Dl(l) &&
+                            (o || (o = 'anonymous'), (r = Cl(l))),
+                            (this.crossOrigin = o),
+                            (this.crossOriginUrl = r));
+                        var s = document.createElement('img');
+                        (o && (s.crossOrigin = o),
+                            (s.src = r || l),
+                            (s.alt = a.alt || 'The image to crop'),
+                            (this.image = s),
+                            (s.onload = this.start.bind(this)),
+                            ne(n.error) && ye(a, Sl, n.error, { once: !0 }),
+                            (s.onerror = function (p) {
+                                (It(a, Sl, p), i.stop());
+                            }),
+                            ge(s, yl),
+                            a.parentNode.insertBefore(s, a.nextSibling));
                     },
                 },
                 {
                     key: 'start',
                     value: function () {
                         var i = this,
-                            a = this.image
-                        ;((a.onload = null), (a.onerror = null), (this.sizing = !0))
+                            a = this.image;
+                        ((a.onload = null),
+                            (a.onerror = null),
+                            (this.sizing = !0));
                         var n =
-                                De.navigator &&
-                                /(?:iPad|iPhone|iPod).*?AppleWebKit/i.test(De.navigator.userAgent),
+                                Le.navigator &&
+                                /(?:iPad|iPhone|iPod).*?AppleWebKit/i.test(
+                                    Le.navigator.userAgent,
+                                ),
                             l = function (p, c) {
-                                ;(J(i.imageData, {
+                                (J(i.imageData, {
                                     naturalWidth: p,
                                     naturalHeight: c,
                                     aspectRatio: p / c,
@@ -7226,33 +8372,29 @@ var tm = {
                                     (i.initialImageData = J({}, i.imageData)),
                                     (i.sizing = !1),
                                     (i.sized = !0),
-                                    i.build())
-                            }
-                        if (a.naturalWidth && !n) {
-                            l(a.naturalWidth, a.naturalHeight)
-                            return
-                        }
-                        var o = document.createElement('img'),
-                            r = document.body || document.documentElement
-                        ;((this.sizingImage = o),
+                                    i.build());
+                            },
+                            o = document.createElement('img'),
+                            r = document.body || document.documentElement;
+                        ((this.sizingImage = o),
                             (o.onload = function () {
-                                ;(l(o.width, o.height), n || r.removeChild(o))
+                                (l(o.width, o.height), n || r.removeChild(o));
                             }),
                             (o.src = a.src),
                             n ||
                                 ((o.style.cssText =
-                                    'left:0;max-height:none!important;max-width:none!important;min-height:0!important;min-width:0!important;opacity:0;position:absolute;top:0;z-index:-1;'),
-                                r.appendChild(o)))
+                                    'left:0;max-height:none!important;max-width:none!important;min-height:0!important;min-width:0!important;opacity:0;image-orientation:0deg;position:absolute;top:0;z-index:-1;'),
+                                r.appendChild(o)));
                     },
                 },
                 {
                     key: 'stop',
                     value: function () {
-                        var i = this.image
-                        ;((i.onload = null),
+                        var i = this.image;
+                        ((i.onload = null),
                             (i.onerror = null),
                             i.parentNode.removeChild(i),
-                            (this.image = null))
+                            (this.image = null));
                     },
                 },
                 {
@@ -7263,48 +8405,77 @@ var tm = {
                                 a = this.options,
                                 n = this.image,
                                 l = i.parentNode,
-                                o = document.createElement('div')
-                            o.innerHTML = Dp
-                            var r = o.querySelector('.'.concat(Q, '-container')),
+                                o = document.createElement('div');
+                            o.innerHTML = dm;
+                            var r = o.querySelector(
+                                    '.'.concat(Q, '-container'),
+                                ),
                                 s = r.querySelector('.'.concat(Q, '-canvas')),
                                 p = r.querySelector('.'.concat(Q, '-drag-box')),
                                 c = r.querySelector('.'.concat(Q, '-crop-box')),
-                                d = c.querySelector('.'.concat(Q, '-face'))
-                            ;((this.container = l),
+                                d = c.querySelector('.'.concat(Q, '-face'));
+                            ((this.container = l),
                                 (this.cropper = r),
                                 (this.canvas = s),
                                 (this.dragBox = p),
                                 (this.cropBox = c),
-                                (this.viewBox = r.querySelector('.'.concat(Q, '-view-box'))),
+                                (this.viewBox = r.querySelector(
+                                    '.'.concat(Q, '-view-box'),
+                                )),
                                 (this.face = d),
                                 s.appendChild(n),
-                                de(i, Ee),
+                                ge(i, Re),
                                 l.insertBefore(r, i.nextSibling),
-                                Fe(n, cl),
+                                je(n, yl),
                                 this.initPreview(),
                                 this.bind(),
-                                (a.initialAspectRatio = Math.max(0, a.initialAspectRatio) || NaN),
-                                (a.aspectRatio = Math.max(0, a.aspectRatio) || NaN),
+                                (a.initialAspectRatio =
+                                    Math.max(0, a.initialAspectRatio) || NaN),
+                                (a.aspectRatio =
+                                    Math.max(0, a.aspectRatio) || NaN),
                                 (a.viewMode =
-                                    Math.max(0, Math.min(3, Math.round(a.viewMode))) || 0),
-                                de(c, Ee),
+                                    Math.max(
+                                        0,
+                                        Math.min(3, Math.round(a.viewMode)),
+                                    ) || 0),
+                                ge(c, Re),
                                 a.guides ||
-                                    de(c.getElementsByClassName(''.concat(Q, '-dashed')), Ee),
+                                    ge(
+                                        c.getElementsByClassName(
+                                            ''.concat(Q, '-dashed'),
+                                        ),
+                                        Re,
+                                    ),
                                 a.center ||
-                                    de(c.getElementsByClassName(''.concat(Q, '-center')), Ee),
-                                a.background && de(r, ''.concat(Q, '-bg')),
-                                a.highlight || de(d, wp),
-                                a.cropBoxMovable && (de(d, pa), Wt(d, Ut, Ia)),
+                                    ge(
+                                        c.getElementsByClassName(
+                                            ''.concat(Q, '-center'),
+                                        ),
+                                        Re,
+                                    ),
+                                a.background && ge(r, ''.concat(Q, '-bg')),
+                                a.highlight || ge(d, im),
+                                a.cropBoxMovable && (ge(d, ya), Xt(d, $t, yi)),
                                 a.cropBoxResizable ||
-                                    (de(c.getElementsByClassName(''.concat(Q, '-line')), Ee),
-                                    de(c.getElementsByClassName(''.concat(Q, '-point')), Ee)),
+                                    (ge(
+                                        c.getElementsByClassName(
+                                            ''.concat(Q, '-line'),
+                                        ),
+                                        Re,
+                                    ),
+                                    ge(
+                                        c.getElementsByClassName(
+                                            ''.concat(Q, '-point'),
+                                        ),
+                                        Re,
+                                    )),
                                 this.render(),
                                 (this.ready = !0),
                                 this.setDragMode(a.dragMode),
                                 a.autoCrop && this.crop(),
                                 this.setData(a.data),
-                                be(a.ready) && Se(i, gl, a.ready, { once: !0 }),
-                                yt(i, gl))
+                                ne(a.ready) && ye(i, Ml, a.ready, { once: !0 }),
+                                It(i, Ml));
                         }
                     },
                 },
@@ -7312,9 +8483,12 @@ var tm = {
                     key: 'unbuild',
                     value: function () {
                         if (this.ready) {
-                            ;((this.ready = !1), this.unbind(), this.resetPreview())
-                            var i = this.cropper.parentNode
-                            ;(i && i.removeChild(this.cropper), Fe(this.element, Ee))
+                            ((this.ready = !1),
+                                this.unbind(),
+                                this.resetPreview());
+                            var i = this.cropper.parentNode;
+                            (i && i.removeChild(this.cropper),
+                                je(this.element, Re));
                         }
                     },
                 },
@@ -7322,35 +8496,43 @@ var tm = {
                     key: 'uncreate',
                     value: function () {
                         this.ready
-                            ? (this.unbuild(), (this.ready = !1), (this.cropped = !1))
+                            ? (this.unbuild(),
+                              (this.ready = !1),
+                              (this.cropped = !1))
                             : this.sizing
                               ? ((this.sizingImage.onload = null),
                                 (this.sizing = !1),
                                 (this.sized = !1))
                               : this.reloading
                                 ? ((this.xhr.onabort = null), this.xhr.abort())
-                                : this.image && this.stop()
+                                : this.image && this.stop();
                     },
                 },
             ],
             [
                 {
-                    key: 'noConflict',
-                    value: function () {
-                        return ((window.Cropper = rm), e)
+                    key: 'create',
+                    value: function (i, a) {
+                        return new e(i, a);
                     },
                 },
                 {
                     key: 'setDefaults',
                     value: function (i) {
-                        J(El, It(i) && i)
+                        J(Fl, Ot(i) && i);
+                    },
+                },
+                {
+                    key: 'noConflict',
+                    value: function () {
+                        return ((window.Cropper = Vm), e);
                     },
                 },
             ],
-        )
-    })()
-J(ya.prototype, tm, im, am, nm, lm, om)
-var Bl = {
+        );
+    })();
+J(Ba.prototype, Am, Pm, zm, Bm, Nm, Cm);
+var Jl = {
     'application/prs.cww': ['cww'],
     'application/prs.xsf+xml': ['xsf'],
     'application/vnd.1000minds.decision-model+xml': ['1km'],
@@ -7633,14 +8815,29 @@ var Bl = {
     'application/vnd.openblox.game+xml': ['obgx'],
     'application/vnd.openofficeorg.extension': ['oxt'],
     'application/vnd.openstreetmap.data+xml': ['osm'],
-    'application/vnd.openxmlformats-officedocument.presentationml.presentation': ['pptx'],
-    'application/vnd.openxmlformats-officedocument.presentationml.slide': ['sldx'],
-    'application/vnd.openxmlformats-officedocument.presentationml.slideshow': ['ppsx'],
-    'application/vnd.openxmlformats-officedocument.presentationml.template': ['potx'],
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['xlsx'],
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.template': ['xltx'],
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['docx'],
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.template': ['dotx'],
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+        ['pptx'],
+    'application/vnd.openxmlformats-officedocument.presentationml.slide': [
+        'sldx',
+    ],
+    'application/vnd.openxmlformats-officedocument.presentationml.slideshow': [
+        'ppsx',
+    ],
+    'application/vnd.openxmlformats-officedocument.presentationml.template': [
+        'potx',
+    ],
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': [
+        'xlsx',
+    ],
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.template': [
+        'xltx',
+    ],
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [
+        'docx',
+    ],
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.template': [
+        'dotx',
+    ],
     'application/vnd.osgeo.mapguide.package': ['mgp'],
     'application/vnd.osgi.dp': ['dp'],
     'application/vnd.osgi.subsystem': ['esa'],
@@ -7660,7 +8857,14 @@ var Bl = {
     'application/vnd.publishare-delta-tree': ['qps'],
     'application/vnd.pvi.ptid1': ['ptid'],
     'application/vnd.pwg-xhtml-print+xml': ['xhtm'],
-    'application/vnd.quark.quarkxpress': ['qxd', 'qxt', 'qwd', 'qwt', 'qxl', 'qxb'],
+    'application/vnd.quark.quarkxpress': [
+        'qxd',
+        'qxt',
+        'qwd',
+        'qwt',
+        'qxl',
+        'qxb',
+    ],
     'application/vnd.rar': ['rar'],
     'application/vnd.realvnc.bed': ['bed'],
     'application/vnd.recordare.musicxml': ['mxl'],
@@ -7775,7 +8979,17 @@ var Bl = {
     'application/x-csh': ['csh'],
     'application/x-debian-package': ['*deb', 'udeb'],
     'application/x-dgc-compressed': ['dgc'],
-    'application/x-director': ['dir', 'dcr', 'dxr', 'cst', 'cct', 'cxt', 'w3d', 'fgd', 'swa'],
+    'application/x-director': [
+        'dir',
+        'dcr',
+        'dxr',
+        'cst',
+        'cct',
+        'cxt',
+        'w3d',
+        'fgd',
+        'swa',
+    ],
     'application/x-doom': ['wad'],
     'application/x-dtbncx+xml': ['ncx'],
     'application/x-dtbook+xml': ['dtb'],
@@ -8035,10 +9249,10 @@ var Bl = {
     'video/x-sgi-movie': ['movie'],
     'video/x-smv': ['smv'],
     'x-conference/x-cooltalk': ['ice'],
-}
-Object.freeze(Bl)
-var Nl = Bl
-var kl = {
+};
+Object.freeze(Jl);
+var eo = Jl;
+var to = {
     'application/andrew-inset': ['ez'],
     'application/appinstaller': ['appinstaller'],
     'application/applixware': ['aw'],
@@ -8155,7 +9369,14 @@ var kl = {
     'application/oebps-package+xml': ['opf'],
     'application/ogg': ['ogx'],
     'application/omdoc+xml': ['omdoc'],
-    'application/onenote': ['onetoc', 'onetoc2', 'onetmp', 'onepkg', 'one', 'onea'],
+    'application/onenote': [
+        'onetoc',
+        'onetoc2',
+        'onetmp',
+        'onepkg',
+        'one',
+        'onea',
+    ],
     'application/oxps': ['oxps'],
     'application/p2p-overlay+xml': ['relo'],
     'application/patch-ops-error+xml': ['xer'],
@@ -8394,103 +9615,113 @@ var kl = {
     'video/ogg': ['ogv'],
     'video/quicktime': ['qt', 'mov'],
     'video/webm': ['webm'],
-}
-Object.freeze(kl)
-var Vl = kl
-var _e = function (e, t, i, a) {
-        if (i === 'a' && !a) throw new TypeError('Private accessor was defined without a getter')
+};
+Object.freeze(to);
+var io = to;
+var Ye = function (e, t, i, a) {
+        if (i === 'a' && !a)
+            throw new TypeError(
+                'Private accessor was defined without a getter',
+            );
         if (typeof t == 'function' ? e !== t || !a : !t.has(e))
             throw new TypeError(
                 'Cannot read private member from an object whose class did not declare it',
-            )
-        return i === 'm' ? a : i === 'a' ? a.call(e) : a ? a.value : t.get(e)
+            );
+        return i === 'm' ? a : i === 'a' ? a.call(e) : a ? a.value : t.get(e);
     },
-    Rt,
-    Ht,
-    ot,
-    Ra = class {
+    Dt,
+    Kt,
+    Zt,
+    ka = class {
         constructor(...t) {
-            ;(Rt.set(this, new Map()), Ht.set(this, new Map()), ot.set(this, new Map()))
-            for (let i of t) this.define(i)
+            (Dt.set(this, new Map()),
+                Kt.set(this, new Map()),
+                Zt.set(this, new Map()));
+            for (let i of t) this.define(i);
         }
         define(t, i = !1) {
             for (let [a, n] of Object.entries(t)) {
-                ;((a = a.toLowerCase()),
-                    (n = n.map((r) => r.toLowerCase())),
-                    _e(this, ot, 'f').has(a) || _e(this, ot, 'f').set(a, new Set()))
-                let l = _e(this, ot, 'f').get(a),
-                    o = !0
+                ((a = a.toLowerCase()), (n = n.map((r) => r.toLowerCase())));
+                let l = Ye(this, Zt, 'f').get(a);
+                l || ((l = new Set()), Ye(this, Zt, 'f').set(a, l));
+                let o = !0;
                 for (let r of n) {
-                    let s = r.startsWith('*')
+                    let s = r.startsWith('*');
                     if (
                         ((r = s ? r.slice(1) : r),
-                        l?.add(r),
-                        o && _e(this, Ht, 'f').set(a, r),
+                        l.add(r),
+                        o && Ye(this, Kt, 'f').set(a, r),
                         (o = !1),
                         s)
                     )
-                        continue
-                    let p = _e(this, Rt, 'f').get(r)
+                        continue;
+                    let p = Ye(this, Dt, 'f').get(r);
                     if (p && p != a && !i)
                         throw new Error(
                             `"${a} -> ${r}" conflicts with "${p} -> ${r}". Pass \`force=true\` to override this definition.`,
-                        )
-                    _e(this, Rt, 'f').set(r, a)
+                        );
+                    Ye(this, Dt, 'f').set(r, a);
                 }
             }
-            return this
+            return this;
         }
         getType(t) {
-            if (typeof t != 'string') return null
+            if (typeof t != 'string') return null;
             let i = t.replace(/^.*[/\\]/s, '').toLowerCase(),
                 a = i.replace(/^.*\./s, '').toLowerCase(),
-                n = i.length < t.length
-            return !(a.length < i.length - 1) && n ? null : (_e(this, Rt, 'f').get(a) ?? null)
+                n = i.length < t.length;
+            return !(a.length < i.length - 1) && n
+                ? null
+                : (Ye(this, Dt, 'f').get(a) ?? null);
         }
         getExtension(t) {
             return typeof t != 'string'
                 ? null
                 : ((t = t?.split?.(';')[0]),
-                  (t && _e(this, Ht, 'f').get(t.trim().toLowerCase())) ?? null)
+                  (t && Ye(this, Kt, 'f').get(t.trim().toLowerCase())) ?? null);
         }
         getAllExtensions(t) {
-            return typeof t != 'string' ? null : (_e(this, ot, 'f').get(t.toLowerCase()) ?? null)
+            if (typeof t != 'string') return null;
+            t = t.split(';')[0].trim().toLowerCase();
+            let i = Ye(this, Zt, 'f').get(t);
+            return i ? new Set(i) : null;
         }
         _freeze() {
-            ;((this.define = () => {
-                throw new Error(
-                    'define() not allowed for built-in Mime objects. See https://github.com/broofa/mime/blob/main/README.md#custom-mime-instances',
-                )
-            }),
-                Object.freeze(this))
-            for (let t of _e(this, ot, 'f').values()) Object.freeze(t)
-            return this
+            return (
+                (this.define = () => {
+                    throw new Error(
+                        'define() not allowed for built-in Mime objects. See https://github.com/broofa/mime/blob/main/README.md#custom-mime-instances',
+                    );
+                }),
+                Object.freeze(this),
+                this
+            );
         }
         _getTestState() {
-            return { types: _e(this, Rt, 'f'), extensions: _e(this, Ht, 'f') }
+            return { types: Ye(this, Dt, 'f'), extensions: Ye(this, Kt, 'f') };
         }
-    }
-;((Rt = new WeakMap()), (Ht = new WeakMap()), (ot = new WeakMap()))
-var Sa = Ra
-var Gl = new Sa(Vl, Nl)._freeze()
-var Ul = ({ addFilter: e, utils: t }) => {
-        let { Type: i, replaceInString: a, toNaturalFileSize: n } = t
+    };
+((Dt = new WeakMap()), (Kt = new WeakMap()), (Zt = new WeakMap()));
+var Na = ka;
+var ao = new Na(io, eo)._freeze();
+var no = ({ addFilter: e, utils: t }) => {
+        let { Type: i, replaceInString: a, toNaturalFileSize: n } = t;
         return (
             e('ALLOW_HOPPER_ITEM', (l, { query: o }) => {
-                if (!o('GET_ALLOW_FILE_SIZE_VALIDATION')) return !0
-                let r = o('GET_MAX_FILE_SIZE')
-                if (r !== null && l.size > r) return !1
-                let s = o('GET_MIN_FILE_SIZE')
-                return !(s !== null && l.size < s)
+                if (!o('GET_ALLOW_FILE_SIZE_VALIDATION')) return !0;
+                let r = o('GET_MAX_FILE_SIZE');
+                if (r !== null && l.size > r) return !1;
+                let s = o('GET_MIN_FILE_SIZE');
+                return !(s !== null && l.size < s);
             }),
             e(
                 'LOAD_FILE',
                 (l, { query: o }) =>
                     new Promise((r, s) => {
-                        if (!o('GET_ALLOW_FILE_SIZE_VALIDATION')) return r(l)
-                        let p = o('GET_FILE_VALIDATE_SIZE_FILTER')
-                        if (p && !p(l)) return r(l)
-                        let c = o('GET_MAX_FILE_SIZE')
+                        if (!o('GET_ALLOW_FILE_SIZE_VALIDATION')) return r(l);
+                        let p = o('GET_FILE_VALIDATE_SIZE_FILTER');
+                        if (p && !p(l)) return r(l);
+                        let c = o('GET_MAX_FILE_SIZE');
                         if (c !== null && l.size > c) {
                             s({
                                 status: {
@@ -8504,10 +9735,10 @@ var Ul = ({ addFilter: e, utils: t }) => {
                                         ),
                                     }),
                                 },
-                            })
-                            return
+                            });
+                            return;
                         }
-                        let d = o('GET_MIN_FILE_SIZE')
+                        let d = o('GET_MIN_FILE_SIZE');
                         if (d !== null && l.size < d) {
                             s({
                                 status: {
@@ -8521,17 +9752,22 @@ var Ul = ({ addFilter: e, utils: t }) => {
                                         ),
                                     }),
                                 },
-                            })
-                            return
+                            });
+                            return;
                         }
-                        let m = o('GET_MAX_TOTAL_FILE_SIZE')
+                        let m = o('GET_MAX_TOTAL_FILE_SIZE');
                         if (
                             m !== null &&
-                            o('GET_ACTIVE_ITEMS').reduce((g, f) => g + f.fileSize, 0) > m
+                            o('GET_ACTIVE_ITEMS').reduce(
+                                (g, f) => g + f.fileSize,
+                                0,
+                            ) > m
                         ) {
                             s({
                                 status: {
-                                    main: o('GET_LABEL_MAX_TOTAL_FILE_SIZE_EXCEEDED'),
+                                    main: o(
+                                        'GET_LABEL_MAX_TOTAL_FILE_SIZE_EXCEEDED',
+                                    ),
                                     sub: a(o('GET_LABEL_MAX_TOTAL_FILE_SIZE'), {
                                         filesize: n(
                                             m,
@@ -8541,10 +9777,10 @@ var Ul = ({ addFilter: e, utils: t }) => {
                                         ),
                                     }),
                                 },
-                            })
-                            return
+                            });
+                            return;
                         }
-                        r(l)
+                        r(l);
                     }),
             ),
             {
@@ -8555,19 +9791,34 @@ var Ul = ({ addFilter: e, utils: t }) => {
                     maxTotalFileSize: [null, i.INT],
                     fileValidateSizeFilter: [null, i.FUNCTION],
                     labelMinFileSizeExceeded: ['File is too small', i.STRING],
-                    labelMinFileSize: ['Minimum file size is {filesize}', i.STRING],
+                    labelMinFileSize: [
+                        'Minimum file size is {filesize}',
+                        i.STRING,
+                    ],
                     labelMaxFileSizeExceeded: ['File is too large', i.STRING],
-                    labelMaxFileSize: ['Maximum file size is {filesize}', i.STRING],
-                    labelMaxTotalFileSizeExceeded: ['Maximum total size exceeded', i.STRING],
-                    labelMaxTotalFileSize: ['Maximum total file size is {filesize}', i.STRING],
+                    labelMaxFileSize: [
+                        'Maximum file size is {filesize}',
+                        i.STRING,
+                    ],
+                    labelMaxTotalFileSizeExceeded: [
+                        'Maximum total size exceeded',
+                        i.STRING,
+                    ],
+                    labelMaxTotalFileSize: [
+                        'Maximum total file size is {filesize}',
+                        i.STRING,
+                    ],
                 },
             }
-        )
+        );
     },
-    sm = typeof window < 'u' && typeof window.document < 'u'
-sm && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: Ul }))
-var Wl = Ul
-var Hl = ({ addFilter: e, utils: t }) => {
+    Gm = typeof window < 'u' && typeof window.document < 'u';
+Gm &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: no }),
+    );
+var lo = no;
+var oo = ({ addFilter: e, utils: t }) => {
         let {
                 Type: i,
                 isString: a,
@@ -8578,78 +9829,98 @@ var Hl = ({ addFilter: e, utils: t }) => {
             } = t,
             s = (u, g) => {
                 let f = (/^[^/]+/.exec(u) || []).pop(),
-                    h = g.slice(0, -2)
-                return f === h
+                    h = g.slice(0, -2);
+                return f === h;
             },
             p = (u, g) => u.some((f) => (/\*$/.test(f) ? s(g, f) : f === g)),
             c = (u) => {
-                let g = ''
+                let g = '';
                 if (a(u)) {
                     let f = r(u),
-                        h = o(f)
-                    h && (g = l(h))
-                } else g = u.type
-                return g
+                        h = o(f);
+                    h && (g = l(h));
+                } else g = u.type;
+                return g;
             },
             d = (u, g, f) => {
-                if (g.length === 0) return !0
-                let h = c(u)
+                if (g.length === 0) return !0;
+                let h = c(u);
                 return f
-                    ? new Promise((I, b) => {
+                    ? new Promise((v, b) => {
                           f(u, h)
-                              .then((T) => {
-                                  p(g, T) ? I() : b()
+                              .then((E) => {
+                                  p(g, E) ? v() : b();
                               })
-                              .catch(b)
+                              .catch(b);
                       })
-                    : p(g, h)
+                    : p(g, h);
             },
-            m = (u) => (g) => (u[g] === null ? !1 : u[g] || g)
+            m = (u) => (g) => (u[g] === null ? !1 : u[g] || g);
         return (
             e('SET_ATTRIBUTE_TO_OPTION_MAP', (u) =>
                 Object.assign(u, { accept: 'acceptedFileTypes' }),
             ),
             e('ALLOW_HOPPER_ITEM', (u, { query: g }) =>
-                g('GET_ALLOW_FILE_TYPE_VALIDATION') ? d(u, g('GET_ACCEPTED_FILE_TYPES')) : !0,
+                g('GET_ALLOW_FILE_TYPE_VALIDATION')
+                    ? d(u, g('GET_ACCEPTED_FILE_TYPES'))
+                    : !0,
             ),
             e(
                 'LOAD_FILE',
                 (u, { query: g }) =>
                     new Promise((f, h) => {
                         if (!g('GET_ALLOW_FILE_TYPE_VALIDATION')) {
-                            f(u)
-                            return
+                            f(u);
+                            return;
                         }
-                        let I = g('GET_ACCEPTED_FILE_TYPES'),
+                        let v = g('GET_ACCEPTED_FILE_TYPES'),
                             b = g('GET_FILE_VALIDATE_TYPE_DETECT_TYPE'),
-                            T = d(u, I, b),
-                            v = () => {
-                                let y = I.map(
-                                        m(g('GET_FILE_VALIDATE_TYPE_LABEL_EXPECTED_TYPES_MAP')),
-                                    ).filter((_) => _ !== !1),
-                                    E = y.filter((_, x) => y.indexOf(_) === x)
+                            E = d(u, v, b),
+                            I = () => {
+                                let R = v
+                                        .map(
+                                            m(
+                                                g(
+                                                    'GET_FILE_VALIDATE_TYPE_LABEL_EXPECTED_TYPES_MAP',
+                                                ),
+                                            ),
+                                        )
+                                        .filter((T) => T !== !1),
+                                    w = R.filter((T, x) => R.indexOf(T) === x);
                                 h({
                                     status: {
-                                        main: g('GET_LABEL_FILE_TYPE_NOT_ALLOWED'),
-                                        sub: n(g('GET_FILE_VALIDATE_TYPE_LABEL_EXPECTED_TYPES'), {
-                                            allTypes: E.join(', '),
-                                            allButLastType: E.slice(0, -1).join(', '),
-                                            lastType: E[E.length - 1],
-                                        }),
+                                        main: g(
+                                            'GET_LABEL_FILE_TYPE_NOT_ALLOWED',
+                                        ),
+                                        sub: n(
+                                            g(
+                                                'GET_FILE_VALIDATE_TYPE_LABEL_EXPECTED_TYPES',
+                                            ),
+                                            {
+                                                allTypes: w.join(', '),
+                                                allButLastType: w
+                                                    .slice(0, -1)
+                                                    .join(', '),
+                                                lastType: w[w.length - 1],
+                                            },
+                                        ),
                                     },
-                                })
-                            }
-                        if (typeof T == 'boolean') return T ? f(u) : v()
-                        T.then(() => {
-                            f(u)
-                        }).catch(v)
+                                });
+                            };
+                        if (typeof E == 'boolean') return E ? f(u) : I();
+                        E.then(() => {
+                            f(u);
+                        }).catch(I);
                     }),
             ),
             {
                 options: {
                     allowFileTypeValidation: [!0, i.BOOLEAN],
                     acceptedFileTypes: [[], i.ARRAY],
-                    labelFileTypeNotAllowed: ['File is of invalid type', i.STRING],
+                    labelFileTypeNotAllowed: [
+                        'File is of invalid type',
+                        i.STRING,
+                    ],
                     fileValidateTypeLabelExpectedTypes: [
                         'Expects {allButLastType} or {lastType}',
                         i.STRING,
@@ -8658,37 +9929,46 @@ var Hl = ({ addFilter: e, utils: t }) => {
                     fileValidateTypeDetectType: [null, i.FUNCTION],
                 },
             }
-        )
+        );
     },
-    cm = typeof window < 'u' && typeof window.document < 'u'
-cm && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: Hl }))
-var jl = Hl
-var Yl = (e) => /^image/.test(e.type),
-    ql = ({ addFilter: e, utils: t }) => {
+    Um = typeof window < 'u' && typeof window.document < 'u';
+Um &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: oo }),
+    );
+var ro = oo;
+var so = (e) => /^image/.test(e.type),
+    co = ({ addFilter: e, utils: t }) => {
         let { Type: i, isFile: a, getNumericAspectRatioFromString: n } = t,
-            l = (p, c) => !(!Yl(p.file) || !c('GET_ALLOW_IMAGE_CROP')),
+            l = (p, c) => !(!so(p.file) || !c('GET_ALLOW_IMAGE_CROP')),
             o = (p) => typeof p == 'object',
             r = (p) => typeof p == 'number',
-            s = (p, c) => p.setMetadata('crop', Object.assign({}, p.getMetadata('crop'), c))
+            s = (p, c) =>
+                p.setMetadata(
+                    'crop',
+                    Object.assign({}, p.getMetadata('crop'), c),
+                );
         return (
             e('DID_CREATE_ITEM', (p, { query: c }) => {
-                ;(p.extend('setImageCrop', (d) => {
-                    if (!(!l(p, c) || !o(center))) return (p.setMetadata('crop', d), d)
+                (p.extend('setImageCrop', (d) => {
+                    if (!(!l(p, c) || !o(center)))
+                        return (p.setMetadata('crop', d), d);
                 }),
                     p.extend('setImageCropCenter', (d) => {
-                        if (!(!l(p, c) || !o(d))) return s(p, { center: d })
+                        if (!(!l(p, c) || !o(d))) return s(p, { center: d });
                     }),
                     p.extend('setImageCropZoom', (d) => {
-                        if (!(!l(p, c) || !r(d))) return s(p, { zoom: Math.max(1, d) })
+                        if (!(!l(p, c) || !r(d)))
+                            return s(p, { zoom: Math.max(1, d) });
                     }),
                     p.extend('setImageCropRotation', (d) => {
-                        if (!(!l(p, c) || !r(d))) return s(p, { rotation: d })
+                        if (!(!l(p, c) || !r(d))) return s(p, { rotation: d });
                     }),
                     p.extend('setImageCropFlip', (d) => {
-                        if (!(!l(p, c) || !o(d))) return s(p, { flip: d })
+                        if (!(!l(p, c) || !o(d))) return s(p, { flip: d });
                     }),
                     p.extend('setImageCropAspectRatio', (d) => {
-                        if (!l(p, c) || typeof d > 'u') return
+                        if (!l(p, c) || typeof d > 'u') return;
                         let m = p.getMetadata('crop'),
                             u = n(d),
                             g = {
@@ -8699,46 +9979,62 @@ var Yl = (e) => /^image/.test(e.type),
                                 rotation: 0,
                                 zoom: 1,
                                 aspectRatio: u,
-                            }
-                        return (p.setMetadata('crop', g), g)
-                    }))
+                            };
+                        return (p.setMetadata('crop', g), g);
+                    }));
             }),
             e(
                 'DID_LOAD_ITEM',
                 (p, { query: c }) =>
                     new Promise((d, m) => {
-                        let u = p.file
-                        if (!a(u) || !Yl(u) || !c('GET_ALLOW_IMAGE_CROP') || p.getMetadata('crop'))
-                            return d(p)
-                        let f = c('GET_IMAGE_CROP_ASPECT_RATIO')
-                        ;(p.setMetadata('crop', {
+                        let u = p.file;
+                        if (
+                            !a(u) ||
+                            !so(u) ||
+                            !c('GET_ALLOW_IMAGE_CROP') ||
+                            p.getMetadata('crop')
+                        )
+                            return d(p);
+                        let f = c('GET_IMAGE_CROP_ASPECT_RATIO');
+                        (p.setMetadata('crop', {
                             center: { x: 0.5, y: 0.5 },
                             flip: { horizontal: !1, vertical: !1 },
                             rotation: 0,
                             zoom: 1,
                             aspectRatio: f ? n(f) : null,
                         }),
-                            d(p))
+                            d(p));
                     }),
             ),
-            { options: { allowImageCrop: [!0, i.BOOLEAN], imageCropAspectRatio: [null, i.STRING] } }
-        )
+            {
+                options: {
+                    allowImageCrop: [!0, i.BOOLEAN],
+                    imageCropAspectRatio: [null, i.STRING],
+                },
+            }
+        );
     },
-    dm = typeof window < 'u' && typeof window.document < 'u'
-dm && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: ql }))
-var $l = ql
-var _a = (e) => /^image/.test(e.type),
-    Xl = (e) => {
+    Hm = typeof window < 'u' && typeof window.document < 'u';
+Hm &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: co }),
+    );
+var po = co;
+var Va = (e) => /^image/.test(e.type),
+    mo = (e) => {
         let { addFilter: t, utils: i, views: a } = e,
             { Type: n, createRoute: l, createItemAPI: o = (c) => c } = i,
-            { fileActionButton: r } = a
-        ;(t(
+            { fileActionButton: r } = a;
+        (t(
             'SHOULD_REMOVE_ON_REVERT',
             (c, { item: d, query: m }) =>
                 new Promise((u) => {
                     let { file: g } = d,
-                        f = m('GET_ALLOW_IMAGE_EDIT') && m('GET_IMAGE_EDIT_ALLOW_EDIT') && _a(g)
-                    u(!f)
+                        f =
+                            m('GET_ALLOW_IMAGE_EDIT') &&
+                            m('GET_IMAGE_EDIT_ALLOW_EDIT') &&
+                            Va(g);
+                    u(!f);
                 }),
         ),
             t(
@@ -8746,63 +10042,72 @@ var _a = (e) => /^image/.test(e.type),
                 (c, { query: d, dispatch: m }) =>
                     new Promise((u, g) => {
                         if (c.origin > 1) {
-                            u(c)
-                            return
+                            u(c);
+                            return;
                         }
-                        let { file: f } = c
-                        if (!d('GET_ALLOW_IMAGE_EDIT') || !d('GET_IMAGE_EDIT_INSTANT_EDIT')) {
-                            u(c)
-                            return
+                        let { file: f } = c;
+                        if (
+                            !d('GET_ALLOW_IMAGE_EDIT') ||
+                            !d('GET_IMAGE_EDIT_INSTANT_EDIT')
+                        ) {
+                            u(c);
+                            return;
                         }
-                        if (!_a(f)) {
-                            u(c)
-                            return
+                        if (!Va(f)) {
+                            u(c);
+                            return;
                         }
-                        let h = (b, T, v) => (y) => {
-                                ;(s.shift(), y ? T(b) : v(b), m('KICK'), I())
+                        let h = (b, E, I) => (R) => {
+                                (s.shift(), R ? E(b) : I(b), m('KICK'), v());
                             },
-                            I = () => {
-                                if (!s.length) return
-                                let { item: b, resolve: T, reject: v } = s[0]
-                                m('EDIT_ITEM', { id: b.id, handleEditorResponse: h(b, T, v) })
-                            }
-                        ;(p({ item: c, resolve: u, reject: g }), s.length === 1 && I())
+                            v = () => {
+                                if (!s.length) return;
+                                let { item: b, resolve: E, reject: I } = s[0];
+                                m('EDIT_ITEM', {
+                                    id: b.id,
+                                    handleEditorResponse: h(b, E, I),
+                                });
+                            };
+                        (p({ item: c, resolve: u, reject: g }),
+                            s.length === 1 && v());
                     }),
             ),
             t('DID_CREATE_ITEM', (c, { query: d, dispatch: m }) => {
                 c.extend('edit', () => {
-                    m('EDIT_ITEM', { id: c.id })
-                })
-            }))
+                    m('EDIT_ITEM', { id: c.id });
+                });
+            }));
         let s = [],
-            p = (c) => (s.push(c), c)
+            p = (c) => (s.push(c), c);
         return (
             t('CREATE_VIEW', (c) => {
-                let { is: d, view: m, query: u } = c
-                if (!u('GET_ALLOW_IMAGE_EDIT')) return
-                let g = u('GET_ALLOW_IMAGE_PREVIEW')
-                if (!((d('file-info') && !g) || (d('file') && g))) return
-                let h = u('GET_IMAGE_EDIT_EDITOR')
-                if (!h) return
+                let { is: d, view: m, query: u } = c;
+                if (!u('GET_ALLOW_IMAGE_EDIT')) return;
+                let g = u('GET_ALLOW_IMAGE_PREVIEW');
+                if (!((d('file-info') && !g) || (d('file') && g))) return;
+                let h = u('GET_IMAGE_EDIT_EDITOR');
+                if (!h) return;
                 h.filepondCallbackBridge ||
                     ((h.outputData = !0),
                     (h.outputFile = !1),
                     (h.filepondCallbackBridge = {
                         onconfirm: h.onconfirm || (() => {}),
                         oncancel: h.oncancel || (() => {}),
-                    }))
-                let I = ({ root: v, props: y, action: E }) => {
-                        let { id: _ } = y,
-                            { handleEditorResponse: x } = E
-                        ;((h.cropAspectRatio =
-                            v.query('GET_IMAGE_CROP_ASPECT_RATIO') || h.cropAspectRatio),
+                    }));
+                let v = ({ root: I, props: R, action: w }) => {
+                        let { id: T } = R,
+                            { handleEditorResponse: x } = w;
+                        ((h.cropAspectRatio =
+                            I.query('GET_IMAGE_CROP_ASPECT_RATIO') ||
+                            h.cropAspectRatio),
                             (h.outputCanvasBackgroundColor =
-                                v.query('GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR') ||
-                                h.outputCanvasBackgroundColor))
-                        let R = v.query('GET_ITEM', _)
-                        if (!R) return
-                        let z = R.file,
-                            P = R.getMetadata('crop'),
+                                I.query(
+                                    'GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR',
+                                ) || h.outputCanvasBackgroundColor));
+                        let y = I.query('GET_ITEM', T);
+                        if (!y) return;
+                        let P = y.file,
+                            z = y.getMetadata('crop'),
                             A = {
                                 center: { x: 0.5, y: 0.5 },
                                 flip: { horizontal: !1, vertical: !1 },
@@ -8810,13 +10115,13 @@ var _a = (e) => /^image/.test(e.type),
                                 rotation: 0,
                                 aspectRatio: null,
                             },
-                            B = R.getMetadata('resize'),
-                            w = R.getMetadata('filter') || null,
-                            O = R.getMetadata('filters') || null,
-                            S = R.getMetadata('colors') || null,
-                            L = R.getMetadata('markup') || null,
+                            B = y.getMetadata('resize'),
+                            _ = y.getMetadata('filter') || null,
+                            F = y.getMetadata('filters') || null,
+                            S = y.getMetadata('colors') || null,
+                            L = y.getMetadata('markup') || null,
                             D = {
-                                crop: P || A,
+                                crop: z || A,
                                 size: B
                                     ? {
                                           upscale: B.upscale,
@@ -8825,108 +10130,134 @@ var _a = (e) => /^image/.test(e.type),
                                           height: B.size.height,
                                       }
                                     : null,
-                                filter: O
-                                    ? O.id || O.matrix
-                                    : v.query('GET_ALLOW_IMAGE_FILTER') &&
-                                        v.query('GET_IMAGE_FILTER_COLOR_MATRIX') &&
+                                filter: F
+                                    ? F.id || F.matrix
+                                    : I.query('GET_ALLOW_IMAGE_FILTER') &&
+                                        I.query(
+                                            'GET_IMAGE_FILTER_COLOR_MATRIX',
+                                        ) &&
                                         !S
-                                      ? w
+                                      ? _
                                       : null,
                                 color: S,
                                 markup: L,
-                            }
-                        ;((h.onconfirm = ({ data: F }) => {
+                            };
+                        ((h.onconfirm = ({ data: O }) => {
                             let {
-                                    crop: G,
+                                    crop: U,
                                     size: C,
-                                    filter: q,
+                                    filter: $,
                                     color: X,
                                     colorMatrix: K,
-                                    markup: pe,
-                                } = F,
-                                k = {}
-                            if ((G && (k.crop = G), C)) {
-                                let H = (R.getMetadata('resize') || {}).size,
-                                    Y = { width: C.width, height: C.height }
-                                ;(!(Y.width && Y.height) &&
-                                    H &&
-                                    ((Y.width = H.width), (Y.height = H.height)),
-                                    (Y.width || Y.height) &&
-                                        (k.resize = { upscale: C.upscale, mode: C.mode, size: Y }))
+                                    markup: fe,
+                                } = O,
+                                k = {};
+                            if ((U && (k.crop = U), C)) {
+                                let j = (y.getMetadata('resize') || {}).size,
+                                    q = { width: C.width, height: C.height };
+                                (!(q.width && q.height) &&
+                                    j &&
+                                    ((q.width = j.width),
+                                    (q.height = j.height)),
+                                    (q.width || q.height) &&
+                                        (k.resize = {
+                                            upscale: C.upscale,
+                                            mode: C.mode,
+                                            size: q,
+                                        }));
                             }
-                            ;(pe && (k.markup = pe),
+                            (fe && (k.markup = fe),
                                 (k.colors = X),
-                                (k.filters = q),
+                                (k.filters = $),
                                 (k.filter = K),
-                                R.setMetadata(k),
-                                h.filepondCallbackBridge.onconfirm(F, o(R)),
+                                y.setMetadata(k),
+                                h.filepondCallbackBridge.onconfirm(O, o(y)),
                                 x &&
                                     (h.onclose = () => {
-                                        ;(x(!0), (h.onclose = null))
-                                    }))
+                                        (x(!0), (h.onclose = null));
+                                    }));
                         }),
                             (h.oncancel = () => {
-                                ;(h.filepondCallbackBridge.oncancel(o(R)),
+                                (h.filepondCallbackBridge.oncancel(o(y)),
                                     x &&
                                         (h.onclose = () => {
-                                            ;(x(!1), (h.onclose = null))
-                                        }))
+                                            (x(!1), (h.onclose = null));
+                                        }));
                             }),
-                            h.open(z, D))
+                            h.open(P, D));
                     },
-                    b = ({ root: v, props: y }) => {
-                        if (!u('GET_IMAGE_EDIT_ALLOW_EDIT')) return
-                        let { id: E } = y,
-                            _ = u('GET_ITEM', E)
-                        if (!_) return
-                        let x = _.file
-                        if (_a(x))
+                    b = ({ root: I, props: R }) => {
+                        if (!u('GET_IMAGE_EDIT_ALLOW_EDIT')) return;
+                        let { id: w } = R,
+                            T = u('GET_ITEM', w);
+                        if (!T) return;
+                        let x = T.file;
+                        if (Va(x))
                             if (
-                                ((v.ref.handleEdit = (R) => {
-                                    ;(R.stopPropagation(), v.dispatch('EDIT_ITEM', { id: E }))
+                                ((I.ref.handleEdit = (y) => {
+                                    (y.stopPropagation(),
+                                        I.dispatch('EDIT_ITEM', { id: w }));
                                 }),
                                 g)
                             ) {
-                                let R = m.createChildView(r, {
+                                let y = m.createChildView(r, {
                                     label: 'edit',
                                     icon: u('GET_IMAGE_EDIT_ICON_EDIT'),
                                     opacity: 0,
-                                })
-                                ;(R.element.classList.add('filepond--action-edit-item'),
-                                    (R.element.dataset.align = u(
+                                });
+                                (y.element.classList.add(
+                                    'filepond--action-edit-item',
+                                ),
+                                    (y.element.dataset.align = u(
                                         'GET_STYLE_IMAGE_EDIT_BUTTON_EDIT_ITEM_POSITION',
                                     )),
-                                    R.on('click', v.ref.handleEdit),
-                                    (v.ref.buttonEditItem = m.appendChildView(R)))
+                                    y.on('click', I.ref.handleEdit),
+                                    (I.ref.buttonEditItem =
+                                        m.appendChildView(y)));
                             } else {
-                                let R = m.element.querySelector('.filepond--file-info-main'),
-                                    z = document.createElement('button')
-                                ;((z.className = 'filepond--action-edit-item-alt'),
-                                    (z.innerHTML =
-                                        u('GET_IMAGE_EDIT_ICON_EDIT') + '<span>edit</span>'),
-                                    z.addEventListener('click', v.ref.handleEdit),
-                                    R.appendChild(z),
-                                    (v.ref.editButton = z))
+                                let y = m.element.querySelector(
+                                        '.filepond--file-info-main',
+                                    ),
+                                    P = document.createElement('button');
+                                ((P.className =
+                                    'filepond--action-edit-item-alt'),
+                                    (P.innerHTML =
+                                        u('GET_IMAGE_EDIT_ICON_EDIT') +
+                                        '<span>edit</span>'),
+                                    P.addEventListener(
+                                        'click',
+                                        I.ref.handleEdit,
+                                    ),
+                                    y.appendChild(P),
+                                    (I.ref.editButton = P));
                             }
-                    }
-                m.registerDestroyer(({ root: v }) => {
-                    ;(v.ref.buttonEditItem && v.ref.buttonEditItem.off('click', v.ref.handleEdit),
-                        v.ref.editButton &&
-                            v.ref.editButton.removeEventListener('click', v.ref.handleEdit))
-                })
-                let T = { EDIT_ITEM: I, DID_LOAD_ITEM: b }
+                    };
+                m.registerDestroyer(({ root: I }) => {
+                    (I.ref.buttonEditItem &&
+                        I.ref.buttonEditItem.off('click', I.ref.handleEdit),
+                        I.ref.editButton &&
+                            I.ref.editButton.removeEventListener(
+                                'click',
+                                I.ref.handleEdit,
+                            ));
+                });
+                let E = { EDIT_ITEM: v, DID_LOAD_ITEM: b };
                 if (g) {
-                    let v = ({ root: y }) => {
-                        y.ref.buttonEditItem && (y.ref.buttonEditItem.opacity = 1)
-                    }
-                    T.DID_IMAGE_PREVIEW_SHOW = v
+                    let I = ({ root: R }) => {
+                        R.ref.buttonEditItem &&
+                            (R.ref.buttonEditItem.opacity = 1);
+                    };
+                    E.DID_IMAGE_PREVIEW_SHOW = I;
                 }
-                m.registerWriter(l(T))
+                m.registerWriter(l(E));
             }),
             {
                 options: {
                     allowImageEdit: [!0, n.BOOLEAN],
-                    styleImageEditButtonEditItemPosition: ['bottom center', n.STRING],
+                    styleImageEditButtonEditItemPosition: [
+                        'bottom center',
+                        n.STRING,
+                    ],
                     imageEditInstantEdit: [!1, n.BOOLEAN],
                     imageEditAllowEdit: [!0, n.BOOLEAN],
                     imageEditIconEdit: [
@@ -8936,13 +10267,16 @@ var _a = (e) => /^image/.test(e.type),
                     imageEditEditor: [null, n.OBJECT],
                 },
             }
-        )
+        );
     },
-    pm = typeof window < 'u' && typeof window.document < 'u'
-pm && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: Xl }))
-var Kl = Xl
-var mm = (e) => /^image\/jpeg/.test(e.type),
-    rt = {
+    Wm = typeof window < 'u' && typeof window.document < 'u';
+Wm &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: mo }),
+    );
+var uo = mo;
+var jm = (e) => /^image\/jpeg/.test(e.type),
+    xt = {
         JPEG: 65496,
         APP1: 65505,
         EXIF: 1165519206,
@@ -8950,98 +10284,107 @@ var mm = (e) => /^image\/jpeg/.test(e.type),
         Orientation: 274,
         Unknown: 65280,
     },
-    st = (e, t, i = !1) => e.getUint16(t, i),
-    Zl = (e, t, i = !1) => e.getUint32(t, i),
-    um = (e) =>
+    yt = (e, t, i = !1) => e.getUint16(t, i),
+    go = (e, t, i = !1) => e.getUint32(t, i),
+    Ym = (e) =>
         new Promise((t, i) => {
-            let a = new FileReader()
-            ;((a.onload = function (n) {
-                let l = new DataView(n.target.result)
-                if (st(l, 0) !== rt.JPEG) {
-                    t(-1)
-                    return
+            let a = new FileReader();
+            ((a.onload = function (n) {
+                let l = new DataView(n.target.result);
+                if (yt(l, 0) !== xt.JPEG) {
+                    t(-1);
+                    return;
                 }
                 let o = l.byteLength,
-                    r = 2
+                    r = 2;
                 for (; r < o;) {
-                    let s = st(l, r)
-                    if (((r += 2), s === rt.APP1)) {
-                        if (Zl(l, (r += 2)) !== rt.EXIF) break
-                        let p = st(l, (r += 6)) === rt.TIFF
-                        r += Zl(l, r + 4, p)
-                        let c = st(l, r, p)
-                        r += 2
+                    let s = yt(l, r);
+                    if (((r += 2), s === xt.APP1)) {
+                        if (go(l, (r += 2)) !== xt.EXIF) break;
+                        let p = yt(l, (r += 6)) === xt.TIFF;
+                        r += go(l, r + 4, p);
+                        let c = yt(l, r, p);
+                        r += 2;
                         for (let d = 0; d < c; d++)
-                            if (st(l, r + d * 12, p) === rt.Orientation) {
-                                t(st(l, r + d * 12 + 8, p))
-                                return
+                            if (yt(l, r + d * 12, p) === xt.Orientation) {
+                                t(yt(l, r + d * 12 + 8, p));
+                                return;
                             }
                     } else {
-                        if ((s & rt.Unknown) !== rt.Unknown) break
-                        r += st(l, r)
+                        if ((s & xt.Unknown) !== xt.Unknown) break;
+                        r += yt(l, r);
                     }
                 }
-                t(-1)
+                t(-1);
             }),
-                a.readAsArrayBuffer(e.slice(0, 64 * 1024)))
+                a.readAsArrayBuffer(e.slice(0, 64 * 1024)));
         }),
-    gm = typeof window < 'u' && typeof window.document < 'u',
-    fm = () => gm,
-    hm =
+    qm = typeof window < 'u' && typeof window.document < 'u',
+    $m = () => qm,
+    Xm =
         'data:image/jpg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QA6RXhpZgAATU0AKgAAAAgAAwESAAMAAAABAAYAAAEoAAMAAAABAAIAAAITAAMAAAABAAEAAAAAAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAIBASIA/8QAJgABAAAAAAAAAAAAAAAAAAAAAxABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQAAPwBH/9k=',
-    Ql,
-    Ii = fm() ? new Image() : {}
-Ii.onload = () => (Ql = Ii.naturalWidth > Ii.naturalHeight)
-Ii.src = hm
-var bm = () => Ql,
-    Jl = ({ addFilter: e, utils: t }) => {
-        let { Type: i, isFile: a } = t
+    fo,
+    Li = $m() ? new Image() : {};
+Li.onload = () => (fo = Li.naturalWidth > Li.naturalHeight);
+Li.src = Xm;
+var Km = () => fo,
+    ho = ({ addFilter: e, utils: t }) => {
+        let { Type: i, isFile: a } = t;
         return (
             e(
                 'DID_LOAD_ITEM',
                 (n, { query: l }) =>
                     new Promise((o, r) => {
-                        let s = n.file
-                        if (!a(s) || !mm(s) || !l('GET_ALLOW_IMAGE_EXIF_ORIENTATION') || !bm())
-                            return o(n)
-                        um(s).then((p) => {
-                            ;(n.setMetadata('exif', { orientation: p }), o(n))
-                        })
+                        let s = n.file;
+                        if (
+                            !a(s) ||
+                            !jm(s) ||
+                            !l('GET_ALLOW_IMAGE_EXIF_ORIENTATION') ||
+                            !Km()
+                        )
+                            return o(n);
+                        Ym(s).then((p) => {
+                            (n.setMetadata('exif', { orientation: p }), o(n));
+                        });
                     }),
             ),
             { options: { allowImageExifOrientation: [!0, i.BOOLEAN] } }
-        )
+        );
     },
-    Em = typeof window < 'u' && typeof window.document < 'u'
-Em && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: Jl }))
-var eo = Jl
-var Tm = (e) => /^image/.test(e.type),
-    to = (e, t) => Yt(e.x * t, e.y * t),
-    io = (e, t) => Yt(e.x + t.x, e.y + t.y),
-    Im = (e) => {
-        let t = Math.sqrt(e.x * e.x + e.y * e.y)
-        return t === 0 ? { x: 0, y: 0 } : Yt(e.x / t, e.y / t)
+    Zm = typeof window < 'u' && typeof window.document < 'u';
+Zm &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: ho }),
+    );
+var bo = ho;
+var Qm = (e) => /^image/.test(e.type),
+    Eo = (e, t) => Jt(e.x * t, e.y * t),
+    To = (e, t) => Jt(e.x + t.x, e.y + t.y),
+    Jm = (e) => {
+        let t = Math.sqrt(e.x * e.x + e.y * e.y);
+        return t === 0 ? { x: 0, y: 0 } : Jt(e.x / t, e.y / t);
     },
-    vi = (e, t, i) => {
+    Mi = (e, t, i) => {
         let a = Math.cos(t),
             n = Math.sin(t),
-            l = Yt(e.x - i.x, e.y - i.y)
-        return Yt(i.x + a * l.x - n * l.y, i.y + n * l.x + a * l.y)
+            l = Jt(e.x - i.x, e.y - i.y);
+        return Jt(i.x + a * l.x - n * l.y, i.y + n * l.x + a * l.y);
     },
-    Yt = (e = 0, t = 0) => ({ x: e, y: t }),
-    Te = (e, t, i = 1, a) => {
-        if (typeof e == 'string') return parseFloat(e) * i
-        if (typeof e == 'number') return e * (a ? t[a] : Math.min(t.width, t.height))
+    Jt = (e = 0, t = 0) => ({ x: e, y: t }),
+    Se = (e, t, i = 1, a) => {
+        if (typeof e == 'string') return parseFloat(e) * i;
+        if (typeof e == 'number')
+            return e * (a ? t[a] : Math.min(t.width, t.height));
     },
-    vm = (e, t, i) => {
+    eu = (e, t, i) => {
         let a = e.borderStyle || e.lineStyle || 'solid',
             n = e.backgroundColor || e.fontColor || 'transparent',
             l = e.borderColor || e.lineColor || 'transparent',
-            o = Te(e.borderWidth || e.lineWidth, t, i),
+            o = Se(e.borderWidth || e.lineWidth, t, i),
             r = e.lineCap || 'round',
             s = e.lineJoin || 'round',
-            p = typeof a == 'string' ? '' : a.map((d) => Te(d, t, i)).join(','),
-            c = e.opacity || 1
+            p = typeof a == 'string' ? '' : a.map((d) => Se(d, t, i)).join(','),
+            c = e.opacity || 1;
         return {
             'stroke-linecap': r,
             'stroke-linejoin': s,
@@ -9050,50 +10393,55 @@ var Tm = (e) => /^image/.test(e.type),
             stroke: l,
             fill: n,
             opacity: c,
-        }
+        };
     },
-    we = (e) => e != null,
-    xm = (e, t, i = 1) => {
-        let a = Te(e.x, t, i, 'width') || Te(e.left, t, i, 'width'),
-            n = Te(e.y, t, i, 'height') || Te(e.top, t, i, 'height'),
-            l = Te(e.width, t, i, 'width'),
-            o = Te(e.height, t, i, 'height'),
-            r = Te(e.right, t, i, 'width'),
-            s = Te(e.bottom, t, i, 'height')
+    De = (e) => e != null,
+    tu = (e, t, i = 1) => {
+        let a = Se(e.x, t, i, 'width') || Se(e.left, t, i, 'width'),
+            n = Se(e.y, t, i, 'height') || Se(e.top, t, i, 'height'),
+            l = Se(e.width, t, i, 'width'),
+            o = Se(e.height, t, i, 'height'),
+            r = Se(e.right, t, i, 'width'),
+            s = Se(e.bottom, t, i, 'height');
         return (
-            we(n) || (we(o) && we(s) ? (n = t.height - o - s) : (n = s)),
-            we(a) || (we(l) && we(r) ? (a = t.width - l - r) : (a = r)),
-            we(l) || (we(a) && we(r) ? (l = t.width - a - r) : (l = 0)),
-            we(o) || (we(n) && we(s) ? (o = t.height - n - s) : (o = 0)),
+            De(n) || (De(o) && De(s) ? (n = t.height - o - s) : (n = s)),
+            De(a) || (De(l) && De(r) ? (a = t.width - l - r) : (a = r)),
+            De(l) || (De(a) && De(r) ? (l = t.width - a - r) : (l = 0)),
+            De(o) || (De(n) && De(s) ? (o = t.height - n - s) : (o = 0)),
             { x: a || 0, y: n || 0, width: l || 0, height: o || 0 }
-        )
+        );
     },
-    ym = (e) => e.map((t, i) => `${i === 0 ? 'M' : 'L'} ${t.x} ${t.y}`).join(' '),
-    Be = (e, t) => Object.keys(t).forEach((i) => e.setAttribute(i, t[i])),
-    Rm = 'http://www.w3.org/2000/svg',
-    St = (e, t) => {
-        let i = document.createElementNS(Rm, e)
-        return (t && Be(i, t), i)
+    iu = (e) =>
+        e.map((t, i) => `${i === 0 ? 'M' : 'L'} ${t.x} ${t.y}`).join(' '),
+    $e = (e, t) => Object.keys(t).forEach((i) => e.setAttribute(i, t[i])),
+    au = 'http://www.w3.org/2000/svg',
+    Ct = (e, t) => {
+        let i = document.createElementNS(au, e);
+        return (t && $e(i, t), i);
     },
-    Sm = (e) => Be(e, { ...e.rect, ...e.styles }),
-    _m = (e) => {
+    nu = (e) => $e(e, { ...e.rect, ...e.styles }),
+    lu = (e) => {
         let t = e.rect.x + e.rect.width * 0.5,
             i = e.rect.y + e.rect.height * 0.5,
             a = e.rect.width * 0.5,
-            n = e.rect.height * 0.5
-        return Be(e, { cx: t, cy: i, rx: a, ry: n, ...e.styles })
+            n = e.rect.height * 0.5;
+        return $e(e, { cx: t, cy: i, rx: a, ry: n, ...e.styles });
     },
-    wm = { contain: 'xMidYMid meet', cover: 'xMidYMid slice' },
-    Lm = (e, t) => {
-        Be(e, { ...e.rect, ...e.styles, preserveAspectRatio: wm[t.fit] || 'none' })
+    ou = { contain: 'xMidYMid meet', cover: 'xMidYMid slice' },
+    ru = (e, t) => {
+        $e(e, {
+            ...e.rect,
+            ...e.styles,
+            preserveAspectRatio: ou[t.fit] || 'none',
+        });
     },
-    Mm = { left: 'start', center: 'middle', right: 'end' },
-    Am = (e, t, i, a) => {
-        let n = Te(t.fontSize, i, a),
+    su = { left: 'start', center: 'middle', right: 'end' },
+    cu = (e, t, i, a) => {
+        let n = Se(t.fontSize, i, a),
             l = t.fontFamily || 'sans-serif',
             o = t.fontWeight || 'normal',
-            r = Mm[t.textAlign] || 'start'
-        ;(Be(e, {
+            r = su[t.textAlign] || 'start';
+        ($e(e, {
             ...e.rect,
             ...e.styles,
             'stroke-width': 0,
@@ -9103,144 +10451,170 @@ var Tm = (e) => /^image/.test(e.type),
             'text-anchor': r,
         }),
             e.text !== t.text &&
-                ((e.text = t.text), (e.textContent = t.text.length ? t.text : ' ')))
+                ((e.text = t.text),
+                (e.textContent = t.text.length ? t.text : ' ')));
     },
-    Pm = (e, t, i, a) => {
-        Be(e, { ...e.rect, ...e.styles, fill: 'none' })
+    du = (e, t, i, a) => {
+        $e(e, { ...e.rect, ...e.styles, fill: 'none' });
         let n = e.childNodes[0],
             l = e.childNodes[1],
             o = e.childNodes[2],
             r = e.rect,
-            s = { x: e.rect.x + e.rect.width, y: e.rect.y + e.rect.height }
-        if ((Be(n, { x1: r.x, y1: r.y, x2: s.x, y2: s.y }), !t.lineDecoration)) return
-        ;((l.style.display = 'none'), (o.style.display = 'none'))
-        let p = Im({ x: s.x - r.x, y: s.y - r.y }),
-            c = Te(0.05, i, a)
+            s = { x: e.rect.x + e.rect.width, y: e.rect.y + e.rect.height };
+        if (($e(n, { x1: r.x, y1: r.y, x2: s.x, y2: s.y }), !t.lineDecoration))
+            return;
+        ((l.style.display = 'none'), (o.style.display = 'none'));
+        let p = Jm({ x: s.x - r.x, y: s.y - r.y }),
+            c = Se(0.05, i, a);
         if (t.lineDecoration.indexOf('arrow-begin') !== -1) {
-            let d = to(p, c),
-                m = io(r, d),
-                u = vi(r, 2, m),
-                g = vi(r, -2, m)
-            Be(l, { style: 'display:block;', d: `M${u.x},${u.y} L${r.x},${r.y} L${g.x},${g.y}` })
+            let d = Eo(p, c),
+                m = To(r, d),
+                u = Mi(r, 2, m),
+                g = Mi(r, -2, m);
+            $e(l, {
+                style: 'display:block;',
+                d: `M${u.x},${u.y} L${r.x},${r.y} L${g.x},${g.y}`,
+            });
         }
         if (t.lineDecoration.indexOf('arrow-end') !== -1) {
-            let d = to(p, -c),
-                m = io(s, d),
-                u = vi(s, 2, m),
-                g = vi(s, -2, m)
-            Be(o, { style: 'display:block;', d: `M${u.x},${u.y} L${s.x},${s.y} L${g.x},${g.y}` })
+            let d = Eo(p, -c),
+                m = To(s, d),
+                u = Mi(s, 2, m),
+                g = Mi(s, -2, m);
+            $e(o, {
+                style: 'display:block;',
+                d: `M${u.x},${u.y} L${s.x},${s.y} L${g.x},${g.y}`,
+            });
         }
     },
-    zm = (e, t, i, a) => {
-        Be(e, {
+    pu = (e, t, i, a) => {
+        $e(e, {
             ...e.styles,
             fill: 'none',
-            d: ym(t.points.map((n) => ({ x: Te(n.x, i, a, 'width'), y: Te(n.y, i, a, 'height') }))),
-        })
+            d: iu(
+                t.points.map((n) => ({
+                    x: Se(n.x, i, a, 'width'),
+                    y: Se(n.y, i, a, 'height'),
+                })),
+            ),
+        });
     },
-    xi = (e) => (t) => St(e, { id: t.id }),
-    Om = (e) => {
-        let t = St('image', {
+    Ai = (e) => (t) => Ct(e, { id: t.id }),
+    mu = (e) => {
+        let t = Ct('image', {
             id: e.id,
             'stroke-linecap': 'round',
             'stroke-linejoin': 'round',
             opacity: '0',
-        })
+        });
         return (
             (t.onload = () => {
-                t.setAttribute('opacity', e.opacity || 1)
+                t.setAttribute('opacity', e.opacity || 1);
             }),
-            t.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', e.src),
+            t.setAttributeNS(
+                'http://www.w3.org/1999/xlink',
+                'xlink:href',
+                e.src,
+            ),
             t
-        )
+        );
     },
-    Fm = (e) => {
-        let t = St('g', { id: e.id, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-            i = St('line')
-        t.appendChild(i)
-        let a = St('path')
-        t.appendChild(a)
-        let n = St('path')
-        return (t.appendChild(n), t)
+    uu = (e) => {
+        let t = Ct('g', {
+                id: e.id,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+            }),
+            i = Ct('line');
+        t.appendChild(i);
+        let a = Ct('path');
+        t.appendChild(a);
+        let n = Ct('path');
+        return (t.appendChild(n), t);
     },
-    Dm = {
-        image: Om,
-        rect: xi('rect'),
-        ellipse: xi('ellipse'),
-        text: xi('text'),
-        path: xi('path'),
-        line: Fm,
+    gu = {
+        image: mu,
+        rect: Ai('rect'),
+        ellipse: Ai('ellipse'),
+        text: Ai('text'),
+        path: Ai('path'),
+        line: uu,
     },
-    Cm = { rect: Sm, ellipse: _m, image: Lm, text: Am, path: zm, line: Pm },
-    Bm = (e, t) => Dm[e](t),
-    Nm = (e, t, i, a, n) => {
-        ;(t !== 'path' && (e.rect = xm(i, a, n)), (e.styles = vm(i, a, n)), Cm[t](e, i, a, n))
+    fu = { rect: nu, ellipse: lu, image: ru, text: cu, path: pu, line: du },
+    hu = (e, t) => gu[e](t),
+    bu = (e, t, i, a, n) => {
+        (t !== 'path' && (e.rect = tu(i, a, n)),
+            (e.styles = eu(i, a, n)),
+            fu[t](e, i, a, n));
     },
-    km = ['x', 'y', 'left', 'top', 'right', 'bottom', 'width', 'height'],
-    Vm = (e) => (typeof e == 'string' && /%/.test(e) ? parseFloat(e) / 100 : e),
-    Gm = (e) => {
+    Eu = ['x', 'y', 'left', 'top', 'right', 'bottom', 'width', 'height'],
+    Tu = (e) => (typeof e == 'string' && /%/.test(e) ? parseFloat(e) / 100 : e),
+    vu = (e) => {
         let [t, i] = e,
-            a = i.points ? {} : km.reduce((n, l) => ((n[l] = Vm(i[l])), n), {})
-        return [t, { zIndex: 0, ...i, ...a }]
+            a = i.points ? {} : Eu.reduce((n, l) => ((n[l] = Tu(i[l])), n), {});
+        return [t, { zIndex: 0, ...i, ...a }];
     },
-    Um = (e, t) => (e[1].zIndex > t[1].zIndex ? 1 : e[1].zIndex < t[1].zIndex ? -1 : 0),
-    Wm = (e) =>
+    Iu = (e, t) =>
+        e[1].zIndex > t[1].zIndex ? 1 : e[1].zIndex < t[1].zIndex ? -1 : 0,
+    xu = (e) =>
         e.utils.createView({
             name: 'image-preview-markup',
             tag: 'svg',
             ignoreRect: !0,
-            mixins: { apis: ['width', 'height', 'crop', 'markup', 'resize', 'dirty'] },
+            mixins: {
+                apis: ['width', 'height', 'crop', 'markup', 'resize', 'dirty'],
+            },
             write: ({ root: t, props: i }) => {
-                if (!i.dirty) return
+                if (!i.dirty) return;
                 let { crop: a, resize: n, markup: l } = i,
                     o = i.width,
                     r = i.height,
                     s = a.width,
-                    p = a.height
+                    p = a.height;
                 if (n) {
                     let { size: u } = n,
                         g = u && u.width,
                         f = u && u.height,
                         h = n.mode,
-                        I = n.upscale
-                    ;(g && !f && (f = g), f && !g && (g = f))
-                    let b = s < g && p < f
-                    if (!b || (b && I)) {
-                        let T = g / s,
-                            v = f / p
-                        if (h === 'force') ((s = g), (p = f))
+                        v = n.upscale;
+                    (g && !f && (f = g), f && !g && (g = f));
+                    let b = s < g && p < f;
+                    if (!b || (b && v)) {
+                        let E = g / s,
+                            I = f / p;
+                        if (h === 'force') ((s = g), (p = f));
                         else {
-                            let y
-                            ;(h === 'cover'
-                                ? (y = Math.max(T, v))
-                                : h === 'contain' && (y = Math.min(T, v)),
-                                (s = s * y),
-                                (p = p * y))
+                            let R;
+                            (h === 'cover'
+                                ? (R = Math.max(E, I))
+                                : h === 'contain' && (R = Math.min(E, I)),
+                                (s = s * R),
+                                (p = p * R));
                         }
                     }
                 }
-                let c = { width: o, height: r }
-                ;(t.element.setAttribute('width', c.width),
-                    t.element.setAttribute('height', c.height))
-                let d = Math.min(o / s, r / p)
-                t.element.innerHTML = ''
-                let m = t.query('GET_IMAGE_PREVIEW_MARKUP_FILTER')
+                let c = { width: o, height: r };
+                (t.element.setAttribute('width', c.width),
+                    t.element.setAttribute('height', c.height));
+                let d = Math.min(o / s, r / p);
+                t.element.innerHTML = '';
+                let m = t.query('GET_IMAGE_PREVIEW_MARKUP_FILTER');
                 l.filter(m)
-                    .map(Gm)
-                    .sort(Um)
+                    .map(vu)
+                    .sort(Iu)
                     .forEach((u) => {
                         let [g, f] = u,
-                            h = Bm(g, f)
-                        ;(Nm(h, g, f, c, d), t.element.appendChild(h))
-                    })
+                            h = hu(g, f);
+                        (bu(h, g, f, c, d), t.element.appendChild(h));
+                    });
             },
         }),
-    jt = (e, t) => ({ x: e, y: t }),
-    Hm = (e, t) => e.x * t.x + e.y * t.y,
-    ao = (e, t) => jt(e.x - t.x, e.y - t.y),
-    jm = (e, t) => Hm(ao(e, t), ao(e, t)),
-    no = (e, t) => Math.sqrt(jm(e, t)),
-    lo = (e, t) => {
+    Qt = (e, t) => ({ x: e, y: t }),
+    yu = (e, t) => e.x * t.x + e.y * t.y,
+    vo = (e, t) => Qt(e.x - t.x, e.y - t.y),
+    Ru = (e, t) => yu(vo(e, t), vo(e, t)),
+    Io = (e, t) => Math.sqrt(Ru(e, t)),
+    xo = (e, t) => {
         let i = e,
             a = 1.5707963267948966,
             n = t,
@@ -9251,74 +10625,74 @@ var Tm = (e) => /^image/.test(e.type),
             p = Math.cos(l),
             c = i / o,
             d = c * r,
-            m = c * s
-        return jt(p * d, p * m)
+            m = c * s;
+        return Qt(p * d, p * m);
     },
-    Ym = (e, t) => {
+    Su = (e, t) => {
         let i = e.width,
             a = e.height,
-            n = lo(i, t),
-            l = lo(a, t),
-            o = jt(e.x + Math.abs(n.x), e.y - Math.abs(n.y)),
-            r = jt(e.x + e.width + Math.abs(l.y), e.y + Math.abs(l.x)),
-            s = jt(e.x - Math.abs(l.y), e.y + e.height - Math.abs(l.x))
-        return { width: no(o, r), height: no(o, s) }
+            n = xo(i, t),
+            l = xo(a, t),
+            o = Qt(e.x + Math.abs(n.x), e.y - Math.abs(n.y)),
+            r = Qt(e.x + e.width + Math.abs(l.y), e.y + Math.abs(l.x)),
+            s = Qt(e.x - Math.abs(l.y), e.y + e.height - Math.abs(l.x));
+        return { width: Io(o, r), height: Io(o, s) };
     },
-    qm = (e, t, i = 1) => {
+    _u = (e, t, i = 1) => {
         let a = e.height / e.width,
             n = 1,
             l = t,
             o = 1,
-            r = a
-        r > l && ((r = l), (o = r / a))
+            r = a;
+        r > l && ((r = l), (o = r / a));
         let s = Math.max(n / o, l / r),
             p = e.width / (i * s * o),
-            c = p * t
-        return { width: p, height: c }
+            c = p * t;
+        return { width: p, height: c };
     },
-    ro = (e, t, i, a) => {
+    Ro = (e, t, i, a) => {
         let n = a.x > 0.5 ? 1 - a.x : a.x,
             l = a.y > 0.5 ? 1 - a.y : a.y,
             o = n * 2 * e.width,
             r = l * 2 * e.height,
-            s = Ym(t, i)
-        return Math.max(s.width / o, s.height / r)
+            s = Su(t, i);
+        return Math.max(s.width / o, s.height / r);
     },
-    so = (e, t) => {
+    So = (e, t) => {
         let i = e.width,
-            a = i * t
-        a > e.height && ((a = e.height), (i = a / t))
+            a = i * t;
+        a > e.height && ((a = e.height), (i = a / t));
         let n = (e.width - i) * 0.5,
-            l = (e.height - a) * 0.5
-        return { x: n, y: l, width: i, height: a }
+            l = (e.height - a) * 0.5;
+        return { x: n, y: l, width: i, height: a };
     },
-    $m = (e, t = {}) => {
-        let { zoom: i, rotation: a, center: n, aspectRatio: l } = t
-        l || (l = e.height / e.width)
-        let o = qm(e, l, i),
+    wu = (e, t = {}) => {
+        let { zoom: i, rotation: a, center: n, aspectRatio: l } = t;
+        l || (l = e.height / e.width);
+        let o = _u(e, l, i),
             r = { x: o.width * 0.5, y: o.height * 0.5 },
             s = { x: 0, y: 0, width: o.width, height: o.height, center: r },
             p = typeof t.scaleToFit > 'u' || t.scaleToFit,
-            c = ro(e, so(s, l), a, p ? n : { x: 0.5, y: 0.5 }),
-            d = i * c
+            c = Ro(e, So(s, l), a, p ? n : { x: 0.5, y: 0.5 }),
+            d = i * c;
         return {
             widthFloat: o.width / d,
             heightFloat: o.height / d,
             width: Math.round(o.width / d),
             height: Math.round(o.height / d),
-        }
+        };
     },
-    Ce = { type: 'spring', stiffness: 0.5, damping: 0.45, mass: 10 },
-    Xm = (e) =>
+    qe = { type: 'spring', stiffness: 0.5, damping: 0.45, mass: 10 },
+    Lu = (e) =>
         e.utils.createView({
             name: 'image-bitmap',
             ignoreRect: !0,
             mixins: { styles: ['scaleX', 'scaleY'] },
             create: ({ root: t, props: i }) => {
-                t.appendChild(i.image)
+                t.appendChild(i.image);
             },
         }),
-    Km = (e) =>
+    Mu = (e) =>
         e.utils.createView({
             name: 'image-canvas-wrapper',
             tag: 'div',
@@ -9335,63 +10709,93 @@ var Tm = (e) => /^image/.test(e.type),
                     'rotateZ',
                 ],
                 animations: {
-                    originX: Ce,
-                    originY: Ce,
-                    scaleX: Ce,
-                    scaleY: Ce,
-                    translateX: Ce,
-                    translateY: Ce,
-                    rotateZ: Ce,
+                    originX: qe,
+                    originY: qe,
+                    scaleX: qe,
+                    scaleY: qe,
+                    translateX: qe,
+                    translateY: qe,
+                    rotateZ: qe,
                 },
             },
             create: ({ root: t, props: i }) => {
-                ;((i.width = i.image.width),
+                ((i.width = i.image.width),
                     (i.height = i.image.height),
                     (t.ref.bitmap = t.appendChildView(
-                        t.createChildView(Xm(e), { image: i.image }),
-                    )))
+                        t.createChildView(Lu(e), { image: i.image }),
+                    )));
             },
             write: ({ root: t, props: i }) => {
                 let { flip: a } = i.crop,
-                    { bitmap: n } = t.ref
-                ;((n.scaleX = a.horizontal ? -1 : 1), (n.scaleY = a.vertical ? -1 : 1))
+                    { bitmap: n } = t.ref;
+                ((n.scaleX = a.horizontal ? -1 : 1),
+                    (n.scaleY = a.vertical ? -1 : 1));
             },
         }),
-    Zm = (e) =>
+    Au = (e) =>
         e.utils.createView({
             name: 'image-clip',
             tag: 'div',
             ignoreRect: !0,
             mixins: {
-                apis: ['crop', 'markup', 'resize', 'width', 'height', 'dirty', 'background'],
+                apis: [
+                    'crop',
+                    'markup',
+                    'resize',
+                    'width',
+                    'height',
+                    'dirty',
+                    'background',
+                ],
                 styles: ['width', 'height', 'opacity'],
                 animations: { opacity: { type: 'tween', duration: 250 } },
             },
             didWriteView: function ({ root: t, props: i }) {
-                i.background && (t.element.style.backgroundColor = i.background)
+                i.background &&
+                    (t.element.style.backgroundColor = i.background);
             },
             create: ({ root: t, props: i }) => {
-                ;((t.ref.image = t.appendChildView(t.createChildView(Km(e), Object.assign({}, i)))),
+                ((t.ref.image = t.appendChildView(
+                    t.createChildView(Mu(e), Object.assign({}, i)),
+                )),
                     (t.ref.createMarkup = () => {
                         t.ref.markup ||
                             (t.ref.markup = t.appendChildView(
-                                t.createChildView(Wm(e), Object.assign({}, i)),
-                            ))
+                                t.createChildView(xu(e), Object.assign({}, i)),
+                            ));
                     }),
                     (t.ref.destroyMarkup = () => {
-                        t.ref.markup && (t.removeChildView(t.ref.markup), (t.ref.markup = null))
-                    }))
-                let a = t.query('GET_IMAGE_PREVIEW_TRANSPARENCY_INDICATOR')
+                        t.ref.markup &&
+                            (t.removeChildView(t.ref.markup),
+                            (t.ref.markup = null));
+                    }));
+                let a = t.query('GET_IMAGE_PREVIEW_TRANSPARENCY_INDICATOR');
                 a !== null &&
                     (a === 'grid'
                         ? (t.element.dataset.transparencyIndicator = a)
-                        : (t.element.dataset.transparencyIndicator = 'color'))
+                        : (t.element.dataset.transparencyIndicator = 'color'));
             },
             write: ({ root: t, props: i, shouldOptimize: a }) => {
-                let { crop: n, markup: l, resize: o, dirty: r, width: s, height: p } = i
-                t.ref.image.crop = n
-                let c = { x: 0, y: 0, width: s, height: p, center: { x: s * 0.5, y: p * 0.5 } },
-                    d = { width: t.ref.image.width, height: t.ref.image.height },
+                let {
+                    crop: n,
+                    markup: l,
+                    resize: o,
+                    dirty: r,
+                    width: s,
+                    height: p,
+                } = i;
+                t.ref.image.crop = n;
+                let c = {
+                        x: 0,
+                        y: 0,
+                        width: s,
+                        height: p,
+                        center: { x: s * 0.5, y: p * 0.5 },
+                    },
+                    d = {
+                        width: t.ref.image.width,
+                        height: t.ref.image.height,
+                    },
                     m = { x: n.center.x * d.width, y: n.center.y * d.height },
                     u = {
                         x: c.center.x - d.width * n.center.x,
@@ -9400,8 +10804,8 @@ var Tm = (e) => /^image/.test(e.type),
                     g = Math.PI * 2 + (n.rotation % (Math.PI * 2)),
                     f = n.aspectRatio || d.height / d.width,
                     h = typeof n.scaleToFit > 'u' || n.scaleToFit,
-                    I = ro(d, so(c, f), g, h ? n.center : { x: 0.5, y: 0.5 }),
-                    b = n.zoom * I
+                    v = Ro(d, So(c, f), g, h ? n.center : { x: 0.5, y: 0.5 }),
+                    b = n.zoom * v;
                 l && l.length
                     ? (t.ref.createMarkup(),
                       (t.ref.markup.width = s),
@@ -9409,46 +10813,53 @@ var Tm = (e) => /^image/.test(e.type),
                       (t.ref.markup.resize = o),
                       (t.ref.markup.dirty = r),
                       (t.ref.markup.markup = l),
-                      (t.ref.markup.crop = $m(d, n)))
-                    : t.ref.markup && t.ref.destroyMarkup()
-                let T = t.ref.image
+                      (t.ref.markup.crop = wu(d, n)))
+                    : t.ref.markup && t.ref.destroyMarkup();
+                let E = t.ref.image;
                 if (a) {
-                    ;((T.originX = null),
-                        (T.originY = null),
-                        (T.translateX = null),
-                        (T.translateY = null),
-                        (T.rotateZ = null),
-                        (T.scaleX = null),
-                        (T.scaleY = null))
-                    return
+                    ((E.originX = null),
+                        (E.originY = null),
+                        (E.translateX = null),
+                        (E.translateY = null),
+                        (E.rotateZ = null),
+                        (E.scaleX = null),
+                        (E.scaleY = null));
+                    return;
                 }
-                ;((T.originX = m.x),
-                    (T.originY = m.y),
-                    (T.translateX = u.x),
-                    (T.translateY = u.y),
-                    (T.rotateZ = g),
-                    (T.scaleX = b),
-                    (T.scaleY = b))
+                ((E.originX = m.x),
+                    (E.originY = m.y),
+                    (E.translateX = u.x),
+                    (E.translateY = u.y),
+                    (E.rotateZ = g),
+                    (E.scaleX = b),
+                    (E.scaleY = b));
             },
         }),
-    Qm = (e) =>
+    Pu = (e) =>
         e.utils.createView({
             name: 'image-preview',
             tag: 'div',
             ignoreRect: !0,
             mixins: {
-                apis: ['image', 'crop', 'markup', 'resize', 'dirty', 'background'],
+                apis: [
+                    'image',
+                    'crop',
+                    'markup',
+                    'resize',
+                    'dirty',
+                    'background',
+                ],
                 styles: ['translateY', 'scaleX', 'scaleY', 'opacity'],
                 animations: {
-                    scaleX: Ce,
-                    scaleY: Ce,
-                    translateY: Ce,
+                    scaleX: qe,
+                    scaleY: qe,
+                    translateY: qe,
                     opacity: { type: 'tween', duration: 400 },
                 },
             },
             create: ({ root: t, props: i }) => {
                 t.ref.clip = t.appendChildView(
-                    t.createChildView(Zm(e), {
+                    t.createChildView(Au(e), {
                         id: i.id,
                         image: i.image,
                         crop: i.crop,
@@ -9457,11 +10868,11 @@ var Tm = (e) => /^image/.test(e.type),
                         dirty: i.dirty,
                         background: i.background,
                     }),
-                )
+                );
             },
             write: ({ root: t, props: i, shouldOptimize: a }) => {
                 let { clip: n } = t.ref,
-                    { image: l, crop: o, markup: r, resize: s, dirty: p } = i
+                    { image: l, crop: o, markup: r, resize: s, dirty: p } = i;
                 if (
                     ((n.crop = o),
                     (n.markup = r),
@@ -9470,7 +10881,7 @@ var Tm = (e) => /^image/.test(e.type),
                     (n.opacity = a ? 0 : 1),
                     a || t.rect.element.hidden)
                 )
-                    return
+                    return;
                 let c = l.height / l.width,
                     d = o.aspectRatio || c,
                     m = t.rect.inner.width,
@@ -9478,18 +10889,18 @@ var Tm = (e) => /^image/.test(e.type),
                     g = t.query('GET_IMAGE_PREVIEW_HEIGHT'),
                     f = t.query('GET_IMAGE_PREVIEW_MIN_HEIGHT'),
                     h = t.query('GET_IMAGE_PREVIEW_MAX_HEIGHT'),
-                    I = t.query('GET_PANEL_ASPECT_RATIO'),
-                    b = t.query('GET_ALLOW_MULTIPLE')
-                I && !b && ((g = m * I), (d = I))
-                let T = g !== null ? g : Math.max(f, Math.min(m * d, h)),
-                    v = T / d
-                ;(v > m && ((v = m), (T = v * d)),
-                    T > u && ((T = u), (v = u / d)),
-                    (n.width = v),
-                    (n.height = T))
+                    v = t.query('GET_PANEL_ASPECT_RATIO'),
+                    b = t.query('GET_ALLOW_MULTIPLE');
+                v && !b && ((g = m * v), (d = v));
+                let E = g !== null ? g : Math.max(f, Math.min(m * d, h)),
+                    I = E / d;
+                (I > m && ((I = m), (E = I * d)),
+                    E > u && ((E = u), (I = u / d)),
+                    (n.width = I),
+                    (n.height = E));
             },
         }),
-    Jm = `<svg width="500" height="200" viewBox="0 0 500 200" preserveAspectRatio="none">
+    zu = `<svg width="500" height="200" viewBox="0 0 500 200" preserveAspectRatio="none">
     <defs>
         <radialGradient id="gradient-__UID__" cx=".5" cy="1.25" r="1.15">
             <stop offset='50%' stop-color='#000000'/>
@@ -9508,32 +10919,39 @@ var Tm = (e) => /^image/.test(e.type),
     </defs>
     <rect x="0" width="500" height="200" fill="currentColor" mask="url(#mask-__UID__)"></rect>
 </svg>`,
-    oo = 0,
-    eu = (e) =>
+    yo = 0,
+    Fu = (e) =>
         e.utils.createView({
             name: 'image-preview-overlay',
             tag: 'div',
             ignoreRect: !0,
             create: ({ root: t, props: i }) => {
-                let a = Jm
+                let a = zu;
                 if (document.querySelector('base')) {
-                    let n = new URL(window.location.href.replace(window.location.hash, '')).href
-                    a = a.replace(/url\(\#/g, 'url(' + n + '#')
+                    let n = new URL(
+                        window.location.href.replace(window.location.hash, ''),
+                    ).href;
+                    a = a.replace(/url\(\#/g, 'url(' + n + '#');
                 }
-                ;(oo++,
-                    t.element.classList.add(`filepond--image-preview-overlay-${i.status}`),
-                    (t.element.innerHTML = a.replace(/__UID__/g, oo)))
+                (yo++,
+                    t.element.classList.add(
+                        `filepond--image-preview-overlay-${i.status}`,
+                    ),
+                    (t.element.innerHTML = a.replace(/__UID__/g, yo)));
             },
-            mixins: { styles: ['opacity'], animations: { opacity: { type: 'spring', mass: 25 } } },
+            mixins: {
+                styles: ['opacity'],
+                animations: { opacity: { type: 'spring', mass: 25 } },
+            },
         }),
-    tu = function () {
+    Ou = function () {
         self.onmessage = (e) => {
             createImageBitmap(e.data.message.file).then((t) => {
-                self.postMessage({ id: e.data.id, message: t }, [t])
-            })
-        }
+                self.postMessage({ id: e.data.id, message: t }, [t]);
+            });
+        };
     },
-    iu = function () {
+    Du = function () {
         self.onmessage = (e) => {
             let t = e.data.message.imageData,
                 i = e.data.message.colorMatrix,
@@ -9551,50 +10969,65 @@ var Tm = (e) => /^image/.test(e.type),
                 g = i[9],
                 f = i[10],
                 h = i[11],
-                I = i[12],
+                v = i[12],
                 b = i[13],
-                T = i[14],
-                v = i[15],
-                y = i[16],
-                E = i[17],
-                _ = i[18],
+                E = i[14],
+                I = i[15],
+                R = i[16],
+                w = i[17],
+                T = i[18],
                 x = i[19],
-                R = 0,
-                z = 0,
+                y = 0,
                 P = 0,
+                z = 0,
                 A = 0,
-                B = 0
-            for (; R < n; R += 4)
-                ((z = a[R] / 255),
-                    (P = a[R + 1] / 255),
-                    (A = a[R + 2] / 255),
-                    (B = a[R + 3] / 255),
-                    (a[R] = Math.max(0, Math.min((z * l + P * o + A * r + B * s + p) * 255, 255))),
-                    (a[R + 1] = Math.max(
+                B = 0;
+            for (; y < n; y += 4)
+                ((P = a[y] / 255),
+                    (z = a[y + 1] / 255),
+                    (A = a[y + 2] / 255),
+                    (B = a[y + 3] / 255),
+                    (a[y] = Math.max(
                         0,
-                        Math.min((z * c + P * d + A * m + B * u + g) * 255, 255),
+                        Math.min(
+                            (P * l + z * o + A * r + B * s + p) * 255,
+                            255,
+                        ),
                     )),
-                    (a[R + 2] = Math.max(
+                    (a[y + 1] = Math.max(
                         0,
-                        Math.min((z * f + P * h + A * I + B * b + T) * 255, 255),
+                        Math.min(
+                            (P * c + z * d + A * m + B * u + g) * 255,
+                            255,
+                        ),
                     )),
-                    (a[R + 3] = Math.max(
+                    (a[y + 2] = Math.max(
                         0,
-                        Math.min((z * v + P * y + A * E + B * _ + x) * 255, 255),
-                    )))
-            self.postMessage({ id: e.data.id, message: t }, [t.data.buffer])
-        }
+                        Math.min(
+                            (P * f + z * h + A * v + B * b + E) * 255,
+                            255,
+                        ),
+                    )),
+                    (a[y + 3] = Math.max(
+                        0,
+                        Math.min(
+                            (P * I + z * R + A * w + B * T + x) * 255,
+                            255,
+                        ),
+                    )));
+            self.postMessage({ id: e.data.id, message: t }, [t.data.buffer]);
+        };
     },
-    au = (e, t) => {
-        let i = new Image()
-        ;((i.onload = () => {
+    Cu = (e, t) => {
+        let i = new Image();
+        ((i.onload = () => {
             let a = i.naturalWidth,
-                n = i.naturalHeight
-            ;((i = null), t(a, n))
+                n = i.naturalHeight;
+            ((i = null), t(a, n));
         }),
-            (i.src = e))
+            (i.src = e));
     },
-    nu = {
+    Bu = {
         1: () => [1, 0, 0, 1, 0, 0],
         2: (e) => [-1, 0, 0, 1, e, 0],
         3: (e, t) => [-1, 0, 0, -1, e, t],
@@ -9604,104 +11037,129 @@ var Tm = (e) => /^image/.test(e.type),
         7: (e, t) => [0, -1, -1, 0, t, e],
         8: (e) => [0, -1, 1, 0, 0, e],
     },
-    lu = (e, t, i, a) => {
-        a !== -1 && e.transform.apply(e, nu[a](t, i))
+    ku = (e, t, i, a) => {
+        a !== -1 && e.transform.apply(e, Bu[a](t, i));
     },
-    ou = (e, t, i, a) => {
-        ;((t = Math.round(t)), (i = Math.round(i)))
-        let n = document.createElement('canvas')
-        ;((n.width = t), (n.height = i))
-        let l = n.getContext('2d')
+    Nu = (e, t, i, a) => {
+        ((t = Math.round(t)), (i = Math.round(i)));
+        let n = document.createElement('canvas');
+        ((n.width = t), (n.height = i));
+        let l = n.getContext('2d');
         return (
-            a >= 5 && a <= 8 && ([t, i] = [i, t]), lu(l, t, i, a), l.drawImage(e, 0, 0, t, i), n
-        )
+            a >= 5 && a <= 8 && ([t, i] = [i, t]),
+            ku(l, t, i, a),
+            l.drawImage(e, 0, 0, t, i),
+            n
+        );
     },
-    co = (e) => /^image/.test(e.type) && !/svg/.test(e.type),
-    ru = 10,
-    su = 10,
-    cu = (e) => {
-        let t = Math.min(ru / e.width, su / e.height),
+    _o = (e) => /^image/.test(e.type) && !/svg/.test(e.type),
+    Vu = 10,
+    Gu = 10,
+    Uu = (e) => {
+        let t = Math.min(Vu / e.width, Gu / e.height),
             i = document.createElement('canvas'),
             a = i.getContext('2d'),
             n = (i.width = Math.ceil(e.width * t)),
-            l = (i.height = Math.ceil(e.height * t))
-        a.drawImage(e, 0, 0, n, l)
-        let o = null
+            l = (i.height = Math.ceil(e.height * t));
+        a.drawImage(e, 0, 0, n, l);
+        let o = null;
         try {
-            o = a.getImageData(0, 0, n, l).data
+            o = a.getImageData(0, 0, n, l).data;
         } catch {
-            return null
+            return null;
         }
         let r = o.length,
             s = 0,
             p = 0,
             c = 0,
-            d = 0
+            d = 0;
         for (; d < r; d += 4)
-            ((s += o[d] * o[d]), (p += o[d + 1] * o[d + 1]), (c += o[d + 2] * o[d + 2]))
-        return ((s = wa(s, r)), (p = wa(p, r)), (c = wa(c, r)), { r: s, g: p, b: c })
+            ((s += o[d] * o[d]),
+                (p += o[d + 1] * o[d + 1]),
+                (c += o[d + 2] * o[d + 2]));
+        return (
+            (s = Ga(s, r)), (p = Ga(p, r)), (c = Ga(c, r)), { r: s, g: p, b: c }
+        );
     },
-    wa = (e, t) => Math.floor(Math.sqrt(e / (t / 4))),
-    du = (e, t) => (
+    Ga = (e, t) => Math.floor(Math.sqrt(e / (t / 4))),
+    Hu = (e, t) => (
         (t = t || document.createElement('canvas')),
         (t.width = e.width),
         (t.height = e.height),
         t.getContext('2d').drawImage(e, 0, 0),
         t
     ),
-    pu = (e) => {
-        let t
+    Wu = (e) => {
+        let t;
         try {
-            t = new ImageData(e.width, e.height)
+            t = new ImageData(e.width, e.height);
         } catch {
-            t = document.createElement('canvas').getContext('2d').createImageData(e.width, e.height)
+            t = document
+                .createElement('canvas')
+                .getContext('2d')
+                .createImageData(e.width, e.height);
         }
-        return (t.data.set(new Uint8ClampedArray(e.data)), t)
+        return (t.data.set(new Uint8ClampedArray(e.data)), t);
     },
-    mu = (e) =>
+    ju = (e) =>
         new Promise((t, i) => {
-            let a = new Image()
-            ;((a.crossOrigin = 'Anonymous'),
+            let a = new Image();
+            ((a.crossOrigin = 'Anonymous'),
                 (a.onload = () => {
-                    t(a)
+                    t(a);
                 }),
                 (a.onerror = (n) => {
-                    i(n)
+                    i(n);
                 }),
-                (a.src = e))
+                (a.src = e));
         }),
-    uu = (e) => {
-        let t = eu(e),
-            i = Qm(e),
+    Yu = (e) => {
+        let t = Fu(e),
+            i = Pu(e),
             { createWorker: a } = e.utils,
-            n = (b, T, v) =>
-                new Promise((y) => {
+            n = (b, E, I) =>
+                new Promise((R) => {
                     b.ref.imageData ||
-                        (b.ref.imageData = v.getContext('2d').getImageData(0, 0, v.width, v.height))
-                    let E = pu(b.ref.imageData)
-                    if (!T || T.length !== 20)
-                        return (v.getContext('2d').putImageData(E, 0, 0), y())
-                    let _ = a(iu)
-                    _.post(
-                        { imageData: E, colorMatrix: T },
+                        (b.ref.imageData = I.getContext('2d').getImageData(
+                            0,
+                            0,
+                            I.width,
+                            I.height,
+                        ));
+                    let w = Wu(b.ref.imageData);
+                    if (!E || E.length !== 20)
+                        return (I.getContext('2d').putImageData(w, 0, 0), R());
+                    let T = a(Du);
+                    T.post(
+                        { imageData: w, colorMatrix: E },
                         (x) => {
-                            ;(v.getContext('2d').putImageData(x, 0, 0), _.terminate(), y())
+                            (I.getContext('2d').putImageData(x, 0, 0),
+                                T.terminate(),
+                                R());
                         },
-                        [E.data.buffer],
-                    )
+                        [w.data.buffer],
+                    );
                 }),
-            l = (b, T) => {
-                ;(b.removeChildView(T), (T.image.width = 1), (T.image.height = 1), T._destroy())
+            l = (b, E) => {
+                (b.removeChildView(E),
+                    (E.image.width = 1),
+                    (E.image.height = 1),
+                    E._destroy());
             },
             o = ({ root: b }) => {
-                let T = b.ref.images.shift()
-                return ((T.opacity = 0), (T.translateY = -15), b.ref.imageViewBin.push(T), T)
+                let E = b.ref.images.shift();
+                return (
+                    (E.opacity = 0),
+                    (E.translateY = -15),
+                    b.ref.imageViewBin.push(E),
+                    E
+                );
             },
-            r = ({ root: b, props: T, image: v }) => {
-                let y = T.id,
-                    E = b.query('GET_ITEM', { id: y })
-                if (!E) return
-                let _ = E.getMetadata('crop') || {
+            r = ({ root: b, props: E, image: I }) => {
+                let R = E.id,
+                    w = b.query('GET_ITEM', { id: R });
+                if (!w) return;
+                let T = w.getMetadata('crop') || {
                         center: { x: 0.5, y: 0.5 },
                         flip: { horizontal: !1, vertical: !1 },
                         zoom: 1,
@@ -9709,19 +11167,21 @@ var Tm = (e) => /^image/.test(e.type),
                         aspectRatio: null,
                     },
                     x = b.query('GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR'),
-                    R,
-                    z,
-                    P = !1
+                    y,
+                    P,
+                    z = !1;
                 b.query('GET_IMAGE_PREVIEW_MARKUP_SHOW') &&
-                    ((R = E.getMetadata('markup') || []), (z = E.getMetadata('resize')), (P = !0))
+                    ((y = w.getMetadata('markup') || []),
+                    (P = w.getMetadata('resize')),
+                    (z = !0));
                 let A = b.appendChildView(
                     b.createChildView(i, {
-                        id: y,
-                        image: v,
-                        crop: _,
-                        resize: z,
-                        markup: R,
-                        dirty: P,
+                        id: R,
+                        image: I,
+                        crop: T,
+                        resize: P,
+                        markup: y,
+                        dirty: z,
                         background: x,
                         opacity: 0,
                         scaleX: 1.15,
@@ -9729,131 +11189,150 @@ var Tm = (e) => /^image/.test(e.type),
                         translateY: 15,
                     }),
                     b.childViews.length,
-                )
-                ;(b.ref.images.push(A),
+                );
+                (b.ref.images.push(A),
                     (A.opacity = 1),
                     (A.scaleX = 1),
                     (A.scaleY = 1),
                     (A.translateY = 0),
                     setTimeout(() => {
-                        b.dispatch('DID_IMAGE_PREVIEW_SHOW', { id: y })
-                    }, 250))
+                        b.dispatch('DID_IMAGE_PREVIEW_SHOW', { id: R });
+                    }, 250));
             },
-            s = ({ root: b, props: T }) => {
-                let v = b.query('GET_ITEM', { id: T.id })
-                if (!v) return
-                let y = b.ref.images[b.ref.images.length - 1]
-                ;((y.crop = v.getMetadata('crop')),
-                    (y.background = b.query('GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR')),
+            s = ({ root: b, props: E }) => {
+                let I = b.query('GET_ITEM', { id: E.id });
+                if (!I) return;
+                let R = b.ref.images[b.ref.images.length - 1];
+                ((R.crop = I.getMetadata('crop')),
+                    (R.background = b.query(
+                        'GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR',
+                    )),
                     b.query('GET_IMAGE_PREVIEW_MARKUP_SHOW') &&
-                        ((y.dirty = !0),
-                        (y.resize = v.getMetadata('resize')),
-                        (y.markup = v.getMetadata('markup'))))
+                        ((R.dirty = !0),
+                        (R.resize = I.getMetadata('resize')),
+                        (R.markup = I.getMetadata('markup'))));
             },
-            p = ({ root: b, props: T, action: v }) => {
-                if (!/crop|filter|markup|resize/.test(v.change.key) || !b.ref.images.length) return
-                let y = b.query('GET_ITEM', { id: T.id })
-                if (y) {
-                    if (/filter/.test(v.change.key)) {
-                        let E = b.ref.images[b.ref.images.length - 1]
-                        n(b, v.change.value, E.image)
-                        return
+            p = ({ root: b, props: E, action: I }) => {
+                if (
+                    !/crop|filter|markup|resize/.test(I.change.key) ||
+                    !b.ref.images.length
+                )
+                    return;
+                let R = b.query('GET_ITEM', { id: E.id });
+                if (R) {
+                    if (/filter/.test(I.change.key)) {
+                        let w = b.ref.images[b.ref.images.length - 1];
+                        n(b, I.change.value, w.image);
+                        return;
                     }
-                    if (/crop|markup|resize/.test(v.change.key)) {
-                        let E = y.getMetadata('crop'),
-                            _ = b.ref.images[b.ref.images.length - 1]
+                    if (/crop|markup|resize/.test(I.change.key)) {
+                        let w = R.getMetadata('crop'),
+                            T = b.ref.images[b.ref.images.length - 1];
                         if (
-                            E &&
-                            E.aspectRatio &&
-                            _.crop &&
-                            _.crop.aspectRatio &&
-                            Math.abs(E.aspectRatio - _.crop.aspectRatio) > 1e-5
+                            w &&
+                            w.aspectRatio &&
+                            T.crop &&
+                            T.crop.aspectRatio &&
+                            Math.abs(w.aspectRatio - T.crop.aspectRatio) > 1e-5
                         ) {
-                            let x = o({ root: b })
-                            r({ root: b, props: T, image: du(x.image) })
-                        } else s({ root: b, props: T })
+                            let x = o({ root: b });
+                            r({ root: b, props: E, image: Hu(x.image) });
+                        } else s({ root: b, props: E });
                     }
                 }
             },
             c = (b) => {
-                let v = window.navigator.userAgent.match(/Firefox\/([0-9]+)\./),
-                    y = v ? parseInt(v[1]) : null
-                return y !== null && y <= 58 ? !1 : 'createImageBitmap' in window && co(b)
+                let I = window.navigator.userAgent.match(/Firefox\/([0-9]+)\./),
+                    R = I ? parseInt(I[1]) : null;
+                return R !== null && R <= 58
+                    ? !1
+                    : 'createImageBitmap' in window && _o(b);
             },
-            d = ({ root: b, props: T }) => {
-                let { id: v } = T,
-                    y = b.query('GET_ITEM', v)
-                if (!y) return
-                let E = URL.createObjectURL(y.file)
-                au(E, (_, x) => {
-                    b.dispatch('DID_IMAGE_PREVIEW_CALCULATE_SIZE', { id: v, width: _, height: x })
-                })
+            d = ({ root: b, props: E }) => {
+                let { id: I } = E,
+                    R = b.query('GET_ITEM', I);
+                if (!R) return;
+                let w = URL.createObjectURL(R.file);
+                Cu(w, (T, x) => {
+                    b.dispatch('DID_IMAGE_PREVIEW_CALCULATE_SIZE', {
+                        id: I,
+                        width: T,
+                        height: x,
+                    });
+                });
             },
-            m = ({ root: b, props: T }) => {
-                let { id: v } = T,
-                    y = b.query('GET_ITEM', v)
-                if (!y) return
-                let E = URL.createObjectURL(y.file),
-                    _ = () => {
-                        mu(E).then(x)
+            m = ({ root: b, props: E }) => {
+                let { id: I } = E,
+                    R = b.query('GET_ITEM', I);
+                if (!R) return;
+                let w = URL.createObjectURL(R.file),
+                    T = () => {
+                        ju(w).then(x);
                     },
-                    x = (R) => {
-                        URL.revokeObjectURL(E)
-                        let P = (y.getMetadata('exif') || {}).orientation || -1,
-                            { width: A, height: B } = R
-                        if (!A || !B) return
-                        P >= 5 && P <= 8 && ([A, B] = [B, A])
-                        let w = Math.max(1, window.devicePixelRatio * 0.75),
-                            S = b.query('GET_IMAGE_PREVIEW_ZOOM_FACTOR') * w,
+                    x = (y) => {
+                        URL.revokeObjectURL(w);
+                        let z = (R.getMetadata('exif') || {}).orientation || -1,
+                            { width: A, height: B } = y;
+                        if (!A || !B) return;
+                        z >= 5 && z <= 8 && ([A, B] = [B, A]);
+                        let _ = Math.max(1, window.devicePixelRatio * 0.75),
+                            S = b.query('GET_IMAGE_PREVIEW_ZOOM_FACTOR') * _,
                             L = B / A,
                             D = b.rect.element.width,
-                            F = b.rect.element.height,
-                            G = D,
-                            C = G * L
+                            O = b.rect.element.height,
+                            U = D,
+                            C = U * L;
                         L > 1
-                            ? ((G = Math.min(A, D * S)), (C = G * L))
-                            : ((C = Math.min(B, F * S)), (G = C / L))
-                        let q = ou(R, G, C, P),
+                            ? ((U = Math.min(A, D * S)), (C = U * L))
+                            : ((C = Math.min(B, O * S)), (U = C / L));
+                        let $ = Nu(y, U, C, z),
                             X = () => {
-                                let pe = b.query('GET_IMAGE_PREVIEW_CALCULATE_AVERAGE_IMAGE_COLOR')
-                                    ? cu(data)
-                                    : null
-                                ;(y.setMetadata('color', pe, !0),
-                                    'close' in R && R.close(),
+                                let fe = b.query(
+                                    'GET_IMAGE_PREVIEW_CALCULATE_AVERAGE_IMAGE_COLOR',
+                                )
+                                    ? Uu(data)
+                                    : null;
+                                (R.setMetadata('color', fe, !0),
+                                    'close' in y && y.close(),
                                     (b.ref.overlayShadow.opacity = 1),
-                                    r({ root: b, props: T, image: q }))
+                                    r({ root: b, props: E, image: $ }));
                             },
-                            K = y.getMetadata('filter')
-                        K ? n(b, K, q).then(X) : X()
-                    }
-                if (c(y.file)) {
-                    let R = a(tu)
-                    R.post({ file: y.file }, (z) => {
-                        if ((R.terminate(), !z)) {
-                            _()
-                            return
+                            K = R.getMetadata('filter');
+                        K ? n(b, K, $).then(X) : X();
+                    };
+                if (c(R.file)) {
+                    let y = a(Ou);
+                    y.post({ file: R.file }, (P) => {
+                        if ((y.terminate(), !P)) {
+                            T();
+                            return;
                         }
-                        x(z)
-                    })
-                } else _()
+                        x(P);
+                    });
+                } else T();
             },
             u = ({ root: b }) => {
-                let T = b.ref.images[b.ref.images.length - 1]
-                ;((T.translateY = 0), (T.scaleX = 1), (T.scaleY = 1), (T.opacity = 1))
+                let E = b.ref.images[b.ref.images.length - 1];
+                ((E.translateY = 0),
+                    (E.scaleX = 1),
+                    (E.scaleY = 1),
+                    (E.opacity = 1));
             },
             g = ({ root: b }) => {
-                ;((b.ref.overlayShadow.opacity = 1),
+                ((b.ref.overlayShadow.opacity = 1),
                     (b.ref.overlayError.opacity = 0),
-                    (b.ref.overlaySuccess.opacity = 0))
+                    (b.ref.overlaySuccess.opacity = 0));
             },
             f = ({ root: b }) => {
-                ;((b.ref.overlayShadow.opacity = 0.25), (b.ref.overlayError.opacity = 1))
+                ((b.ref.overlayShadow.opacity = 0.25),
+                    (b.ref.overlayError.opacity = 1));
             },
             h = ({ root: b }) => {
-                ;((b.ref.overlayShadow.opacity = 0.25), (b.ref.overlaySuccess.opacity = 1))
+                ((b.ref.overlayShadow.opacity = 0.25),
+                    (b.ref.overlaySuccess.opacity = 1));
             },
-            I = ({ root: b }) => {
-                ;((b.ref.images = []),
+            v = ({ root: b }) => {
+                ((b.ref.images = []),
                     (b.ref.imageData = null),
                     (b.ref.imageViewBin = []),
                     (b.ref.overlayShadow = b.appendChildView(
@@ -9864,22 +11343,22 @@ var Tm = (e) => /^image/.test(e.type),
                     )),
                     (b.ref.overlayError = b.appendChildView(
                         b.createChildView(t, { opacity: 0, status: 'failure' }),
-                    )))
-            }
+                    )));
+            };
         return e.utils.createView({
             name: 'image-preview-wrapper',
-            create: I,
+            create: v,
             styles: ['height'],
             apis: ['height'],
             destroy: ({ root: b }) => {
-                b.ref.images.forEach((T) => {
-                    ;((T.image.width = 1), (T.image.height = 1))
-                })
+                b.ref.images.forEach((E) => {
+                    ((E.image.width = 1), (E.image.height = 1));
+                });
             },
             didWriteView: ({ root: b }) => {
-                b.ref.images.forEach((T) => {
-                    T.dirty = !1
-                })
+                b.ref.images.forEach((E) => {
+                    E.dirty = !1;
+                });
             },
             write: e.utils.createRoute(
                 {
@@ -9895,78 +11374,99 @@ var Tm = (e) => /^image/.test(e.type),
                     DID_REVERT_ITEM_PROCESSING: g,
                 },
                 ({ root: b }) => {
-                    let T = b.ref.imageViewBin.filter((v) => v.opacity === 0)
-                    ;((b.ref.imageViewBin = b.ref.imageViewBin.filter((v) => v.opacity > 0)),
-                        T.forEach((v) => l(b, v)),
-                        (T.length = 0))
+                    let E = b.ref.imageViewBin.filter((I) => I.opacity === 0);
+                    ((b.ref.imageViewBin = b.ref.imageViewBin.filter(
+                        (I) => I.opacity > 0,
+                    )),
+                        E.forEach((I) => l(b, I)),
+                        (E.length = 0));
                 },
             ),
-        })
+        });
     },
-    po = (e) => {
+    wo = (e) => {
         let { addFilter: t, utils: i } = e,
             { Type: a, createRoute: n, isFile: l } = i,
-            o = uu(e)
+            o = Yu(e);
         return (
             t('CREATE_VIEW', (r) => {
-                let { is: s, view: p, query: c } = r
-                if (!s('file') || !c('GET_ALLOW_IMAGE_PREVIEW')) return
-                let d = ({ root: h, props: I }) => {
-                        let { id: b } = I,
-                            T = c('GET_ITEM', b)
-                        if (!T || !l(T.file) || T.archived) return
-                        let v = T.file
-                        if (!Tm(v) || !c('GET_IMAGE_PREVIEW_FILTER_ITEM')(T)) return
-                        let y = 'createImageBitmap' in (window || {}),
-                            E = c('GET_IMAGE_PREVIEW_MAX_FILE_SIZE')
-                        if (!y && E && v.size > E) return
-                        h.ref.imagePreview = p.appendChildView(p.createChildView(o, { id: b }))
-                        let _ = h.query('GET_IMAGE_PREVIEW_HEIGHT')
-                        _ && h.dispatch('DID_UPDATE_PANEL_HEIGHT', { id: T.id, height: _ })
-                        let x = !y && v.size > c('GET_IMAGE_PREVIEW_MAX_INSTANT_PREVIEW_FILE_SIZE')
-                        h.dispatch('DID_IMAGE_PREVIEW_CONTAINER_CREATE', { id: b }, x)
+                let { is: s, view: p, query: c } = r;
+                if (!s('file') || !c('GET_ALLOW_IMAGE_PREVIEW')) return;
+                let d = ({ root: h, props: v }) => {
+                        let { id: b } = v,
+                            E = c('GET_ITEM', b);
+                        if (!E || !l(E.file) || E.archived) return;
+                        let I = E.file;
+                        if (!Qm(I) || !c('GET_IMAGE_PREVIEW_FILTER_ITEM')(E))
+                            return;
+                        let R = 'createImageBitmap' in (window || {}),
+                            w = c('GET_IMAGE_PREVIEW_MAX_FILE_SIZE');
+                        if (!R && w && I.size > w) return;
+                        h.ref.imagePreview = p.appendChildView(
+                            p.createChildView(o, { id: b }),
+                        );
+                        let T = h.query('GET_IMAGE_PREVIEW_HEIGHT');
+                        T &&
+                            h.dispatch('DID_UPDATE_PANEL_HEIGHT', {
+                                id: E.id,
+                                height: T,
+                            });
+                        let x =
+                            !R &&
+                            I.size >
+                                c(
+                                    'GET_IMAGE_PREVIEW_MAX_INSTANT_PREVIEW_FILE_SIZE',
+                                );
+                        h.dispatch(
+                            'DID_IMAGE_PREVIEW_CONTAINER_CREATE',
+                            { id: b },
+                            x,
+                        );
                     },
-                    m = (h, I) => {
-                        if (!h.ref.imagePreview) return
-                        let { id: b } = I,
-                            T = h.query('GET_ITEM', { id: b })
-                        if (!T) return
-                        let v = h.query('GET_PANEL_ASPECT_RATIO'),
-                            y = h.query('GET_ITEM_PANEL_ASPECT_RATIO'),
-                            E = h.query('GET_IMAGE_PREVIEW_HEIGHT')
-                        if (v || y || E) return
-                        let { imageWidth: _, imageHeight: x } = h.ref
-                        if (!_ || !x) return
-                        let R = h.query('GET_IMAGE_PREVIEW_MIN_HEIGHT'),
-                            z = h.query('GET_IMAGE_PREVIEW_MAX_HEIGHT'),
-                            A = (T.getMetadata('exif') || {}).orientation || -1
+                    m = (h, v) => {
+                        if (!h.ref.imagePreview) return;
+                        let { id: b } = v,
+                            E = h.query('GET_ITEM', { id: b });
+                        if (!E) return;
+                        let I = h.query('GET_PANEL_ASPECT_RATIO'),
+                            R = h.query('GET_ITEM_PANEL_ASPECT_RATIO'),
+                            w = h.query('GET_IMAGE_PREVIEW_HEIGHT');
+                        if (I || R || w) return;
+                        let { imageWidth: T, imageHeight: x } = h.ref;
+                        if (!T || !x) return;
+                        let y = h.query('GET_IMAGE_PREVIEW_MIN_HEIGHT'),
+                            P = h.query('GET_IMAGE_PREVIEW_MAX_HEIGHT'),
+                            A = (E.getMetadata('exif') || {}).orientation || -1;
                         if (
-                            (A >= 5 && A <= 8 && ([_, x] = [x, _]),
-                            !co(T.file) || h.query('GET_IMAGE_PREVIEW_UPSCALE'))
+                            (A >= 5 && A <= 8 && ([T, x] = [x, T]),
+                            !_o(E.file) || h.query('GET_IMAGE_PREVIEW_UPSCALE'))
                         ) {
-                            let D = 2048 / _
-                            ;((_ *= D), (x *= D))
+                            let D = 2048 / T;
+                            ((T *= D), (x *= D));
                         }
-                        let B = x / _,
-                            w = (T.getMetadata('crop') || {}).aspectRatio || B,
-                            O = Math.max(R, Math.min(x, z)),
+                        let B = x / T,
+                            _ = (E.getMetadata('crop') || {}).aspectRatio || B,
+                            F = Math.max(y, Math.min(x, P)),
                             S = h.rect.element.width,
-                            L = Math.min(S * w, O)
-                        h.dispatch('DID_UPDATE_PANEL_HEIGHT', { id: T.id, height: L })
+                            L = Math.min(S * _, F);
+                        h.dispatch('DID_UPDATE_PANEL_HEIGHT', {
+                            id: E.id,
+                            height: L,
+                        });
                     },
                     u = ({ root: h }) => {
-                        h.ref.shouldRescale = !0
+                        h.ref.shouldRescale = !0;
                     },
-                    g = ({ root: h, action: I }) => {
-                        I.change.key === 'crop' && (h.ref.shouldRescale = !0)
+                    g = ({ root: h, action: v }) => {
+                        v.change.key === 'crop' && (h.ref.shouldRescale = !0);
                     },
-                    f = ({ root: h, action: I }) => {
-                        ;((h.ref.imageWidth = I.width),
-                            (h.ref.imageHeight = I.height),
+                    f = ({ root: h, action: v }) => {
+                        ((h.ref.imageWidth = v.width),
+                            (h.ref.imageHeight = v.height),
                             (h.ref.shouldRescale = !0),
                             (h.ref.shouldDrawPreview = !0),
-                            h.dispatch('KICK'))
-                    }
+                            h.dispatch('KICK'));
+                    };
                 p.registerWriter(
                     n(
                         {
@@ -9976,22 +11476,24 @@ var Tm = (e) => /^image/.test(e.type),
                             DID_IMAGE_PREVIEW_CALCULATE_SIZE: f,
                             DID_UPDATE_ITEM_METADATA: g,
                         },
-                        ({ root: h, props: I }) => {
+                        ({ root: h, props: v }) => {
                             h.ref.imagePreview &&
                                 (h.rect.element.hidden ||
-                                    (h.ref.shouldRescale && (m(h, I), (h.ref.shouldRescale = !1)),
+                                    (h.ref.shouldRescale &&
+                                        (m(h, v), (h.ref.shouldRescale = !1)),
                                     h.ref.shouldDrawPreview &&
                                         (requestAnimationFrame(() => {
                                             requestAnimationFrame(() => {
-                                                h.dispatch('DID_FINISH_CALCULATE_PREVIEWSIZE', {
-                                                    id: I.id,
-                                                })
-                                            })
+                                                h.dispatch(
+                                                    'DID_FINISH_CALCULATE_PREVIEWSIZE',
+                                                    { id: v.id },
+                                                );
+                                            });
                                         }),
-                                        (h.ref.shouldDrawPreview = !1))))
+                                        (h.ref.shouldDrawPreview = !1))));
                         },
                     ),
-                )
+                );
             }),
             {
                 options: {
@@ -10010,57 +11512,65 @@ var Tm = (e) => /^image/.test(e.type),
                     imagePreviewMarkupFilter: [() => !0, a.FUNCTION],
                 },
             }
-        )
+        );
     },
-    gu = typeof window < 'u' && typeof window.document < 'u'
-gu && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: po }))
-var mo = po
-var fu = (e) => /^image/.test(e.type),
-    hu = (e, t) => {
-        let i = new Image()
-        ;((i.onload = () => {
+    qu = typeof window < 'u' && typeof window.document < 'u';
+qu &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: wo }),
+    );
+var Lo = wo;
+var $u = (e) => /^image/.test(e.type),
+    Xu = (e, t) => {
+        let i = new Image();
+        ((i.onload = () => {
             let a = i.naturalWidth,
-                n = i.naturalHeight
-            ;((i = null), t({ width: a, height: n }))
+                n = i.naturalHeight;
+            ((i = null), t({ width: a, height: n }));
         }),
             (i.onerror = () => t(null)),
-            (i.src = e))
+            (i.src = e));
     },
-    uo = ({ addFilter: e, utils: t }) => {
-        let { Type: i } = t
+    Mo = ({ addFilter: e, utils: t }) => {
+        let { Type: i } = t;
         return (
             e(
                 'DID_LOAD_ITEM',
                 (a, { query: n }) =>
                     new Promise((l, o) => {
-                        let r = a.file
-                        if (!fu(r) || !n('GET_ALLOW_IMAGE_RESIZE')) return l(a)
+                        let r = a.file;
+                        if (!$u(r) || !n('GET_ALLOW_IMAGE_RESIZE')) return l(a);
                         let s = n('GET_IMAGE_RESIZE_MODE'),
                             p = n('GET_IMAGE_RESIZE_TARGET_WIDTH'),
                             c = n('GET_IMAGE_RESIZE_TARGET_HEIGHT'),
-                            d = n('GET_IMAGE_RESIZE_UPSCALE')
-                        if (p === null && c === null) return l(a)
+                            d = n('GET_IMAGE_RESIZE_UPSCALE');
+                        if (p === null && c === null) return l(a);
                         let m = p === null ? c : p,
                             u = c === null ? m : c,
-                            g = URL.createObjectURL(r)
-                        hu(g, (f) => {
-                            if ((URL.revokeObjectURL(g), !f)) return l(a)
-                            let { width: h, height: I } = f,
-                                b = (a.getMetadata('exif') || {}).orientation || -1
-                            if ((b >= 5 && b <= 8 && ([h, I] = [I, h]), h === m && I === u))
-                                return l(a)
+                            g = URL.createObjectURL(r);
+                        Xu(g, (f) => {
+                            if ((URL.revokeObjectURL(g), !f)) return l(a);
+                            let { width: h, height: v } = f,
+                                b =
+                                    (a.getMetadata('exif') || {}).orientation ||
+                                    -1;
+                            if (
+                                (b >= 5 && b <= 8 && ([h, v] = [v, h]),
+                                h === m && v === u)
+                            )
+                                return l(a);
                             if (!d) {
                                 if (s === 'cover') {
-                                    if (h <= m || I <= u) return l(a)
-                                } else if (h <= m && I <= m) return l(a)
+                                    if (h <= m || v <= u) return l(a);
+                                } else if (h <= m && v <= m) return l(a);
                             }
-                            ;(a.setMetadata('resize', {
+                            (a.setMetadata('resize', {
                                 mode: s,
                                 upscale: d,
                                 size: { width: m, height: u },
                             }),
-                                l(a))
-                        })
+                                l(a));
+                        });
                     }),
             ),
             {
@@ -10072,23 +11582,26 @@ var fu = (e) => /^image/.test(e.type),
                     imageResizeTargetHeight: [null, i.INT],
                 },
             }
-        )
+        );
     },
-    bu = typeof window < 'u' && typeof window.document < 'u'
-bu && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: uo }))
-var go = uo
-var Eu = (e) => /^image/.test(e.type),
-    Tu = (e) => e.substr(0, e.lastIndexOf('.')) || e,
-    Iu = { jpeg: 'jpg', 'svg+xml': 'svg' },
-    vu = (e, t) => {
-        let i = Tu(e),
+    Ku = typeof window < 'u' && typeof window.document < 'u';
+Ku &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: Mo }),
+    );
+var Ao = Mo;
+var Zu = (e) => /^image/.test(e.type),
+    Qu = (e) => e.substr(0, e.lastIndexOf('.')) || e,
+    Ju = { jpeg: 'jpg', 'svg+xml': 'svg' },
+    eg = (e, t) => {
+        let i = Qu(e),
             a = t.split('/')[1],
-            n = Iu[a] || a
-        return `${i}.${n}`
+            n = Ju[a] || a;
+        return `${i}.${n}`;
     },
-    xu = (e) => (/jpeg|png|svg\+xml/.test(e) ? e : 'image/jpeg'),
-    yu = (e) => /^image/.test(e.type),
-    Ru = {
+    tg = (e) => (/jpeg|png|svg\+xml/.test(e) ? e : 'image/jpeg'),
+    ig = (e) => /^image/.test(e.type),
+    ag = {
         1: () => [1, 0, 0, 1, 0, 0],
         2: (e) => [-1, 0, 0, 1, e, 0],
         3: (e, t) => [-1, 0, 0, -1, e, t],
@@ -10098,13 +11611,13 @@ var Eu = (e) => /^image/.test(e.type),
         7: (e, t) => [0, -1, -1, 0, t, e],
         8: (e) => [0, -1, 1, 0, 0, e],
     },
-    Su = (e, t, i) => (i === -1 && (i = 1), Ru[i](e, t)),
-    qt = (e, t) => ({ x: e, y: t }),
-    _u = (e, t) => e.x * t.x + e.y * t.y,
-    fo = (e, t) => qt(e.x - t.x, e.y - t.y),
-    wu = (e, t) => _u(fo(e, t), fo(e, t)),
-    ho = (e, t) => Math.sqrt(wu(e, t)),
-    bo = (e, t) => {
+    ng = (e, t, i) => (i === -1 && (i = 1), ag[i](e, t)),
+    ei = (e, t) => ({ x: e, y: t }),
+    lg = (e, t) => e.x * t.x + e.y * t.y,
+    Po = (e, t) => ei(e.x - t.x, e.y - t.y),
+    og = (e, t) => lg(Po(e, t), Po(e, t)),
+    zo = (e, t) => Math.sqrt(og(e, t)),
+    Fo = (e, t) => {
         let i = e,
             a = 1.5707963267948966,
             n = t,
@@ -10115,150 +11628,167 @@ var Eu = (e) => /^image/.test(e.type),
             p = Math.cos(l),
             c = i / o,
             d = c * r,
-            m = c * s
-        return qt(p * d, p * m)
+            m = c * s;
+        return ei(p * d, p * m);
     },
-    Lu = (e, t) => {
+    rg = (e, t) => {
         let i = e.width,
             a = e.height,
-            n = bo(i, t),
-            l = bo(a, t),
-            o = qt(e.x + Math.abs(n.x), e.y - Math.abs(n.y)),
-            r = qt(e.x + e.width + Math.abs(l.y), e.y + Math.abs(l.x)),
-            s = qt(e.x - Math.abs(l.y), e.y + e.height - Math.abs(l.x))
-        return { width: ho(o, r), height: ho(o, s) }
+            n = Fo(i, t),
+            l = Fo(a, t),
+            o = ei(e.x + Math.abs(n.x), e.y - Math.abs(n.y)),
+            r = ei(e.x + e.width + Math.abs(l.y), e.y + Math.abs(l.x)),
+            s = ei(e.x - Math.abs(l.y), e.y + e.height - Math.abs(l.x));
+        return { width: zo(o, r), height: zo(o, s) };
     },
-    Io = (e, t, i = 0, a = { x: 0.5, y: 0.5 }) => {
+    Co = (e, t, i = 0, a = { x: 0.5, y: 0.5 }) => {
         let n = a.x > 0.5 ? 1 - a.x : a.x,
             l = a.y > 0.5 ? 1 - a.y : a.y,
             o = n * 2 * e.width,
             r = l * 2 * e.height,
-            s = Lu(t, i)
-        return Math.max(s.width / o, s.height / r)
+            s = rg(t, i);
+        return Math.max(s.width / o, s.height / r);
     },
-    vo = (e, t) => {
+    Bo = (e, t) => {
         let i = e.width,
-            a = i * t
-        a > e.height && ((a = e.height), (i = a / t))
+            a = i * t;
+        a > e.height && ((a = e.height), (i = a / t));
         let n = (e.width - i) * 0.5,
-            l = (e.height - a) * 0.5
-        return { x: n, y: l, width: i, height: a }
+            l = (e.height - a) * 0.5;
+        return { x: n, y: l, width: i, height: a };
     },
-    Eo = (e, t, i = 1) => {
+    Oo = (e, t, i = 1) => {
         let a = e.height / e.width,
             n = 1,
             l = t,
             o = 1,
-            r = a
-        r > l && ((r = l), (o = r / a))
+            r = a;
+        r > l && ((r = l), (o = r / a));
         let s = Math.max(n / o, l / r),
             p = e.width / (i * s * o),
-            c = p * t
-        return { width: p, height: c }
+            c = p * t;
+        return { width: p, height: c };
     },
-    xo = (e) => {
-        ;((e.width = 1), (e.height = 1), e.getContext('2d').clearRect(0, 0, 1, 1))
+    ko = (e) => {
+        ((e.width = 1),
+            (e.height = 1),
+            e.getContext('2d').clearRect(0, 0, 1, 1));
     },
-    To = (e) => e && (e.horizontal || e.vertical),
-    Mu = (e, t, i) => {
-        if (t <= 1 && !To(i)) return ((e.width = e.naturalWidth), (e.height = e.naturalHeight), e)
+    Do = (e) => e && (e.horizontal || e.vertical),
+    sg = (e, t, i) => {
+        if (t <= 1 && !Do(i))
+            return (
+                (e.width = e.naturalWidth), (e.height = e.naturalHeight), e
+            );
         let a = document.createElement('canvas'),
             n = e.naturalWidth,
             l = e.naturalHeight,
-            o = t >= 5 && t <= 8
-        o ? ((a.width = l), (a.height = n)) : ((a.width = n), (a.height = l))
-        let r = a.getContext('2d')
-        if ((t && r.transform.apply(r, Su(n, l, t)), To(i))) {
-            let s = [1, 0, 0, 1, 0, 0]
-            ;(((!o && i.horizontal) || o & i.vertical) && ((s[0] = -1), (s[4] = n)),
-                ((!o && i.vertical) || (o && i.horizontal)) && ((s[3] = -1), (s[5] = l)),
-                r.transform(...s))
+            o = t >= 5 && t <= 8;
+        o ? ((a.width = l), (a.height = n)) : ((a.width = n), (a.height = l));
+        let r = a.getContext('2d');
+        if ((t && r.transform.apply(r, ng(n, l, t)), Do(i))) {
+            let s = [1, 0, 0, 1, 0, 0];
+            (((!o && i.horizontal) || o & i.vertical) &&
+                ((s[0] = -1), (s[4] = n)),
+                ((!o && i.vertical) || (o && i.horizontal)) &&
+                    ((s[3] = -1), (s[5] = l)),
+                r.transform(...s));
         }
-        return (r.drawImage(e, 0, 0, n, l), a)
+        return (r.drawImage(e, 0, 0, n, l), a);
     },
-    Au = (e, t, i = {}, a = {}) => {
+    cg = (e, t, i = {}, a = {}) => {
         let { canvasMemoryLimit: n, background: l = null } = a,
             o = i.zoom || 1,
-            r = Mu(e, t, i.flip),
+            r = sg(e, t, i.flip),
             s = { width: r.width, height: r.height },
             p = i.aspectRatio || s.height / s.width,
-            c = Eo(s, p, o)
+            c = Oo(s, p, o);
         if (n) {
-            let T = c.width * c.height
-            if (T > n) {
-                let v = Math.sqrt(n) / Math.sqrt(T)
-                ;((s.width = Math.floor(s.width * v)),
-                    (s.height = Math.floor(s.height * v)),
-                    (c = Eo(s, p, o)))
+            let E = c.width * c.height;
+            if (E > n) {
+                let I = Math.sqrt(n) / Math.sqrt(E);
+                ((s.width = Math.floor(s.width * I)),
+                    (s.height = Math.floor(s.height * I)),
+                    (c = Oo(s, p, o)));
             }
         }
         let d = document.createElement('canvas'),
             m = { x: c.width * 0.5, y: c.height * 0.5 },
             u = { x: 0, y: 0, width: c.width, height: c.height, center: m },
             g = typeof i.scaleToFit > 'u' || i.scaleToFit,
-            f = o * Io(s, vo(u, p), i.rotation, g ? i.center : { x: 0.5, y: 0.5 })
-        ;((d.width = Math.round(c.width / f)),
+            f =
+                o *
+                Co(s, Bo(u, p), i.rotation, g ? i.center : { x: 0.5, y: 0.5 });
+        ((d.width = Math.round(c.width / f)),
             (d.height = Math.round(c.height / f)),
             (m.x /= f),
-            (m.y /= f))
+            (m.y /= f));
         let h = {
                 x: m.x - s.width * (i.center ? i.center.x : 0.5),
                 y: m.y - s.height * (i.center ? i.center.y : 0.5),
             },
-            I = d.getContext('2d')
-        ;(l && ((I.fillStyle = l), I.fillRect(0, 0, d.width, d.height)),
-            I.translate(m.x, m.y),
-            I.rotate(i.rotation || 0),
-            I.drawImage(r, h.x - m.x, h.y - m.y, s.width, s.height))
-        let b = I.getImageData(0, 0, d.width, d.height)
-        return (xo(d), b)
+            v = d.getContext('2d');
+        (l && ((v.fillStyle = l), v.fillRect(0, 0, d.width, d.height)),
+            v.translate(m.x, m.y),
+            v.rotate(i.rotation || 0),
+            v.drawImage(r, h.x - m.x, h.y - m.y, s.width, s.height));
+        let b = v.getImageData(0, 0, d.width, d.height);
+        return (ko(d), b);
     },
-    Pu = typeof window < 'u' && typeof window.document < 'u'
-Pu &&
+    dg = typeof window < 'u' && typeof window.document < 'u';
+dg &&
     (HTMLCanvasElement.prototype.toBlob ||
         Object.defineProperty(HTMLCanvasElement.prototype, 'toBlob', {
             value: function (e, t, i) {
-                var a = this.toDataURL(t, i).split(',')[1]
+                var a = this.toDataURL(t, i).split(',')[1];
                 setTimeout(function () {
-                    for (var n = atob(a), l = n.length, o = new Uint8Array(l), r = 0; r < l; r++)
-                        o[r] = n.charCodeAt(r)
-                    e(new Blob([o], { type: t || 'image/png' }))
-                })
+                    for (
+                        var n = atob(a),
+                            l = n.length,
+                            o = new Uint8Array(l),
+                            r = 0;
+                        r < l;
+                        r++
+                    )
+                        o[r] = n.charCodeAt(r);
+                    e(new Blob([o], { type: t || 'image/png' }));
+                });
             },
-        }))
-var zu = (e, t, i = null) =>
+        }));
+var pg = (e, t, i = null) =>
         new Promise((a) => {
-            let n = i ? i(e) : e
+            let n = i ? i(e) : e;
             Promise.resolve(n).then((l) => {
-                l.toBlob(a, t.type, t.quality)
-            })
+                l.toBlob(a, t.type, t.quality);
+            });
         }),
-    Ri = (e, t) => $t(e.x * t, e.y * t),
-    Si = (e, t) => $t(e.x + t.x, e.y + t.y),
-    yo = (e) => {
-        let t = Math.sqrt(e.x * e.x + e.y * e.y)
-        return t === 0 ? { x: 0, y: 0 } : $t(e.x / t, e.y / t)
+    zi = (e, t) => ti(e.x * t, e.y * t),
+    Fi = (e, t) => ti(e.x + t.x, e.y + t.y),
+    No = (e) => {
+        let t = Math.sqrt(e.x * e.x + e.y * e.y);
+        return t === 0 ? { x: 0, y: 0 } : ti(e.x / t, e.y / t);
     },
-    qe = (e, t, i) => {
+    st = (e, t, i) => {
         let a = Math.cos(t),
             n = Math.sin(t),
-            l = $t(e.x - i.x, e.y - i.y)
-        return $t(i.x + a * l.x - n * l.y, i.y + n * l.x + a * l.y)
+            l = ti(e.x - i.x, e.y - i.y);
+        return ti(i.x + a * l.x - n * l.y, i.y + n * l.x + a * l.y);
     },
-    $t = (e = 0, t = 0) => ({ x: e, y: t }),
-    me = (e, t, i = 1, a) => {
-        if (typeof e == 'string') return parseFloat(e) * i
-        if (typeof e == 'number') return e * (a ? t[a] : Math.min(t.width, t.height))
+    ti = (e = 0, t = 0) => ({ x: e, y: t }),
+    he = (e, t, i = 1, a) => {
+        if (typeof e == 'string') return parseFloat(e) * i;
+        if (typeof e == 'number')
+            return e * (a ? t[a] : Math.min(t.width, t.height));
     },
-    ct = (e, t, i) => {
+    Rt = (e, t, i) => {
         let a = e.borderStyle || e.lineStyle || 'solid',
             n = e.backgroundColor || e.fontColor || 'transparent',
             l = e.borderColor || e.lineColor || 'transparent',
-            o = me(e.borderWidth || e.lineWidth, t, i),
+            o = he(e.borderWidth || e.lineWidth, t, i),
             r = e.lineCap || 'round',
             s = e.lineJoin || 'round',
-            p = typeof a == 'string' ? '' : a.map((d) => me(d, t, i)).join(','),
-            c = e.opacity || 1
+            p = typeof a == 'string' ? '' : a.map((d) => he(d, t, i)).join(','),
+            c = e.opacity || 1;
         return {
             'stroke-linecap': r,
             'stroke-linejoin': s,
@@ -10267,50 +11797,55 @@ var zu = (e, t, i = null) =>
             stroke: l,
             fill: n,
             opacity: c,
-        }
+        };
     },
-    Le = (e) => e != null,
-    wt = (e, t, i = 1) => {
-        let a = me(e.x, t, i, 'width') || me(e.left, t, i, 'width'),
-            n = me(e.y, t, i, 'height') || me(e.top, t, i, 'height'),
-            l = me(e.width, t, i, 'width'),
-            o = me(e.height, t, i, 'height'),
-            r = me(e.right, t, i, 'width'),
-            s = me(e.bottom, t, i, 'height')
+    Ce = (e) => e != null,
+    kt = (e, t, i = 1) => {
+        let a = he(e.x, t, i, 'width') || he(e.left, t, i, 'width'),
+            n = he(e.y, t, i, 'height') || he(e.top, t, i, 'height'),
+            l = he(e.width, t, i, 'width'),
+            o = he(e.height, t, i, 'height'),
+            r = he(e.right, t, i, 'width'),
+            s = he(e.bottom, t, i, 'height');
         return (
-            Le(n) || (Le(o) && Le(s) ? (n = t.height - o - s) : (n = s)),
-            Le(a) || (Le(l) && Le(r) ? (a = t.width - l - r) : (a = r)),
-            Le(l) || (Le(a) && Le(r) ? (l = t.width - a - r) : (l = 0)),
-            Le(o) || (Le(n) && Le(s) ? (o = t.height - n - s) : (o = 0)),
+            Ce(n) || (Ce(o) && Ce(s) ? (n = t.height - o - s) : (n = s)),
+            Ce(a) || (Ce(l) && Ce(r) ? (a = t.width - l - r) : (a = r)),
+            Ce(l) || (Ce(a) && Ce(r) ? (l = t.width - a - r) : (l = 0)),
+            Ce(o) || (Ce(n) && Ce(s) ? (o = t.height - n - s) : (o = 0)),
             { x: a || 0, y: n || 0, width: l || 0, height: o || 0 }
-        )
+        );
     },
-    Ou = (e) => e.map((t, i) => `${i === 0 ? 'M' : 'L'} ${t.x} ${t.y}`).join(' '),
-    Ne = (e, t) => Object.keys(t).forEach((i) => e.setAttribute(i, t[i])),
-    Fu = 'http://www.w3.org/2000/svg',
-    _t = (e, t) => {
-        let i = document.createElementNS(Fu, e)
-        return (t && Ne(i, t), i)
+    mg = (e) =>
+        e.map((t, i) => `${i === 0 ? 'M' : 'L'} ${t.x} ${t.y}`).join(' '),
+    Xe = (e, t) => Object.keys(t).forEach((i) => e.setAttribute(i, t[i])),
+    ug = 'http://www.w3.org/2000/svg',
+    Bt = (e, t) => {
+        let i = document.createElementNS(ug, e);
+        return (t && Xe(i, t), i);
     },
-    Du = (e) => Ne(e, { ...e.rect, ...e.styles }),
-    Cu = (e) => {
+    gg = (e) => Xe(e, { ...e.rect, ...e.styles }),
+    fg = (e) => {
         let t = e.rect.x + e.rect.width * 0.5,
             i = e.rect.y + e.rect.height * 0.5,
             a = e.rect.width * 0.5,
-            n = e.rect.height * 0.5
-        return Ne(e, { cx: t, cy: i, rx: a, ry: n, ...e.styles })
+            n = e.rect.height * 0.5;
+        return Xe(e, { cx: t, cy: i, rx: a, ry: n, ...e.styles });
     },
-    Bu = { contain: 'xMidYMid meet', cover: 'xMidYMid slice' },
-    Nu = (e, t) => {
-        Ne(e, { ...e.rect, ...e.styles, preserveAspectRatio: Bu[t.fit] || 'none' })
+    hg = { contain: 'xMidYMid meet', cover: 'xMidYMid slice' },
+    bg = (e, t) => {
+        Xe(e, {
+            ...e.rect,
+            ...e.styles,
+            preserveAspectRatio: hg[t.fit] || 'none',
+        });
     },
-    ku = { left: 'start', center: 'middle', right: 'end' },
-    Vu = (e, t, i, a) => {
-        let n = me(t.fontSize, i, a),
+    Eg = { left: 'start', center: 'middle', right: 'end' },
+    Tg = (e, t, i, a) => {
+        let n = he(t.fontSize, i, a),
             l = t.fontFamily || 'sans-serif',
             o = t.fontWeight || 'normal',
-            r = ku[t.textAlign] || 'start'
-        ;(Ne(e, {
+            r = Eg[t.textAlign] || 'start';
+        (Xe(e, {
             ...e.rect,
             ...e.styles,
             'stroke-width': 0,
@@ -10320,380 +11855,426 @@ var zu = (e, t, i = null) =>
             'text-anchor': r,
         }),
             e.text !== t.text &&
-                ((e.text = t.text), (e.textContent = t.text.length ? t.text : ' ')))
+                ((e.text = t.text),
+                (e.textContent = t.text.length ? t.text : ' ')));
     },
-    Gu = (e, t, i, a) => {
-        Ne(e, { ...e.rect, ...e.styles, fill: 'none' })
+    vg = (e, t, i, a) => {
+        Xe(e, { ...e.rect, ...e.styles, fill: 'none' });
         let n = e.childNodes[0],
             l = e.childNodes[1],
             o = e.childNodes[2],
             r = e.rect,
-            s = { x: e.rect.x + e.rect.width, y: e.rect.y + e.rect.height }
-        if ((Ne(n, { x1: r.x, y1: r.y, x2: s.x, y2: s.y }), !t.lineDecoration)) return
-        ;((l.style.display = 'none'), (o.style.display = 'none'))
-        let p = yo({ x: s.x - r.x, y: s.y - r.y }),
-            c = me(0.05, i, a)
+            s = { x: e.rect.x + e.rect.width, y: e.rect.y + e.rect.height };
+        if ((Xe(n, { x1: r.x, y1: r.y, x2: s.x, y2: s.y }), !t.lineDecoration))
+            return;
+        ((l.style.display = 'none'), (o.style.display = 'none'));
+        let p = No({ x: s.x - r.x, y: s.y - r.y }),
+            c = he(0.05, i, a);
         if (t.lineDecoration.indexOf('arrow-begin') !== -1) {
-            let d = Ri(p, c),
-                m = Si(r, d),
-                u = qe(r, 2, m),
-                g = qe(r, -2, m)
-            Ne(l, { style: 'display:block;', d: `M${u.x},${u.y} L${r.x},${r.y} L${g.x},${g.y}` })
+            let d = zi(p, c),
+                m = Fi(r, d),
+                u = st(r, 2, m),
+                g = st(r, -2, m);
+            Xe(l, {
+                style: 'display:block;',
+                d: `M${u.x},${u.y} L${r.x},${r.y} L${g.x},${g.y}`,
+            });
         }
         if (t.lineDecoration.indexOf('arrow-end') !== -1) {
-            let d = Ri(p, -c),
-                m = Si(s, d),
-                u = qe(s, 2, m),
-                g = qe(s, -2, m)
-            Ne(o, { style: 'display:block;', d: `M${u.x},${u.y} L${s.x},${s.y} L${g.x},${g.y}` })
+            let d = zi(p, -c),
+                m = Fi(s, d),
+                u = st(s, 2, m),
+                g = st(s, -2, m);
+            Xe(o, {
+                style: 'display:block;',
+                d: `M${u.x},${u.y} L${s.x},${s.y} L${g.x},${g.y}`,
+            });
         }
     },
-    Uu = (e, t, i, a) => {
-        Ne(e, {
+    Ig = (e, t, i, a) => {
+        Xe(e, {
             ...e.styles,
             fill: 'none',
-            d: Ou(t.points.map((n) => ({ x: me(n.x, i, a, 'width'), y: me(n.y, i, a, 'height') }))),
-        })
+            d: mg(
+                t.points.map((n) => ({
+                    x: he(n.x, i, a, 'width'),
+                    y: he(n.y, i, a, 'height'),
+                })),
+            ),
+        });
     },
-    yi = (e) => (t) => _t(e, { id: t.id }),
-    Wu = (e) => {
-        let t = _t('image', {
+    Pi = (e) => (t) => Bt(e, { id: t.id }),
+    xg = (e) => {
+        let t = Bt('image', {
             id: e.id,
             'stroke-linecap': 'round',
             'stroke-linejoin': 'round',
             opacity: '0',
-        })
+        });
         return (
             (t.onload = () => {
-                t.setAttribute('opacity', e.opacity || 1)
+                t.setAttribute('opacity', e.opacity || 1);
             }),
-            t.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', e.src),
+            t.setAttributeNS(
+                'http://www.w3.org/1999/xlink',
+                'xlink:href',
+                e.src,
+            ),
             t
-        )
+        );
     },
-    Hu = (e) => {
-        let t = _t('g', { id: e.id, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-            i = _t('line')
-        t.appendChild(i)
-        let a = _t('path')
-        t.appendChild(a)
-        let n = _t('path')
-        return (t.appendChild(n), t)
+    yg = (e) => {
+        let t = Bt('g', {
+                id: e.id,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round',
+            }),
+            i = Bt('line');
+        t.appendChild(i);
+        let a = Bt('path');
+        t.appendChild(a);
+        let n = Bt('path');
+        return (t.appendChild(n), t);
     },
-    ju = {
-        image: Wu,
-        rect: yi('rect'),
-        ellipse: yi('ellipse'),
-        text: yi('text'),
-        path: yi('path'),
-        line: Hu,
+    Rg = {
+        image: xg,
+        rect: Pi('rect'),
+        ellipse: Pi('ellipse'),
+        text: Pi('text'),
+        path: Pi('path'),
+        line: yg,
     },
-    Yu = { rect: Du, ellipse: Cu, image: Nu, text: Vu, path: Uu, line: Gu },
-    qu = (e, t) => ju[e](t),
-    $u = (e, t, i, a, n) => {
-        ;(t !== 'path' && (e.rect = wt(i, a, n)), (e.styles = ct(i, a, n)), Yu[t](e, i, a, n))
+    Sg = { rect: gg, ellipse: fg, image: bg, text: Tg, path: Ig, line: vg },
+    _g = (e, t) => Rg[e](t),
+    wg = (e, t, i, a, n) => {
+        (t !== 'path' && (e.rect = kt(i, a, n)),
+            (e.styles = Rt(i, a, n)),
+            Sg[t](e, i, a, n));
     },
-    Ro = (e, t) => (e[1].zIndex > t[1].zIndex ? 1 : e[1].zIndex < t[1].zIndex ? -1 : 0),
-    Xu = (e, t = {}, i, a) =>
+    Vo = (e, t) =>
+        e[1].zIndex > t[1].zIndex ? 1 : e[1].zIndex < t[1].zIndex ? -1 : 0,
+    Lg = (e, t = {}, i, a) =>
         new Promise((n) => {
             let { background: l = null } = a,
-                o = new FileReader()
-            ;((o.onloadend = () => {
+                o = new FileReader();
+            ((o.onloadend = () => {
                 let r = o.result,
-                    s = document.createElement('div')
-                ;((s.style.cssText =
+                    s = document.createElement('div');
+                ((s.style.cssText =
                     'position:absolute;pointer-events:none;width:0;height:0;visibility:hidden;'),
-                    (s.innerHTML = r))
-                let p = s.querySelector('svg')
-                document.body.appendChild(s)
-                let c = p.getBBox()
-                s.parentNode.removeChild(s)
+                    (s.innerHTML = r));
+                let p = s.querySelector('svg');
+                document.body.appendChild(s);
+                let c = p.getBBox();
+                s.parentNode.removeChild(s);
                 let d = s.querySelector('title'),
                     m = p.getAttribute('viewBox') || '',
                     u = p.getAttribute('width') || '',
                     g = p.getAttribute('height') || '',
                     f = parseFloat(u) || null,
                     h = parseFloat(g) || null,
-                    I = (u.match(/[a-z]+/) || [])[0] || '',
+                    v = (u.match(/[a-z]+/) || [])[0] || '',
                     b = (g.match(/[a-z]+/) || [])[0] || '',
-                    T = m.split(' ').map(parseFloat),
-                    v = T.length ? { x: T[0], y: T[1], width: T[2], height: T[3] } : c,
-                    y = f ?? v.width,
-                    E = h ?? v.height
-                ;((p.style.overflow = 'visible'),
-                    p.setAttribute('width', y),
-                    p.setAttribute('height', E))
-                let _ = ''
+                    E = m.split(' ').map(parseFloat),
+                    I = E.length
+                        ? { x: E[0], y: E[1], width: E[2], height: E[3] }
+                        : c,
+                    R = f ?? I.width,
+                    w = h ?? I.height;
+                ((p.style.overflow = 'visible'),
+                    p.setAttribute('width', R),
+                    p.setAttribute('height', w));
+                let T = '';
                 if (i && i.length) {
-                    let K = { width: y, height: E }
-                    ;((_ = i.sort(Ro).reduce((pe, k) => {
-                        let H = qu(k[0], k[1])
+                    let K = { width: R, height: w };
+                    ((T = i.sort(Vo).reduce((fe, k) => {
+                        let j = _g(k[0], k[1]);
                         return (
-                            $u(H, k[0], k[1], K),
-                            H.removeAttribute('id'),
-                            H.getAttribute('opacity') === 1 && H.removeAttribute('opacity'),
-                            pe +
+                            wg(j, k[0], k[1], K),
+                            j.removeAttribute('id'),
+                            j.getAttribute('opacity') === 1 &&
+                                j.removeAttribute('opacity'),
+                            fe +
                                 `
 ` +
-                                H.outerHTML +
+                                j.outerHTML +
                                 `
 `
-                        )
+                        );
                     }, '')),
-                        (_ = `
+                        (T = `
 
-<g>${_.replace(/&nbsp;/g, ' ')}</g>
+<g>${T.replace(/&nbsp;/g, ' ')}</g>
 
-`))
+`));
                 }
-                let x = t.aspectRatio || E / y,
-                    R = y,
-                    z = R * x,
-                    P = typeof t.scaleToFit > 'u' || t.scaleToFit,
+                let x = t.aspectRatio || w / R,
+                    y = R,
+                    P = y * x,
+                    z = typeof t.scaleToFit > 'u' || t.scaleToFit,
                     A = t.center ? t.center.x : 0.5,
                     B = t.center ? t.center.y : 0.5,
-                    w = Io(
-                        { width: y, height: E },
-                        vo({ width: R, height: z }, x),
+                    _ = Co(
+                        { width: R, height: w },
+                        Bo({ width: y, height: P }, x),
                         t.rotation,
-                        P ? { x: A, y: B } : { x: 0.5, y: 0.5 },
+                        z ? { x: A, y: B } : { x: 0.5, y: 0.5 },
                     ),
-                    O = t.zoom * w,
+                    F = t.zoom * _,
                     S = t.rotation * (180 / Math.PI),
-                    L = { x: R * 0.5, y: z * 0.5 },
-                    D = { x: L.x - y * A, y: L.y - E * B },
-                    F = [
+                    L = { x: y * 0.5, y: P * 0.5 },
+                    D = { x: L.x - R * A, y: L.y - w * B },
+                    O = [
                         `rotate(${S} ${L.x} ${L.y})`,
                         `translate(${L.x} ${L.y})`,
-                        `scale(${O})`,
+                        `scale(${F})`,
                         `translate(${-L.x} ${-L.y})`,
                         `translate(${D.x} ${D.y})`,
                     ],
-                    G = t.flip && t.flip.horizontal,
+                    U = t.flip && t.flip.horizontal,
                     C = t.flip && t.flip.vertical,
-                    q = [
-                        `scale(${G ? -1 : 1} ${C ? -1 : 1})`,
-                        `translate(${G ? -y : 0} ${C ? -E : 0})`,
+                    $ = [
+                        `scale(${U ? -1 : 1} ${C ? -1 : 1})`,
+                        `translate(${U ? -R : 0} ${C ? -w : 0})`,
                     ],
                     X = `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="${R}${I}" height="${z}${b}" 
-viewBox="0 0 ${R} ${z}" ${l ? 'style="background:' + l + '" ' : ''}
+<svg width="${y}${v}" height="${P}${b}" 
+viewBox="0 0 ${y} ${P}" ${l ? 'style="background:' + l + '" ' : ''}
 preserveAspectRatio="xMinYMin"
 xmlns:xlink="http://www.w3.org/1999/xlink"
 xmlns="http://www.w3.org/2000/svg">
 <!-- Generated by PQINA - https://pqina.nl/ -->
 <title>${d ? d.textContent : ''}</title>
-<g transform="${F.join(' ')}">
-<g transform="${q.join(' ')}">
-${p.outerHTML}${_}
+<g transform="${O.join(' ')}">
+<g transform="${$.join(' ')}">
+${p.outerHTML}${T}
 </g>
 </g>
-</svg>`
-                n(X)
+</svg>`;
+                n(X);
             }),
-                o.readAsText(e))
+                o.readAsText(e));
         }),
-    Ku = (e) => {
-        let t
+    Mg = (e) => {
+        let t;
         try {
-            t = new ImageData(e.width, e.height)
+            t = new ImageData(e.width, e.height);
         } catch {
-            t = document.createElement('canvas').getContext('2d').createImageData(e.width, e.height)
+            t = document
+                .createElement('canvas')
+                .getContext('2d')
+                .createImageData(e.width, e.height);
         }
-        return (t.data.set(e.data), t)
+        return (t.data.set(e.data), t);
     },
-    Zu = () => {
+    Ag = () => {
         let e = { resize: c, filter: p },
             t = (d, m) => (
                 d.forEach((u) => {
-                    m = e[u.type](m, u.data)
+                    m = e[u.type](m, u.data);
                 }),
                 m
             ),
             i = (d, m) => {
                 let u = d.transforms,
-                    g = null
+                    g = null;
                 if (
                     (u.forEach((f) => {
-                        f.type === 'filter' && (g = f)
+                        f.type === 'filter' && (g = f);
                     }),
                     g)
                 ) {
-                    let f = null
-                    ;(u.forEach((h) => {
-                        h.type === 'resize' && (f = h)
+                    let f = null;
+                    (u.forEach((h) => {
+                        h.type === 'resize' && (f = h);
                     }),
-                        f && ((f.data.matrix = g.data), (u = u.filter((h) => h.type !== 'filter'))))
+                        f &&
+                            ((f.data.matrix = g.data),
+                            (u = u.filter((h) => h.type !== 'filter'))));
                 }
-                m(t(u, d.imageData))
-            }
+                m(t(u, d.imageData));
+            };
         self.onmessage = (d) => {
             i(d.data.message, (m) => {
-                self.postMessage({ id: d.data.id, message: m }, [m.data.buffer])
-            })
-        }
+                self.postMessage({ id: d.data.id, message: m }, [
+                    m.data.buffer,
+                ]);
+            });
+        };
         let a = 1,
             n = 1,
-            l = 1
+            l = 1;
         function o(d, m, u) {
             let g = m[d] / 255,
                 f = m[d + 1] / 255,
                 h = m[d + 2] / 255,
-                I = m[d + 3] / 255,
-                b = g * u[0] + f * u[1] + h * u[2] + I * u[3] + u[4],
-                T = g * u[5] + f * u[6] + h * u[7] + I * u[8] + u[9],
-                v = g * u[10] + f * u[11] + h * u[12] + I * u[13] + u[14],
-                y = g * u[15] + f * u[16] + h * u[17] + I * u[18] + u[19],
-                E = Math.max(0, b * y) + a * (1 - y),
-                _ = Math.max(0, T * y) + n * (1 - y),
-                x = Math.max(0, v * y) + l * (1 - y)
-            ;((m[d] = Math.max(0, Math.min(1, E)) * 255),
-                (m[d + 1] = Math.max(0, Math.min(1, _)) * 255),
-                (m[d + 2] = Math.max(0, Math.min(1, x)) * 255))
+                v = m[d + 3] / 255,
+                b = g * u[0] + f * u[1] + h * u[2] + v * u[3] + u[4],
+                E = g * u[5] + f * u[6] + h * u[7] + v * u[8] + u[9],
+                I = g * u[10] + f * u[11] + h * u[12] + v * u[13] + u[14],
+                R = g * u[15] + f * u[16] + h * u[17] + v * u[18] + u[19],
+                w = Math.max(0, b * R) + a * (1 - R),
+                T = Math.max(0, E * R) + n * (1 - R),
+                x = Math.max(0, I * R) + l * (1 - R);
+            ((m[d] = Math.max(0, Math.min(1, w)) * 255),
+                (m[d + 1] = Math.max(0, Math.min(1, T)) * 255),
+                (m[d + 2] = Math.max(0, Math.min(1, x)) * 255));
         }
-        let r = self.JSON.stringify([1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0])
+        let r = self.JSON.stringify([
+            1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0,
+        ]);
         function s(d) {
-            return self.JSON.stringify(d || []) === r
+            return self.JSON.stringify(d || []) === r;
         }
         function p(d, m) {
-            if (!m || s(m)) return d
+            if (!m || s(m)) return d;
             let u = d.data,
                 g = u.length,
                 f = m[0],
                 h = m[1],
-                I = m[2],
+                v = m[2],
                 b = m[3],
-                T = m[4],
-                v = m[5],
-                y = m[6],
-                E = m[7],
-                _ = m[8],
+                E = m[4],
+                I = m[5],
+                R = m[6],
+                w = m[7],
+                T = m[8],
                 x = m[9],
-                R = m[10],
-                z = m[11],
-                P = m[12],
+                y = m[10],
+                P = m[11],
+                z = m[12],
                 A = m[13],
                 B = m[14],
-                w = m[15],
-                O = m[16],
+                _ = m[15],
+                F = m[16],
                 S = m[17],
                 L = m[18],
                 D = m[19],
-                F = 0,
-                G = 0,
+                O = 0,
+                U = 0,
                 C = 0,
-                q = 0,
+                $ = 0,
                 X = 0,
                 K = 0,
-                pe = 0,
+                fe = 0,
                 k = 0,
-                H = 0,
-                Y = 0,
-                oe = 0,
-                ee = 0
-            for (; F < g; F += 4)
-                ((G = u[F] / 255),
-                    (C = u[F + 1] / 255),
-                    (q = u[F + 2] / 255),
-                    (X = u[F + 3] / 255),
-                    (K = G * f + C * h + q * I + X * b + T),
-                    (pe = G * v + C * y + q * E + X * _ + x),
-                    (k = G * R + C * z + q * P + X * A + B),
-                    (H = G * w + C * O + q * S + X * L + D),
-                    (Y = Math.max(0, K * H) + a * (1 - H)),
-                    (oe = Math.max(0, pe * H) + n * (1 - H)),
-                    (ee = Math.max(0, k * H) + l * (1 - H)),
-                    (u[F] = Math.max(0, Math.min(1, Y)) * 255),
-                    (u[F + 1] = Math.max(0, Math.min(1, oe)) * 255),
-                    (u[F + 2] = Math.max(0, Math.min(1, ee)) * 255))
-            return d
+                j = 0,
+                q = 0,
+                de = 0,
+                ee = 0;
+            for (; O < g; O += 4)
+                ((U = u[O] / 255),
+                    (C = u[O + 1] / 255),
+                    ($ = u[O + 2] / 255),
+                    (X = u[O + 3] / 255),
+                    (K = U * f + C * h + $ * v + X * b + E),
+                    (fe = U * I + C * R + $ * w + X * T + x),
+                    (k = U * y + C * P + $ * z + X * A + B),
+                    (j = U * _ + C * F + $ * S + X * L + D),
+                    (q = Math.max(0, K * j) + a * (1 - j)),
+                    (de = Math.max(0, fe * j) + n * (1 - j)),
+                    (ee = Math.max(0, k * j) + l * (1 - j)),
+                    (u[O] = Math.max(0, Math.min(1, q)) * 255),
+                    (u[O + 1] = Math.max(0, Math.min(1, de)) * 255),
+                    (u[O + 2] = Math.max(0, Math.min(1, ee)) * 255));
+            return d;
         }
         function c(d, m) {
-            let { mode: u = 'contain', upscale: g = !1, width: f, height: h, matrix: I } = m
-            if (((I = !I || s(I) ? null : I), !f && !h)) return p(d, I)
+            let {
+                mode: u = 'contain',
+                upscale: g = !1,
+                width: f,
+                height: h,
+                matrix: v,
+            } = m;
+            if (((v = !v || s(v) ? null : v), !f && !h)) return p(d, v);
             if ((f === null ? (f = h) : h === null && (h = f), u !== 'force')) {
                 let A = f / d.width,
                     B = h / d.height,
-                    w = 1
+                    _ = 1;
                 if (
-                    (u === 'cover' ? (w = Math.max(A, B)) : u === 'contain' && (w = Math.min(A, B)),
-                    w > 1 && g === !1)
+                    (u === 'cover'
+                        ? (_ = Math.max(A, B))
+                        : u === 'contain' && (_ = Math.min(A, B)),
+                    _ > 1 && g === !1)
                 )
-                    return p(d, I)
-                ;((f = d.width * w), (h = d.height * w))
+                    return p(d, v);
+                ((f = d.width * _), (h = d.height * _));
             }
             let b = d.width,
-                T = d.height,
-                v = Math.round(f),
-                y = Math.round(h),
-                E = d.data,
-                _ = new Uint8ClampedArray(v * y * 4),
-                x = b / v,
-                R = T / y,
-                z = Math.ceil(x * 0.5),
-                P = Math.ceil(R * 0.5)
-            for (let A = 0; A < y; A++)
-                for (let B = 0; B < v; B++) {
-                    let w = (B + A * v) * 4,
-                        O = 0,
+                E = d.height,
+                I = Math.round(f),
+                R = Math.round(h),
+                w = d.data,
+                T = new Uint8ClampedArray(I * R * 4),
+                x = b / I,
+                y = E / R,
+                P = Math.ceil(x * 0.5),
+                z = Math.ceil(y * 0.5);
+            for (let A = 0; A < R; A++)
+                for (let B = 0; B < I; B++) {
+                    let _ = (B + A * I) * 4,
+                        F = 0,
                         S = 0,
                         L = 0,
                         D = 0,
-                        F = 0,
-                        G = 0,
+                        O = 0,
+                        U = 0,
                         C = 0,
-                        q = (A + 0.5) * R
-                    for (let X = Math.floor(A * R); X < (A + 1) * R; X++) {
-                        let K = Math.abs(q - (X + 0.5)) / P,
-                            pe = (B + 0.5) * x,
-                            k = K * K
-                        for (let H = Math.floor(B * x); H < (B + 1) * x; H++) {
-                            let Y = Math.abs(pe - (H + 0.5)) / z,
-                                oe = Math.sqrt(k + Y * Y)
+                        $ = (A + 0.5) * y;
+                    for (let X = Math.floor(A * y); X < (A + 1) * y; X++) {
+                        let K = Math.abs($ - (X + 0.5)) / z,
+                            fe = (B + 0.5) * x,
+                            k = K * K;
+                        for (let j = Math.floor(B * x); j < (B + 1) * x; j++) {
+                            let q = Math.abs(fe - (j + 0.5)) / P,
+                                de = Math.sqrt(k + q * q);
                             if (
-                                oe >= -1 &&
-                                oe <= 1 &&
-                                ((O = 2 * oe * oe * oe - 3 * oe * oe + 1), O > 0)
+                                de >= -1 &&
+                                de <= 1 &&
+                                ((F = 2 * de * de * de - 3 * de * de + 1),
+                                F > 0)
                             ) {
-                                Y = 4 * (H + X * b)
-                                let ee = E[Y + 3]
-                                ;((C += O * ee),
-                                    (L += O),
-                                    ee < 255 && (O = (O * ee) / 250),
-                                    (D += O * E[Y]),
-                                    (F += O * E[Y + 1]),
-                                    (G += O * E[Y + 2]),
-                                    (S += O))
+                                q = 4 * (j + X * b);
+                                let ee = w[q + 3];
+                                ((C += F * ee),
+                                    (L += F),
+                                    ee < 255 && (F = (F * ee) / 250),
+                                    (D += F * w[q]),
+                                    (O += F * w[q + 1]),
+                                    (U += F * w[q + 2]),
+                                    (S += F));
                             }
                         }
                     }
-                    ;((_[w] = D / S),
-                        (_[w + 1] = F / S),
-                        (_[w + 2] = G / S),
-                        (_[w + 3] = C / L),
-                        I && o(w, _, I))
+                    ((T[_] = D / S),
+                        (T[_ + 1] = O / S),
+                        (T[_ + 2] = U / S),
+                        (T[_ + 3] = C / L),
+                        v && o(_, T, v));
                 }
-            return { data: _, width: v, height: y }
+            return { data: T, width: I, height: R };
         }
     },
-    Qu = (e, t) => {
-        if (e.getUint32(t + 4, !1) !== 1165519206) return
-        t += 4
-        let i = e.getUint16((t += 6), !1) === 18761
-        t += e.getUint32(t + 4, i)
-        let a = e.getUint16(t, i)
-        t += 2
+    Pg = (e, t) => {
+        if (e.getUint32(t + 4, !1) !== 1165519206) return;
+        t += 4;
+        let i = e.getUint16((t += 6), !1) === 18761;
+        t += e.getUint32(t + 4, i);
+        let a = e.getUint16(t, i);
+        t += 2;
         for (let n = 0; n < a; n++)
-            if (e.getUint16(t + n * 12, i) === 274) return (e.setUint16(t + n * 12 + 8, 1, i), !0)
-        return !1
+            if (e.getUint16(t + n * 12, i) === 274)
+                return (e.setUint16(t + n * 12 + 8, 1, i), !0);
+        return !1;
     },
-    Ju = (e) => {
-        let t = new DataView(e)
-        if (t.getUint16(0) !== 65496) return null
+    zg = (e) => {
+        let t = new DataView(e);
+        if (t.getUint16(0) !== 65496) return null;
         let i = 2,
             a,
             n,
-            l = !1
+            l = !1;
         for (
             ;
             i < t.byteLength &&
@@ -10701,104 +12282,107 @@ ${p.outerHTML}${_}
             (n = t.getUint16(i + 2, !1) + 2),
             !(
                 !((a >= 65504 && a <= 65519) || a === 65534) ||
-                (l || (l = Qu(t, i, n)), i + n > t.byteLength)
+                (l || (l = Pg(t, i, n)), i + n > t.byteLength)
             ));
         )
-            i += n
-        return e.slice(0, i)
+            i += n;
+        return e.slice(0, i);
     },
-    eg = (e) =>
+    Fg = (e) =>
         new Promise((t) => {
-            let i = new FileReader()
-            ;((i.onload = () => t(Ju(i.result) || null)),
-                i.readAsArrayBuffer(e.slice(0, 256 * 1024)))
+            let i = new FileReader();
+            ((i.onload = () => t(zg(i.result) || null)),
+                i.readAsArrayBuffer(e.slice(0, 256 * 1024)));
         }),
-    tg = () =>
+    Og = () =>
         (window.BlobBuilder =
             window.BlobBuilder ||
             window.WebKitBlobBuilder ||
             window.MozBlobBuilder ||
             window.MSBlobBuilder),
-    ig = (e, t) => {
-        let i = tg()
+    Dg = (e, t) => {
+        let i = Og();
         if (i) {
-            let a = new i()
-            return (a.append(e), a.getBlob(t))
+            let a = new i();
+            return (a.append(e), a.getBlob(t));
         }
-        return new Blob([e], { type: t })
+        return new Blob([e], { type: t });
     },
-    ag = () => Math.random().toString(36).substr(2, 9),
-    ng = (e) => {
-        let t = new Blob(['(', e.toString(), ')()'], { type: 'application/javascript' }),
+    Cg = () => Math.random().toString(36).substr(2, 9),
+    Bg = (e) => {
+        let t = new Blob(['(', e.toString(), ')()'], {
+                type: 'application/javascript',
+            }),
             i = URL.createObjectURL(t),
             a = new Worker(i),
-            n = []
+            n = [];
         return {
             transfer: () => {},
             post: (l, o, r) => {
-                let s = ag()
-                ;((n[s] = o),
+                let s = Cg();
+                ((n[s] = o),
                     (a.onmessage = (p) => {
-                        let c = n[p.data.id]
-                        c && (c(p.data.message), delete n[p.data.id])
+                        let c = n[p.data.id];
+                        c && (c(p.data.message), delete n[p.data.id]);
                     }),
-                    a.postMessage({ id: s, message: l }, r))
+                    a.postMessage({ id: s, message: l }, r));
             },
             terminate: () => {
-                ;(a.terminate(), URL.revokeObjectURL(i))
+                (a.terminate(), URL.revokeObjectURL(i));
             },
-        }
+        };
     },
-    lg = (e) =>
+    kg = (e) =>
         new Promise((t, i) => {
-            let a = new Image()
-            ;((a.onload = () => {
-                t(a)
+            let a = new Image();
+            ((a.onload = () => {
+                t(a);
             }),
                 (a.onerror = (n) => {
-                    i(n)
+                    i(n);
                 }),
-                (a.src = e))
+                (a.src = e));
         }),
-    og = (e) =>
+    Ng = (e) =>
         e.reduce(
             (t, i) => t.then((a) => i().then(Array.prototype.concat.bind(a))),
             Promise.resolve([]),
         ),
-    rg = (e, t) =>
+    Vg = (e, t) =>
         new Promise((i) => {
             let a = { width: e.width, height: e.height },
                 n = e.getContext('2d'),
-                l = t.sort(Ro).map(
+                l = t.sort(Vo).map(
                     (o) => () =>
                         new Promise((r) => {
-                            gg[o[0]](n, a, o[1], r) && r()
+                            qg[o[0]](n, a, o[1], r) && r();
                         }),
-                )
-            og(l).then(() => i(e))
+                );
+            Ng(l).then(() => i(e));
         }),
-    Lt = (e, t) => {
-        ;(e.beginPath(),
+    Nt = (e, t) => {
+        (e.beginPath(),
             (e.lineCap = t['stroke-linecap']),
             (e.lineJoin = t['stroke-linejoin']),
             (e.lineWidth = t['stroke-width']),
-            t['stroke-dasharray'].length && e.setLineDash(t['stroke-dasharray'].split(',')),
+            t['stroke-dasharray'].length &&
+                e.setLineDash(t['stroke-dasharray'].split(',')),
             (e.fillStyle = t.fill),
             (e.strokeStyle = t.stroke),
-            (e.globalAlpha = t.opacity || 1))
+            (e.globalAlpha = t.opacity || 1));
     },
-    Mt = (e) => {
-        ;(e.fill(), e.stroke(), (e.globalAlpha = 1))
+    Vt = (e) => {
+        (e.fill(), e.stroke(), (e.globalAlpha = 1));
     },
-    sg = (e, t, i) => {
-        let a = wt(i, t),
-            n = ct(i, t)
-        return (Lt(e, n), e.rect(a.x, a.y, a.width, a.height), Mt(e, n), !0)
+    Gg = (e, t, i) => {
+        let a = kt(i, t),
+            n = Rt(i, t);
+        return (Nt(e, n), e.rect(a.x, a.y, a.width, a.height), Vt(e, n), !0);
     },
-    cg = (e, t, i) => {
-        let a = wt(i, t),
-            n = ct(i, t)
-        Lt(e, n)
+    Ug = (e, t, i) => {
+        let a = kt(i, t),
+            n = Rt(i, t);
+        Nt(e, n);
         let l = a.x,
             o = a.y,
             r = a.width,
@@ -10809,104 +12393,122 @@ ${p.outerHTML}${_}
             m = l + r,
             u = o + s,
             g = l + r / 2,
-            f = o + s / 2
+            f = o + s / 2;
         return (
             e.moveTo(l, f),
             e.bezierCurveTo(l, f - d, g - c, o, g, o),
             e.bezierCurveTo(g + c, o, m, f - d, m, f),
             e.bezierCurveTo(m, f + d, g + c, u, g, u),
             e.bezierCurveTo(g - c, u, l, f + d, l, f),
-            Mt(e, n),
+            Vt(e, n),
             !0
-        )
+        );
     },
-    dg = (e, t, i, a) => {
-        let n = wt(i, t),
-            l = ct(i, t)
-        Lt(e, l)
-        let o = new Image()
-        ;(new URL(i.src, window.location.href).origin !== window.location.origin &&
-            (o.crossOrigin = ''),
+    Hg = (e, t, i, a) => {
+        let n = kt(i, t),
+            l = Rt(i, t);
+        Nt(e, l);
+        let o = new Image();
+        (new URL(i.src, window.location.href).origin !==
+            window.location.origin && (o.crossOrigin = ''),
             (o.onload = () => {
                 if (i.fit === 'cover') {
                     let s = n.width / n.height,
                         p = s > 1 ? o.width : o.height * s,
                         c = s > 1 ? o.width / s : o.height,
                         d = o.width * 0.5 - p * 0.5,
-                        m = o.height * 0.5 - c * 0.5
-                    e.drawImage(o, d, m, p, c, n.x, n.y, n.width, n.height)
+                        m = o.height * 0.5 - c * 0.5;
+                    e.drawImage(o, d, m, p, c, n.x, n.y, n.width, n.height);
                 } else if (i.fit === 'contain') {
                     let s = Math.min(n.width / o.width, n.height / o.height),
                         p = s * o.width,
                         c = s * o.height,
                         d = n.x + n.width * 0.5 - p * 0.5,
-                        m = n.y + n.height * 0.5 - c * 0.5
-                    e.drawImage(o, 0, 0, o.width, o.height, d, m, p, c)
-                } else e.drawImage(o, 0, 0, o.width, o.height, n.x, n.y, n.width, n.height)
-                ;(Mt(e, l), a())
+                        m = n.y + n.height * 0.5 - c * 0.5;
+                    e.drawImage(o, 0, 0, o.width, o.height, d, m, p, c);
+                } else
+                    e.drawImage(
+                        o,
+                        0,
+                        0,
+                        o.width,
+                        o.height,
+                        n.x,
+                        n.y,
+                        n.width,
+                        n.height,
+                    );
+                (Vt(e, l), a());
             }),
-            (o.src = i.src))
+            (o.src = i.src));
     },
-    pg = (e, t, i) => {
-        let a = wt(i, t),
-            n = ct(i, t)
-        Lt(e, n)
-        let l = me(i.fontSize, t),
+    Wg = (e, t, i) => {
+        let a = kt(i, t),
+            n = Rt(i, t);
+        Nt(e, n);
+        let l = he(i.fontSize, t),
             o = i.fontFamily || 'sans-serif',
             r = i.fontWeight || 'normal',
-            s = i.textAlign || 'left'
+            s = i.textAlign || 'left';
         return (
             (e.font = `${r} ${l}px ${o}`),
             (e.textAlign = s),
             e.fillText(i.text, a.x, a.y),
-            Mt(e, n),
+            Vt(e, n),
             !0
-        )
+        );
     },
-    mg = (e, t, i) => {
-        let a = ct(i, t)
-        ;(Lt(e, a), e.beginPath())
-        let n = i.points.map((o) => ({ x: me(o.x, t, 1, 'width'), y: me(o.y, t, 1, 'height') }))
-        e.moveTo(n[0].x, n[0].y)
-        let l = n.length
-        for (let o = 1; o < l; o++) e.lineTo(n[o].x, n[o].y)
-        return (Mt(e, a), !0)
+    jg = (e, t, i) => {
+        let a = Rt(i, t);
+        (Nt(e, a), e.beginPath());
+        let n = i.points.map((o) => ({
+            x: he(o.x, t, 1, 'width'),
+            y: he(o.y, t, 1, 'height'),
+        }));
+        e.moveTo(n[0].x, n[0].y);
+        let l = n.length;
+        for (let o = 1; o < l; o++) e.lineTo(n[o].x, n[o].y);
+        return (Vt(e, a), !0);
     },
-    ug = (e, t, i) => {
-        let a = wt(i, t),
-            n = ct(i, t)
-        ;(Lt(e, n), e.beginPath())
+    Yg = (e, t, i) => {
+        let a = kt(i, t),
+            n = Rt(i, t);
+        (Nt(e, n), e.beginPath());
         let l = { x: a.x, y: a.y },
-            o = { x: a.x + a.width, y: a.y + a.height }
-        ;(e.moveTo(l.x, l.y), e.lineTo(o.x, o.y))
-        let r = yo({ x: o.x - l.x, y: o.y - l.y }),
-            s = 0.04 * Math.min(t.width, t.height)
+            o = { x: a.x + a.width, y: a.y + a.height };
+        (e.moveTo(l.x, l.y), e.lineTo(o.x, o.y));
+        let r = No({ x: o.x - l.x, y: o.y - l.y }),
+            s = 0.04 * Math.min(t.width, t.height);
         if (i.lineDecoration.indexOf('arrow-begin') !== -1) {
-            let p = Ri(r, s),
-                c = Si(l, p),
-                d = qe(l, 2, c),
-                m = qe(l, -2, c)
-            ;(e.moveTo(d.x, d.y), e.lineTo(l.x, l.y), e.lineTo(m.x, m.y))
+            let p = zi(r, s),
+                c = Fi(l, p),
+                d = st(l, 2, c),
+                m = st(l, -2, c);
+            (e.moveTo(d.x, d.y), e.lineTo(l.x, l.y), e.lineTo(m.x, m.y));
         }
         if (i.lineDecoration.indexOf('arrow-end') !== -1) {
-            let p = Ri(r, -s),
-                c = Si(o, p),
-                d = qe(o, 2, c),
-                m = qe(o, -2, c)
-            ;(e.moveTo(d.x, d.y), e.lineTo(o.x, o.y), e.lineTo(m.x, m.y))
+            let p = zi(r, -s),
+                c = Fi(o, p),
+                d = st(o, 2, c),
+                m = st(o, -2, c);
+            (e.moveTo(d.x, d.y), e.lineTo(o.x, o.y), e.lineTo(m.x, m.y));
         }
-        return (Mt(e, n), !0)
+        return (Vt(e, n), !0);
     },
-    gg = { rect: sg, ellipse: cg, image: dg, text: pg, line: ug, path: mg },
-    fg = (e) => {
-        let t = document.createElement('canvas')
+    qg = { rect: Gg, ellipse: Ug, image: Hg, text: Wg, line: Yg, path: jg },
+    $g = (e) => {
+        let t = document.createElement('canvas');
         return (
-            (t.width = e.width), (t.height = e.height), t.getContext('2d').putImageData(e, 0, 0), t
-        )
+            (t.width = e.width),
+            (t.height = e.height),
+            t.getContext('2d').putImageData(e, 0, 0),
+            t
+        );
     },
-    hg = (e, t, i = {}) =>
+    Xg = (e, t, i = {}) =>
         new Promise((a, n) => {
-            if (!e || !yu(e)) return n({ status: 'not an image file', file: e })
+            if (!e || !ig(e))
+                return n({ status: 'not an image file', file: e });
             let {
                     stripImageHead: l,
                     beforeCreateBlob: o,
@@ -10920,96 +12522,105 @@ ${p.outerHTML}${_}
                         : null,
                 f = u && u.quality,
                 h = f === null ? null : f / 100,
-                I = (u && u.type) || null,
+                v = (u && u.type) || null,
                 b = (u && u.background) || null,
-                T = []
-            ;(c &&
+                E = [];
+            (c &&
                 (typeof c.width == 'number' || typeof c.height == 'number') &&
-                T.push({ type: 'resize', data: c }),
-                d && d.length === 20 && T.push({ type: 'filter', data: d }))
-            let v = (_) => {
-                    let x = r ? r(_) : _
-                    Promise.resolve(x).then(a)
+                E.push({ type: 'resize', data: c }),
+                d && d.length === 20 && E.push({ type: 'filter', data: d }));
+            let I = (T) => {
+                    let x = r ? r(T) : T;
+                    Promise.resolve(x).then(a);
                 },
-                y = (_, x) => {
-                    let R = fg(_),
-                        z = m.length ? rg(R, m) : R
-                    Promise.resolve(z).then((P) => {
-                        zu(P, x, o)
+                R = (T, x) => {
+                    let y = $g(T),
+                        P = m.length ? Vg(y, m) : y;
+                    Promise.resolve(P).then((z) => {
+                        pg(z, x, o)
                             .then((A) => {
-                                if ((xo(P), l)) return v(A)
-                                eg(e).then((B) => {
-                                    ;(B !== null &&
-                                        (A = new Blob([B, A.slice(20)], { type: A.type })),
-                                        v(A))
-                                })
+                                if ((ko(z), l)) return I(A);
+                                Fg(e).then((B) => {
+                                    (B !== null &&
+                                        (A = new Blob([B, A.slice(20)], {
+                                            type: A.type,
+                                        })),
+                                        I(A));
+                                });
                             })
-                            .catch(n)
-                    })
-                }
-            if (/svg/.test(e.type) && I === null)
-                return Xu(e, p, m, { background: b }).then((_) => {
-                    a(ig(_, 'image/svg+xml'))
-                })
-            let E = URL.createObjectURL(e)
-            lg(E)
-                .then((_) => {
-                    URL.revokeObjectURL(E)
-                    let x = Au(_, g, p, { canvasMemoryLimit: s, background: b }),
-                        R = { quality: h, type: I || e.type }
-                    if (!T.length) return y(x, R)
-                    let z = ng(Zu)
-                    z.post(
-                        { transforms: T, imageData: x },
-                        (P) => {
-                            ;(y(Ku(P), R), z.terminate())
+                            .catch(n);
+                    });
+                };
+            if (/svg/.test(e.type) && v === null)
+                return Lg(e, p, m, { background: b }).then((T) => {
+                    a(Dg(T, 'image/svg+xml'));
+                });
+            let w = URL.createObjectURL(e);
+            kg(w)
+                .then((T) => {
+                    URL.revokeObjectURL(w);
+                    let x = cg(T, g, p, {
+                            canvasMemoryLimit: s,
+                            background: b,
+                        }),
+                        y = { quality: h, type: v || e.type };
+                    if (!E.length) return R(x, y);
+                    let P = Bg(Ag);
+                    P.post(
+                        { transforms: E, imageData: x },
+                        (z) => {
+                            (R(Mg(z), y), P.terminate());
                         },
                         [x.data.buffer],
-                    )
+                    );
                 })
-                .catch(n)
+                .catch(n);
         }),
-    bg = ['x', 'y', 'left', 'top', 'right', 'bottom', 'width', 'height'],
-    Eg = (e) => (typeof e == 'string' && /%/.test(e) ? parseFloat(e) / 100 : e),
-    Tg = (e) => {
+    Kg = ['x', 'y', 'left', 'top', 'right', 'bottom', 'width', 'height'],
+    Zg = (e) => (typeof e == 'string' && /%/.test(e) ? parseFloat(e) / 100 : e),
+    Qg = (e) => {
         let [t, i] = e,
-            a = i.points ? {} : bg.reduce((n, l) => ((n[l] = Eg(i[l])), n), {})
-        return [t, { zIndex: 0, ...i, ...a }]
+            a = i.points ? {} : Kg.reduce((n, l) => ((n[l] = Zg(i[l])), n), {});
+        return [t, { zIndex: 0, ...i, ...a }];
     },
-    Ig = (e) =>
+    Jg = (e) =>
         new Promise((t, i) => {
-            let a = new Image()
-            a.src = URL.createObjectURL(e)
+            let a = new Image();
+            a.src = URL.createObjectURL(e);
             let n = () => {
                 let o = a.naturalWidth,
-                    r = a.naturalHeight
-                o && r && (URL.revokeObjectURL(a.src), clearInterval(l), t({ width: o, height: r }))
-            }
+                    r = a.naturalHeight;
+                o &&
+                    r &&
+                    (URL.revokeObjectURL(a.src),
+                    clearInterval(l),
+                    t({ width: o, height: r }));
+            };
             a.onerror = (o) => {
-                ;(URL.revokeObjectURL(a.src), clearInterval(l), i(o))
-            }
-            let l = setInterval(n, 1)
-            n()
-        })
+                (URL.revokeObjectURL(a.src), clearInterval(l), i(o));
+            };
+            let l = setInterval(n, 1);
+            n();
+        });
 typeof window < 'u' &&
     typeof window.document < 'u' &&
     (HTMLCanvasElement.prototype.toBlob ||
         Object.defineProperty(HTMLCanvasElement.prototype, 'toBlob', {
             value: function (e, t, i) {
-                let a = this
+                let a = this;
                 setTimeout(() => {
                     let n = a.toDataURL(t, i).split(',')[1],
                         l = atob(n),
                         o = l.length,
-                        r = new Uint8Array(o)
-                    for (; o--;) r[o] = l.charCodeAt(o)
-                    e(new Blob([r], { type: t || 'image/png' }))
-                })
+                        r = new Uint8Array(o);
+                    for (; o--;) r[o] = l.charCodeAt(o);
+                    e(new Blob([r], { type: t || 'image/png' }));
+                });
             },
-        }))
-var La = typeof window < 'u' && typeof window.document < 'u',
-    vg = La && /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream,
-    So = ({ addFilter: e, utils: t }) => {
+        }));
+var Ua = typeof window < 'u' && typeof window.document < 'u',
+    ef = Ua && /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream,
+    Go = ({ addFilter: e, utils: t }) => {
         let { Type: i, forin: a, getFileFromBlob: n, isFile: l } = t,
             o = ['crop', 'resize', 'filter', 'markup', 'output'],
             r = (c) => (d, m, u) => d(m, c ? c(u) : u),
@@ -11022,32 +12633,38 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                 c.center.y === 0.5 &&
                 c.flip &&
                 c.flip.horizontal === !1 &&
-                c.flip.vertical === !1
+                c.flip.vertical === !1;
         e(
             'SHOULD_PREPARE_OUTPUT',
             (c, { query: d }) =>
                 new Promise((m) => {
-                    m(!d('IS_ASYNC'))
+                    m(!d('IS_ASYNC'));
                 }),
-        )
+        );
         let p = (c, d, m) =>
             new Promise((u) => {
-                if (!c('GET_ALLOW_IMAGE_TRANSFORM') || m.archived || !l(d) || !Eu(d)) return u(!1)
-                Ig(d)
+                if (
+                    !c('GET_ALLOW_IMAGE_TRANSFORM') ||
+                    m.archived ||
+                    !l(d) ||
+                    !Zu(d)
+                )
+                    return u(!1);
+                Jg(d)
                     .then(() => {
-                        let g = c('GET_IMAGE_TRANSFORM_IMAGE_FILTER')
+                        let g = c('GET_IMAGE_TRANSFORM_IMAGE_FILTER');
                         if (g) {
-                            let f = g(d)
-                            if (f == null) return handleRevert(!0)
-                            if (typeof f == 'boolean') return u(f)
-                            if (typeof f.then == 'function') return f.then(u)
+                            let f = g(d);
+                            if (f == null) return handleRevert(!0);
+                            if (typeof f == 'boolean') return u(f);
+                            if (typeof f.then == 'function') return f.then(u);
                         }
-                        u(!0)
+                        u(!0);
                     })
                     .catch((g) => {
-                        u(!1)
-                    })
-            })
+                        u(!1);
+                    });
+            });
         return (
             e('DID_CREATE_ITEM', (c, { query: d, dispatch: m }) => {
                 d('GET_ALLOW_IMAGE_TRANSFORM') &&
@@ -11057,20 +12674,27 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                             new Promise((u, g) => {
                                 m(
                                     'REQUEST_PREPARE_OUTPUT',
-                                    { query: c.id, item: c, success: u, failure: g },
+                                    {
+                                        query: c.id,
+                                        item: c,
+                                        success: u,
+                                        failure: g,
+                                    },
                                     !0,
-                                )
+                                );
                             }),
-                    )
+                    );
             }),
             e(
                 'PREPARE_OUTPUT',
                 (c, { query: d, item: m }) =>
                     new Promise((u) => {
                         p(d, c, m).then((g) => {
-                            if (!g) return u(c)
-                            let f = []
-                            ;(d('GET_IMAGE_TRANSFORM_VARIANTS_INCLUDE_ORIGINAL') &&
+                            if (!g) return u(c);
+                            let f = [];
+                            (d(
+                                'GET_IMAGE_TRANSFORM_VARIANTS_INCLUDE_ORIGINAL',
+                            ) &&
                                 f.push(
                                     () =>
                                         new Promise((x) => {
@@ -11079,70 +12703,91 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                                                     'GET_IMAGE_TRANSFORM_VARIANTS_ORIGINAL_NAME',
                                                 ),
                                                 file: c,
-                                            })
+                                            });
                                         }),
                                 ),
-                                d('GET_IMAGE_TRANSFORM_VARIANTS_INCLUDE_DEFAULT') &&
+                                d(
+                                    'GET_IMAGE_TRANSFORM_VARIANTS_INCLUDE_DEFAULT',
+                                ) &&
                                     f.push(
-                                        (x, R, z) =>
-                                            new Promise((P) => {
-                                                x(R, z).then((A) =>
-                                                    P({
+                                        (x, y, P) =>
+                                            new Promise((z) => {
+                                                x(y, P).then((A) =>
+                                                    z({
                                                         name: d(
                                                             'GET_IMAGE_TRANSFORM_VARIANTS_DEFAULT_NAME',
                                                         ),
                                                         file: A,
                                                     }),
-                                                )
+                                                );
                                             }),
-                                    ))
-                            let h = d('GET_IMAGE_TRANSFORM_VARIANTS') || {}
-                            a(h, (x, R) => {
-                                let z = r(R)
+                                    ));
+                            let h = d('GET_IMAGE_TRANSFORM_VARIANTS') || {};
+                            a(h, (x, y) => {
+                                let P = r(y);
                                 f.push(
-                                    (P, A, B) =>
-                                        new Promise((w) => {
-                                            z(P, A, B).then((O) => w({ name: x, file: O }))
+                                    (z, A, B) =>
+                                        new Promise((_) => {
+                                            P(z, A, B).then((F) =>
+                                                _({ name: x, file: F }),
+                                            );
                                         }),
-                                )
-                            })
-                            let I = d('GET_IMAGE_TRANSFORM_OUTPUT_QUALITY'),
-                                b = d('GET_IMAGE_TRANSFORM_OUTPUT_QUALITY_MODE'),
-                                T = I === null ? null : I / 100,
-                                v = d('GET_IMAGE_TRANSFORM_OUTPUT_MIME_TYPE'),
-                                y = d('GET_IMAGE_TRANSFORM_CLIENT_TRANSFORMS') || o
-                            m.setMetadata('output', { type: v, quality: T, client: y }, !0)
-                            let E = (x, R) =>
-                                    new Promise((z, P) => {
-                                        let A = { ...R }
+                                );
+                            });
+                            let v = d('GET_IMAGE_TRANSFORM_OUTPUT_QUALITY'),
+                                b = d(
+                                    'GET_IMAGE_TRANSFORM_OUTPUT_QUALITY_MODE',
+                                ),
+                                E = v === null ? null : v / 100,
+                                I = d('GET_IMAGE_TRANSFORM_OUTPUT_MIME_TYPE'),
+                                R =
+                                    d(
+                                        'GET_IMAGE_TRANSFORM_CLIENT_TRANSFORMS',
+                                    ) || o;
+                            m.setMetadata(
+                                'output',
+                                { type: I, quality: E, client: R },
+                                !0,
+                            );
+                            let w = (x, y) =>
+                                    new Promise((P, z) => {
+                                        let A = { ...y };
                                         Object.keys(A)
                                             .filter((C) => C !== 'exif')
                                             .forEach((C) => {
-                                                y.indexOf(C) === -1 && delete A[C]
-                                            })
+                                                R.indexOf(C) === -1 &&
+                                                    delete A[C];
+                                            });
                                         let {
                                                 resize: B,
-                                                exif: w,
-                                                output: O,
+                                                exif: _,
+                                                output: F,
                                                 crop: S,
                                                 filter: L,
                                                 markup: D,
                                             } = A,
-                                            F = {
-                                                image: { orientation: w ? w.orientation : null },
+                                            O = {
+                                                image: {
+                                                    orientation: _
+                                                        ? _.orientation
+                                                        : null,
+                                                },
                                                 output:
-                                                    O &&
-                                                    (O.type ||
-                                                        typeof O.quality == 'number' ||
-                                                        O.background)
+                                                    F &&
+                                                    (F.type ||
+                                                        typeof F.quality ==
+                                                            'number' ||
+                                                        F.background)
                                                         ? {
-                                                              type: O.type,
+                                                              type: F.type,
                                                               quality:
-                                                                  typeof O.quality == 'number'
-                                                                      ? O.quality * 100
+                                                                  typeof F.quality ==
+                                                                  'number'
+                                                                      ? F.quality *
+                                                                        100
                                                                       : null,
                                                               background:
-                                                                  O.background ||
+                                                                  F.background ||
                                                                   d(
                                                                       'GET_IMAGE_TRANSFORM_CANVAS_BACKGROUND_COLOR',
                                                                   ) ||
@@ -11150,25 +12795,47 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                                                           }
                                                         : void 0,
                                                 size:
-                                                    B && (B.size.width || B.size.height)
+                                                    B &&
+                                                    (B.size.width ||
+                                                        B.size.height)
                                                         ? {
                                                               mode: B.mode,
-                                                              upscale: B.upscale,
+                                                              upscale:
+                                                                  B.upscale,
                                                               ...B.size,
                                                           }
                                                         : void 0,
-                                                crop: S && !s(S) ? { ...S } : void 0,
-                                                markup: D && D.length ? D.map(Tg) : [],
+                                                crop:
+                                                    S && !s(S)
+                                                        ? { ...S }
+                                                        : void 0,
+                                                markup:
+                                                    D && D.length
+                                                        ? D.map(Qg)
+                                                        : [],
                                                 filter: L,
-                                            }
-                                        if (F.output) {
-                                            let C = O.type ? O.type !== x.type : !1,
-                                                q = /\/jpe?g$/.test(x.type),
-                                                X = O.quality !== null ? q && b === 'always' : !1
-                                            if (!!!(F.size || F.crop || F.filter || C || X))
-                                                return z(x)
+                                            };
+                                        if (O.output) {
+                                            let C = F.type
+                                                    ? F.type !== x.type
+                                                    : !1,
+                                                $ = /\/jpe?g$/.test(x.type),
+                                                X =
+                                                    F.quality !== null
+                                                        ? $ && b === 'always'
+                                                        : !1;
+                                            if (
+                                                !!!(
+                                                    O.size ||
+                                                    O.crop ||
+                                                    O.filter ||
+                                                    C ||
+                                                    X
+                                                )
+                                            )
+                                                return P(x);
                                         }
-                                        let G = {
+                                        let U = {
                                             beforeCreateBlob: d(
                                                 'GET_IMAGE_TRANSFORM_BEFORE_CREATE_BLOB',
                                             ),
@@ -11181,19 +12848,26 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                                             stripImageHead: d(
                                                 'GET_IMAGE_TRANSFORM_OUTPUT_STRIP_IMAGE_HEAD',
                                             ),
-                                        }
-                                        hg(x, F, G)
+                                        };
+                                        Xg(x, O, U)
                                             .then((C) => {
-                                                let q = n(C, vu(x.name, xu(C.type)))
-                                                z(q)
+                                                let $ = n(
+                                                    C,
+                                                    eg(x.name, tg(C.type)),
+                                                );
+                                                P($);
                                             })
-                                            .catch(P)
+                                            .catch(z);
                                     }),
-                                _ = f.map((x) => x(E, c, m.getMetadata()))
-                            Promise.all(_).then((x) => {
-                                u(x.length === 1 && x[0].name === null ? x[0].file : x)
-                            })
-                        })
+                                T = f.map((x) => x(w, c, m.getMetadata()));
+                            Promise.all(T).then((x) => {
+                                u(
+                                    x.length === 1 && x[0].name === null
+                                        ? x[0].file
+                                        : x,
+                                );
+                            });
+                        });
                     }),
             ),
             {
@@ -11212,109 +12886,145 @@ var La = typeof window < 'u' && typeof window.document < 'u',
                     imageTransformVariantsOriginalName: ['original_', i.STRING],
                     imageTransformBeforeCreateBlob: [null, i.FUNCTION],
                     imageTransformAfterCreateBlob: [null, i.FUNCTION],
-                    imageTransformCanvasMemoryLimit: [La && vg ? 4096 * 4096 : null, i.INT],
+                    imageTransformCanvasMemoryLimit: [
+                        Ua && ef ? 4096 * 4096 : null,
+                        i.INT,
+                    ],
                     imageTransformCanvasBackgroundColor: [null, i.STRING],
                 },
             }
-        )
-    }
-La && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: So }))
-var _o = So
-var Ma = (e) => /^video/.test(e.type),
-    Xt = (e) => /^audio/.test(e.type),
-    Aa = class {
+        );
+    };
+Ua &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: Go }),
+    );
+var Uo = Go;
+var Ha = (e) => /^video/.test(e.type),
+    ii = (e) => /^audio/.test(e.type),
+    Wa = class {
         constructor(t, i) {
-            ;((this.mediaEl = t),
-                (this.audioElems = i),
-                (this.onplayhead = !1),
+            ((this.mediaEl = t),
+                (this.audioElements = i),
+                (this.onPlayhead = !1),
                 (this.duration = 0),
-                (this.timelineWidth =
-                    this.audioElems.timeline.offsetWidth - this.audioElems.playhead.offsetWidth),
-                (this.moveplayheadFn = this.moveplayhead.bind(this)),
-                this.registerListeners())
+                (this.timeUpdateHandler = this.timeUpdate.bind(this)),
+                (this.movePlayheadHandler = this.movePlayhead.bind(this)),
+                (this.mouseUpHandler = this.mouseUp.bind(this)),
+                this.registerListeners());
         }
         registerListeners() {
-            ;(this.mediaEl.addEventListener('timeupdate', this.timeUpdate.bind(this), !1),
+            (this.mediaEl.addEventListener(
+                'timeupdate',
+                this.timeUpdateHandler,
+                !1,
+            ),
                 this.mediaEl.addEventListener(
                     'canplaythrough',
                     () => (this.duration = this.mediaEl.duration),
                     !1,
                 ),
-                this.audioElems.timeline.addEventListener(
+                this.audioElements.timeline.addEventListener(
                     'click',
                     this.timelineClicked.bind(this),
                     !1,
                 ),
-                this.audioElems.button.addEventListener('click', this.play.bind(this)),
-                this.audioElems.playhead.addEventListener(
+                this.audioElements.button.addEventListener(
+                    'click',
+                    this.play.bind(this),
+                ),
+                this.audioElements.container.addEventListener(
+                    'pointerdown',
+                    (t) => t.stopPropagation(),
+                    !1,
+                ),
+                this.audioElements.playhead.addEventListener(
                     'mousedown',
                     this.mouseDown.bind(this),
                     !1,
                 ),
-                window.addEventListener('mouseup', this.mouseUp.bind(this), !1))
+                window.addEventListener('mouseup', this.mouseUpHandler, !1));
         }
         play() {
-            ;(this.mediaEl.paused ? this.mediaEl.play() : this.mediaEl.pause(),
-                this.audioElems.button.classList.toggle('play'),
-                this.audioElems.button.classList.toggle('pause'))
+            (this.mediaEl.paused ? this.mediaEl.play() : this.mediaEl.pause(),
+                this.audioElements.button.classList.toggle('play'),
+                this.audioElements.button.classList.toggle('pause'));
         }
         timeUpdate() {
-            let t = (this.mediaEl.currentTime / this.duration) * 100
-            ;((this.audioElems.playhead.style.marginLeft = t + '%'),
+            let t = (this.mediaEl.currentTime / this.duration) * 100;
+            ((this.audioElements.playhead.style.marginLeft = `${t}%`),
                 this.mediaEl.currentTime === this.duration &&
-                    (this.audioElems.button.classList.toggle('play'),
-                    this.audioElems.button.classList.toggle('pause')))
+                    (this.audioElements.button.classList.toggle('play'),
+                    this.audioElements.button.classList.toggle('pause')));
         }
-        moveplayhead(t) {
-            let i = t.clientX - this.getPosition(this.audioElems.timeline)
-            ;(i >= 0 &&
-                i <= this.timelineWidth &&
-                (this.audioElems.playhead.style.marginLeft = i + 'px'),
-                i < 0 && (this.audioElems.playhead.style.marginLeft = '0px'),
-                i > this.timelineWidth &&
-                    (this.audioElems.playhead.style.marginLeft = this.timelineWidth - 4 + 'px'))
+        movePlayhead(t) {
+            let i = this.clickPercent(t);
+            return (
+                (this.audioElements.playhead.style.marginLeft = `${i * 100}%`),
+                i
+            );
         }
         timelineClicked(t) {
-            ;(this.moveplayhead(t),
-                (this.mediaEl.currentTime = this.duration * this.clickPercent(t)))
+            let i = this.movePlayhead(t);
+            this.mediaEl.currentTime = this.duration * i;
         }
         mouseDown() {
-            ;((this.onplayhead = !0),
-                window.addEventListener('mousemove', this.moveplayheadFn, !0),
-                this.mediaEl.removeEventListener('timeupdate', this.timeUpdate.bind(this), !1))
+            ((this.onPlayhead = !0),
+                window.addEventListener(
+                    'mousemove',
+                    this.movePlayheadHandler,
+                    !0,
+                ),
+                this.mediaEl.removeEventListener(
+                    'timeupdate',
+                    this.timeUpdateHandler,
+                    !1,
+                ));
         }
         mouseUp(t) {
-            ;(window.removeEventListener('mousemove', this.moveplayheadFn, !0),
-                this.onplayhead == !0 &&
-                    (this.moveplayhead(t),
-                    (this.mediaEl.currentTime = this.duration * this.clickPercent(t)),
-                    this.mediaEl.addEventListener('timeupdate', this.timeUpdate.bind(this), !1)),
-                (this.onplayhead = !1))
+            (window.removeEventListener(
+                'mousemove',
+                this.movePlayheadHandler,
+                !0,
+            ),
+                this.onPlayhead &&
+                    (this.timelineClicked(t),
+                    this.mediaEl.addEventListener(
+                        'timeupdate',
+                        this.timeUpdateHandler,
+                        !1,
+                    )),
+                (this.onPlayhead = !1));
         }
         clickPercent(t) {
-            return (t.clientX - this.getPosition(this.audioElems.timeline)) / this.timelineWidth
+            let i = this.audioElements.timeline.getBoundingClientRect();
+            return Math.max(0, Math.min(1, (t.clientX - i.left) / i.width));
         }
-        getPosition(t) {
-            return t.getBoundingClientRect().left
+        destroy() {
+            (window.removeEventListener(
+                'mousemove',
+                this.movePlayheadHandler,
+                !0,
+            ),
+                window.removeEventListener('mouseup', this.mouseUpHandler, !1));
         }
     },
-    xg = (e) =>
+    tf = (e) =>
         e.utils.createView({
             name: 'media-preview',
             tag: 'div',
             ignoreRect: !0,
             create: ({ root: t, props: i }) => {
-                let { id: a } = i,
-                    n = t.query('GET_ITEM', { id: i.id }),
-                    l = Xt(n.file) ? 'audio' : 'video'
+                let a = t.query('GET_ITEM', { id: i.id }),
+                    n = ii(a.file) ? 'audio' : 'video';
                 if (
-                    ((t.ref.media = document.createElement(l)),
+                    ((t.ref.media = document.createElement(n)),
                     t.ref.media.setAttribute('controls', !0),
                     t.element.appendChild(t.ref.media),
-                    Xt(n.file))
+                    ii(a.file))
                 ) {
-                    let o = document.createDocumentFragment()
-                    ;((t.ref.audio = []),
+                    let l = document.createDocumentFragment();
+                    ((t.ref.audio = []),
                         (t.ref.audio.container = document.createElement('div')),
                         (t.ref.audio.button = document.createElement('span')),
                         (t.ref.audio.timeline = document.createElement('div')),
@@ -11326,86 +13036,172 @@ var Ma = (e) => /^video/.test(e.type),
                         t.ref.audio.timeline.appendChild(t.ref.audio.playhead),
                         t.ref.audio.container.appendChild(t.ref.audio.button),
                         t.ref.audio.container.appendChild(t.ref.audio.timeline),
-                        o.appendChild(t.ref.audio.container),
-                        t.element.appendChild(o))
+                        l.appendChild(t.ref.audio.container),
+                        t.element.appendChild(l));
                 }
             },
             write: e.utils.createRoute({
                 DID_MEDIA_PREVIEW_LOAD: ({ root: t, props: i }) => {
-                    let { id: a } = i,
-                        n = t.query('GET_ITEM', { id: i.id })
-                    if (!n) return
-                    let l = window.URL || window.webkitURL,
-                        o = new Blob([n.file], { type: n.file.type })
-                    ;((t.ref.media.type = n.file.type),
-                        (t.ref.media.src = (n.file.mock && n.file.url) || l.createObjectURL(o)),
-                        Xt(n.file) && new Aa(t.ref.media, t.ref.audio),
+                    let { id: a, mediaPreviewHeight: n } = i,
+                        l = t.query('GET_ITEM', { id: a });
+                    if (!l) return;
+                    let o = window.URL || window.webkitURL;
+                    if (
+                        (t.ref.objectUrl &&
+                            (o.revokeObjectURL(t.ref.objectUrl),
+                            (t.ref.objectUrl = null)),
+                        (t.ref.media.type = l.file.type),
+                        l.file.mock && l.file.url)
+                    )
+                        t.ref.media.src = l.file.url;
+                    else {
+                        let r = new Blob([l.file], { type: l.file.type });
+                        ((t.ref.objectUrl = o.createObjectURL(r)),
+                            (t.ref.media.src = t.ref.objectUrl));
+                    }
+                    (ii(l.file) &&
+                        (t.ref.audioPlayer = new Wa(t.ref.media, t.ref.audio)),
                         t.ref.media.addEventListener(
                             'loadeddata',
                             () => {
-                                let r = 75
-                                if (Ma(n.file)) {
-                                    let s = t.ref.media.offsetWidth,
-                                        p = t.ref.media.videoWidth / s
-                                    r = t.ref.media.videoHeight / p
-                                }
-                                t.dispatch('DID_UPDATE_PANEL_HEIGHT', { id: i.id, height: r })
+                                let r = 75;
+                                if (Ha(l.file))
+                                    if (n)
+                                        ((r = n),
+                                            (t.element.querySelector(
+                                                'video',
+                                            ).style.height = `${r}px`));
+                                    else {
+                                        let s = t.ref.media.offsetWidth,
+                                            p = t.ref.media.videoWidth / s;
+                                        r = t.ref.media.videoHeight / p;
+                                    }
+                                t.dispatch('DID_UPDATE_PANEL_HEIGHT', {
+                                    id: a,
+                                    height: r,
+                                });
                             },
                             !1,
-                        ))
+                        ));
                 },
             }),
+            destroy: ({ root: t }) => {
+                (t.ref.audioPlayer?.destroy(),
+                    t.ref.objectUrl &&
+                        ((window.URL || window.webkitURL).revokeObjectURL(
+                            t.ref.objectUrl,
+                        ),
+                        (t.ref.objectUrl = null)));
+            },
         }),
-    yg = (e) => {
+    af = (e) => {
         let t = ({ root: a, props: n }) => {
-                let { id: l } = n
-                a.query('GET_ITEM', l) && a.dispatch('DID_MEDIA_PREVIEW_LOAD', { id: l })
+                a.query('GET_ITEM', n.id) &&
+                    a.dispatch('DID_MEDIA_PREVIEW_LOAD', {
+                        id: n.id,
+                        mediaPreviewHeight: n.mediaPreviewHeight,
+                    });
             },
             i = ({ root: a, props: n }) => {
-                let l = xg(e)
-                a.ref.media = a.appendChildView(a.createChildView(l, { id: n.id }))
-            }
+                let l = tf(e);
+                a.ref.media = a.appendChildView(
+                    a.createChildView(l, {
+                        id: n.id,
+                        mediaPreviewHeight: n.mediaPreviewHeight,
+                    }),
+                );
+            };
         return e.utils.createView({
             name: 'media-preview-wrapper',
             create: i,
-            write: e.utils.createRoute({ DID_MEDIA_PREVIEW_CONTAINER_CREATE: t }),
-        })
+            write: e.utils.createRoute({
+                DID_MEDIA_PREVIEW_CONTAINER_CREATE: t,
+            }),
+        });
     },
-    Pa = (e) => {
+    Ho = (e) => {
         let { addFilter: t, utils: i } = e,
             { Type: a, createRoute: n } = i,
-            l = yg(e)
+            l = af(e);
         return (
             t('CREATE_VIEW', (o) => {
-                let { is: r, view: s, query: p } = o
-                if (!r('file')) return
+                let { is: r, view: s, query: p } = o;
+                if (!r('file')) return;
                 let c = ({ root: d, props: m }) => {
-                    let { id: u } = m,
-                        g = p('GET_ITEM', u),
-                        f = p('GET_ALLOW_VIDEO_PREVIEW'),
-                        h = p('GET_ALLOW_AUDIO_PREVIEW')
-                    !g ||
-                        g.archived ||
-                        ((!Ma(g.file) || !f) && (!Xt(g.file) || !h)) ||
-                        ((d.ref.mediaPreview = s.appendChildView(s.createChildView(l, { id: u }))),
-                        d.dispatch('DID_MEDIA_PREVIEW_CONTAINER_CREATE', { id: u }))
-                }
+                    let u = p('GET_ITEM', m.id),
+                        g = p('GET_ALLOW_VIDEO_PREVIEW'),
+                        f = p('GET_ALLOW_AUDIO_PREVIEW'),
+                        h = p('GET_MEDIA_PREVIEW_HEIGHT');
+                    !u ||
+                        u.archived ||
+                        ((!Ha(u.file) || !g) && (!ii(u.file) || !f)) ||
+                        ((d.ref.mediaPreview = s.appendChildView(
+                            s.createChildView(l, {
+                                id: m.id,
+                                mediaPreviewHeight: h,
+                            }),
+                        )),
+                        d.dispatch('DID_MEDIA_PREVIEW_CONTAINER_CREATE', {
+                            id: m.id,
+                        }));
+                };
                 s.registerWriter(
                     n({ DID_LOAD_ITEM: c }, ({ root: d, props: m }) => {
-                        let { id: u } = m,
-                            g = p('GET_ITEM', u),
-                            f = d.query('GET_ALLOW_VIDEO_PREVIEW'),
-                            h = d.query('GET_ALLOW_AUDIO_PREVIEW')
-                        !g || ((!Ma(g.file) || !f) && (!Xt(g.file) || !h)) || d.rect.element.hidden
+                        let u = p('GET_ITEM', m.id),
+                            g = d.query('GET_ALLOW_VIDEO_PREVIEW'),
+                            f = d.query('GET_ALLOW_AUDIO_PREVIEW');
+                        !u ||
+                            ((!Ha(u.file) || !g) && (!ii(u.file) || !f)) ||
+                            d.rect.element.hidden;
                     }),
-                )
+                );
             }),
-            { options: { allowVideoPreview: [!0, a.BOOLEAN], allowAudioPreview: [!0, a.BOOLEAN] } }
-        )
-    },
-    Rg = typeof window < 'u' && typeof window.document < 'u'
-Rg && document.dispatchEvent(new CustomEvent('FilePond:pluginloaded', { detail: Pa }))
-var wo = {
+            {
+                options: {
+                    allowVideoPreview: [!0, a.BOOLEAN],
+                    allowAudioPreview: [!0, a.BOOLEAN],
+                    mediaPreviewHeight: [null, a.INT],
+                },
+            }
+        );
+    };
+typeof window < 'u' &&
+    typeof window.document < 'u' &&
+    document.dispatchEvent(
+        new CustomEvent('FilePond:pluginloaded', { detail: Ho }),
+    );
+var Wo = Ho;
+function jo(e, t) {
+    let i = e.previousElementSibling;
+    if (!i?.hasAttribute('data-field-accessibility')) return null;
+    let a = () =>
+        t(
+            {
+                'aria-describedby': i.getAttribute('aria-describedby'),
+                'aria-invalid': i.getAttribute('aria-invalid'),
+            },
+            i,
+        );
+    a();
+    let n = new MutationObserver(a);
+    return (
+        n.observe(i, {
+            attributes: !0,
+            attributeFilter: [
+                'aria-describedby',
+                'aria-invalid',
+                'data-preserve-filepond-description',
+            ],
+        }),
+        n
+    );
+}
+function ja(e, t) {
+    if (e)
+        for (let [i, a] of Object.entries(t))
+            a == null || a === !1 ? e.removeAttribute(i) : e.setAttribute(i, a);
+}
+var Yo = {
     labelIdle:
         '\u134B\u12ED\u120E\u127D \u1235\u1260\u12CD \u12A5\u12DA\u1205 \u130B\u122D \u12ED\u120D\u1240\u1241\u1275 \u12C8\u12ED\u121D \u134B\u12ED\u1209\u1295 <span class="filepond--label-action"> \u12ED\u121D\u1228\u1321 </span>',
     labelInvalidField:
@@ -11417,7 +13213,8 @@ var wo = {
     labelFileLoading: '\u1260\u121B\u1295\u1260\u1265 \u120B\u12ED',
     labelFileLoadError:
         '\u1260\u121B\u1295\u1260\u1265 \u120B\u12ED \u127D\u130D\u122D \u1270\u1348\u1325\u122F\u120D',
-    labelFileProcessing: '\u134B\u12ED\u1209\u1295 \u1260\u1218\u132B\u1295 \u120B\u12ED',
+    labelFileProcessing:
+        '\u134B\u12ED\u1209\u1295 \u1260\u1218\u132B\u1295 \u120B\u12ED',
     labelFileProcessingComplete:
         '\u134B\u12ED\u1209\u1295 \u1218\u132B\u1295 \u1270\u1320\u1293\u1245\u124B\u120D',
     labelFileProcessingAborted:
@@ -11428,7 +13225,8 @@ var wo = {
         '\u1348\u12ED\u1209\u1295 \u1260\u1218\u1240\u120D\u1260\u1235 \u120B\u12ED \u127D\u130D\u122D \u1270\u1348\u1325\u122F\u120D',
     labelFileRemoveError:
         '\u1260\u121B\u1325\u134B\u1275 \u120B\u12ED \u127D\u130D\u122D \u1270\u1348\u1325\u122F\u120D',
-    labelTapToCancel: '\u1208\u121B\u124B\u1228\u1325 \u1290\u12AB \u12EB\u12F5\u122D\u1309',
+    labelTapToCancel:
+        '\u1208\u121B\u124B\u1228\u1325 \u1290\u12AB \u12EB\u12F5\u122D\u1309',
     labelTapToRetry:
         '\u12F0\u130D\u121E \u1208\u1218\u121E\u12A8\u122D \u1290\u12AB \u12EB\u12F5\u122D\u1309',
     labelTapToUndo:
@@ -11439,7 +13237,8 @@ var wo = {
     labelButtonAbortItemProcessing: '\u12ED\u1245\u122D',
     labelButtonUndoItemProcessing:
         '\u12C8\u12F0\u1290\u1260\u1228\u1260\u1275 \u120D\u1218\u120D\u1235',
-    labelButtonRetryItemProcessing: '\u12F0\u130D\u121C \u120D\u121E\u12AD\u122D',
+    labelButtonRetryItemProcessing:
+        '\u12F0\u130D\u121C \u120D\u121E\u12AD\u122D',
     labelButtonProcessItem: '\u120D\u132B\u1295',
     labelMaxFileSizeExceeded: '\u134B\u12ED\u1209 \u1270\u120D\u124B\u120D',
     labelMaxFileSize:
@@ -11470,8 +13269,8 @@ var wo = {
         '\u12DD\u1245\u1270\u129B\u12CD \u12E8\u121D\u1235\u120D \u1325\u122B\u1275 {minResolution} \u1290\u12CD',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u12A8\u134D\u1270\u129B\u12CD \u12E8\u121D\u1235\u120D \u1325\u122B\u1275 {maxResolution} \u1290\u12CD',
-}
-var Lo = {
+};
+var qo = {
     labelIdle:
         '\u0627\u0633\u062D\u0628 \u0648 \u0627\u062F\u0631\u062C \u0645\u0644\u0641\u0627\u062A\u0643 \u0623\u0648 <span class="filepond--label-action"> \u062A\u0635\u0641\u062D </span>',
     labelInvalidField:
@@ -11493,10 +13292,12 @@ var Lo = {
         '\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u062A\u0631\u0627\u062C\u0639',
     labelFileRemoveError:
         '\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0630\u0641',
-    labelTapToCancel: '\u0627\u0646\u0642\u0631 \u0644\u0644\u0625\u0644\u063A\u0627\u0621',
+    labelTapToCancel:
+        '\u0627\u0646\u0642\u0631 \u0644\u0644\u0625\u0644\u063A\u0627\u0621',
     labelTapToRetry:
         '\u0627\u0646\u0642\u0631 \u0644\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629',
-    labelTapToUndo: '\u0627\u0646\u0642\u0631 \u0644\u0644\u062A\u0631\u0627\u062C\u0639',
+    labelTapToUndo:
+        '\u0627\u0646\u0642\u0631 \u0644\u0644\u062A\u0631\u0627\u062C\u0639',
     labelButtonRemoveItem: '\u0645\u0633\u062D',
     labelButtonAbortItemLoad: '\u0625\u0644\u063A\u0627\u0621',
     labelButtonRetryItemLoad: '\u0625\u0639\u0627\u062F\u0629',
@@ -11534,20 +13335,23 @@ var Lo = {
         '\u0623\u0642\u0644 \u062F\u0642\u0629: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u0623\u0642\u0635\u0649 \u062F\u0642\u0629: {maxResolution}',
-}
-var Mo = {
+};
+var $o = {
     labelIdle:
         'Fayl\u0131n\u0131z\u0131 S\xFCr\xFC\u015Fd\xFCr\xFCn & Burax\u0131n ya da <span class="filepond--label-action"> Se\xE7in </span>',
     labelInvalidField: 'Sah\u0259d\u0259 etibars\u0131z fayllar var',
     labelFileWaitingForSize: '\xD6l\xE7\xFC hesablan\u0131r',
     labelFileSizeNotAvailable: '\xD6l\xE7\xFC m\xF6vcud deyil',
     labelFileLoading: 'Y\xFCkl\u0259nir',
-    labelFileLoadError: 'Y\xFCkl\u0259m\u0259 \u0259snas\u0131nda x\u0259ta ba\u015F verdi',
+    labelFileLoadError:
+        'Y\xFCkl\u0259m\u0259 \u0259snas\u0131nda x\u0259ta ba\u015F verdi',
     labelFileProcessing: 'Y\xFCkl\u0259nir',
     labelFileProcessingComplete: 'Y\xFCkl\u0259m\u0259 tamamland\u0131',
     labelFileProcessingAborted: 'Y\xFCkl\u0259m\u0259 l\u0259\u011Fv edildi',
-    labelFileProcessingError: 'Y\xFCk\u0259y\u0259rk\u0259n x\u0259ta ba\u015F verdi',
-    labelFileProcessingRevertError: 'Geri \xE7\u0259k\u0259rk\u0259n x\u0259ta ba\u015F verdi',
+    labelFileProcessingError:
+        'Y\xFCk\u0259y\u0259rk\u0259n x\u0259ta ba\u015F verdi',
+    labelFileProcessingRevertError:
+        'Geri \xE7\u0259k\u0259rk\u0259n x\u0259ta ba\u015F verdi',
     labelFileRemoveError: '\xC7\u0131xarark\u0259n x\u0259ta ba\u015F verdi',
     labelTapToCancel: '\u0130mtina etm\u0259k \xFC\xE7\xFCn klikl\u0259yin',
     labelTapToRetry: 'T\u0259krar yoxlamaq \xFC\xE7\xFCn klikl\u0259yin',
@@ -11566,11 +13370,14 @@ var Mo = {
     labelFileTypeNotAllowed: 'Etibars\u0131z fayl tipi',
     fileValidateTypeLabelExpectedTypes:
         'Bu {allButLastType} ya da bu fayl olmas\u0131 laz\u0131md\u0131r: {lastType}',
-    imageValidateSizeLabelFormatError: '\u015E\u0259kil tipi d\u0259st\u0259kl\u0259nmir',
+    imageValidateSizeLabelFormatError:
+        '\u015E\u0259kil tipi d\u0259st\u0259kl\u0259nmir',
     imageValidateSizeLabelImageSizeTooSmall: '\u015E\u0259kil \xE7ox ki\xE7ik',
     imageValidateSizeLabelImageSizeTooBig: '\u015E\u0259kil \xE7ox b\xF6y\xFCk',
-    imageValidateSizeLabelExpectedMinSize: 'Minimum \xF6l\xE7\xFC {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksimum \xF6l\xE7\xFC {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimum \xF6l\xE7\xFC {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimum \xF6l\xE7\xFC {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow:
         'G\xF6r\xFCnt\xFC imkan\u0131 \xE7ox a\u015Fa\u011F\u0131',
     imageValidateSizeLabelImageResolutionTooHigh:
@@ -11579,8 +13386,8 @@ var Mo = {
         'Minimum g\xF6r\xFCnt\xFC imkan\u0131 {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Maximum g\xF6r\xFCnt\xFC imkan\u0131 {maxResolution}',
-}
-var Ao = {
+};
+var Xo = {
     labelIdle:
         'Arrossega i deixa anar els teus fitxers o <span class="filepond--label-action"> Navega </span>',
     labelInvalidField: 'El camp cont\xE9 fitxers inv\xE0lids',
@@ -11607,20 +13414,27 @@ var Ao = {
     labelMaxFileSizeExceeded: 'El fitxer \xE9s massa gran',
     labelMaxFileSize: 'La mida m\xE0xima del fitxer \xE9s {filesize}',
     labelMaxTotalFileSizeExceeded: 'Mida m\xE0xima total excedida',
-    labelMaxTotalFileSize: 'La mida m\xE0xima total del fitxer \xE9s {filesize}',
+    labelMaxTotalFileSize:
+        'La mida m\xE0xima total del fitxer \xE9s {filesize}',
     labelFileTypeNotAllowed: 'Fitxer de tipus inv\xE0lid',
     fileValidateTypeLabelExpectedTypes: 'Espera {allButLastType} o {lastType}',
     imageValidateSizeLabelFormatError: "Tipus d'imatge no suportada",
     imageValidateSizeLabelImageSizeTooSmall: 'La imatge \xE9s massa petita',
     imageValidateSizeLabelImageSizeTooBig: 'La imatge \xE9s massa gran',
-    imageValidateSizeLabelExpectedMinSize: 'La mida m\xEDnima \xE9s {minWidth} x {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'La mida m\xE0xima \xE9s {maxWidth} x {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'La resoluci\xF3 \xE9s massa baixa',
-    imageValidateSizeLabelImageResolutionTooHigh: 'La resoluci\xF3 \xE9s massa alta',
-    imageValidateSizeLabelExpectedMinResolution: 'La resoluci\xF3 m\xEDnima \xE9s {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'La resoluci\xF3 m\xE0xima \xE9s {maxResolution}',
-}
-var Po = {
+    imageValidateSizeLabelExpectedMinSize:
+        'La mida m\xEDnima \xE9s {minWidth} x {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'La mida m\xE0xima \xE9s {maxWidth} x {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'La resoluci\xF3 \xE9s massa baixa',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'La resoluci\xF3 \xE9s massa alta',
+    imageValidateSizeLabelExpectedMinResolution:
+        'La resoluci\xF3 m\xEDnima \xE9s {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'La resoluci\xF3 m\xE0xima \xE9s {maxResolution}',
+};
+var Ko = {
     labelIdle:
         '\u067E\u06D5\u0695\u06AF\u06D5\u06A9\u0627\u0646 \u0641\u0695\u06CE \u0628\u062F\u06D5 \u0626\u06CE\u0631\u06D5 \u0628\u06C6 \u0628\u0627\u0631\u06A9\u0631\u062F\u0646 \u06CC\u0627\u0646 <span class="filepond--label-action"> \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5 </span>',
     labelInvalidField:
@@ -11652,11 +13466,14 @@ var Po = {
     labelButtonRemoveItem: '\u0633\u0695\u06CC\u0646\u06D5\u0648\u06D5',
     labelButtonAbortItemLoad:
         '\u0647\u06D5\u06B5\u0648\u06D5\u0634\u0627\u0646\u062F\u0646\u06D5\u0648\u06D5',
-    labelButtonRetryItemLoad: '\u0647\u06D5\u0648\u06B5\u062F\u0627\u0646\u06D5\u0648\u06D5',
+    labelButtonRetryItemLoad:
+        '\u0647\u06D5\u0648\u06B5\u062F\u0627\u0646\u06D5\u0648\u06D5',
     labelButtonAbortItemProcessing:
         '\u067E\u06D5\u0634\u06CC\u0645\u0627\u0646\u0628\u0648\u0648\u0646\u06D5\u0648\u06D5',
-    labelButtonUndoItemProcessing: '\u06AF\u06D5\u0695\u0627\u0646\u062F\u0646\u06D5\u0648\u06D5',
-    labelButtonRetryItemProcessing: '\u0647\u06D5\u0648\u06B5\u062F\u0627\u0646\u06D5\u0648\u06D5',
+    labelButtonUndoItemProcessing:
+        '\u06AF\u06D5\u0695\u0627\u0646\u062F\u0646\u06D5\u0648\u06D5',
+    labelButtonRetryItemProcessing:
+        '\u0647\u06D5\u0648\u06B5\u062F\u0627\u0646\u06D5\u0648\u06D5',
     labelButtonProcessItem: '\u0628\u0627\u0631\u06A9\u0631\u062F\u0646',
     labelMaxFileSizeExceeded:
         '\u067E\u06D5\u0695\u06AF\u06D5 \u0632\u06C6\u0631 \u06AF\u06D5\u0648\u0631\u06D5\u06CC\u06D5',
@@ -11688,8 +13505,8 @@ var Po = {
         '\u06A9\u06D5\u0645\u062A\u0631\u06CC\u0646 \u0648\u0631\u062F\u0628\u06CC\u0646\u06CC\u06CC {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u0632\u06C6\u0631\u062A\u0631\u06CC\u0646 \u0648\u0631\u062F\u0628\u06CC\u0646\u06CC {maxResolution}',
-}
-var zo = {
+};
+var Zo = {
     labelIdle:
         'P\u0159et\xE1hn\u011Bte soubor sem (drag&drop) nebo <span class="filepond--label-action"> Vyhledat </span>',
     labelInvalidField: 'Pole obsahuje chybn\xE9 soubory',
@@ -11717,25 +13534,31 @@ var zo = {
     labelMaxFileSize: 'Nejv\u011Bt\u0161\xED velikost souboru je {filesize}',
     labelMaxTotalFileSizeExceeded:
         'P\u0159ekro\u010Dena maxim\xE1ln\xED celkov\xE1 velikost souboru',
-    labelMaxTotalFileSize: 'Maxim\xE1ln\xED celkov\xE1 velikost souboru je {filesize}',
+    labelMaxTotalFileSize:
+        'Maxim\xE1ln\xED celkov\xE1 velikost souboru je {filesize}',
     labelFileTypeNotAllowed: 'Soubor je nespr\xE1vn\xE9ho typu',
-    fileValidateTypeLabelExpectedTypes: 'O\u010Dek\xE1v\xE1 se {allButLastType} nebo {lastType}',
-    imageValidateSizeLabelFormatError: 'Obr\xE1zek tohoto typu nen\xED podporov\xE1n',
-    imageValidateSizeLabelImageSizeTooSmall: 'Obr\xE1zek je p\u0159\xEDli\u0161 mal\xFD',
-    imageValidateSizeLabelImageSizeTooBig: 'Obr\xE1zek je p\u0159\xEDli\u0161 velk\xFD',
+    fileValidateTypeLabelExpectedTypes:
+        'O\u010Dek\xE1v\xE1 se {allButLastType} nebo {lastType}',
+    imageValidateSizeLabelFormatError:
+        'Obr\xE1zek tohoto typu nen\xED podporov\xE1n',
+    imageValidateSizeLabelImageSizeTooSmall:
+        'Obr\xE1zek je p\u0159\xEDli\u0161 mal\xFD',
+    imageValidateSizeLabelImageSizeTooBig:
+        'Obr\xE1zek je p\u0159\xEDli\u0161 velk\xFD',
     imageValidateSizeLabelExpectedMinSize:
         'Minim\xE1ln\xED rozm\u011Br je {minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelExpectedMaxSize:
         'Maxim\xE1ln\xED rozm\u011Br je {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Rozli\u0161en\xED je p\u0159\xEDli\u0161 mal\xE9',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'Rozli\u0161en\xED je p\u0159\xEDli\u0161 mal\xE9',
     imageValidateSizeLabelImageResolutionTooHigh:
         'Rozli\u0161en\xED je p\u0159\xEDli\u0161 velk\xE9',
     imageValidateSizeLabelExpectedMinResolution:
         'Minim\xE1ln\xED rozli\u0161en\xED je {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Maxim\xE1ln\xED rozli\u0161en\xED je {maxResolution}',
-}
-var Oo = {
+};
+var Qo = {
     labelIdle:
         'Tr\xE6k & slip filer eller <span class = "filepond - label-action"> Gennemse </span>',
     labelInvalidField: 'Felt indeholder ugyldige filer',
@@ -11764,19 +13587,25 @@ var Oo = {
     labelMaxTotalFileSizeExceeded: 'Maksimal totalst\xF8rrelse overskredet',
     labelMaxTotalFileSize: 'Maksimal total filst\xF8rrelse er {filesize}',
     labelFileTypeNotAllowed: 'Ugyldig filtype',
-    fileValidateTypeLabelExpectedTypes: 'Forventer {allButLastType} eller {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Forventer {allButLastType} eller {lastType}',
     imageValidateSizeLabelFormatError: 'Ugyldigt format',
     imageValidateSizeLabelImageSizeTooSmall: 'Billedet er for lille',
     imageValidateSizeLabelImageSizeTooBig: 'Billedet er for stort',
-    imageValidateSizeLabelExpectedMinSize: 'Minimum st\xF8rrelse er {minBredde} \xD7 {minH\xF8jde}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksimal st\xF8rrelse er {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimum st\xF8rrelse er {minBredde} \xD7 {minH\xF8jde}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimal st\xF8rrelse er {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'For lav opl\xF8sning',
     imageValidateSizeLabelImageResolutionTooHigh: 'For h\xF8j opl\xF8sning',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimum opl\xF8sning er {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maksimal opl\xF8sning er {maxResolution}',
-}
-var Fo = {
-    labelIdle: 'Dateien ablegen oder <span class="filepond--label-action"> ausw\xE4hlen </span>',
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimum opl\xF8sning er {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimal opl\xF8sning er {maxResolution}',
+};
+var Jo = {
+    labelIdle:
+        'Dateien ablegen oder <span class="filepond--label-action"> ausw\xE4hlen </span>',
     labelInvalidField: 'Feld beinhaltet ung\xFCltige Dateien',
     labelFileWaitingForSize: 'Dateigr\xF6\xDFe berechnen',
     labelFileSizeNotAvailable: 'Dateigr\xF6\xDFe nicht verf\xFCgbar',
@@ -11800,21 +13629,27 @@ var Fo = {
     labelButtonProcessItem: 'Upload',
     labelMaxFileSizeExceeded: 'Datei ist zu gro\xDF',
     labelMaxFileSize: 'Maximale Dateigr\xF6\xDFe: {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Maximale gesamte Dateigr\xF6\xDFe \xFCberschritten',
+    labelMaxTotalFileSizeExceeded:
+        'Maximale gesamte Dateigr\xF6\xDFe \xFCberschritten',
     labelMaxTotalFileSize: 'Maximale gesamte Dateigr\xF6\xDFe: {filesize}',
     labelFileTypeNotAllowed: 'Dateityp ung\xFCltig',
-    fileValidateTypeLabelExpectedTypes: 'Erwartet {allButLastType} oder {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Erwartet {allButLastType} oder {lastType}',
     imageValidateSizeLabelFormatError: 'Bildtyp nicht unterst\xFCtzt',
     imageValidateSizeLabelImageSizeTooSmall: 'Bild ist zu klein',
     imageValidateSizeLabelImageSizeTooBig: 'Bild ist zu gro\xDF',
-    imageValidateSizeLabelExpectedMinSize: 'Mindestgr\xF6\xDFe: {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximale Gr\xF6\xDFe: {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Mindestgr\xF6\xDFe: {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maximale Gr\xF6\xDFe: {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Aufl\xF6sung ist zu niedrig',
     imageValidateSizeLabelImageResolutionTooHigh: 'Aufl\xF6sung ist zu hoch',
-    imageValidateSizeLabelExpectedMinResolution: 'Mindestaufl\xF6sung: {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maximale Aufl\xF6sung: {maxResolution}',
-}
-var Do = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Mindestaufl\xF6sung: {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maximale Aufl\xF6sung: {maxResolution}',
+};
+var er = {
     labelIdle:
         '\u03A3\u03CD\u03C1\u03B5\u03C4\u03B5 \u03C4\u03B1 \u03B1\u03C1\u03C7\u03B5\u03AF\u03B1 \u03C3\u03B1\u03C2 \u03C3\u03C4\u03BF \u03C0\u03BB\u03B1\u03AF\u03C3\u03B9\u03BF \u03AE <span class="filepond--label-action"> \u0395\u03C0\u03B9\u03BB\u03AD\u03BE\u03C4\u03B5 </span>',
     labelInvalidField:
@@ -11827,7 +13662,8 @@ var Do = {
         '\u03A6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7 \u03C3\u03B5 \u03B5\u03BE\u03AD\u03BB\u03B9\u03BE\u03B7',
     labelFileLoadError:
         '\u03A3\u03C6\u03AC\u03BB\u03BC\u03B1 \u03BA\u03B1\u03C4\u03AC \u03C4\u03B7 \u03C6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7',
-    labelFileProcessing: '\u0395\u03C0\u03B5\u03BE\u03B5\u03C1\u03B3\u03B1\u03C3\u03AF\u03B1',
+    labelFileProcessing:
+        '\u0395\u03C0\u03B5\u03BE\u03B5\u03C1\u03B3\u03B1\u03C3\u03AF\u03B1',
     labelFileProcessingComplete:
         '\u0397 \u03B5\u03C0\u03B5\u03BE\u03B5\u03C1\u03B3\u03B1\u03C3\u03AF\u03B1 \u03BF\u03BB\u03BF\u03BA\u03BB\u03B7\u03C1\u03CE\u03B8\u03B7\u03BA\u03B5',
     labelFileProcessingAborted:
@@ -11846,11 +13682,16 @@ var Do = {
         '\u03C0\u03B1\u03C4\u03AE\u03C3\u03C4\u03B5 \u03B3\u03B9\u03B1 \u03B1\u03BD\u03B1\u03AF\u03C1\u03B5\u03C3\u03B7',
     labelButtonRemoveItem: '\u0391\u03C6\u03B1\u03AF\u03C1\u03B5\u03C3\u03B7',
     labelButtonAbortItemLoad: '\u0391\u03BA\u03CD\u03C1\u03C9\u03C3\u03B7',
-    labelButtonRetryItemLoad: '\u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B7\u03C8\u03B7',
-    labelButtonAbortItemProcessing: '\u0391\u03BA\u03CD\u03C1\u03C9\u03C3\u03B7',
-    labelButtonUndoItemProcessing: '\u0391\u03BD\u03B1\u03AF\u03C1\u03B5\u03C3\u03B7',
-    labelButtonRetryItemProcessing: '\u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B7\u03C8\u03B7',
-    labelButtonProcessItem: '\u039C\u03B5\u03C4\u03B1\u03C6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7',
+    labelButtonRetryItemLoad:
+        '\u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B7\u03C8\u03B7',
+    labelButtonAbortItemProcessing:
+        '\u0391\u03BA\u03CD\u03C1\u03C9\u03C3\u03B7',
+    labelButtonUndoItemProcessing:
+        '\u0391\u03BD\u03B1\u03AF\u03C1\u03B5\u03C3\u03B7',
+    labelButtonRetryItemProcessing:
+        '\u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B7\u03C8\u03B7',
+    labelButtonProcessItem:
+        '\u039C\u03B5\u03C4\u03B1\u03C6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7',
     labelMaxFileSizeExceeded:
         '\u03A4\u03BF \u03B1\u03C1\u03C7\u03B5\u03AF\u03BF \u03B5\u03AF\u03BD\u03B1\u03B9 \u03C0\u03BF\u03BB\u03CD \u03BC\u03B5\u03B3\u03AC\u03BB\u03BF',
     labelMaxFileSize:
@@ -11881,9 +13722,10 @@ var Do = {
         '\u0397 \u03B5\u03BB\u03AC\u03C7\u03B9\u03C3\u03C4\u03B7 \u03B1\u03C0\u03BF\u03B4\u03B5\u03BA\u03C4\u03AE \u03B1\u03BD\u03AC\u03BB\u03C5\u03C3\u03B7 \u03B5\u03AF\u03BD\u03B1\u03B9 {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u0397 \u03BC\u03AD\u03B3\u03B9\u03C3\u03C4\u03B7 \u03B1\u03C0\u03BF\u03B4\u03B5\u03BA\u03C4\u03AE \u03B1\u03BD\u03AC\u03BB\u03C5\u03C3\u03B7 \u03B5\u03AF\u03BD\u03B1\u03B9 {maxResolution}',
-}
-var Co = {
-    labelIdle: 'Drag & Drop your files or <span class="filepond--label-action"> Browse </span>',
+};
+var tr = {
+    labelIdle:
+        'Drag & Drop your files or <span class="filepond--label-action"> Browse </span>',
     labelInvalidField: 'Field contains invalid files',
     labelFileWaitingForSize: 'Waiting for size',
     labelFileSizeNotAvailable: 'Size not available',
@@ -11910,18 +13752,23 @@ var Co = {
     labelMaxTotalFileSizeExceeded: 'Maximum total size exceeded',
     labelMaxTotalFileSize: 'Maximum total file size is {filesize}',
     labelFileTypeNotAllowed: 'File of invalid type',
-    fileValidateTypeLabelExpectedTypes: 'Expects {allButLastType} or {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Expects {allButLastType} or {lastType}',
     imageValidateSizeLabelFormatError: 'Image type not supported',
     imageValidateSizeLabelImageSizeTooSmall: 'Image is too small',
     imageValidateSizeLabelImageSizeTooBig: 'Image is too big',
-    imageValidateSizeLabelExpectedMinSize: 'Minimum size is {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximum size is {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimum size is {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maximum size is {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Resolution is too low',
     imageValidateSizeLabelImageResolutionTooHigh: 'Resolution is too high',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimum resolution is {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maximum resolution is {maxResolution}',
-}
-var Bo = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimum resolution is {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maximum resolution is {maxResolution}',
+};
+var ir = {
     labelIdle:
         'Arrastra y suelta tus archivos o <span class = "filepond--label-action"> Examina <span>',
     labelInvalidField: 'El campo contiene archivos inv\xE1lidos',
@@ -11948,20 +13795,74 @@ var Bo = {
     labelMaxFileSizeExceeded: 'El archivo es demasiado grande',
     labelMaxFileSize: 'El tama\xF1o m\xE1ximo del archivo es {filesize}',
     labelMaxTotalFileSizeExceeded: 'Tama\xF1o total m\xE1ximo excedido',
-    labelMaxTotalFileSize: 'El tama\xF1o total m\xE1ximo del archivo es {filesize}',
+    labelMaxTotalFileSize:
+        'El tama\xF1o total m\xE1ximo del archivo es {filesize}',
     labelFileTypeNotAllowed: 'Archivo de tipo inv\xE1lido',
     fileValidateTypeLabelExpectedTypes: 'Espera {allButLastType} o {lastType}',
     imageValidateSizeLabelFormatError: 'Tipo de imagen no soportada',
-    imageValidateSizeLabelImageSizeTooSmall: 'La imagen es demasiado peque\xF1a',
+    imageValidateSizeLabelImageSizeTooSmall:
+        'La imagen es demasiado peque\xF1a',
     imageValidateSizeLabelImageSizeTooBig: 'La imagen es demasiado grande',
-    imageValidateSizeLabelExpectedMinSize: 'El tama\xF1o m\xEDnimo es {minWidth} x {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'El tama\xF1o m\xE1ximo es {maxWidth} x {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'La resoluci\xF3n es demasiado baja',
-    imageValidateSizeLabelImageResolutionTooHigh: 'La resoluci\xF3n es demasiado alta',
-    imageValidateSizeLabelExpectedMinResolution: 'La resoluci\xF3n m\xEDnima es {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'La resoluci\xF3n m\xE1xima es {maxResolution}',
-}
-var No = {
+    imageValidateSizeLabelExpectedMinSize:
+        'El tama\xF1o m\xEDnimo es {minWidth} x {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'El tama\xF1o m\xE1ximo es {maxWidth} x {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'La resoluci\xF3n es demasiado baja',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'La resoluci\xF3n es demasiado alta',
+    imageValidateSizeLabelExpectedMinResolution:
+        'La resoluci\xF3n m\xEDnima es {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'La resoluci\xF3n m\xE1xima es {maxResolution}',
+};
+var ar = {
+    labelIdle:
+        'Lohista oma failid siia v\xF5i <span class="filepond--label-action"> Sirvi </span>',
+    labelInvalidField: 'V\xE4li sisaldab kehtetuid faile',
+    labelFileWaitingForSize: 'Ootab suurust',
+    labelFileSizeNotAvailable: 'Suurus pole saadaval',
+    labelFileLoading: 'Laadimine',
+    labelFileLoadError: 'Viga laadimisel',
+    labelFileProcessing: '\xDCleslaadimine',
+    labelFileProcessingComplete: '\xDCleslaadimine l\xF5petatud',
+    labelFileProcessingAborted: '\xDCleslaadimine t\xFChistatud',
+    labelFileProcessingError: 'Viga \xFCleslaadimisel',
+    labelFileProcessingRevertError: 'Viga tagasiv\xF5tmisel',
+    labelFileRemoveError: 'Viga eemaldamisel',
+    labelTapToCancel: 'katkesta puudutades',
+    labelTapToRetry: 'proovi uuesti puudutades',
+    labelTapToUndo: 'v\xF5ta tagasi puudutades',
+    labelButtonRemoveItem: 'Eemalda',
+    labelButtonAbortItemLoad: 'Katkesta',
+    labelButtonRetryItemLoad: 'Proovi uuesti',
+    labelButtonAbortItemProcessing: 'T\xFChista',
+    labelButtonUndoItemProcessing: 'V\xF5ta tagasi',
+    labelButtonRetryItemProcessing: 'Proovi uuesti',
+    labelButtonProcessItem: 'Lae \xFCles',
+    labelMaxFileSizeExceeded: 'Fail on liiga suur',
+    labelMaxFileSize: 'Maksimaalne faili suurus on {filesize}',
+    labelMaxTotalFileSizeExceeded: 'Maksimaalne kogusuurus \xFCletatud',
+    labelMaxTotalFileSize: 'Maksimaalne kogu faili suurus on {filesize}',
+    labelFileTypeNotAllowed: 'Keelatud failit\xFC\xFCp',
+    fileValidateTypeLabelExpectedTypes:
+        'Oodatakse {allButLastType} v\xF5i {lastType}',
+    imageValidateSizeLabelFormatError: 'Pildi formaat ei ole toetatud',
+    imageValidateSizeLabelImageSizeTooSmall: 'Pilt on liiga v\xE4ike',
+    imageValidateSizeLabelImageSizeTooBig: 'Pilt on liiga suur',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimaalne suurus on {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimaalne suurus on {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow: 'Resolutsioon on liiga madal',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Resolutsioon on liiga k\xF5rge',
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimaalne resolutsioon on {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimaalne resolutsioon on {maxResolution}',
+};
+var nr = {
     labelIdle:
         '\u0641\u0627\u06CC\u0644 \u0631\u0627 \u0627\u06CC\u0646\u062C\u0627 \u0628\u06A9\u0634\u06CC\u062F \u0648 \u0631\u0647\u0627 \u06A9\u0646\u06CC\u062F\u060C \u06CC\u0627 <span class="filepond--label-action"> \u062C\u0633\u062A\u062C\u0648 \u06A9\u0646\u06CC\u062F </span>',
     labelInvalidField:
@@ -12028,8 +13929,8 @@ var No = {
         '\u062D\u062F\u0627\u0642\u0644 \u0648\u0636\u0648\u062D \u062A\u0635\u0648\u06CC\u0631 {minResolution} \u0627\u0633\u062A',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u062D\u062F\u0627\u06A9\u062B\u0631 \u0648\u0636\u0648\u062D \u062A\u0635\u0648\u06CC\u0631 {maxResolution} \u0627\u0633\u062A',
-}
-var ko = {
+};
+var lr = {
     labelIdle:
         'Ved\xE4 ja pudota tiedostoja tai <span class="filepond--label-action"> Selaa </span>',
     labelInvalidField: 'Kent\xE4ss\xE4 on virheellisi\xE4 tiedostoja',
@@ -12055,21 +13956,27 @@ var ko = {
     labelButtonProcessItem: 'L\xE4het\xE4',
     labelMaxFileSizeExceeded: 'Tiedoston koko on liian suuri',
     labelMaxFileSize: 'Tiedoston maksimikoko on {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Tiedostojen yhdistetty maksimikoko ylitetty',
+    labelMaxTotalFileSizeExceeded:
+        'Tiedostojen yhdistetty maksimikoko ylitetty',
     labelMaxTotalFileSize: 'Tiedostojen yhdistetty maksimikoko on {filesize}',
     labelFileTypeNotAllowed: 'Tiedostotyyppi\xE4 ei sallita',
-    fileValidateTypeLabelExpectedTypes: 'Sallitaan {allButLastType} tai {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Sallitaan {allButLastType} tai {lastType}',
     imageValidateSizeLabelFormatError: 'Kuvatyyppi\xE4 ei tueta',
     imageValidateSizeLabelImageSizeTooSmall: 'Kuva on liian pieni',
     imageValidateSizeLabelImageSizeTooBig: 'Kuva on liian suuri',
-    imageValidateSizeLabelExpectedMinSize: 'Minimikoko on {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksimikoko on {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimikoko on {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimikoko on {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Resoluutio on liian pieni',
     imageValidateSizeLabelImageResolutionTooHigh: 'Resoluutio on liian suuri',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimiresoluutio on {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maksimiresoluutio on {maxResolution}',
-}
-var Vo = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimiresoluutio on {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimiresoluutio on {maxResolution}',
+};
+var or = {
     labelIdle:
         'Faites glisser vos fichiers ou <span class = "filepond--label-action"> Parcourir </span>',
     labelInvalidField: 'Le champ contient des fichiers invalides',
@@ -12096,23 +14003,32 @@ var Vo = {
     labelMaxFileSizeExceeded: 'Le fichier est trop volumineux',
     labelMaxFileSize: 'La taille maximale de fichier est {filesize}',
     labelMaxTotalFileSizeExceeded: 'Taille totale maximale d\xE9pass\xE9e',
-    labelMaxTotalFileSize: 'La taille totale maximale des fichiers est {filesize}',
+    labelMaxTotalFileSize:
+        'La taille totale maximale des fichiers est {filesize}',
     labelFileTypeNotAllowed: 'Fichier non valide',
-    fileValidateTypeLabelExpectedTypes: 'Attendu {allButLastType} ou {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Attendu {allButLastType} ou {lastType}',
     imageValidateSizeLabelFormatError: "Type d'image non pris en charge",
     imageValidateSizeLabelImageSizeTooSmall: "L'image est trop petite",
     imageValidateSizeLabelImageSizeTooBig: "L'image est trop grande",
-    imageValidateSizeLabelExpectedMinSize: 'La taille minimale est {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'La taille maximale est {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'La r\xE9solution est trop faible',
-    imageValidateSizeLabelImageResolutionTooHigh: 'La r\xE9solution est trop \xE9lev\xE9e',
-    imageValidateSizeLabelExpectedMinResolution: 'La r\xE9solution minimale est {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'La r\xE9solution maximale est {maxResolution}',
-}
-var Go = {
+    imageValidateSizeLabelExpectedMinSize:
+        'La taille minimale est {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'La taille maximale est {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'La r\xE9solution est trop faible',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'La r\xE9solution est trop \xE9lev\xE9e',
+    imageValidateSizeLabelExpectedMinResolution:
+        'La r\xE9solution minimale est {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'La r\xE9solution maximale est {maxResolution}',
+};
+var rr = {
     labelIdle:
         '\u05D2\u05E8\u05D5\u05E8 \u05D5\u05E9\u05D7\u05E8\u05E8 \u05D0\u05EA \u05D4\u05E7\u05D1\u05E6\u05D9\u05DD \u05DB\u05D0\u05DF \u05D0\u05D5 <span class="filepond--label-action"> \u05DC\u05D7\u05E5 \u05DB\u05D0\u05DF \u05DC\u05D1\u05D7\u05D9\u05E8\u05D4 </span>',
-    labelInvalidField: '\u05E7\u05D5\u05D1\u05E5 \u05DC\u05D0 \u05D7\u05D5\u05E7\u05D9',
+    labelInvalidField:
+        '\u05E7\u05D5\u05D1\u05E5 \u05DC\u05D0 \u05D7\u05D5\u05E7\u05D9',
     labelFileWaitingForSize:
         '\u05DE\u05D7\u05E9\u05D1 \u05D0\u05EA \u05D2\u05D5\u05D3\u05DC \u05D4\u05E7\u05D1\u05E6\u05D9\u05DD',
     labelFileSizeNotAvailable:
@@ -12132,7 +14048,8 @@ var Go = {
         '\u05E9\u05D2\u05D9\u05D0\u05D4 \u05D0\u05E8\u05E2\u05D4 \u05D1\u05E2\u05EA \u05E9\u05D7\u05D6\u05D5\u05E8 \u05D4\u05E7\u05D1\u05E6\u05D9\u05DD',
     labelFileRemoveError:
         '\u05E9\u05D2\u05D9\u05D0\u05D4 \u05D0\u05E8\u05E2\u05D4 \u05D1\u05E2\u05EA \u05D4\u05E1\u05E8\u05EA \u05D4\u05E7\u05D5\u05D1\u05E5',
-    labelTapToCancel: '\u05D4\u05E7\u05DC\u05E7 \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC',
+    labelTapToCancel:
+        '\u05D4\u05E7\u05DC\u05E7 \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC',
     labelTapToRetry:
         '\u05D4\u05E7\u05DC\u05E7 \u05DC\u05E0\u05E1\u05D5\u05EA \u05E9\u05E0\u05D9\u05EA',
     labelTapToUndo: '\u05D4\u05E7\u05DC\u05E7 \u05DC\u05E9\u05D7\u05D6\u05E8',
@@ -12141,7 +14058,8 @@ var Go = {
     labelButtonRetryItemLoad: '\u05D8\u05E2\u05DF \u05E9\u05E0\u05D9\u05EA',
     labelButtonAbortItemProcessing: '\u05D1\u05D8\u05DC',
     labelButtonUndoItemProcessing: '\u05E9\u05D7\u05D6\u05E8',
-    labelButtonRetryItemProcessing: '\u05E0\u05E1\u05D4 \u05E9\u05E0\u05D9\u05EA',
+    labelButtonRetryItemProcessing:
+        '\u05E0\u05E1\u05D4 \u05E9\u05E0\u05D9\u05EA',
     labelButtonProcessItem: '\u05D4\u05E2\u05DC\u05D4 \u05E7\u05D5\u05D1\u05E5',
     labelMaxFileSizeExceeded:
         '\u05D4\u05E7\u05D5\u05D1\u05E5 \u05D2\u05D3\u05D5\u05DC \u05DE\u05D3\u05D9',
@@ -12173,8 +14091,8 @@ var Go = {
         '\u05D4\u05E8\u05D6\u05D5\u05DC\u05D5\u05E6\u05D9\u05D4 \u05E6\u05E8\u05D9\u05DB\u05D4 \u05DC\u05D4\u05D9\u05D5\u05EA \u05DC\u05E4\u05D7\u05D5\u05EA: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u05D4\u05E8\u05D6\u05D5\u05DC\u05D5\u05E6\u05D9\u05D4 \u05D4\u05DE\u05D9\u05E8\u05D1\u05D9\u05EA \u05D4\u05DE\u05D5\u05EA\u05E8\u05EA \u05D4\u05D9\u05D0: {maxResolution}',
-}
-var Uo = {
+};
+var sr = {
     labelIdle:
         'Ovdje "ispusti" datoteku ili <span class="filepond--label-action"> Pretra\u017Ei </span>',
     labelInvalidField: 'Polje sadr\u017Ei neispravne datoteke',
@@ -12200,22 +14118,28 @@ var Uo = {
     labelButtonProcessItem: 'Prijenos',
     labelMaxFileSizeExceeded: 'Datoteka je prevelika',
     labelMaxFileSize: 'Maksimalna veli\u010Dina datoteke je {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Maksimalna ukupna veli\u010Dina datoteke prekora\u010Dena',
-    labelMaxTotalFileSize: 'Maksimalna ukupna veli\u010Dina datoteke je {filesize}',
+    labelMaxTotalFileSizeExceeded:
+        'Maksimalna ukupna veli\u010Dina datoteke prekora\u010Dena',
+    labelMaxTotalFileSize:
+        'Maksimalna ukupna veli\u010Dina datoteke je {filesize}',
     labelFileTypeNotAllowed: 'Tip datoteke nije podr\u017Ean',
-    fileValidateTypeLabelExpectedTypes: 'O\u010Dekivan {allButLastType} ili {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'O\u010Dekivan {allButLastType} ili {lastType}',
     imageValidateSizeLabelFormatError: 'Tip slike nije podr\u017Ean',
     imageValidateSizeLabelImageSizeTooSmall: 'Slika je premala',
     imageValidateSizeLabelImageSizeTooBig: 'Slika je prevelika',
-    imageValidateSizeLabelExpectedMinSize: 'Minimalna veli\u010Dina je {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimalna veli\u010Dina je {minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelExpectedMaxSize:
         'Maksimalna veli\u010Dina je {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Rezolucija je preniska',
     imageValidateSizeLabelImageResolutionTooHigh: 'Rezolucija je previsoka',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimalna rezolucija je {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maksimalna rezolucija je {maxResolution}',
-}
-var Wo = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimalna rezolucija je {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimalna rezolucija je {maxResolution}',
+};
+var cr = {
     labelIdle:
         'Mozgasd ide a f\xE1jlt a felt\xF6lt\xE9shez, vagy <span class="filepond--label-action"> tall\xF3z\xE1s </span>',
     labelInvalidField: 'A mez\u0151 \xE9rv\xE9nytelen f\xE1jlokat tartalmaz',
@@ -12239,9 +14163,11 @@ var Wo = {
     labelButtonUndoItemProcessing: 'Visszavon\xE1s',
     labelButtonRetryItemProcessing: '\xDAjrapr\xF3b\xE1lkoz\xE1s',
     labelButtonProcessItem: 'Felt\xF6lt\xE9s',
-    labelMaxFileSizeExceeded: 'A f\xE1jl t\xFAll\xE9pte a maxim\xE1lis m\xE9retet',
+    labelMaxFileSizeExceeded:
+        'A f\xE1jl t\xFAll\xE9pte a maxim\xE1lis m\xE9retet',
     labelMaxFileSize: 'Maxim\xE1lis f\xE1jlm\xE9ret: {filesize}',
-    labelMaxTotalFileSizeExceeded: 'T\xFAll\xE9pte a maxim\xE1lis teljes m\xE9retet',
+    labelMaxTotalFileSizeExceeded:
+        'T\xFAll\xE9pte a maxim\xE1lis teljes m\xE9retet',
     labelMaxTotalFileSize: 'A maxim\xE1is teljes f\xE1jlm\xE9ret: {filesize}',
     labelFileTypeNotAllowed: '\xC9rv\xE9nytelen t\xEDpus\xFA f\xE1jl',
     fileValidateTypeLabelExpectedTypes:
@@ -12249,14 +14175,19 @@ var Wo = {
     imageValidateSizeLabelFormatError: 'A k\xE9pt\xEDpus nem t\xE1mogatott',
     imageValidateSizeLabelImageSizeTooSmall: 'A k\xE9p t\xFAl kicsi',
     imageValidateSizeLabelImageSizeTooBig: 'A k\xE9p t\xFAl nagy',
-    imageValidateSizeLabelExpectedMinSize: 'Minimum m\xE9ret: {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximum m\xE9ret: {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'A felbont\xE1s t\xFAl alacsony',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimum m\xE9ret: {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maximum m\xE9ret: {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'A felbont\xE1s t\xFAl alacsony',
     imageValidateSizeLabelImageResolutionTooHigh: 'A felbont\xE1s t\xFAl magas',
-    imageValidateSizeLabelExpectedMinResolution: 'Minim\xE1is felbont\xE1s: {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maxim\xE1lis felbont\xE1s: {maxResolution}',
-}
-var Ho = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minim\xE1is felbont\xE1s: {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maxim\xE1lis felbont\xE1s: {maxResolution}',
+};
+var dr = {
     labelIdle:
         'Seret & Jatuhkan berkas Anda atau <span class="filepond--label-action">Jelajahi</span>',
     labelInvalidField: 'Isian berisi berkas yang tidak valid',
@@ -12285,18 +14216,23 @@ var Ho = {
     labelMaxTotalFileSizeExceeded: 'Jumlah berkas maksimum terlampaui',
     labelMaxTotalFileSize: 'Jumlah berkas maksimum adalah {filesize}',
     labelFileTypeNotAllowed: 'Jenis berkas tidak valid',
-    fileValidateTypeLabelExpectedTypes: 'Mengharapkan {allButLastType} atau {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Mengharapkan {allButLastType} atau {lastType}',
     imageValidateSizeLabelFormatError: 'Jenis citra tidak didukung',
     imageValidateSizeLabelImageSizeTooSmall: 'Citra terlalu kecil',
     imageValidateSizeLabelImageSizeTooBig: 'Citra terlalu besar',
-    imageValidateSizeLabelExpectedMinSize: 'Ukuran minimum adalah {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Ukuran maksimum adalah {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Ukuran minimum adalah {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Ukuran maksimum adalah {minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Resolusi terlalu rendah',
     imageValidateSizeLabelImageResolutionTooHigh: 'Resolusi terlalu tinggi',
-    imageValidateSizeLabelExpectedMinResolution: 'Resolusi minimum adalah {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Resolusi maksimum adalah {maxResolution}',
-}
-var jo = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Resolusi minimum adalah {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Resolusi maksimum adalah {maxResolution}',
+};
+var pr = {
     labelIdle:
         'Trascina e rilascia i tuoi file oppure <span class="filepond--label-action"> Sfoglia <span>',
     labelInvalidField: 'Il campo contiene dei file non validi',
@@ -12323,20 +14259,27 @@ var jo = {
     labelMaxFileSizeExceeded: 'La dimensione del file \xE8 eccessiva',
     labelMaxFileSize: 'La dimensione massima del file \xE8 {filesize}',
     labelMaxTotalFileSizeExceeded: 'Dimensione totale massima superata',
-    labelMaxTotalFileSize: 'La dimensione massima totale dei file \xE8 {filesize}',
+    labelMaxTotalFileSize:
+        'La dimensione massima totale dei file \xE8 {filesize}',
     labelFileTypeNotAllowed: 'File non supportato',
     fileValidateTypeLabelExpectedTypes: 'Aspetta {allButLastType} o {lastType}',
     imageValidateSizeLabelFormatError: 'Tipo di immagine non supportata',
     imageValidateSizeLabelImageSizeTooSmall: "L'immagine \xE8 troppo piccola",
     imageValidateSizeLabelImageSizeTooBig: "L'immagine \xE8 troppo grande",
-    imageValidateSizeLabelExpectedMinSize: 'La dimensione minima \xE8 {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'La dimensione massima \xE8 {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'La risoluzione \xE8 troppo bassa',
-    imageValidateSizeLabelImageResolutionTooHigh: 'La risoluzione \xE8 troppo alta',
-    imageValidateSizeLabelExpectedMinResolution: 'La risoluzione minima \xE8 {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'La risoluzione massima \xE8 {maxResolution}',
-}
-var Yo = {
+    imageValidateSizeLabelExpectedMinSize:
+        'La dimensione minima \xE8 {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'La dimensione massima \xE8 {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'La risoluzione \xE8 troppo bassa',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'La risoluzione \xE8 troppo alta',
+    imageValidateSizeLabelExpectedMinResolution:
+        'La risoluzione minima \xE8 {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'La risoluzione massima \xE8 {maxResolution}',
+};
+var mr = {
     labelIdle:
         '\u30D5\u30A1\u30A4\u30EB\u3092\u30C9\u30E9\u30C3\u30B0&\u30C9\u30ED\u30C3\u30D7\u53C8\u306F<span class="filepond--label-action">\u30D5\u30A1\u30A4\u30EB\u9078\u629E</span>',
     labelInvalidField:
@@ -12346,20 +14289,25 @@ var Yo = {
     labelFileSizeNotAvailable:
         '\u30D5\u30A1\u30A4\u30EB\u30B5\u30A4\u30BA\u304C\u307F\u3064\u304B\u308A\u307E\u305B\u3093',
     labelFileLoading: '\u8AAD\u8FBC\u4E2D...',
-    labelFileLoadError: '\u8AAD\u8FBC\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
-    labelFileProcessing: '\u8AAD\u8FBC\u4E2D...',
-    labelFileProcessingComplete: '\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u5B8C\u4E86',
+    labelFileLoadError:
+        '\u8AAD\u8FBC\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
+    labelFileProcessing: '\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u4E2D...',
+    labelFileProcessingComplete:
+        '\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u5B8C\u4E86',
     labelFileProcessingAborted:
         '\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u304C\u30AD\u30E3\u30F3\u30BB\u30EB\u3055\u308C\u307E\u3057\u305F',
     labelFileProcessingError:
         '\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
     labelFileProcessingRevertError:
         '\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
-    labelFileRemoveError: '\u524A\u9664\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
-    labelTapToCancel: '\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u30AD\u30E3\u30F3\u30BB\u30EB',
+    labelFileRemoveError:
+        '\u524A\u9664\u4E2D\u306B\u30A8\u30E9\u30FC\u304C\u767A\u751F',
+    labelTapToCancel:
+        '\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u30AD\u30E3\u30F3\u30BB\u30EB',
     labelTapToRetry:
         '\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u4E0B\u3055\u3044',
-    labelTapToUndo: '\u5143\u306B\u623B\u3059\u306B\u306F\u30BF\u30C3\u30D7\u3057\u307E\u3059',
+    labelTapToUndo:
+        '\u5143\u306B\u623B\u3059\u306B\u306F\u30BF\u30C3\u30D7\u3057\u307E\u3059',
     labelButtonRemoveItem: '\u524A\u9664',
     labelButtonAbortItemLoad: '\u4E2D\u65AD',
     labelButtonRetryItemLoad: '\u3082\u3046\u4E00\u5EA6\u5B9F\u884C',
@@ -12375,14 +14323,16 @@ var Yo = {
         '\u6700\u5927\u5408\u8A08\u30B5\u30A4\u30BA\u3092\u8D85\u3048\u307E\u3057\u305F',
     labelMaxTotalFileSize:
         '\u6700\u5927\u5408\u8A08\u30D5\u30A1\u30A4\u30EB\u30B5\u30A4\u30BA\u306F {filesize} \u3067\u3059',
-    labelFileTypeNotAllowed: '\u7121\u52B9\u306A\u30D5\u30A1\u30A4\u30EB\u3067\u3059',
+    labelFileTypeNotAllowed:
+        '\u7121\u52B9\u306A\u30D5\u30A1\u30A4\u30EB\u3067\u3059',
     fileValidateTypeLabelExpectedTypes:
         '\u30B5\u30DD\u30FC\u30C8\u3057\u3066\u3044\u308B\u30D5\u30A1\u30A4\u30EB\u306F {allButLastType} \u53C8\u306F {lastType} \u3067\u3059',
     imageValidateSizeLabelFormatError:
         '\u30B5\u30DD\u30FC\u30C8\u3057\u3066\u3044\u306A\u3044\u753B\u50CF\u3067\u3059',
     imageValidateSizeLabelImageSizeTooSmall:
         '\u753B\u50CF\u304C\u5C0F\u3055\u3059\u304E\u307E\u3059',
-    imageValidateSizeLabelImageSizeTooBig: '\u753B\u50CF\u304C\u5927\u304D\u3059\u304E\u307E\u3059',
+    imageValidateSizeLabelImageSizeTooBig:
+        '\u753B\u50CF\u304C\u5927\u304D\u3059\u304E\u307E\u3059',
     imageValidateSizeLabelExpectedMinSize:
         '\u753B\u50CF\u306E\u6700\u5C0F\u30B5\u30A4\u30BA\u306F{minWidth}\xD7{minHeight}\u3067\u3059',
     imageValidateSizeLabelExpectedMaxSize:
@@ -12395,8 +14345,8 @@ var Yo = {
         '\u753B\u50CF\u306E\u6700\u5C0F\u89E3\u50CF\u5EA6\u306F{minResolution}\u3067\u3059',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u753B\u50CF\u306E\u6700\u5927\u89E3\u50CF\u5EA6\u306F{maxResolution}\u3067\u3059',
-}
-var qo = {
+};
+var ur = {
     labelIdle:
         '\u1791\u17B6\u1789&\u178A\u17B6\u1780\u17CB\u17A0\u17D2\u179C\u17B6\u179B\u17CB\u17AF\u1780\u179F\u17B6\u179A\u179A\u1794\u179F\u17CB\u17A2\u17D2\u1793\u1780 \u17AC <span class="filepond--label-action"> \u179F\u17D2\u179C\u17C2\u1784\u179A\u1780 </span>',
     labelInvalidField:
@@ -12432,11 +14382,13 @@ var qo = {
     labelButtonRetryItemLoad:
         '\u1796\u17D2\u1799\u17B6\u1799\u17B6\u1798\u1798\u17D2\u178F\u1784\u1791\u17C0\u178F',
     labelButtonAbortItemProcessing: '\u1794\u17C4\u17C7\u1794\u1784\u17CB',
-    labelButtonUndoItemProcessing: '\u1798\u17B7\u1793\u1792\u17D2\u179C\u17BE\u179C\u17B7\u1789',
+    labelButtonUndoItemProcessing:
+        '\u1798\u17B7\u1793\u1792\u17D2\u179C\u17BE\u179C\u17B7\u1789',
     labelButtonRetryItemProcessing:
         '\u1796\u17D2\u1799\u17B6\u1799\u17B6\u1798\u1798\u17D2\u178F\u1784\u1791\u17C0\u178F',
     labelButtonProcessItem: '\u1795\u17D2\u1791\u17BB\u1780\u17A1\u17BE\u1784',
-    labelMaxFileSizeExceeded: '\u17AF\u1780\u179F\u17B6\u179A\u1792\u17C6\u1796\u17C1\u1780',
+    labelMaxFileSizeExceeded:
+        '\u17AF\u1780\u179F\u17B6\u179A\u1792\u17C6\u1796\u17C1\u1780',
     labelMaxFileSize:
         '\u1791\u17C6\u17A0\u17C6\u17AF\u1780\u179F\u17B6\u179A\u17A2\u178F\u17B7\u1794\u179A\u1798\u17B6\u1782\u17BA {filesize}',
     labelMaxTotalFileSizeExceeded:
@@ -12465,14 +14417,15 @@ var qo = {
         '\u1782\u17BB\u178E\u1797\u17B6\u1796\u1794\u1784\u17D2\u17A0\u17B6\u1789\u17A2\u1794\u17D2\u1794\u1794\u179A\u1798\u17B6\u1782\u17BA {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u1782\u17BB\u178E\u1797\u17B6\u1796\u1794\u1784\u17D2\u17A0\u17B6\u1789\u17A2\u178F\u17B7\u1794\u179A\u1798\u17B6\u1782\u17BA {maxResolution}',
-}
-var $o = {
+};
+var gr = {
     labelIdle:
         '\uD30C\uC77C\uC744 \uB4DC\uB798\uADF8 \uD558\uAC70\uB098 <span class="filepond--label-action"> \uCC3E\uC544\uBCF4\uAE30 </span>',
     labelInvalidField:
         '\uD544\uB4DC\uC5D0 \uC720\uD6A8\uD558\uC9C0 \uC54A\uC740 \uD30C\uC77C\uC774 \uC788\uC2B5\uB2C8\uB2E4.',
     labelFileWaitingForSize: '\uC6A9\uB7C9 \uD655\uC778\uC911',
-    labelFileSizeNotAvailable: '\uC0AC\uC6A9\uD560 \uC218 \uC5C6\uB294 \uC6A9\uB7C9',
+    labelFileSizeNotAvailable:
+        '\uC0AC\uC6A9\uD560 \uC218 \uC5C6\uB294 \uC6A9\uB7C9',
     labelFileLoading: '\uBD88\uB7EC\uC624\uB294 \uC911',
     labelFileLoadError: '\uD30C\uC77C \uBD88\uB7EC\uC624\uAE30 \uC2E4\uD328',
     labelFileProcessing: '\uC5C5\uB85C\uB4DC \uC911',
@@ -12491,14 +14444,18 @@ var $o = {
     labelButtonUndoItemProcessing: '\uC2E4\uD589 \uCDE8\uC18C',
     labelButtonRetryItemProcessing: '\uC7AC\uC2DC\uC791',
     labelButtonProcessItem: '\uC5C5\uB85C\uB4DC',
-    labelMaxFileSizeExceeded: '\uD30C\uC77C\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4.',
-    labelMaxFileSize: '\uCD5C\uB300 \uD30C\uC77C \uC6A9\uB7C9\uC740 {filesize} \uC785\uB2C8\uB2E4.',
+    labelMaxFileSizeExceeded:
+        '\uD30C\uC77C\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4.',
+    labelMaxFileSize:
+        '\uCD5C\uB300 \uD30C\uC77C \uC6A9\uB7C9\uC740 {filesize} \uC785\uB2C8\uB2E4.',
     labelMaxTotalFileSizeExceeded:
         '\uCD5C\uB300 \uC804\uCCB4 \uD30C\uC77C \uC6A9\uB7C9 \uCD08\uACFC\uD558\uC600\uC2B5\uB2C8\uB2E4.',
     labelMaxTotalFileSize:
         '\uCD5C\uB300 \uC804\uCCB4 \uD30C\uC77C \uC6A9\uB7C9\uC740 {filesize} \uC785\uB2C8\uB2E4.',
-    labelFileTypeNotAllowed: '\uC798\uBABB\uB41C \uD615\uC2DD\uC758 \uD30C\uC77C',
-    fileValidateTypeLabelExpectedTypes: '{allButLastType} \uB610\uB294 {lastType}',
+    labelFileTypeNotAllowed:
+        '\uC798\uBABB\uB41C \uD615\uC2DD\uC758 \uD30C\uC77C',
+    fileValidateTypeLabelExpectedTypes:
+        '{allButLastType} \uB610\uB294 {lastType}',
     imageValidateSizeLabelFormatError:
         '\uC9C0\uC6D0\uB418\uC9C0 \uC54A\uB294 \uC774\uBBF8\uC9C0 \uC720\uD615',
     imageValidateSizeLabelImageSizeTooSmall:
@@ -12517,8 +14474,8 @@ var $o = {
         '\uCD5C\uC18C \uD574\uC0C1\uB3C4\uB294 {minResolution} \uC785\uB2C8\uB2E4.',
     imageValidateSizeLabelExpectedMaxResolution:
         '\uCD5C\uB300 \uD574\uC0C1\uB3C4\uB294 {maxResolution} \uC785\uB2C8\uB2E4.',
-}
-var Xo = {
+};
+var fr = {
     labelIdle:
         '\u012Ed\u0117kite failus \u010Dia arba <span class="filepond--label-action"> Ie\u0161kokite </span>',
     labelInvalidField: 'Laukelis talpina netinkamus failus',
@@ -12544,21 +14501,73 @@ var Xo = {
     labelButtonProcessItem: '\u012Ekelti',
     labelMaxFileSizeExceeded: 'Failas per didelis',
     labelMaxFileSize: 'Maksimalus failo dydis yra {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Vir\u0161ijote maksimal\u0173 leistin\u0105 dyd\u012F',
+    labelMaxTotalFileSizeExceeded:
+        'Vir\u0161ijote maksimal\u0173 leistin\u0105 dyd\u012F',
     labelMaxTotalFileSize: 'Maksimalus leistinas dydis yra {filesize}',
     labelFileTypeNotAllowed: 'Netinkamas failas',
-    fileValidateTypeLabelExpectedTypes: 'Tikisi {allButLastType} arba {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Tikisi {allButLastType} arba {lastType}',
     imageValidateSizeLabelFormatError: 'Nuotraukos formatas nepalaikomas',
     imageValidateSizeLabelImageSizeTooSmall: 'Nuotrauka per ma\u017Ea',
     imageValidateSizeLabelImageSizeTooBig: 'Nuotrauka per didel\u0117',
-    imageValidateSizeLabelExpectedMinSize: 'Minimalus dydis yra {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksimalus dydis yra {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimalus dydis yra {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimalus dydis yra {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Rezoliucija per ma\u017Ea',
     imageValidateSizeLabelImageResolutionTooHigh: 'Rezoliucija per didel\u0117',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimali rezoliucija yra {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maksimali rezoliucija yra {maxResolution}',
-}
-var Ko = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimali rezoliucija yra {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimali rezoliucija yra {maxResolution}',
+};
+var hr = {
+    labelIdle:
+        'I file hn\xFBkl\xFBt rawh, emaw <span class="filepond--label-action"> Zawnna </span>',
+    labelInvalidField: 'Hemi hian files diklo a kengtel',
+    labelFileWaitingForSize: 'A lenzawng a ngh\xE2k mek',
+    labelFileSizeNotAvailable: 'A lenzawng a awmlo',
+    labelFileLoading: 'Loading',
+    labelFileLoadError: 'Load laiin dik lo a awm',
+    labelFileProcessing: 'Uploading',
+    labelFileProcessingComplete: 'Upload a zo',
+    labelFileProcessingAborted: 'Upload s\xFBt a ni',
+    labelFileProcessingError: 'Upload laiin dik lo a awm',
+    labelFileProcessingRevertError: 'Dahk\xEEr laiin dik lo a awm',
+    labelFileRemoveError: 'Paih laiin dik lo a awm',
+    labelTapToCancel: 'S\xFBt turin hmet rawh',
+    labelTapToRetry: 'Tinawn turin hmet rawh',
+    labelTapToUndo: 'Tilet turin hmet rawh',
+    labelButtonRemoveItem: 'Paihna',
+    labelButtonAbortItemLoad: 'Tihtlawlhna',
+    labelButtonRetryItemLoad: 'Tihnawnna',
+    labelButtonAbortItemProcessing: 'S\xFBtna',
+    labelButtonUndoItemProcessing: 'Tihletna',
+    labelButtonRetryItemProcessing: 'Tihnawnna',
+    labelButtonProcessItem: 'Upload',
+    labelMaxFileSizeExceeded: 'File a lian lutuk',
+    labelMaxFileSize: 'File lenzawng tam ber chu {filesize} ani',
+    labelMaxTotalFileSizeExceeded: 'A lenzawng belh kh\xE2wm tam ber a p\xEAl',
+    labelMaxTotalFileSize:
+        'File lenzawng belh kh\xE2wm tam ber chu {filesize} a ni',
+    labelFileTypeNotAllowed: 'File type dik lo a ni',
+    fileValidateTypeLabelExpectedTypes:
+        '{allButLastType} emaw {lastType} emaw beisei a ni',
+    imageValidateSizeLabelFormatError: 'Thlal\xE2k type a thl\xE2wplo',
+    imageValidateSizeLabelImageSizeTooSmall: 'Thlal\xE2k hi a t\xEA lutuk',
+    imageValidateSizeLabelImageSizeTooBig: 'Thlal\xE2k hi a lian lutuk',
+    imageValidateSizeLabelExpectedMinSize:
+        'A lenzawng tl\xEAm ber chu {minWidth} x {minHeight} a ni',
+    imageValidateSizeLabelExpectedMaxSize:
+        'A lenzawng tam ber chu {maxWidth} x {maxHeight} a ni',
+    imageValidateSizeLabelImageResolutionTooLow: 'Resolution a hniam lutuk',
+    imageValidateSizeLabelImageResolutionTooHigh: 'Resolution a s\xE2ng lutuk',
+    imageValidateSizeLabelExpectedMinResolution:
+        'Resolution hniam ber chu {minResolution} a ni',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Resolution s\xE2ng ber chu {maxResolution} a ni',
+};
+var br = {
     labelIdle:
         'Ievelciet savus failus vai <span class="filepond--label-action"> p\u0101rl\u016Bkojiet \u0161eit </span>',
     labelInvalidField: 'Lauks satur neder\u012Bgus failus',
@@ -12569,9 +14578,12 @@ var Ko = {
     labelFileProcessing: 'Notiek aug\u0161upiel\u0101de',
     labelFileProcessingComplete: 'Aug\u0161upiel\u0101de pabeigta',
     labelFileProcessingAborted: 'Aug\u0161upiel\u0101de atcelta',
-    labelFileProcessingError: 'Notika k\u013C\u016Bda aug\u0161upiel\u0101des laik\u0101',
-    labelFileProcessingRevertError: 'Notika k\u013C\u016Bda atgrie\u0161anas laik\u0101',
-    labelFileRemoveError: 'Notika k\u013C\u016Bda dz\u0113\u0161anas laik\u0101',
+    labelFileProcessingError:
+        'Notika k\u013C\u016Bda aug\u0161upiel\u0101des laik\u0101',
+    labelFileProcessingRevertError:
+        'Notika k\u013C\u016Bda atgrie\u0161anas laik\u0101',
+    labelFileRemoveError:
+        'Notika k\u013C\u016Bda dz\u0113\u0161anas laik\u0101',
     labelTapToCancel: 'pieskarieties, lai atceltu',
     labelTapToRetry: 'pieskarieties, lai m\u0113\u0123in\u0101tu v\u0113lreiz',
     labelTapToUndo: 'pieskarieties, lai atsauktu',
@@ -12586,12 +14598,16 @@ var Ko = {
     labelMaxFileSize: 'Maksim\u0101lais faila izm\u0113rs ir {filesize}',
     labelMaxTotalFileSizeExceeded:
         'P\u0101rsniegts maksim\u0101lais kop\u0113jais failu izm\u0113rs',
-    labelMaxTotalFileSize: 'Maksim\u0101lais kop\u0113jais failu izm\u0113rs ir {filesize}',
+    labelMaxTotalFileSize:
+        'Maksim\u0101lais kop\u0113jais failu izm\u0113rs ir {filesize}',
     labelFileTypeNotAllowed: 'Neder\u012Bgs faila tips',
-    fileValidateTypeLabelExpectedTypes: 'Sagaid\u0101m {allButLastType} vai {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Sagaid\u0101m {allButLastType} vai {lastType}',
     imageValidateSizeLabelFormatError: 'Neatbilsto\u0161s att\u0113la tips',
-    imageValidateSizeLabelImageSizeTooSmall: 'Att\u0113ls ir p\u0101r\u0101k mazs',
-    imageValidateSizeLabelImageSizeTooBig: 'Att\u0113ls ir p\u0101r\u0101k liels',
+    imageValidateSizeLabelImageSizeTooSmall:
+        'Att\u0113ls ir p\u0101r\u0101k mazs',
+    imageValidateSizeLabelImageSizeTooBig:
+        'Att\u0113ls ir p\u0101r\u0101k liels',
     imageValidateSizeLabelExpectedMinSize:
         'Minim\u0101lais izm\u0113rs ir {minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelExpectedMaxSize:
@@ -12604,9 +14620,56 @@ var Ko = {
         'Minim\u0101l\u0101 iz\u0161\u0137irtsp\u0113ja ir {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Maksim\u0101l\u0101 iz\u0161\u0137irtsp\u0113ja ir {maxResolution}',
-}
-var Zo = {
-    labelIdle: 'Drag & Drop je bestanden of <span class="filepond--label-action"> Bladeren </span>',
+};
+var Er = {
+    labelIdle:
+        'Dra og slipp filene dine, eller <span class="filepond--label-action"> Bla gjennom... </span>',
+    labelInvalidField: 'Feltet inneholder ugyldige filer',
+    labelFileWaitingForSize: 'Venter p\xE5 st\xF8rrelse',
+    labelFileSizeNotAvailable: 'St\xF8rrelse ikke tilgjengelig',
+    labelFileLoading: 'Laster',
+    labelFileLoadError: 'Feil under lasting',
+    labelFileProcessing: 'Laster opp',
+    labelFileProcessingComplete: 'Opplasting ferdig',
+    labelFileProcessingAborted: 'Opplasting avbrutt',
+    labelFileProcessingError: 'Feil under opplasting',
+    labelFileProcessingRevertError: 'Feil under reversering',
+    labelFileRemoveError: 'Feil under fjerning',
+    labelTapToCancel: 'klikk for \xE5 avbryte',
+    labelTapToRetry: 'klikk for \xE5 pr\xF8ve p\xE5 nytt',
+    labelTapToUndo: 'klikk for \xE5 angre',
+    labelButtonRemoveItem: 'Fjern',
+    labelButtonAbortItemLoad: 'Avbryt',
+    labelButtonRetryItemLoad: 'Pr\xF8v p\xE5 nytt',
+    labelButtonAbortItemProcessing: 'Avbryt',
+    labelButtonUndoItemProcessing: 'Angre',
+    labelButtonRetryItemProcessing: 'Pr\xF8v p\xE5 nytt',
+    labelButtonProcessItem: 'Last opp',
+    labelMaxFileSizeExceeded: 'Filen er for stor',
+    labelMaxFileSize: 'Maksimal filst\xF8rrelse er {filesize}',
+    labelMaxTotalFileSizeExceeded: 'Maksimal total st\xF8rrelse oversteget',
+    labelMaxTotalFileSize: 'Maksimal total st\xF8rrelse er {filesize}',
+    labelFileTypeNotAllowed: 'Ugyldig filtype',
+    fileValidateTypeLabelExpectedTypes:
+        'Forventer {allButLastType} eller {lastType}',
+    imageValidateSizeLabelFormatError: 'Bildeformat ikke st\xF8ttet',
+    imageValidateSizeLabelImageSizeTooSmall: 'Bildet er for lite',
+    imageValidateSizeLabelImageSizeTooBig: 'Bildet er for stort',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimumsst\xF8rrelse er {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksimumsst\xF8rrelse er {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow: 'Oppl\xF8sningen er for lav',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Oppl\xF8sningen er for h\xF8y',
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimum oppl\xF8sning er {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maksimal oppl\xF8sning er {maxResolution}',
+};
+var Tr = {
+    labelIdle:
+        'Drag & Drop je bestanden of <span class="filepond--label-action"> Bladeren </span>',
     labelInvalidField: 'Veld bevat ongeldige bestanden',
     labelFileWaitingForSize: 'Wachten op grootte',
     labelFileSizeNotAvailable: 'Grootte niet beschikbaar',
@@ -12633,58 +14696,23 @@ var Zo = {
     labelMaxTotalFileSizeExceeded: 'Maximale totale grootte overschreden',
     labelMaxTotalFileSize: 'Maximale totale bestandsgrootte is {filesize}',
     labelFileTypeNotAllowed: 'Ongeldig bestandstype',
-    fileValidateTypeLabelExpectedTypes: 'Verwacht {allButLastType} of {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Verwacht {allButLastType} of {lastType}',
     imageValidateSizeLabelFormatError: 'Afbeeldingstype niet ondersteund',
     imageValidateSizeLabelImageSizeTooSmall: 'Afbeelding is te klein',
     imageValidateSizeLabelImageSizeTooBig: 'Afbeelding is te groot',
-    imageValidateSizeLabelExpectedMinSize: 'Minimale afmeting is {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximale afmeting is {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimale afmeting is {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maximale afmeting is {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow: 'Resolutie is te laag',
     imageValidateSizeLabelImageResolutionTooHigh: 'Resolution is too high',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimale resolutie is {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maximale resolutie is {maxResolution}',
-}
-var Qo = {
-    labelIdle:
-        'Dra og slipp filene dine, eller <span class="filepond--label-action"> Bla gjennom... </span>',
-    labelInvalidField: 'Feltet inneholder ugyldige filer',
-    labelFileWaitingForSize: 'Venter p\xE5 st\xF8rrelse',
-    labelFileSizeNotAvailable: 'St\xF8rrelse ikke tilgjengelig',
-    labelFileLoading: 'Laster',
-    labelFileLoadError: 'Feil under lasting',
-    labelFileProcessing: 'Laster opp',
-    labelFileProcessingComplete: 'Opplasting ferdig',
-    labelFileProcessingAborted: 'Opplasting avbrutt',
-    labelFileProcessingError: 'Feil under opplasting',
-    labelFileProcessingRevertError: 'Feil under reversering',
-    labelFileRemoveError: 'Feil under flytting',
-    labelTapToCancel: 'klikk for \xE5 avbryte',
-    labelTapToRetry: 'klikk for \xE5 pr\xF8ve p\xE5 nytt',
-    labelTapToUndo: 'klikk for \xE5 angre',
-    labelButtonRemoveItem: 'Fjern',
-    labelButtonAbortItemLoad: 'Avbryt',
-    labelButtonRetryItemLoad: 'Pr\xF8v p\xE5 nytt',
-    labelButtonAbortItemProcessing: 'Avbryt',
-    labelButtonUndoItemProcessing: 'Angre',
-    labelButtonRetryItemProcessing: 'Pr\xF8v p\xE5 nytt',
-    labelButtonProcessItem: 'Last opp',
-    labelMaxFileSizeExceeded: 'Filen er for stor',
-    labelMaxFileSize: 'Maksimal filst\xF8rrelse er {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Maksimal total st\xF8rrelse oversteget',
-    labelMaxTotalFileSize: 'Maksimal total st\xF8rrelse er {filesize}',
-    labelFileTypeNotAllowed: 'Ugyldig filtype',
-    fileValidateTypeLabelExpectedTypes: 'Forventer {allButLastType} eller {lastType}',
-    imageValidateSizeLabelFormatError: 'Bildeformat ikke st\xF8ttet',
-    imageValidateSizeLabelImageSizeTooSmall: 'Bildet er for lite',
-    imageValidateSizeLabelImageSizeTooBig: 'Bildet er for stort',
-    imageValidateSizeLabelExpectedMinSize: 'Minimumsst\xF8rrelse er {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksimumsst\xF8rrelse er {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Oppl\xF8sningen er for lav',
-    imageValidateSizeLabelImageResolutionTooHigh: 'Oppl\xF8sningen er for h\xF8y',
-    imageValidateSizeLabelExpectedMinResolution: 'Minimum oppl\xF8sning er {minResolution}',
-    imageValidateSizeLabelExpectedMaxResolution: 'Maksimal oppl\xF8sning er {maxResolution}',
-}
-var Jo = {
+    imageValidateSizeLabelExpectedMinResolution:
+        'Minimale resolutie is {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'Maximale resolutie is {maxResolution}',
+};
+var vr = {
     labelIdle:
         'Przeci\u0105gnij i upu\u015B\u0107 lub <span class="filepond--label-action">wybierz</span> pliki',
     labelInvalidField: 'Nieprawid\u0142owe pliki',
@@ -12710,24 +14738,78 @@ var Jo = {
     labelButtonProcessItem: 'Prze\u015Blij',
     labelMaxFileSizeExceeded: 'Plik jest zbyt du\u017Cy',
     labelMaxFileSize: 'Dopuszczalna wielko\u015B\u0107 pliku to {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Przekroczono \u0142\u0105czny rozmiar plik\xF3w',
+    labelMaxTotalFileSizeExceeded:
+        'Przekroczono \u0142\u0105czny rozmiar plik\xF3w',
     labelMaxTotalFileSize:
         '\u0141\u0105czny rozmiar plik\xF3w nie mo\u017Ce przekroczy\u0107 {filesize}',
     labelFileTypeNotAllowed: 'Niedozwolony rodzaj pliku',
-    fileValidateTypeLabelExpectedTypes: 'Oczekiwano {allButLastType} lub {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Oczekiwano {allButLastType} lub {lastType}',
     imageValidateSizeLabelFormatError: 'Nieobs\u0142ugiwany format obrazu',
     imageValidateSizeLabelImageSizeTooSmall: 'Obraz jest zbyt ma\u0142y',
     imageValidateSizeLabelImageSizeTooBig: 'Obraz jest zbyt du\u017Cy',
-    imageValidateSizeLabelExpectedMinSize: 'Minimalne wymiary obrazu to {minWidth}\xD7{minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maksymalna wymiary obrazu to {maxWidth}\xD7{maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Rozdzielczo\u015B\u0107 jest zbyt niska',
-    imageValidateSizeLabelImageResolutionTooHigh: 'Rozdzielczo\u015B\u0107 jest zbyt wysoka',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimalne wymiary obrazu to {minWidth}\xD7{minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maksymalna wymiary obrazu to {maxWidth}\xD7{maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'Rozdzielczo\u015B\u0107 jest zbyt niska',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Rozdzielczo\u015B\u0107 jest zbyt wysoka',
     imageValidateSizeLabelExpectedMinResolution:
         'Minimalna rozdzielczo\u015B\u0107 to {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Maksymalna rozdzielczo\u015B\u0107 to {maxResolution}',
-}
-var _i = {
+};
+var Ir = {
+    labelIdle:
+        'Arraste & Largue os ficheiros ou <span class="filepond--label-action"> Seleccione </span>',
+    labelInvalidField: 'O campo cont\xE9m ficheiros inv\xE1lidos',
+    labelFileWaitingForSize: 'A aguardar tamanho',
+    labelFileSizeNotAvailable: 'Tamanho n\xE3o dispon\xEDvel',
+    labelFileLoading: 'A carregar',
+    labelFileLoadError: 'Erro ao carregar',
+    labelFileProcessing: 'A carregar',
+    labelFileProcessingComplete: 'Carregamento completo',
+    labelFileProcessingAborted: 'Carregamento cancelado',
+    labelFileProcessingError: 'Erro ao carregar',
+    labelFileProcessingRevertError: 'Erro ao reverter',
+    labelFileRemoveError: 'Erro ao remover',
+    labelTapToCancel: 'carregue para cancelar',
+    labelTapToRetry: 'carregue para tentar novamente',
+    labelTapToUndo: 'carregue para desfazer',
+    labelButtonRemoveItem: 'Remover',
+    labelButtonAbortItemLoad: 'Abortar',
+    labelButtonRetryItemLoad: 'Tentar novamente',
+    labelButtonAbortItemProcessing: 'Cancelar',
+    labelButtonUndoItemProcessing: 'Desfazer',
+    labelButtonRetryItemProcessing: 'Tentar novamente',
+    labelButtonProcessItem: 'Carregar',
+    labelMaxFileSizeExceeded: 'Ficheiro demasiado grande',
+    labelMaxFileSize: 'O tamanho m\xE1ximo do ficheiro \xE9 de {filesize}',
+    labelMaxTotalFileSizeExceeded: 'Tamanho m\xE1ximo total excedido',
+    labelMaxTotalFileSize:
+        'O tamanho m\xE1ximo total do ficheiro \xE9 de {filesize}',
+    labelFileTypeNotAllowed: 'Tipo de ficheiro inv\xE1lido',
+    fileValidateTypeLabelExpectedTypes:
+        '\xC9 esperado {allButLastType} ou {lastType}',
+    imageValidateSizeLabelFormatError: 'Tipo de imagem n\xE3o suportada',
+    imageValidateSizeLabelImageSizeTooSmall: 'A imagem \xE9 demasiado pequena',
+    imageValidateSizeLabelImageSizeTooBig: 'A imagem \xE9 demasiado grande',
+    imageValidateSizeLabelExpectedMinSize:
+        'O tamanho m\xEDnimo \xE9 de {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'O tamanho m\xE1ximo \xE9 de {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'A resolu\xE7\xE3o \xE9 demasiado baixa',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'A resolu\xE7\xE3o \xE9 demasiado grande',
+    imageValidateSizeLabelExpectedMinResolution:
+        'A resolu\xE7\xE3o m\xEDnima \xE9 de {minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        'A resolu\xE7\xE3o m\xE1xima \xE9 de {maxResolution}',
+};
+var xr = {
     labelIdle:
         'Arraste e solte os arquivos ou <span class="filepond--label-action"> Clique aqui </span>',
     labelInvalidField: 'Arquivos inv\xE1lidos',
@@ -12771,11 +14853,12 @@ var _i = {
         'Resolu\xE7\xE3o m\xEDnima permitida: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Resolu\xE7\xE3o m\xE1xima permitida: {maxResolution}',
-}
-var er = {
+};
+var yr = {
     labelIdle:
         'Trage \u0219i plaseaz\u0103 fi\u0219iere sau <span class="filepond--label-action"> Caut\u0103-le </span>',
-    labelInvalidField: 'C\xE2mpul con\u021Bine fi\u0219iere care nu sunt valide',
+    labelInvalidField:
+        'C\xE2mpul con\u021Bine fi\u0219iere care nu sunt valide',
     labelFileWaitingForSize: '\xCEn a\u0219teptarea dimensiunii',
     labelFileSizeNotAvailable: 'Dimensiunea nu este diponibil\u0103',
     labelFileLoading: 'Se \xEEncarc\u0103',
@@ -12797,13 +14880,15 @@ var er = {
     labelButtonRetryItemProcessing: 'Re\xEEncearc\u0103',
     labelButtonProcessItem: '\xCEncarc\u0103',
     labelMaxFileSizeExceeded: 'Fi\u0219ierul este prea mare',
-    labelMaxFileSize: 'Dimensiunea maxim\u0103 a unui fi\u0219ier este de {filesize}',
+    labelMaxFileSize:
+        'Dimensiunea maxim\u0103 a unui fi\u0219ier este de {filesize}',
     labelMaxTotalFileSizeExceeded:
         'Dimensiunea total\u0103 maxim\u0103 a fost dep\u0103\u0219it\u0103',
     labelMaxTotalFileSize:
         'Dimensiunea total\u0103 maxim\u0103 a fi\u0219ierelor este de {filesize}',
     labelFileTypeNotAllowed: 'Tipul fi\u0219ierului nu este valid',
-    fileValidateTypeLabelExpectedTypes: 'Se a\u0219teapt\u0103 {allButLastType} sau {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Se a\u0219teapt\u0103 {allButLastType} sau {lastType}',
     imageValidateSizeLabelFormatError: 'Formatul imaginii nu este acceptat',
     imageValidateSizeLabelImageSizeTooSmall: 'Imaginea este prea mic\u0103',
     imageValidateSizeLabelImageSizeTooBig: 'Imaginea este prea mare',
@@ -12811,14 +14896,16 @@ var er = {
         'M\u0103rimea minim\u0103 este de {maxWidth} x {maxHeight}',
     imageValidateSizeLabelExpectedMaxSize:
         'M\u0103rimea maxim\u0103 este de {maxWidth} x {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Rezolu\u021Bia este prea mic\u0103',
-    imageValidateSizeLabelImageResolutionTooHigh: 'Rezolu\u021Bia este prea mare',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'Rezolu\u021Bia este prea mic\u0103',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Rezolu\u021Bia este prea mare',
     imageValidateSizeLabelExpectedMinResolution:
         'Rezolu\u021Bia minim\u0103 este de {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Rezolu\u021Bia maxim\u0103 este de {maxResolution}',
-}
-var tr = {
+};
+var Rr = {
     labelIdle:
         '\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0444\u0430\u0439\u043B\u044B \u0438\u043B\u0438 <span class="filepond--label-action"> \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 </span>',
     labelInvalidField:
@@ -12848,7 +14935,8 @@ var tr = {
     labelTapToUndo:
         '\u043D\u0430\u0436\u043C\u0438\u0442\u0435 \u0434\u043B\u044F \u043E\u0442\u043C\u0435\u043D\u044B \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F',
     labelButtonRemoveItem: '\u0423\u0434\u0430\u043B\u0438\u0442\u044C',
-    labelButtonAbortItemLoad: '\u041F\u0440\u0435\u043A\u0440\u0430\u0449\u0435\u043D\u043E',
+    labelButtonAbortItemLoad:
+        '\u041F\u0440\u0435\u043A\u0440\u0430\u0449\u0435\u043D\u043E',
     labelButtonRetryItemLoad:
         '\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443',
     labelButtonAbortItemProcessing: '\u041E\u0442\u043C\u0435\u043D\u0430',
@@ -12887,8 +14975,8 @@ var tr = {
         '\u041C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435: {maxResolution}',
-}
-var ir = {
+};
+var Sr = {
     labelIdle:
         'Natiahn\xFA\u0165 s\xFAbor (drag&drop) alebo <span class="filepond--label-action"> Vyh\u013Eada\u0165 </span>',
     labelInvalidField: 'Pole obsahuje chybn\xE9 s\xFAbory',
@@ -12913,25 +15001,35 @@ var ir = {
     labelButtonRetryItemProcessing: 'Opakova\u0165',
     labelButtonProcessItem: 'Upload',
     labelMaxFileSizeExceeded: 'S\xFAbor je pr\xEDli\u0161 ve\u013Ek\xFD',
-    labelMaxFileSize: 'Najv\xE4\u010D\u0161ia ve\u013Ekos\u0165 s\xFAboru je {filesize}',
+    labelMaxFileSize:
+        'Najv\xE4\u010D\u0161ia ve\u013Ekos\u0165 s\xFAboru je {filesize}',
     labelMaxTotalFileSizeExceeded:
         'Prekro\u010Den\xE1 maxim\xE1lna celkov\xE1 ve\u013Ekos\u0165 s\xFAboru',
-    labelMaxTotalFileSize: 'Maxim\xE1lna celkov\xE1 ve\u013Ekos\u0165 s\xFAboru je {filesize}',
+    labelMaxTotalFileSize:
+        'Maxim\xE1lna celkov\xE1 ve\u013Ekos\u0165 s\xFAboru je {filesize}',
     labelFileTypeNotAllowed: 'S\xFAbor je nespr\xE1vneho typu',
-    fileValidateTypeLabelExpectedTypes: 'O\u010Dak\xE1va sa {allButLastType} alebo {lastType}',
-    imageValidateSizeLabelFormatError: 'Obr\xE1zok tohto typu nie je podporovan\xFD',
-    imageValidateSizeLabelImageSizeTooSmall: 'Obr\xE1zok je pr\xEDli\u0161 mal\xFD',
-    imageValidateSizeLabelImageSizeTooBig: 'Obr\xE1zok je pr\xEDli\u0161 ve\u013Ek\xFD',
-    imageValidateSizeLabelExpectedMinSize: 'Minim\xE1lny rozmer je {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maxim\xE1lny rozmer je {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Rozl\xED\u0161enie je pr\xEDli\u0161 mal\xE9',
-    imageValidateSizeLabelImageResolutionTooHigh: 'Rozli\u0161enie je pr\xEDli\u0161 ve\u013Ek\xE9',
+    fileValidateTypeLabelExpectedTypes:
+        'O\u010Dak\xE1va sa {allButLastType} alebo {lastType}',
+    imageValidateSizeLabelFormatError:
+        'Obr\xE1zok tohto typu nie je podporovan\xFD',
+    imageValidateSizeLabelImageSizeTooSmall:
+        'Obr\xE1zok je pr\xEDli\u0161 mal\xFD',
+    imageValidateSizeLabelImageSizeTooBig:
+        'Obr\xE1zok je pr\xEDli\u0161 ve\u013Ek\xFD',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minim\xE1lny rozmer je {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maxim\xE1lny rozmer je {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'Rozl\xED\u0161enie je pr\xEDli\u0161 mal\xE9',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Rozli\u0161enie je pr\xEDli\u0161 ve\u013Ek\xE9',
     imageValidateSizeLabelExpectedMinResolution:
         'Minim\xE1lne rozl\xED\u0161enie je {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'Maxim\xE1lne rozl\xED\u0161enie je {maxResolution}',
-}
-var ar = {
+};
+var _r = {
     labelIdle:
         'Drag och sl\xE4pp dina filer eller <span class="filepond--label-action"> Bl\xE4ddra </span>',
     labelInvalidField: 'F\xE4ltet inneh\xE5ller felaktiga filer',
@@ -12960,27 +15058,32 @@ var ar = {
     labelMaxTotalFileSizeExceeded: 'Maximal uppladdningsstorlek uppn\xE5d',
     labelMaxTotalFileSize: 'Maximal uppladdningsstorlek \xE4r {filesize}',
     labelFileTypeNotAllowed: 'Felaktig filtyp',
-    fileValidateTypeLabelExpectedTypes: 'Godk\xE4nda filtyper {allButLastType} eller {lastType}',
+    fileValidateTypeLabelExpectedTypes:
+        'Godk\xE4nda filtyper {allButLastType} eller {lastType}',
     imageValidateSizeLabelFormatError: 'Bildtypen saknar st\xF6d',
     imageValidateSizeLabelImageSizeTooSmall: 'Bilden \xE4r f\xF6r liten',
     imageValidateSizeLabelImageSizeTooBig: 'Bilden \xE4r f\xF6r stor',
-    imageValidateSizeLabelExpectedMinSize: 'Minimal storlek \xE4r {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximal storlek \xE4r {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: 'Uppl\xF6sningen \xE4r f\xF6r l\xE5g',
-    imageValidateSizeLabelImageResolutionTooHigh: 'Uppl\xF6sningen \xE4r f\xF6r h\xF6g',
+    imageValidateSizeLabelExpectedMinSize:
+        'Minimal storlek \xE4r {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'Maximal storlek \xE4r {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        'Uppl\xF6sningen \xE4r f\xF6r l\xE5g',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        'Uppl\xF6sningen \xE4r f\xF6r h\xF6g',
     imageValidateSizeLabelExpectedMinResolution:
         'Minsta till\xE5tna uppl\xF6sning \xE4r {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         'H\xF6gsta till\xE5tna uppl\xF6sning \xE4r {maxResolution}',
-}
-var nr = {
+};
+var wr = {
     labelIdle:
         'Dosyan\u0131z\u0131 S\xFCr\xFCkleyin & B\u0131rak\u0131n ya da <span class="filepond--label-action"> Se\xE7in </span>',
     labelInvalidField: 'Alan ge\xE7ersiz dosyalar i\xE7eriyor',
     labelFileWaitingForSize: 'Boyut hesaplan\u0131yor',
     labelFileSizeNotAvailable: 'Boyut mevcut de\u011Fil',
-    labelFileLoading: 'Y\xFCkleniyor',
-    labelFileLoadError: 'Y\xFCkleme s\u0131ras\u0131nda hata olu\u015Ftu',
+    labelFileLoading: 'Haz\u0131rlan\u0131yor',
+    labelFileLoadError: 'Haz\u0131rlan\u0131rken hata olu\u015Ftu',
     labelFileProcessing: 'Y\xFCkleniyor',
     labelFileProcessingComplete: 'Y\xFCkleme tamamland\u0131',
     labelFileProcessingAborted: 'Y\xFCkleme iptal edildi',
@@ -12999,25 +15102,29 @@ var nr = {
     labelButtonProcessItem: 'Y\xFCkle',
     labelMaxFileSizeExceeded: 'Dosya \xE7ok b\xFCy\xFCk',
     labelMaxFileSize: 'En fazla dosya boyutu: {filesize}',
-    labelMaxTotalFileSizeExceeded: 'Maximum boyut a\u015F\u0131ld\u0131',
-    labelMaxTotalFileSize: 'Maximum dosya boyutu :{filesize}',
+    labelMaxTotalFileSizeExceeded:
+        'En fazla toplam boyut a\u015F\u0131ld\u0131',
+    labelMaxTotalFileSize: 'En fazla toplam dosya boyutu: {filesize}',
     labelFileTypeNotAllowed: 'Ge\xE7ersiz dosya tipi',
     fileValidateTypeLabelExpectedTypes:
-        '\u015Eu {allButLastType} ya da \u015Fu dosya olmas\u0131 gerekir: {lastType}',
+        'Beklenen: {allButLastType} veya {lastType}',
     imageValidateSizeLabelFormatError: 'Resim tipi desteklenmiyor',
     imageValidateSizeLabelImageSizeTooSmall: 'Resim \xE7ok k\xFC\xE7\xFCk',
     imageValidateSizeLabelImageSizeTooBig: 'Resim \xE7ok b\xFCy\xFCk',
-    imageValidateSizeLabelExpectedMinSize: 'Minimum boyut {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: 'Maximum boyut {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelExpectedMinSize:
+        'En k\xFC\xE7\xFCk boyut: {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        'En b\xFCy\xFCk boyut: {maxWidth} \xD7 {maxHeight}',
     imageValidateSizeLabelImageResolutionTooLow:
         '\xC7\xF6z\xFCn\xFCrl\xFCk \xE7ok d\xFC\u015F\xFCk',
-    imageValidateSizeLabelImageResolutionTooHigh: '\xC7\xF6z\xFCn\xFCrl\xFCk \xE7ok y\xFCksek',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        '\xC7\xF6z\xFCn\xFCrl\xFCk \xE7ok y\xFCksek',
     imageValidateSizeLabelExpectedMinResolution:
-        'Minimum \xE7\xF6z\xFCn\xFCrl\xFCk {minResolution}',
+        'En d\xFC\u015F\xFCk \xE7\xF6z\xFCn\xFCrl\xFCk: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
-        'Maximum \xE7\xF6z\xFCn\xFCrl\xFCk {maxResolution}',
-}
-var lr = {
+        'En y\xFCksek \xE7\xF6z\xFCn\xFCrl\xFCk: {maxResolution}',
+};
+var Lr = {
     labelIdle:
         '\u041F\u0435\u0440\u0435\u0442\u044F\u0433\u043D\u0456\u0442\u044C \u0444\u0430\u0439\u043B\u0438 \u0430\u0431\u043E <span class="filepond--label-action"> \u0432\u0438\u0431\u0435\u0440\u0456\u0442\u044C </span>',
     labelInvalidField:
@@ -13026,10 +15133,12 @@ var lr = {
         '\u0412\u043A\u0430\u0436\u0456\u0442\u044C \u0440\u043E\u0437\u043C\u0456\u0440',
     labelFileSizeNotAvailable:
         '\u0420\u043E\u0437\u043C\u0456\u0440 \u043D\u0435 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0438\u0439',
-    labelFileLoading: '\u041E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u043D\u044F',
+    labelFileLoading:
+        '\u041E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u043D\u044F',
     labelFileLoadError:
         '\u041F\u043E\u043C\u0438\u043B\u043A\u0430 \u043F\u0440\u0438 \u043E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u043D\u0456',
-    labelFileProcessing: '\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F',
+    labelFileProcessing:
+        '\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F',
     labelFileProcessingComplete:
         '\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043E',
     labelFileProcessingAborted:
@@ -13046,10 +15155,12 @@ var lr = {
     labelTapToUndo:
         '\u041D\u0430\u0442\u0438\u0441\u043D\u0456\u0442\u044C, \u0449\u043E\u0431 \u0432\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438 \u043E\u0441\u0442\u0430\u043D\u043D\u044E \u0434\u0456\u044E',
     labelButtonRemoveItem: '\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438',
-    labelButtonAbortItemLoad: '\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438',
+    labelButtonAbortItemLoad:
+        '\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438',
     labelButtonRetryItemLoad:
         '\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0438 \u0441\u043F\u0440\u043E\u0431\u0443',
-    labelButtonAbortItemProcessing: '\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438',
+    labelButtonAbortItemProcessing:
+        '\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438',
     labelButtonUndoItemProcessing:
         '\u0412\u0456\u0434\u043C\u0456\u043D\u0438\u0442\u0438 \u043E\u0441\u0442\u0430\u043D\u043D\u044E \u0434\u0456\u044E',
     labelButtonRetryItemProcessing:
@@ -13086,13 +15197,15 @@ var lr = {
         '\u041C\u0456\u043D\u0456\u043C\u0430\u043B\u044C\u043D\u0456 \u0440\u043E\u0437\u043C\u0456\u0440\u0438: {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0456 \u0440\u043E\u0437\u043C\u0456\u0440\u0438: {maxResolution}',
-}
-var or = {
+};
+var Mr = {
     labelIdle:
         'K\xE9o th\u1EA3 t\u1EC7p c\u1EE7a b\u1EA1n ho\u1EB7c <span class="filepond--label-action"> T\xECm ki\u1EBFm </span>',
-    labelInvalidField: 'Tr\u01B0\u1EDDng ch\u1EE9a c\xE1c t\u1EC7p kh\xF4ng h\u1EE3p l\u1EC7',
+    labelInvalidField:
+        'Tr\u01B0\u1EDDng ch\u1EE9a c\xE1c t\u1EC7p kh\xF4ng h\u1EE3p l\u1EC7',
     labelFileWaitingForSize: '\u0110ang ch\u1EDD k\xEDch th\u01B0\u1EDBc',
-    labelFileSizeNotAvailable: 'K\xEDch th\u01B0\u1EDBc kh\xF4ng c\xF3 s\u1EB5n',
+    labelFileSizeNotAvailable:
+        'K\xEDch th\u01B0\u1EDBc kh\xF4ng c\xF3 s\u1EB5n',
     labelFileLoading: '\u0110ang t\u1EA3i',
     labelFileLoadError: 'L\u1ED7i khi t\u1EA3i',
     labelFileProcessing: '\u0110ang t\u1EA3i l\xEAn',
@@ -13112,12 +15225,14 @@ var or = {
     labelButtonRetryItemProcessing: 'Th\u1EED l\u1EA1i',
     labelButtonProcessItem: 'T\u1EA3i l\xEAn',
     labelMaxFileSizeExceeded: 'T\u1EADp tin qu\xE1 l\u1EDBn',
-    labelMaxFileSize: 'K\xEDch th\u01B0\u1EDBc t\u1EC7p t\u1ED1i \u0111a l\xE0 {filesize}',
+    labelMaxFileSize:
+        'K\xEDch th\u01B0\u1EDBc t\u1EC7p t\u1ED1i \u0111a l\xE0 {filesize}',
     labelMaxTotalFileSizeExceeded:
         '\u0110\xE3 v\u01B0\u1EE3t qu\xE1 t\u1ED5ng k\xEDch th\u01B0\u1EDBc t\u1ED1i \u0111a',
     labelMaxTotalFileSize:
         'T\u1ED5ng k\xEDch th\u01B0\u1EDBc t\u1EC7p t\u1ED1i \u0111a l\xE0 {filesize}',
-    labelFileTypeNotAllowed: 'T\u1EC7p thu\u1ED9c lo\u1EA1i kh\xF4ng h\u1EE3p l\u1EC7',
+    labelFileTypeNotAllowed:
+        'T\u1EC7p thu\u1ED9c lo\u1EA1i kh\xF4ng h\u1EE3p l\u1EC7',
     fileValidateTypeLabelExpectedTypes:
         'Ki\u1EC3u t\u1EC7p h\u1EE3p l\u1EC7 l\xE0 {allButLastType} ho\u1EB7c {lastType}',
     imageValidateSizeLabelFormatError:
@@ -13128,14 +15243,16 @@ var or = {
         'K\xEDch th\u01B0\u1EDBc t\u1ED1i thi\u1EC3u l\xE0 {minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelExpectedMaxSize:
         'K\xEDch th\u01B0\u1EDBc t\u1ED1i \u0111a l\xE0 {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: '\u0110\u1ED9 ph\xE2n gi\u1EA3i qu\xE1 th\u1EA5p',
-    imageValidateSizeLabelImageResolutionTooHigh: '\u0110\u1ED9 ph\xE2n gi\u1EA3i qu\xE1 cao',
+    imageValidateSizeLabelImageResolutionTooLow:
+        '\u0110\u1ED9 ph\xE2n gi\u1EA3i qu\xE1 th\u1EA5p',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        '\u0110\u1ED9 ph\xE2n gi\u1EA3i qu\xE1 cao',
     imageValidateSizeLabelExpectedMinResolution:
         '\u0110\u1ED9 ph\xE2n gi\u1EA3i t\u1ED1i thi\u1EC3u l\xE0 {minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u0110\u1ED9 ph\xE2n gi\u1EA3i t\u1ED1i \u0111a l\xE0 {maxResolution}',
-}
-var rr = {
+};
+var Ar = {
     labelIdle:
         '\u62D6\u653E\u6587\u4EF6\uFF0C\u6216\u8005 <span class="filepond--label-action"> \u6D4F\u89C8 </span>',
     labelInvalidField: '\u5B57\u6BB5\u5305\u542B\u65E0\u6548\u6587\u4EF6',
@@ -13161,23 +15278,31 @@ var rr = {
     labelButtonProcessItem: '\u4E0A\u4F20',
     labelMaxFileSizeExceeded: '\u6587\u4EF6\u592A\u5927',
     labelMaxFileSize: '\u6700\u5927\u503C: {filesize}',
-    labelMaxTotalFileSizeExceeded: '\u8D85\u8FC7\u6700\u5927\u6587\u4EF6\u5927\u5C0F',
-    labelMaxTotalFileSize: '\u6700\u5927\u6587\u4EF6\u5927\u5C0F\uFF1A{filesize}',
+    labelMaxTotalFileSizeExceeded:
+        '\u8D85\u8FC7\u6700\u5927\u6587\u4EF6\u5927\u5C0F',
+    labelMaxTotalFileSize:
+        '\u6700\u5927\u6587\u4EF6\u5927\u5C0F\uFF1A{filesize}',
     labelFileTypeNotAllowed: '\u6587\u4EF6\u7C7B\u578B\u65E0\u6548',
-    fileValidateTypeLabelExpectedTypes: '\u5E94\u4E3A {allButLastType} \u6216 {lastType}',
-    imageValidateSizeLabelFormatError: '\u4E0D\u652F\u6301\u56FE\u50CF\u7C7B\u578B',
+    fileValidateTypeLabelExpectedTypes:
+        '\u5E94\u4E3A {allButLastType} \u6216 {lastType}',
+    imageValidateSizeLabelFormatError:
+        '\u4E0D\u652F\u6301\u56FE\u50CF\u7C7B\u578B',
     imageValidateSizeLabelImageSizeTooSmall: '\u56FE\u50CF\u592A\u5C0F',
     imageValidateSizeLabelImageSizeTooBig: '\u56FE\u50CF\u592A\u5927',
-    imageValidateSizeLabelExpectedMinSize: '\u6700\u5C0F\u503C: {minWidth} \xD7 {minHeight}',
-    imageValidateSizeLabelExpectedMaxSize: '\u6700\u5927\u503C: {maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: '\u5206\u8FA8\u7387\u592A\u4F4E',
-    imageValidateSizeLabelImageResolutionTooHigh: '\u5206\u8FA8\u7387\u592A\u9AD8',
+    imageValidateSizeLabelExpectedMinSize:
+        '\u6700\u5C0F\u503C: {minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        '\u6700\u5927\u503C: {maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        '\u5206\u8FA8\u7387\u592A\u4F4E',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        '\u5206\u8FA8\u7387\u592A\u9AD8',
     imageValidateSizeLabelExpectedMinResolution:
         '\u6700\u5C0F\u5206\u8FA8\u7387\uFF1A{minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u6700\u5927\u5206\u8FA8\u7387\uFF1A{maxResolution}',
-}
-var sr = {
+};
+var Pr = {
     labelIdle:
         '\u62D6\u653E\u6A94\u6848\uFF0C\u6216\u8005 <span class="filepond--label-action"> \u700F\u89BD </span>',
     labelInvalidField: '\u4E0D\u652F\u63F4\u6B64\u6A94\u6848',
@@ -13203,502 +15328,826 @@ var sr = {
     labelButtonProcessItem: '\u4E0A\u50B3',
     labelMaxFileSizeExceeded: '\u6A94\u6848\u904E\u5927',
     labelMaxFileSize: '\u6700\u5927\u503C\uFF1A{filesize}',
-    labelMaxTotalFileSizeExceeded: '\u8D85\u904E\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F',
-    labelMaxTotalFileSize: '\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F\uFF1A{filesize}',
+    labelMaxTotalFileSizeExceeded:
+        '\u8D85\u904E\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F',
+    labelMaxTotalFileSize:
+        '\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F\uFF1A{filesize}',
     labelFileTypeNotAllowed: '\u4E0D\u652F\u63F4\u6B64\u985E\u578B\u6A94\u6848',
-    fileValidateTypeLabelExpectedTypes: '\u61C9\u70BA {allButLastType} \u6216 {lastType}',
-    imageValidateSizeLabelFormatError: '\u4E0D\u652F\u6301\u6B64\u985E\u5716\u7247\u985E\u578B',
+    fileValidateTypeLabelExpectedTypes:
+        '\u61C9\u70BA {allButLastType} \u6216 {lastType}',
+    imageValidateSizeLabelFormatError:
+        '\u4E0D\u652F\u6301\u6B64\u985E\u5716\u7247\u985E\u578B',
     imageValidateSizeLabelImageSizeTooSmall: '\u5716\u7247\u904E\u5C0F',
     imageValidateSizeLabelImageSizeTooBig: '\u5716\u7247\u904E\u5927',
     imageValidateSizeLabelExpectedMinSize:
         '\u6700\u5C0F\u5C3A\u5BF8\uFF1A{minWidth} \xD7 {minHeight}',
     imageValidateSizeLabelExpectedMaxSize:
         '\u6700\u5927\u5C3A\u5BF8\uFF1A{maxWidth} \xD7 {maxHeight}',
-    imageValidateSizeLabelImageResolutionTooLow: '\u89E3\u6790\u5EA6\u904E\u4F4E',
-    imageValidateSizeLabelImageResolutionTooHigh: '\u89E3\u6790\u5EA6\u904E\u9AD8',
+    imageValidateSizeLabelImageResolutionTooLow:
+        '\u89E3\u6790\u5EA6\u904E\u4F4E',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        '\u89E3\u6790\u5EA6\u904E\u9AD8',
     imageValidateSizeLabelExpectedMinResolution:
         '\u6700\u4F4E\u89E3\u6790\u5EA6\uFF1A{minResolution}',
     imageValidateSizeLabelExpectedMaxResolution:
         '\u6700\u9AD8\u89E3\u6790\u5EA6\uFF1A{maxResolution}',
-}
-ve(Wl)
-ve(jl)
-ve($l)
-ve(Kl)
-ve(eo)
-ve(mo)
-ve(go)
-ve(_o)
-ve(Pa)
-window.FilePond = la
-function Sg({
+};
+var zr = {
+    labelIdle:
+        '\u62D6\u653E\u6A94\u6848\uFF0C\u6216\u8005 <span class="filepond--label-action"> \u700F\u89BD </span>',
+    labelInvalidField: '\u4E0D\u652F\u63F4\u6B64\u6A94\u6848',
+    labelFileWaitingForSize: '\u6B63\u5728\u8A08\u7B97\u6A94\u6848\u5927\u5C0F',
+    labelFileSizeNotAvailable: '\u6A94\u6848\u5927\u5C0F\u4E0D\u7B26',
+    labelFileLoading: '\u8B80\u53D6\u4E2D',
+    labelFileLoadError: '\u8B80\u53D6\u932F\u8AA4',
+    labelFileProcessing: '\u4E0A\u50B3',
+    labelFileProcessingComplete: '\u5DF2\u4E0A\u50B3',
+    labelFileProcessingAborted: '\u4E0A\u50B3\u5DF2\u53D6\u6D88',
+    labelFileProcessingError: '\u4E0A\u50B3\u767C\u751F\u932F\u8AA4',
+    labelFileProcessingRevertError: '\u9084\u539F\u932F\u8AA4',
+    labelFileRemoveError: '\u522A\u9664\u932F\u8AA4',
+    labelTapToCancel: '\u9EDE\u64CA\u53D6\u6D88',
+    labelTapToRetry: '\u9EDE\u64CA\u91CD\u8A66',
+    labelTapToUndo: '\u9EDE\u64CA\u9084\u539F',
+    labelButtonRemoveItem: '\u522A\u9664',
+    labelButtonAbortItemLoad: '\u505C\u6B62',
+    labelButtonRetryItemLoad: '\u91CD\u8A66',
+    labelButtonAbortItemProcessing: '\u53D6\u6D88',
+    labelButtonUndoItemProcessing: '\u53D6\u6D88',
+    labelButtonRetryItemProcessing: '\u91CD\u8A66',
+    labelButtonProcessItem: '\u4E0A\u50B3',
+    labelMaxFileSizeExceeded: '\u6A94\u6848\u904E\u5927',
+    labelMaxFileSize: '\u6700\u5927\u503C\uFF1A{filesize}',
+    labelMaxTotalFileSizeExceeded:
+        '\u8D85\u904E\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F',
+    labelMaxTotalFileSize:
+        '\u6700\u5927\u53EF\u4E0A\u50B3\u5927\u5C0F\uFF1A{filesize}',
+    labelFileTypeNotAllowed: '\u4E0D\u652F\u63F4\u6B64\u985E\u578B\u6A94\u6848',
+    fileValidateTypeLabelExpectedTypes:
+        '\u61C9\u70BA {allButLastType} \u6216 {lastType}',
+    imageValidateSizeLabelFormatError:
+        '\u4E0D\u652F\u6301\u6B64\u985E\u5716\u7247\u985E\u578B',
+    imageValidateSizeLabelImageSizeTooSmall: '\u5716\u7247\u904E\u5C0F',
+    imageValidateSizeLabelImageSizeTooBig: '\u5716\u7247\u904E\u5927',
+    imageValidateSizeLabelExpectedMinSize:
+        '\u6700\u5C0F\u5C3A\u5BF8\uFF1A{minWidth} \xD7 {minHeight}',
+    imageValidateSizeLabelExpectedMaxSize:
+        '\u6700\u5927\u5C3A\u5BF8\uFF1A{maxWidth} \xD7 {maxHeight}',
+    imageValidateSizeLabelImageResolutionTooLow:
+        '\u89E3\u6790\u5EA6\u904E\u4F4E',
+    imageValidateSizeLabelImageResolutionTooHigh:
+        '\u89E3\u6790\u5EA6\u904E\u9AD8',
+    imageValidateSizeLabelExpectedMinResolution:
+        '\u6700\u4F4E\u89E3\u6790\u5EA6\uFF1A{minResolution}',
+    imageValidateSizeLabelExpectedMaxResolution:
+        '\u6700\u9AD8\u89E3\u6790\u5EA6\uFF1A{maxResolution}',
+};
+xe(lo);
+xe(ro);
+xe(po);
+xe(uo);
+xe(bo);
+xe(Lo);
+xe(Ao);
+xe(Uo);
+xe(Wo);
+xe(
+    ({ addFilter: e }) => (
+        e('ADD_ITEMS', (t) =>
+            Promise.resolve(t.filter((i) => typeof i != 'string')),
+        ),
+        { options: {} }
+    ),
+);
+window.FilePond = fa;
+function nf({
     acceptedFileTypes: e,
-    imageEditorEmptyFillColor: t,
-    imageEditorMode: i,
-    imageEditorViewportHeight: a,
-    imageEditorViewportWidth: n,
-    deleteUploadedFileUsing: l,
-    isDeletable: o,
-    isDisabled: r,
-    getUploadedFilesUsing: s,
-    imageCropAspectRatio: p,
-    imagePreviewHeight: c,
-    imageResizeMode: d,
-    imageResizeTargetHeight: m,
-    imageResizeTargetWidth: u,
-    imageResizeUpscale: g,
-    isAvatar: f,
-    hasImageEditor: h,
-    hasCircleCropper: I,
-    canEditSvgs: b,
-    isSvgEditingConfirmed: T,
-    confirmSvgEditingMessage: v,
-    disabledSvgEditingMessage: y,
-    isDownloadable: E,
-    isMultiple: _,
-    isOpenable: x,
-    isPasteable: R,
-    isPreviewable: z,
+    automaticallyCropImagesAspectRatio: t,
+    automaticallyOpenImageEditorForAspectRatio: i,
+    automaticallyResizeImagesHeight: a,
+    automaticallyResizeImagesMode: n,
+    automaticallyResizeImagesWidth: l,
+    canEditSvgs: o,
+    confirmSvgEditingMessage: r,
+    disabledSvgEditingMessage: s,
+    downloadActionLabel: p,
+    hasCircleCropper: c,
+    hasImageEditor: d,
+    imageEditorEmptyFillColor: m,
+    imageEditorMode: u,
+    imageEditorViewportHeight: g,
+    imageEditorViewportWidth: f,
+    imagePreviewHeight: h,
+    isAvatar: v,
+    isDeletable: b,
+    isDisabled: E,
+    isDownloadable: I,
+    isImageEditorExplicitlyEnabled: R,
+    isMultiple: w,
+    isOpenable: T,
+    isPasteable: x,
+    isPreviewable: y,
     isReorderable: P,
+    isSvgEditingConfirmed: z,
     itemPanelAspectRatio: A,
     loadingIndicatorPosition: B,
-    locale: w,
-    maxFiles: O,
-    maxSize: S,
-    minSize: L,
-    maxParallelUploads: D,
-    mimeTypeMap: F,
-    panelAspectRatio: G,
-    panelLayout: C,
-    placeholder: q,
-    removeUploadedFileButtonPosition: X,
-    removeUploadedFileUsing: K,
-    reorderUploadedFilesUsing: pe,
+    locale: _,
+    maxFiles: F,
+    maxFilesValidationMessage: S,
+    maxParallelUploads: L,
+    maxSize: D,
+    mimeTypeMap: O,
+    minSize: U,
+    openActionLabel: C,
+    panelAspectRatio: $,
+    panelLayout: X,
+    placeholder: K,
+    removeUploadedFileButtonPosition: fe,
     shouldAppendFiles: k,
-    shouldOrientImageFromExif: H,
-    shouldTransformImage: Y,
-    state: oe,
-    uploadButtonPosition: ee,
-    uploadingMessage: dt,
-    uploadProgressIndicatorPosition: dr,
-    uploadUsing: pr,
+    shouldAutomaticallyUpscaleImagesWhenResizing: j,
+    shouldOrientImageFromExif: q,
+    shouldTransformImage: de,
+    state: ee,
+    statePath: ct,
+    uploadButtonPosition: Or,
+    uploadingMessage: Dr,
+    uploadProgressIndicatorPosition: Cr,
 }) {
+    let be = !1;
     return {
         fileKeyIndex: {},
+        form: null,
         pond: null,
         shouldUpdateState: !0,
-        state: oe,
+        activeUploads: 0,
+        state: ee,
         lastState: null,
         error: null,
         uploadedFileIndex: {},
         isEditorOpen: !1,
+        isEditorOpenedForAspectRatio: !1,
+        isProcessingFiles: !1,
         editingFile: {},
+        editingFileId: null,
         currentRatio: '',
         editor: {},
-        init: async function () {
-            ;(Ft(cr[w] ?? cr.en),
-                (this.pond = gt(this.$refs.input, {
-                    acceptedFileTypes: e,
-                    allowImageExifOrientation: H,
-                    allowPaste: R,
-                    allowRemove: o,
-                    allowReorder: P,
-                    allowImagePreview: z,
-                    allowVideoPreview: z,
-                    allowAudioPreview: z,
-                    allowImageTransform: Y,
-                    credits: !1,
-                    files: await this.getFiles(),
-                    imageCropAspectRatio: p,
-                    imagePreviewHeight: c,
-                    imageResizeTargetHeight: m,
-                    imageResizeTargetWidth: u,
-                    imageResizeMode: d,
-                    imageResizeUpscale: g,
-                    imageTransformOutputStripImageHead: !1,
-                    itemInsertLocation: k ? 'after' : 'before',
-                    ...(q && { labelIdle: q }),
-                    maxFiles: O,
-                    maxFileSize: S,
-                    minFileSize: L,
-                    ...(D && { maxParallelUploads: D }),
-                    styleButtonProcessItemPosition: ee,
-                    styleButtonRemoveItemPosition: X,
-                    styleItemPanelAspectRatio: A,
-                    styleLoadIndicatorPosition: B,
-                    stylePanelAspectRatio: G,
-                    stylePanelLayout: C,
-                    styleProgressIndicatorPosition: dr,
-                    server: {
-                        load: async (N, W) => {
-                            let Z = await (await fetch(N, { cache: 'no-store' })).blob()
-                            W(Z)
+        visibilityObserver: null,
+        intersectionObserver: null,
+        accessibilityObserver: null,
+        isInitializing: !1,
+        async init() {
+            if (be || this.pond || this.isInitializing) return;
+            if (
+                ((this.isInitializing = !0),
+                (this.form = this.$el.closest('form')),
+                !this.visibilityObserver)
+            ) {
+                let V = () => {
+                    this.$el.offsetParent === null ||
+                        getComputedStyle(this.$el).visibility === 'hidden' ||
+                        (this.pond
+                            ? requestAnimationFrame(() =>
+                                  document.dispatchEvent(
+                                      new Event('visibilitychange'),
+                                  ),
+                              )
+                            : this.init());
+                };
+                ((this.visibilityObserver = new ResizeObserver(() => V())),
+                    this.visibilityObserver.observe(this.$el),
+                    (this.intersectionObserver = new IntersectionObserver(
+                        (Z) => {
+                            Z[0]?.isIntersecting && V();
                         },
-                        process: (N, W, $, Z, Ge, Me) => {
-                            this.shouldUpdateState = !1
-                            let Kt = ('10000000-1000-4000-8000' + -1e11).replace(/[018]/g, (Zt) =>
-                                (
-                                    Zt ^
-                                    (crypto.getRandomValues(new Uint8Array(1))[0] &
-                                        (15 >> (Zt / 4)))
-                                ).toString(16),
-                            )
-                            pr(
-                                Kt,
-                                W,
-                                (Zt) => {
-                                    ;((this.shouldUpdateState = !0), Z(Zt))
-                                },
-                                Ge,
-                                Me,
-                            )
-                        },
-                        remove: async (N, W) => {
-                            let $ = this.uploadedFileIndex[N] ?? null
-                            $ && (await l($), W())
-                        },
-                        revert: async (N, W) => {
-                            ;(await K(N), W())
-                        },
-                    },
-                    allowImageEdit: h,
-                    imageEditEditor: {
-                        open: (N) => this.loadEditor(N),
-                        onconfirm: () => {},
-                        oncancel: () => this.closeEditor(),
-                        onclose: () => this.closeEditor(),
-                    },
-                    fileValidateTypeDetectType: (N, W) =>
-                        new Promise(($, Z) => {
-                            let Ge = N.name.split('.').pop().toLowerCase(),
-                                Me = F[Ge] || W || Gl.getType(Ge)
-                            Me ? $(Me) : Z()
-                        }),
-                })),
-                this.$watch('state', async () => {
-                    if (this.pond && this.shouldUpdateState && this.state !== void 0) {
-                        if (
-                            this.state !== null &&
-                            Object.values(this.state).filter((N) => N.startsWith('livewire-file:'))
-                                .length
-                        ) {
-                            this.lastState = null
-                            return
-                        }
-                        JSON.stringify(this.state) !== this.lastState &&
-                            ((this.lastState = JSON.stringify(this.state)),
-                            (this.pond.files = await this.getFiles()))
-                    }
-                }),
-                this.pond.on('reorderfiles', async (N) => {
-                    let W = N.map(($) =>
-                        $.source instanceof File
-                            ? $.serverId
-                            : (this.uploadedFileIndex[$.source] ?? null),
-                    ).filter(($) => $)
-                    await pe(k ? W : W.reverse())
-                }),
-                this.pond.on('initfile', async (N) => {
-                    E && (f || this.insertDownloadLink(N))
-                }),
-                this.pond.on('initfile', async (N) => {
-                    x && (f || this.insertOpenLink(N))
-                }),
-                this.pond.on('addfilestart', async (N) => {
-                    N.status === Et.PROCESSING_QUEUED &&
-                        this.dispatchFormEvent('form-processing-started', { message: dt })
-                }))
-            let V = async () => {
-                this.pond
-                    .getFiles()
-                    .filter((N) => N.status === Et.PROCESSING || N.status === Et.PROCESSING_QUEUED)
-                    .length || this.dispatchFormEvent('form-processing-finished')
+                        { threshold: 0 },
+                    )),
+                    this.intersectionObserver.observe(this.$el));
             }
-            ;(this.pond.on('processfile', V),
-                this.pond.on('processfileabort', V),
-                this.pond.on('processfilerevert', V),
-                C === 'compact circle' &&
-                    (this.pond.on('error', (N) => {
-                        this.error = `${N.main}: ${N.sub}`.replace('Expects  or', 'Expects')
+            if (
+                this.$el.offsetParent === null ||
+                getComputedStyle(this.$el).visibility === 'hidden'
+            ) {
+                this.isInitializing = !1;
+                return;
+            }
+            let N = await this.getFiles();
+            if (be) {
+                this.isInitializing = !1;
+                return;
+            }
+            let W = this.$refs.input,
+                ie = W.getAttribute('aria-labelledby');
+            ((this.pond = Mt(W, {
+                ...(Fr[_] ?? Fr.en),
+                acceptedFileTypes: e,
+                allowImageExifOrientation: q,
+                allowPaste: x && !E,
+                allowRemove: b && !E,
+                allowReorder: P && !E,
+                allowImagePreview: y,
+                allowVideoPreview: y,
+                allowAudioPreview: y,
+                allowImageTransform: de,
+                beforeAddFile: async (V) =>
+                    !i ||
+                    !(V.file instanceof File) ||
+                    !V.file.type.startsWith('image/') ||
+                    (await this.checkImageAspectRatio(V.file))
+                        ? !0
+                        : ((this.isEditorOpenedForAspectRatio = !0),
+                          this.loadEditor(V.file),
+                          !1),
+                credits: !1,
+                files: N,
+                imageCropAspectRatio: t,
+                imagePreviewHeight: h,
+                imageResizeTargetHeight: a,
+                imageResizeTargetWidth: l,
+                imageResizeMode: n,
+                imageResizeUpscale: j,
+                imageTransformOutputStripImageHead: !1,
+                itemInsertLocation: k ? 'after' : 'before',
+                ...(K !== null && { labelIdle: K }),
+                maxFiles: F,
+                maxFileSize: D,
+                mediaPreviewHeight: h,
+                minFileSize: U,
+                ...(L && { maxParallelUploads: L }),
+                oninit: () => {
+                    if (be) return;
+                    let V =
+                        this.pond.element.querySelector('.filepond--browser');
+                    ie && V?.setAttribute('aria-labelledby', ie);
+                    let Z = V?.getAttribute('aria-describedby'),
+                        _e = (se, Ue) => {
+                            let tt = se['aria-describedby'];
+                            (Ue.hasAttribute(
+                                'data-preserve-filepond-description',
+                            ) &&
+                                (se['aria-describedby'] =
+                                    [Z, se['aria-describedby']]
+                                        .filter(Boolean)
+                                        .join(' ') || null),
+                                ja(V, se),
+                                ja(
+                                    this.pond.element.querySelector(
+                                        '.filepond--label-action',
+                                    ),
+                                    { 'aria-describedby': tt },
+                                ));
+                        };
+                    this.accessibilityObserver = jo(this.$el, _e);
+                },
+                styleButtonProcessItemPosition: Or,
+                styleButtonRemoveItemPosition: fe,
+                styleItemPanelAspectRatio: A,
+                styleLoadIndicatorPosition: B,
+                stylePanelAspectRatio: $,
+                stylePanelLayout: X,
+                styleProgressIndicatorPosition: Cr,
+                server: {
+                    load: async (V, Z) => {
+                        let _e = this.fileKeyIndex[this.uploadedFileIndex[V]],
+                            Ue = await (
+                                await fetch(V, { cache: 'no-store' })
+                            ).blob();
+                        ((Ue.name = _e?.name), Z(Ue));
+                    },
+                    process: (V, Z, _e, se, Ue, tt, He) => {
+                        (this.activeUploads++, (this.shouldUpdateState = !1));
+                        let Br = this.$wire.cancelUpload,
+                            Oi = ('10000000-1000-4000-8000' + -1e11).replace(
+                                /[018]/g,
+                                (St) =>
+                                    (
+                                        St ^
+                                        (crypto.getRandomValues(
+                                            new Uint8Array(1),
+                                        )[0] &
+                                            (15 >> (St / 4)))
+                                    ).toString(16),
+                            ),
+                            Di = () => {
+                                (this.activeUploads--,
+                                    this.activeUploads <= 0 &&
+                                        (this.shouldUpdateState = !0));
+                            };
+                        return (
+                            this.$wire.upload(
+                                `${ct}.${Oi}`,
+                                Z,
+                                () => {
+                                    (Di(), se(Oi));
+                                },
+                                (...St) => {
+                                    (Di(), Ue(...St));
+                                },
+                                (St) => tt(!0, St.detail.progress, 100),
+                            ),
+                            {
+                                abort: () => {
+                                    (Di(), Br(`${ct}.${Oi}`), He());
+                                },
+                            }
+                        );
+                    },
+                    remove: async (V, Z) => {
+                        let _e = this.uploadedFileIndex[V] ?? null;
+                        _e &&
+                            (await this.$deleteUploadedFile({ fileKey: _e }),
+                            Z());
+                    },
+                    revert: async (V, Z) => {
+                        (await this.$removeUploadedFile({ fileKey: V }), Z());
+                    },
+                },
+                allowImageEdit: R && !E,
+                imageEditEditor: {
+                    open: (V) => this.loadEditor(V),
+                    onconfirm: () => {},
+                    oncancel: () => this.closeEditor(),
+                    onclose: () => this.closeEditor(),
+                },
+                fileValidateTypeDetectType: (V, Z) =>
+                    new Promise((_e, se) => {
+                        let Ue = V.name.split('.').pop().toLowerCase(),
+                            tt = O[Ue] || Z || ao.getType(Ue);
+                        tt ? _e(tt) : se();
                     }),
-                    this.pond.on('removefile', () => (this.error = null))))
+            })),
+                (this.lastState = JSON.stringify(this.state)),
+                this.$watch('state', async () => {
+                    if (
+                        !this.pond ||
+                        !this.shouldUpdateState ||
+                        this.state === void 0
+                    )
+                        return;
+                    if (
+                        this.state !== null &&
+                        Object.values(this.state).filter((He) =>
+                            He.startsWith('livewire-file:'),
+                        ).length
+                    ) {
+                        this.lastState = null;
+                        return;
+                    }
+                    let V = JSON.stringify(this.state);
+                    if (V === this.lastState) return;
+                    let Z = JSON.parse(this.lastState ?? '{}') ?? {};
+                    this.lastState = V;
+                    let _e = Object.keys(Z),
+                        se = Object.keys(this.state ?? {});
+                    if (
+                        se.length === _e.length &&
+                        se.length === Object.keys(this.fileKeyIndex).length &&
+                        se.every(
+                            (He) =>
+                                Z[He] === this.state[He] &&
+                                this.fileKeyIndex[He],
+                        )
+                    ) {
+                        ((this.fileKeyIndex = Object.fromEntries(
+                            se.map((He) => [He, this.fileKeyIndex[He]]),
+                        )),
+                            (this.pond.files = this.buildPondFiles()));
+                        return;
+                    }
+                    let tt = await this.getFiles();
+                    be || !this.pond || (this.pond.files = tt);
+                }),
+                this.pond.on('reorderfiles', async (V) => {
+                    let Z = V.map((se) =>
+                            se.source instanceof File
+                                ? se.serverId
+                                : (this.uploadedFileIndex[se.source] ?? null),
+                        ).filter((se) => se),
+                        _e = k ? Z : Z.reverse();
+                    await this.$reorderUploadedFiles({ fileKeys: _e });
+                }),
+                this.pond.on('addfile', async (V, Z) => {
+                    be || V || (I && (v || this.insertDownloadLink(Z)));
+                }),
+                this.pond.on('addfile', async (V, Z) => {
+                    be || V || (T && (v || this.insertOpenLink(Z)));
+                }),
+                this.pond.on('addfilestart', async (V) => {
+                    be || ((this.error = null), te(V));
+                }));
+            let te = (V) => {
+                be ||
+                    (V.status !== Tt.PROCESSING_QUEUED &&
+                        V.status !== Tt.PROCESSING) ||
+                    this.isProcessingFiles ||
+                    ((this.isProcessingFiles = !0),
+                    this.dispatchFormEvent('form-processing-started', {
+                        message: Dr,
+                    }));
+            };
+            this.pond.on('processfilestart', te);
+            let Ke = async () => {
+                be ||
+                    !this.pond ||
+                    this.pond
+                        .getFiles()
+                        .filter(
+                            (V) =>
+                                V.status === Tt.PROCESSING ||
+                                V.status === Tt.PROCESSING_QUEUED,
+                        ).length ||
+                    (this.isProcessingFiles &&
+                        ((this.isProcessingFiles = !1),
+                        this.dispatchFormEvent('form-processing-finished')));
+            };
+            (this.pond.on('processfile', Ke),
+                this.pond.on('processfileabort', Ke),
+                this.pond.on('processfilerevert', Ke),
+                this.pond.on('removefile', Ke),
+                this.pond.on('warning', (V) => {
+                    V.body === 'Max files' && (this.error = S);
+                }),
+                X === 'compact circle' &&
+                    this.pond.on('error', (V) => {
+                        this.error = `${V.main}: ${V.sub}`.replace(
+                            'Expects  or',
+                            'Expects',
+                        );
+                    }),
+                this.pond.on('removefile', () => (this.error = null)),
+                (this.isInitializing = !1),
+                this.$dispatch('async-component-ready'));
         },
-        destroy: function () {
-            ;(this.destroyEditor(), ft(this.$refs.input), (this.pond = null))
+        dispatchFormEvent(G, N = {}) {
+            this.form?.dispatchEvent(
+                new CustomEvent(G, { composed: !0, cancelable: !0, detail: N }),
+            );
         },
-        dispatchFormEvent: function (V, N = {}) {
-            this.$el
-                .closest('form')
-                ?.dispatchEvent(new CustomEvent(V, { composed: !0, cancelable: !0, detail: N }))
-        },
-        getUploadedFiles: async function () {
-            let V = await s()
-            ;((this.fileKeyIndex = V ?? {}),
+        async getUploadedFiles() {
+            let G = await this.$callSchemaComponentMethod(
+                'getUploadedFiles',
+                {},
+                { async: !0 },
+            );
+            ((this.fileKeyIndex = G ?? {}),
                 (this.uploadedFileIndex = Object.entries(this.fileKeyIndex)
                     .filter(([N, W]) => W?.url)
-                    .reduce((N, [W, $]) => ((N[$.url] = W), N), {})))
+                    .reduce((N, [W, ie]) => ((N[ie.url] = W), N), {})));
         },
-        getFiles: async function () {
-            await this.getUploadedFiles()
-            let V = []
+        async getFiles() {
+            return (await this.getUploadedFiles(), this.buildPondFiles());
+        },
+        buildPondFiles() {
+            let G = [];
             for (let N of Object.values(this.fileKeyIndex))
                 N &&
-                    V.push({
+                    G.push({
                         source: N.url,
                         options: {
+                            metadata: {
+                                openableUrl: N.openableUrl,
+                                downloadableUrl: N.downloadableUrl,
+                            },
                             type: 'local',
                             ...(!N.type ||
-                            (z &&
+                            (y &&
                                 (/^audio/.test(N.type) ||
                                     /^image/.test(N.type) ||
                                     /^video/.test(N.type)))
                                 ? {}
-                                : { file: { name: N.name, size: N.size, type: N.type } }),
+                                : {
+                                      file: {
+                                          name: N.name,
+                                          size: N.size,
+                                          type: N.type,
+                                      },
+                                  }),
                         },
-                    })
-            return k ? V : V.reverse()
+                    });
+            return k ? G : G.reverse();
         },
-        insertDownloadLink: function (V) {
-            if (V.origin !== Ct.LOCAL) return
-            let N = this.getDownloadLink(V)
+        insertDownloadLink(G) {
+            if (G.origin !== Yt.LOCAL) return;
+            let N = this.getDownloadLink(G);
             N &&
                 document
-                    .getElementById(`filepond--item-${V.id}`)
+                    .getElementById(`filepond--item-${G.id}`)
                     .querySelector('.filepond--file-info-main')
-                    .prepend(N)
+                    .prepend(N);
         },
-        insertOpenLink: function (V) {
-            if (V.origin !== Ct.LOCAL) return
-            let N = this.getOpenLink(V)
+        insertOpenLink(G) {
+            if (G.origin !== Yt.LOCAL) return;
+            let N = this.getOpenLink(G);
             N &&
                 document
-                    .getElementById(`filepond--item-${V.id}`)
+                    .getElementById(`filepond--item-${G.id}`)
                     .querySelector('.filepond--file-info-main')
-                    .prepend(N)
+                    .prepend(N);
         },
-        getDownloadLink: function (V) {
-            let N = V.source
-            if (!N) return
-            let W = document.createElement('a')
+        getDownloadLink(G) {
+            let N = G.getMetadata('downloadableUrl') ?? G.source;
+            if (!N) return;
+            let W = document.createElement('a');
             return (
                 (W.className = 'filepond--download-icon'),
                 (W.href = N),
-                (W.download = V.file.name),
+                (W.download = G.file.name),
+                p &&
+                    (W.setAttribute('aria-label', p),
+                    W.setAttribute('title', p)),
                 W
-            )
+            );
         },
-        getOpenLink: function (V) {
-            let N = V.source
-            if (!N) return
-            let W = document.createElement('a')
-            return ((W.className = 'filepond--open-icon'), (W.href = N), (W.target = '_blank'), W)
+        getOpenLink(G) {
+            let N = G.getMetadata('openableUrl') ?? G.source;
+            if (!N) return;
+            let W = document.createElement('a');
+            return (
+                (W.className = 'filepond--open-icon'),
+                (W.href = N),
+                (W.target = '_blank'),
+                C &&
+                    (W.setAttribute('aria-label', C),
+                    W.setAttribute('title', C)),
+                W
+            );
         },
-        initEditor: function () {
-            r ||
-                (h &&
-                    (this.editor = new ya(this.$refs.editor, {
-                        aspectRatio: n / a,
-                        autoCropArea: 1,
-                        center: !0,
-                        crop: (V) => {
-                            ;((this.$refs.xPositionInput.value = Math.round(V.detail.x)),
-                                (this.$refs.yPositionInput.value = Math.round(V.detail.y)),
-                                (this.$refs.heightInput.value = Math.round(V.detail.height)),
-                                (this.$refs.widthInput.value = Math.round(V.detail.width)),
-                                (this.$refs.rotationInput.value = V.detail.rotate))
-                        },
-                        cropBoxResizable: !0,
-                        guides: !0,
-                        highlight: !0,
-                        responsive: !0,
-                        toggleDragModeOnDblclick: !0,
-                        viewMode: i,
-                        wheelZoomRatio: 0.02,
-                    })))
+        initEditor() {
+            if (E || !d) return;
+            let G = {
+                aspectRatio: i ?? f / g,
+                autoCropArea: 1,
+                center: !0,
+                cropBoxResizable: !0,
+                guides: !0,
+                highlight: !0,
+                responsive: !0,
+                toggleDragModeOnDblclick: !0,
+                viewMode: u,
+                wheelZoomRatio: 0.02,
+            };
+            (R &&
+                (G.crop = (N) => {
+                    ((this.$refs.xPositionInput.value = Math.round(N.detail.x)),
+                        (this.$refs.yPositionInput.value = Math.round(
+                            N.detail.y,
+                        )),
+                        (this.$refs.heightInput.value = Math.round(
+                            N.detail.height,
+                        )),
+                        (this.$refs.widthInput.value = Math.round(
+                            N.detail.width,
+                        )),
+                        (this.$refs.rotationInput.value = N.detail.rotate));
+                }),
+                (this.editor = new Ba(this.$refs.editor, G)));
         },
-        closeEditor: function () {
-            ;((this.editingFile = {}), (this.isEditorOpen = !1), this.destroyEditor())
+        closeEditor() {
+            (this.isEditorOpenedForAspectRatio &&
+                (this.editingFileId &&
+                    this.pond.removeFile(this.editingFileId, { revert: !0 }),
+                (this.isEditorOpenedForAspectRatio = !1)),
+                (this.editingFile = {}),
+                (this.editingFileId = null),
+                (this.isEditorOpen = !1),
+                this.destroyEditor());
         },
-        fixImageDimensions: function (V, N) {
-            if (V.type !== 'image/svg+xml') return N(V)
-            let W = new FileReader()
-            ;((W.onload = ($) => {
-                let Z = new DOMParser()
-                    .parseFromString($.target.result, 'image/svg+xml')
-                    ?.querySelector('svg')
-                if (!Z) return N(V)
-                let Ge = ['viewBox', 'ViewBox', 'viewbox'].find((Kt) => Z.hasAttribute(Kt))
-                if (!Ge) return N(V)
-                let Me = Z.getAttribute(Ge).split(' ')
-                return !Me || Me.length !== 4
-                    ? N(V)
-                    : (Z.setAttribute('width', parseFloat(Me[2]) + 'pt'),
-                      Z.setAttribute('height', parseFloat(Me[3]) + 'pt'),
+        fixImageDimensions(G, N) {
+            if (G.type !== 'image/svg+xml') return N(G);
+            let W = new FileReader();
+            ((W.onload = (ie) => {
+                let te = new DOMParser()
+                    .parseFromString(ie.target.result, 'image/svg+xml')
+                    ?.querySelector('svg');
+                if (!te) return N(G);
+                let Ke = ['viewBox', 'ViewBox', 'viewbox'].find((Z) =>
+                    te.hasAttribute(Z),
+                );
+                if (!Ke) return N(G);
+                let V = te.getAttribute(Ke).split(' ');
+                return !V || V.length !== 4
+                    ? N(G)
+                    : (te.setAttribute('width', parseFloat(V[2]) + 'pt'),
+                      te.setAttribute('height', parseFloat(V[3]) + 'pt'),
                       N(
                           new File(
                               [
-                                  new Blob([new XMLSerializer().serializeToString(Z)], {
-                                      type: 'image/svg+xml',
-                                  }),
+                                  new Blob(
+                                      [
+                                          new XMLSerializer().serializeToString(
+                                              te,
+                                          ),
+                                      ],
+                                      { type: 'image/svg+xml' },
+                                  ),
                               ],
-                              V.name,
+                              G.name,
                               { type: 'image/svg+xml', _relativePath: '' },
                           ),
-                      ))
+                      ));
             }),
-                W.readAsText(V))
+                W.readAsText(G));
         },
-        loadEditor: function (V) {
-            if (r || !h || !V) return
-            let N = V.type === 'image/svg+xml'
-            if (!b && N) {
-                alert(y)
-                return
+        loadEditor(G) {
+            if (E || !d || !G) return;
+            let N = G.type === 'image/svg+xml';
+            if (!o && N) {
+                alert(s);
+                return;
             }
-            ;(T && N && !confirm(v)) ||
-                this.fixImageDimensions(V, (W) => {
-                    ;((this.editingFile = W), this.initEditor())
-                    let $ = new FileReader()
-                    ;(($.onload = (Z) => {
-                        ;((this.isEditorOpen = !0),
-                            setTimeout(() => this.editor.replace(Z.target.result), 200))
+            (z && N && !confirm(r)) ||
+                ((this.editingFileId = this.pond
+                    .getFiles()
+                    .find((W) => W.file === G)?.id),
+                this.fixImageDimensions(G, (W) => {
+                    if (be) return;
+                    ((this.editingFile = W), this.initEditor());
+                    let ie = new FileReader();
+                    ((ie.onload = (te) => {
+                        be ||
+                            ((this.isEditorOpen = !0),
+                            setTimeout(() => {
+                                be || this.editor.replace(te.target.result);
+                            }, 200));
                     }),
-                        $.readAsDataURL(V))
-                })
+                        ie.readAsDataURL(G));
+                }));
         },
-        getRoundedCanvas: function (V) {
-            let N = V.width,
-                W = V.height,
-                $ = document.createElement('canvas')
-            ;(($.width = N), ($.height = W))
-            let Z = $.getContext('2d')
+        getRoundedCanvas(G) {
+            let N = G.width,
+                W = G.height,
+                ie = document.createElement('canvas');
+            ((ie.width = N), (ie.height = W));
+            let te = ie.getContext('2d');
             return (
-                (Z.imageSmoothingEnabled = !0),
-                Z.drawImage(V, 0, 0, N, W),
-                (Z.globalCompositeOperation = 'destination-in'),
-                Z.beginPath(),
-                Z.ellipse(N / 2, W / 2, N / 2, W / 2, 0, 0, 2 * Math.PI),
-                Z.fill(),
-                $
-            )
+                (te.imageSmoothingEnabled = !0),
+                te.drawImage(G, 0, 0, N, W),
+                (te.globalCompositeOperation = 'destination-in'),
+                te.beginPath(),
+                te.ellipse(N / 2, W / 2, N / 2, W / 2, 0, 0, 2 * Math.PI),
+                te.fill(),
+                ie
+            );
         },
-        saveEditor: function () {
-            if (r || !h) return
-            let V = this.editor.getCroppedCanvas({
-                fillColor: t ?? 'transparent',
-                height: m,
+        saveEditor() {
+            if (E || !d) return;
+            this.isEditorOpenedForAspectRatio = !1;
+            let G = this.editor.getCroppedCanvas({
+                fillColor: m ?? 'transparent',
+                height: a,
                 imageSmoothingEnabled: !0,
                 imageSmoothingQuality: 'high',
-                width: u,
-            })
-            ;(I && (V = this.getRoundedCanvas(V)),
-                V.toBlob(
+                width: l,
+            });
+            (c && (G = this.getRoundedCanvas(G)),
+                G.toBlob(
                     (N) => {
-                        ;(_ &&
-                            this.pond.removeFile(
-                                this.pond
-                                    .getFiles()
-                                    .find((W) => W.filename === this.editingFile.name)?.id,
-                                { revert: !0 },
-                            ),
+                        be ||
+                            !this.pond ||
+                            (this.editingFileId &&
+                                this.pond.removeFile(this.editingFileId, {
+                                    revert: !0,
+                                }),
                             this.$nextTick(() => {
-                                this.shouldUpdateState = !1
+                                if (be || !this.pond) return;
+                                this.shouldUpdateState = !1;
                                 let W = this.editingFile.name.slice(
                                         0,
                                         this.editingFile.name.lastIndexOf('.'),
                                     ),
-                                    $ = this.editingFile.name.split('.').pop()
-                                $ === 'svg' && ($ = 'png')
-                                let Z = /-v(\d+)/
-                                ;(Z.test(W)
-                                    ? (W = W.replace(Z, (Ge, Me) => `-v${Number(Me) + 1}`))
+                                    ie = this.editingFile.name.split('.').pop();
+                                ie === 'svg' && (ie = 'png');
+                                let te = /-v(\d+)/;
+                                (te.test(W)
+                                    ? (W = W.replace(
+                                          te,
+                                          (Ke, V) => `-v${Number(V) + 1}`,
+                                      ))
                                     : (W += '-v1'),
                                     this.pond
                                         .addFile(
-                                            new File([N], `${W}.${$}`, {
+                                            new File([N], `${W}.${ie}`, {
                                                 type:
-                                                    this.editingFile.type === 'image/svg+xml' || I
+                                                    this.editingFile.type ===
+                                                        'image/svg+xml' || c
                                                         ? 'image/png'
                                                         : this.editingFile.type,
-                                                lastModified: new Date().getTime(),
+                                                lastModified:
+                                                    new Date().getTime(),
                                             }),
                                         )
                                         .then(() => {
-                                            this.closeEditor()
+                                            this.closeEditor();
                                         })
                                         .catch(() => {
-                                            this.closeEditor()
-                                        }))
-                            }))
+                                            this.closeEditor();
+                                        }));
+                            }));
                     },
-                    I ? 'image/png' : this.editingFile.type,
-                ))
+                    c ? 'image/png' : this.editingFile.type,
+                ));
         },
-        destroyEditor: function () {
-            ;(this.editor && typeof this.editor.destroy == 'function' && this.editor.destroy(),
-                (this.editor = null))
+        destroyEditor() {
+            (this.editor &&
+                typeof this.editor.destroy == 'function' &&
+                this.editor.destroy(),
+                (this.editor = null));
         },
-    }
+        checkImageAspectRatio(G) {
+            return i
+                ? new Promise((N) => {
+                      let W = new Image(),
+                          ie = URL.createObjectURL(G);
+                      ((W.onload = () => {
+                          URL.revokeObjectURL(ie);
+                          let te = W.width / W.height;
+                          N(Math.abs(te - i) <= 0.01);
+                      }),
+                          (W.onerror = () => {
+                              (URL.revokeObjectURL(ie), N(!0));
+                          }),
+                          (W.src = ie));
+                  })
+                : Promise.resolve(!0);
+        },
+        destroy() {
+            ((be = !0),
+                (this.isInitializing = !1),
+                this.isProcessingFiles &&
+                    ((this.isProcessingFiles = !1),
+                    this.dispatchFormEvent('form-processing-finished')),
+                this.visibilityObserver?.disconnect(),
+                this.intersectionObserver?.disconnect(),
+                this.accessibilityObserver?.disconnect(),
+                this.destroyEditor(),
+                this.pond &&
+                    (this.pond.destroy(),
+                    At(this.pond.element),
+                    (this.pond = null)));
+        },
+    };
 }
-var cr = {
-    am: wo,
-    ar: Lo,
-    az: Mo,
-    ca: Ao,
-    ckb: Po,
-    cs: zo,
-    da: Oo,
-    de: Fo,
-    el: Do,
-    en: Co,
-    es: Bo,
-    fa: No,
-    fi: ko,
-    fr: Vo,
-    he: Go,
-    hr: Uo,
-    hu: Wo,
-    id: Ho,
-    it: jo,
-    ja: Yo,
-    km: qo,
-    ko: $o,
-    lt: Xo,
-    lv: Ko,
-    nl: Zo,
-    no: Qo,
-    pl: Jo,
-    pt_BR: _i,
-    pt_PT: _i,
-    ro: er,
-    ru: tr,
-    sk: ir,
-    sv: ar,
-    tr: nr,
-    uk: lr,
-    vi: or,
-    zh_CN: rr,
-    zh_TW: sr,
-}
-export { Sg as default }
+var Fr = {
+    am: Yo,
+    ar: qo,
+    az: $o,
+    ca: Xo,
+    ckb: Ko,
+    cs: Zo,
+    da: Qo,
+    de: Jo,
+    el: er,
+    en: tr,
+    es: ir,
+    et: ar,
+    fa: nr,
+    fi: lr,
+    fr: or,
+    he: rr,
+    hr: sr,
+    hu: cr,
+    id: dr,
+    it: pr,
+    ja: mr,
+    km: ur,
+    ko: gr,
+    lt: fr,
+    lus: hr,
+    lv: br,
+    nb: Er,
+    nl: Tr,
+    pl: vr,
+    pt: Ir,
+    pt_BR: xr,
+    ro: yr,
+    ru: Rr,
+    sk: Sr,
+    sv: _r,
+    tr: wr,
+    uk: Lr,
+    vi: Mr,
+    zh_CN: Ar,
+    zh_HK: Pr,
+    zh_TW: zr,
+};
+export { nf as default };
 /*! Bundled license information:
 
 filepond/dist/filepond.esm.js:
   (*!
-   * FilePond 4.32.12
+   * FilePond 4.32.15
    * Licensed under MIT, https://opensource.org/licenses/MIT/
    * Please visit https://pqina.nl/filepond/ for details.
    *)
 
 cropperjs/dist/cropper.esm.js:
   (*!
-   * Cropper.js v1.6.2
+   * Cropper.js v1.7.0
    * https://fengyuanchen.github.io/cropperjs
    *
    * Copyright 2015-present Chen Fengyuan
    * Released under the MIT license
    *
-   * Date: 2024-04-21T07:43:05.335Z
+   * Date: 2026-10-07T07:21:57.525Z
    *)
 
 filepond-plugin-file-validate-size/dist/filepond-plugin-file-validate-size.esm.js:
@@ -13752,15 +16201,8 @@ filepond-plugin-image-resize/dist/filepond-plugin-image-resize.esm.js:
 
 filepond-plugin-image-transform/dist/filepond-plugin-image-transform.esm.js:
   (*!
-   * FilePondPluginImageTransform 3.8.7
+   * FilePondPluginImageTransform 3.8.8
    * Licensed under MIT, https://opensource.org/licenses/MIT/
    * Please visit https://pqina.nl/filepond/ for details.
-   *)
-
-filepond-plugin-media-preview/dist/filepond-plugin-media-preview.esm.js:
-  (*!
-   * FilePondPluginMediaPreview 1.0.11
-   * Licensed under MIT, https://opensource.org/licenses/MIT/
-   * Please visit undefined for details.
    *)
 */

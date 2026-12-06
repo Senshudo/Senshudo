@@ -1,55 +1,104 @@
-function r({ state: o }) {
+function h({ state: o, reordering: r = {} }) {
     return {
         state: o,
         rows: [],
-        shouldUpdateRows: !0,
-        init: function () {
-            ;(this.updateRows(),
-                this.rows.length <= 0 ? this.rows.push({ key: '', value: '' }) : this.updateState(),
-                this.$watch('state', (t, e) => {
-                    let s = (i) =>
-                        i === null
+        nextRowId: 0,
+        init() {
+            (this.updateRows(),
+                this.rows.length <= 0 ? this.addRow() : this.updateState(),
+                this.$watch('state', (t, i) => {
+                    if (
+                        !Array.isArray(t) ||
+                        JSON.stringify(t) === JSON.stringify(this.getState())
+                    )
+                        return;
+                    let e = (s) =>
+                        s === null
                             ? 0
-                            : Array.isArray(i)
-                              ? i.length
-                              : typeof i != 'object'
+                            : Array.isArray(s)
+                              ? s.length
+                              : typeof s != 'object'
                                 ? 0
-                                : Object.keys(i).length
-                    ;(s(t) === 0 && s(e) === 0) || this.updateRows()
-                }))
+                                : Object.keys(s).length;
+                    (e(t) === 0 && e(i) === 0) || this.updateRows();
+                }),
+                this.$dispatch('async-component-ready'));
         },
-        addRow: function () {
-            ;(this.rows.push({ key: '', value: '' }), this.updateState())
+        addRow() {
+            (this.rows.push({ id: this.nextRowId++, key: '', value: '' }),
+                this.updateState());
         },
-        deleteRow: function (t) {
-            ;(this.rows.splice(t, 1), this.rows.length <= 0 && this.addRow(), this.updateState())
+        deleteRow(t) {
+            (this.rows.splice(t, 1),
+                this.rows.length <= 0 && this.addRow(),
+                this.updateState());
         },
-        reorderRows: function (t) {
-            let e = Alpine.raw(this.rows)
-            this.rows = []
-            let s = e.splice(t.oldIndex, 1)[0]
-            ;(e.splice(t.newIndex, 0, s),
-                this.$nextTick(() => {
-                    ;((this.rows = e), this.updateState())
-                }))
+        reorderRows(t) {
+            t.oldDraggableIndex !== t.newDraggableIndex &&
+                this.moveRow(
+                    this.rows[t.oldDraggableIndex].id,
+                    t.newDraggableIndex,
+                );
         },
-        updateRows: function () {
-            if (!this.shouldUpdateRows) {
-                this.shouldUpdateRows = !0
-                return
-            }
-            let t = []
-            for (let [e, s] of Object.entries(this.state ?? {})) t.push({ key: e, value: s })
-            this.rows = t
+        moveRow(t, i, e = document.activeElement) {
+            let s = this.rows.findIndex((a) => a.id === t);
+            if (s < 0 || i < 0 || i >= this.rows.length || s === i) return;
+            let [n] = this.rows.splice(s, 1);
+            (this.rows.splice(i, 0, n),
+                this.updateState(),
+                r.moved &&
+                    ((this.$refs.reorderStatus.textContent = ''),
+                    this.$nextTick(() => {
+                        !this.$root.isConnected ||
+                            !this.rows.includes(n) ||
+                            ((this.$refs.reorderStatus.textContent =
+                                this.rowDescription(
+                                    n,
+                                    this.rows.indexOf(n),
+                                    r.moved,
+                                )),
+                            [document.body, e].includes(
+                                document.activeElement,
+                            ) &&
+                                e.isConnected &&
+                                this.$root.contains(e) &&
+                                !e.disabled &&
+                                !e.hasAttribute('data-reorder-hidden') &&
+                                e.focus({ preventScroll: !0 }));
+                    })));
         },
-        updateState: function () {
-            let t = {}
-            ;(this.rows.forEach((e) => {
-                e.key === '' || e.key === null || (t[e.key] = e.value)
+        rowDescription(t, i, e = r.position) {
+            return e.replace(
+                /:label|:position|:count/g,
+                (s) =>
+                    ({
+                        ':label': String(t.key ?? '').trim() || r.row,
+                        ':position': String(i + 1),
+                        ':count': String(this.rows.length),
+                    })[s],
+            );
+        },
+        updateRows() {
+            let i = Alpine.raw(this.state).map(({ key: e, value: s }) => ({
+                id: this.nextRowId++,
+                key: e,
+                value: s,
+            }));
+            (this.rows.forEach((e) => {
+                (e.key === '' || e.key === null) && i.push(e);
             }),
-                (this.shouldUpdateRows = !1),
-                (this.state = t))
+                (this.rows = i));
         },
-    }
+        getState() {
+            return this.rows
+                .filter((t) => t.key !== '' && t.key !== null)
+                .map(({ key: t, value: i }) => ({ key: t, value: i }));
+        },
+        updateState() {
+            let t = this.getState();
+            JSON.stringify(this.state) !== JSON.stringify(t) &&
+                (this.state = t);
+        },
+    };
 }
-export { r as default }
+export { h as default };

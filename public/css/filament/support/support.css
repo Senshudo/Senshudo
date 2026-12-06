@@ -139,7 +139,8 @@
 .tippy-box[data-theme~='light'][data-placement^='top'] > .tippy-arrow:before {
     border-top-color: #fff;
 }
-.tippy-box[data-theme~='light'][data-placement^='bottom'] > .tippy-arrow:before {
+.tippy-box[data-theme~='light'][data-placement^='bottom']
+    > .tippy-arrow:before {
     border-bottom-color: #fff;
 }
 .tippy-box[data-theme~='light'][data-placement^='left'] > .tippy-arrow:before {

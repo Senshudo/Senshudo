@@ -1,29 +1,45 @@
-function r({ initialHeight: t, shouldAutosize: i, state: s }) {
+function n({ initialHeight: e, shouldAutosize: s, state: i }) {
     return {
-        state: s,
+        state: i,
+        resizeObserver: null,
         wrapperEl: null,
-        init: function () {
-            ;((this.wrapperEl = this.$el.parentNode),
+        init() {
+            ((this.wrapperEl = this.$el.parentNode),
                 this.setInitialHeight(),
-                i
+                s
                     ? this.$watch('state', () => {
-                          this.resize()
+                          this.resize();
                       })
-                    : this.setUpResizeObserver())
+                    : this.setUpResizeObserver());
         },
-        setInitialHeight: function () {
-            this.$el.scrollHeight <= 0 || (this.wrapperEl.style.height = t + 'rem')
+        setInitialHeight() {
+            this.$el.scrollHeight <= 0 ||
+                (this.wrapperEl.style.height = e + 'rem');
         },
-        resize: function () {
-            if ((this.setInitialHeight(), this.$el.scrollHeight <= 0)) return
-            let e = this.$el.scrollHeight + 'px'
-            this.wrapperEl.style.height !== e && (this.wrapperEl.style.height = e)
+        resize() {
+            if (this.$el.scrollHeight <= 0) return;
+            let r = this.$el.style.height;
+            this.$el.style.height = '0px';
+            let h = this.$el.scrollHeight;
+            this.$el.style.height = r;
+            let l =
+                    parseFloat(e) *
+                    parseFloat(
+                        getComputedStyle(document.documentElement).fontSize,
+                    ),
+                t = Math.max(h, l) + 'px';
+            this.wrapperEl.style.height !== t &&
+                (this.wrapperEl.style.height = t);
         },
-        setUpResizeObserver: function () {
-            new ResizeObserver(() => {
-                this.wrapperEl.style.height = this.$el.style.height
-            }).observe(this.$el)
+        setUpResizeObserver() {
+            ((this.resizeObserver = new ResizeObserver(() => {
+                this.wrapperEl.style.height = this.$el.style.height;
+            })),
+                this.resizeObserver.observe(this.$el));
         },
-    }
+        destroy() {
+            this.resizeObserver?.disconnect();
+        },
+    };
 }
-export { r as default }
+export { n as default };
