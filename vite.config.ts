@@ -60,6 +60,11 @@ export default defineConfig({
     },
     lint: {
         ignorePatterns: [
+            '**/.agents/**',
+            '**/.claude/**',
+            '**/.cursor/**',
+            '**/.junie/**',
+            'AGENTS.md',
             'vendor/**',
             'node_modules/**',
             'public/**',
@@ -84,8 +89,17 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            '**/.agents/**',
+            '**/.claude/**',
+            '**/.cursor/**',
+            '**/.junie/**',
+            'AGENTS.md',
             'composer.json',
+            'public/**',
+            'resources/js/actions/**',
             'resources/js/components/ui/*',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
             'resources/views/mail/*',
         ],
         sortTailwindcss: {
