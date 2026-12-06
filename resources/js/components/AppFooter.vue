@@ -9,8 +9,18 @@ const copyrightYear = ref(new Date().getFullYear());
 
 const navigation = {
     company: [
-        { name: 'News', href: newsIndex.url(), route: 'news.*', current: false },
-        { name: 'Reviews', href: reviews.url(), route: 'reviews', current: false },
+        {
+            name: 'News',
+            href: newsIndex.url(),
+            route: 'news.*',
+            current: false,
+        },
+        {
+            name: 'Reviews',
+            href: reviews.url(),
+            route: 'reviews',
+            current: false,
+        },
         //{ name: 'Guides', href: '/guides', route: 'guides', current: false },
         {
             name: 'Schedule',
@@ -87,9 +97,7 @@ const navigation = {
                                 </li>
                             </ul>
                         </div>
-                        <div class="mt-10 md:mt-0">
-                            
-                        </div>
+                        <div class="mt-10 md:mt-0"></div>
                     </div>
                 </div>
             </div>
