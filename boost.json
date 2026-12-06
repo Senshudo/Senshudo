@@ -1,8 +1,5 @@
 {
-    "agents": [
-        "copilot",
-        "cursor"
-    ],
+    "agents": ["copilot", "cursor"],
     "cloud": true,
     "guidelines": true,
     "herd_mcp": false,
@@ -23,8 +20,12 @@
         "configure-nightwatch",
         "octane-development",
         "scout-development",
+        "wayfinder-development",
         "inertia-vue-development",
+        "echo-vue-development",
         "tailwindcss-development",
+        "echo-development",
+        "filament-development",
         "medialibrary-development",
         "debugging-output-and-previewing-html-using-ray"
     ]

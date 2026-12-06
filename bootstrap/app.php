@@ -22,13 +22,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->preventRequestForgery(except: [
+            'webhooks/twitch',
+        ]);
+
         $middleware
             ->statefulApi()
             ->throttleApi()
             ->web(append: [
                 HandleInertiaRequests::class,
-            ])
-            ->validateCsrfTokens(except: ['webhooks/*']);
+            ]);
     })
     ->withProviders([
         AppServiceProvider::class,

@@ -1,24 +1,34 @@
 <script setup lang="ts">
-const props = defineProps<{ author: App.Author; articles: App.PageResource<App.Article> }>()
+import AppHead from '@/components/AppHead.vue';
+import ArticlesCard from '@/components/Articles/Card.vue';
+import Pagination from '@/components/Pagination.vue';
+import { ref, computed } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { author as authorRoute } from '@/routes';
 
-const isLoading = ref(false)
+const props = defineProps<{
+    author: App.Author;
+    articles: App.PageResource<App.Article>;
+}>();
+
+const isLoading = ref(false);
 
 const pageTitle = computed(() => {
-    const pageName = `Articles by ${props.author.name}`
+    const pageName = `Articles by ${props.author.name}`;
 
     if (props.articles?.meta?.current_page > 1) {
-        return `${pageName} - Page ${props.articles.meta.current_page}`
+        return `${pageName} - Page ${props.articles.meta.current_page}`;
     }
 
-    return pageName
-})
+    return pageName;
+});
 
 function pageChange(page: number) {
-    router.visit(route('author', { author: props.author.slug, page }), {
+    router.visit(authorRoute.url(props.author.slug, { query: { page } }), {
         only: ['articles'],
         onStart: () => (isLoading.value = true),
         onFinish: () => (isLoading.value = false),
-    })
+    });
 }
 </script>
 

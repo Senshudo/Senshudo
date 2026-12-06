@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Event;
@@ -18,14 +20,14 @@ class EventFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => faker()->sentence(3),
-            'slug' => faker()->unique()->slug(),
-            'hashtag' => faker()->word(),
-            'website' => faker()->url(),
-            'description' => faker()->paragraph(),
-            'keywords' => faker()->words(3, true),
-            'start_date' => faker()->dateTimeBetween('now', '+1 year'),
-            'end_date' => faker()->dateTimeBetween('+1 year', '+2 years'),
+            'name' => fake()->sentence(3),
+            'slug' => fake()->unique()->slug(),
+            'hashtag' => fake()->word(),
+            'website' => fake()->url(),
+            'description' => fake()->paragraph(),
+            'keywords' => fake()->words(3, true),
+            'start_date' => fake()->dateTimeBetween('now', '+1 year'),
+            'end_date' => fake()->dateTimeBetween('+1 year', '+2 years'),
         ];
     }
 }

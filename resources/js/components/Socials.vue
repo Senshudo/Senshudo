@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import Facebook from '@/components/Icons/Facebook.vue'
-import Instagram from '@/components/Icons/Instagram.vue'
-import Tiktok from '@/components/Icons/Tiktok.vue'
-import Twitch from '@/components/Icons/Twitch.vue'
-import X from '@/components/Icons/X.vue'
-import Youtube from '@/components/Icons/Youtube.vue'
+import Facebook from '@/components/Icons/Facebook.vue';
+import Instagram from '@/components/Icons/Instagram.vue';
+import Tiktok from '@/components/Icons/Tiktok.vue';
+import Twitch from '@/components/Icons/Twitch.vue';
+import X from '@/components/Icons/X.vue';
+import Youtube from '@/components/Icons/Youtube.vue';
 
 const navigation = [
     {
@@ -37,7 +37,7 @@ const navigation = [
         href: 'https://www.twitch.tv/senshudo',
         icon: Twitch,
     },
-]
+];
 </script>
 
 <template>

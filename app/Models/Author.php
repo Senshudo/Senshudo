@@ -4,7 +4,10 @@ namespace App\Models;
 
 use Carbon\CarbonImmutable;
 use Database\Factories\AuthorFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -36,38 +39,38 @@ use Spatie\Sluggable\SlugOptions;
  * @property-read User|null $user
  *
  * @method static \Database\Factories\AuthorFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereDiscordUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereIsActive($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author wherePosition($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereSlug($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereTwitter($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Author whereUserId($value)
+ * @method static Builder<static>|Author newModelQuery()
+ * @method static Builder<static>|Author newQuery()
+ * @method static Builder<static>|Author query()
+ * @method static Builder<static>|Author whereCreatedAt($value)
+ * @method static Builder<static>|Author whereDiscordUserId($value)
+ * @method static Builder<static>|Author whereId($value)
+ * @method static Builder<static>|Author whereIsActive($value)
+ * @method static Builder<static>|Author whereName($value)
+ * @method static Builder<static>|Author wherePosition($value)
+ * @method static Builder<static>|Author whereSlug($value)
+ * @method static Builder<static>|Author whereTwitter($value)
+ * @method static Builder<static>|Author whereUpdatedAt($value)
+ * @method static Builder<static>|Author whereUserId($value)
  *
  * @mixin Model
  */
 #[UseFactory(AuthorFactory::class)]
+#[Fillable([
+    'user_id',
+    'name',
+    'slug',
+    'is_active',
+    'position',
+    'twitter',
+    'discord_user_id',
+])]
+#[RouteKey('slug')]
 class Author extends Model implements HasMedia
 {
     use HasFactory;
     use HasSlug;
     use InteractsWithMedia;
-
-    protected $fillable = [
-        'user_id',
-        'name',
-        'slug',
-        'is_active',
-        'position',
-        'twitter',
-        'discord_user_id',
-    ];
 
     protected $with = ['user'];
 
@@ -76,11 +79,6 @@ class Author extends Model implements HasMedia
         return [
             'is_active' => 'boolean',
         ];
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     /**

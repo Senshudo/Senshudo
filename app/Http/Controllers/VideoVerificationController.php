@@ -11,12 +11,16 @@ class VideoVerificationController extends Controller
 {
     public function index(Request $request): Response|RedirectResponse
     {
-        if ($request->cookie('ageVerified')) {
-            return to_route('video_verification.show', ['video' => $request->query('vid')]);
+        $video = $request->query('vid');
+
+        abort_if($video !== null && ! $this->videoIdIsValid($video), 404);
+
+        if (is_string($video) && $request->cookie('ageVerified') === 'true') {
+            return to_route('video_verification.show', ['video' => $video]);
         }
 
         return inertia('embed/age-verification', [
-            'video' => $request->query('vid'),
+            'video' => $video,
         ]);
     }
 
@@ -28,10 +32,19 @@ class VideoVerificationController extends Controller
             ->withCookie(cookie('ageVerified', 'true', 10080));
     }
 
-    public function show(Request $request, string $video): Response
+    public function show(Request $request, string $video): Response|RedirectResponse
     {
+        if ($request->cookie('ageVerified') !== 'true') {
+            return to_route('video_verification.index', ['vid' => $video]);
+        }
+
         return inertia('embed/video', [
             'video' => $video,
         ]);
+    }
+
+    private function videoIdIsValid(mixed $video): bool
+    {
+        return is_string($video) && preg_match('/\A'.AgeVerificationRequest::VIDEO_ID_PATTERN.'\z/', $video) === 1;
     }
 }

@@ -161,4 +161,22 @@ return [
     */
 
     'pagination_theme' => 'tailwind',
+
+    /*
+    |---------------------------------------------------------------------------
+    | Payload Guards
+    |---------------------------------------------------------------------------
+    |
+    | These settings protect against malicious or oversized payloads that could
+    | cause denial of service. The advanced rich editor needs a nesting depth
+    | of at least 32 so list items can be stored in the document.
+    |
+    */
+
+    'payload' => [
+        'max_size' => 1024 * 1024,
+        'max_nesting_depth' => 32,
+        'max_calls' => 50,
+        'max_components' => 200,
+    ],
 ];

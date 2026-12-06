@@ -1,29 +1,30 @@
 <script lang="ts" setup>
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/solid'
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/solid';
+import { reactive, watch } from 'vue';
 
 const props = withDefaults(
     defineProps<{
-        meta: App.PageMeta
-        range?: number
+        meta: App.PageMeta;
+        range?: number;
     }>(),
     {
         range: 10,
     },
-)
+);
 
-const emits = defineEmits(['page-change'])
+const emits = defineEmits(['page-change']);
 
 const data = reactive<{
     page: {
-        first: number
-        current: number
-        previous: number
-        next: number
-        last: number
-        min: number
-        max: number
-        range: { [key: number]: number }
-    }
+        first: number;
+        current: number;
+        previous: number;
+        next: number;
+        last: number;
+        min: number;
+        max: number;
+        range: { [key: number]: number };
+    };
 }>({
     page: {
         first: 1,
@@ -35,47 +36,47 @@ const data = reactive<{
         max: 0,
         range: [],
     },
-})
+});
 
-watch(() => props.meta, calcPageRange, { deep: true, immediate: true })
+watch(() => props.meta, calcPageRange, { deep: true, immediate: true });
 
 function calcPageRange() {
-    let previousPage = props.meta?.current_page - 1
-    let nextPage = props.meta?.current_page + 1
+    let previousPage = props.meta?.current_page - 1;
+    let nextPage = props.meta?.current_page + 1;
 
-    const maxPagesBeforeCurrentPage = Math.floor(props.range / 2)
-    const maxPagesAfterCurrentPage = Math.floor(props.range / 2) - 1
+    const maxPagesBeforeCurrentPage = Math.floor(props.range / 2);
+    const maxPagesAfterCurrentPage = Math.floor(props.range / 2) - 1;
 
     if (previousPage < 1) {
-        previousPage = 0
+        previousPage = 0;
     }
 
     if (nextPage > props.meta?.last_page) {
-        nextPage = 0
+        nextPage = 0;
     }
 
-    data.page.current = props.meta?.current_page
-    data.page.previous = previousPage
-    data.page.next = nextPage
-    data.page.last = props.meta?.last_page ?? 1
+    data.page.current = props.meta?.current_page;
+    data.page.previous = previousPage;
+    data.page.next = nextPage;
+    data.page.last = props.meta?.last_page ?? 1;
 
     if (data.page.last <= props.range) {
-        data.page.min = 1
-        data.page.max = data.page.last
+        data.page.min = 1;
+        data.page.max = data.page.last;
     } else if (data.page.current <= maxPagesBeforeCurrentPage) {
-        data.page.min = 1
-        data.page.max = props.range
+        data.page.min = 1;
+        data.page.max = props.range;
     } else if (data.page.current + maxPagesAfterCurrentPage >= data.page.last) {
-        data.page.min = data.page.last - props.range + 1
-        data.page.max = data.page.last
+        data.page.min = data.page.last - props.range + 1;
+        data.page.max = data.page.last;
     } else {
-        data.page.min = data.page.current - maxPagesBeforeCurrentPage
-        data.page.max = data.page.current + maxPagesAfterCurrentPage
+        data.page.min = data.page.current - maxPagesBeforeCurrentPage;
+        data.page.max = data.page.current + maxPagesAfterCurrentPage;
     }
 
-    data.page.range = Array.from(Array(data.page.max + 1 - data.page.min).keys()).map(
-        (i) => data.page.min + i,
-    )
+    data.page.range = Array.from(
+        Array(data.page.max + 1 - data.page.min).keys(),
+    ).map((i) => data.page.min + i);
 }
 </script>
 
@@ -85,7 +86,10 @@ function calcPageRange() {
             <button
                 type="button"
                 class="btn btn-default relative inline-flex"
-                :class="{ disabled: data.page.current <= 1 && data.page.previous === 0 }"
+                :class="{
+                    disabled:
+                        data.page.current <= 1 && data.page.previous === 0,
+                }"
                 @click.prevent="
                     data.page.current <= 1 && data.page.previous === 0
                         ? undefined
@@ -109,7 +113,9 @@ function calcPageRange() {
                 Next
             </button>
         </div>
-        <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+        <div
+            class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between"
+        >
             <div>
                 <p class="text-sm text-gray-700 dark:text-gray-300">
                     Showing
@@ -135,7 +141,11 @@ function calcPageRange() {
                     <button
                         type="button"
                         class="btn btn-default relative inline-flex rounded-r-none"
-                        :class="{ disabled: data.page.current <= 1 && data.page.previous === 0 }"
+                        :class="{
+                            disabled:
+                                data.page.current <= 1 &&
+                                data.page.previous === 0,
+                        }"
                         @click.prevent="
                             data.page.current <= 1 && data.page.previous === 0
                                 ? undefined
@@ -149,10 +159,12 @@ function calcPageRange() {
                         v-for="p in data.page.range"
                         :key="`page${p}`"
                         type="button"
-                        :aria-current="data.page.current === p ? 'page' : undefined"
+                        :aria-current="
+                            data.page.current === p ? 'page' : undefined
+                        "
                         class="btn btn-default relative inline-flex items-center rounded-none"
                         :class="{
-                            'btn-primary dark:bg-base-100 z-10 dark:text-white':
+                            'btn-primary z-10 dark:bg-base-100 dark:text-white':
                                 data.page.current === p,
                         }"
                         @click.prevent="emits('page-change', p)"

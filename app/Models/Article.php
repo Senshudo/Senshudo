@@ -14,7 +14,9 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -24,8 +26,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Validation\Rules\File;
+use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 use Laravel\Scout\Searchable;
-use Mohamedsabil83\FilamentFormsTinyeditor\Components\TinyEditor;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Collections\MediaCollection;
@@ -85,27 +87,27 @@ use Spatie\Sluggable\SlugOptions;
  */
 #[ObservedBy(ArticleObserver::class)]
 #[UseFactory(ArticleFactory::class)]
+#[Fillable([
+    'author_id',
+    'event_id',
+    'title',
+    'slug',
+    'excerpt',
+    'content',
+    'keywords',
+    'sources',
+    'is_featured',
+    'status',
+    'published_at',
+    'scheduled_for',
+])]
+#[RouteKey('slug')]
 class Article extends Model implements HasMedia, Sitemapable
 {
     use HasFactory;
     use HasSlug;
     use InteractsWithMedia;
     use Searchable;
-
-    protected $fillable = [
-        'author_id',
-        'event_id',
-        'title',
-        'slug',
-        'excerpt',
-        'content',
-        'keywords',
-        'sources',
-        'is_featured',
-        'status',
-        'published_at',
-        'scheduled_for',
-    ];
 
     /** @return array{status: 'App\Enums\ArticleStatus', sources: 'array', is_featured: 'boolean', published_at: 'datetime', scheduled_at: 'datetime'} */
     protected function casts(): array
@@ -117,11 +119,6 @@ class Article extends Model implements HasMedia, Sitemapable
             'published_at' => 'datetime',
             'scheduled_at' => 'datetime',
         ];
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     /**
@@ -178,6 +175,23 @@ class Article extends Model implements HasMedia, Sitemapable
     public function review(): BelongsTo
     {
         return $this->belongsTo(Review::class, 'id', 'article_id');
+    }
+
+    public function isVisibleTo(?User $user): bool
+    {
+        if ($this->status === ArticleStatus::PUBLISHED) {
+            return true;
+        }
+
+        if (! $user instanceof User) {
+            return false;
+        }
+
+        if ($user->is_super) {
+            return true;
+        }
+
+        return $user->author?->id === $this->author_id;
     }
 
     /** @return Attribute<bool, never> */
@@ -305,8 +319,7 @@ class Article extends Model implements HasMedia, Sitemapable
                 ->required()
                 ->columnSpanFull(),
 
-            TinyEditor::make('content')
-                ->setConvertUrls(false)
+            AdvancedRichEditor::make('content')
                 ->required()
                 ->columnSpanFull(),
 

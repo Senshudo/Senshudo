@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Channel;
@@ -18,11 +20,11 @@ class ChannelFactory extends Factory
     public function definition(): array
     {
         return [
-            'twitch_id' => faker()->unique()->numerify('########'),
-            'channel_name' => faker()->unique()->userName(),
-            'is_online' => faker()->boolean(),
-            'online_webhook_id' => faker()->uuid(),
-            'offline_webhook_id' => faker()->uuid(),
+            'twitch_id' => fake()->unique()->numerify('########'),
+            'channel_name' => fake()->unique()->userName(),
+            'is_online' => fake()->boolean(),
+            'online_webhook_id' => fake()->uuid(),
+            'offline_webhook_id' => fake()->uuid(),
         ];
     }
 }

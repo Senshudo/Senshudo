@@ -32,15 +32,20 @@ class TwitchWebhookJob extends ProcessWebhookJob
      */
     public function handle(): void
     {
-        if ($this->webhookCall->headers()->get('twitch-eventsub-message-type') === 'notification' && in_array(Arr::get($this->webhookCall->payload, 'subscription.type'), ['stream.online', 'stream.offline'])) {
-            $channel = Channel::query()->firstWhere('twitch_id', Arr::get($this->webhookCall->payload, 'event.broadcaster_user_id'));
+        $broadcasterId = Arr::get($this->webhookCall->payload, 'event.broadcaster_user_id');
+        $subscriptionType = Arr::get($this->webhookCall->payload, 'subscription.type');
+        $isStreamNotification = $this->webhookCall->headers()->get('twitch-eventsub-message-type') === 'notification'
+            && in_array($subscriptionType, ['stream.online', 'stream.offline'], true);
+
+        if ($isStreamNotification && is_string($broadcasterId) && $broadcasterId !== '') {
+            $channel = Channel::query()->firstWhere('twitch_id', $broadcasterId);
 
             if ($channel) {
                 $channel->update([
-                    'is_online' => Arr::get($this->webhookCall->payload, 'subscription.type') === 'stream.online',
+                    'is_online' => $subscriptionType === 'stream.online',
                 ]);
             } else {
-                Log::error('Channel not found', ['twitch_id' => Arr::get($this->webhookCall->payload, 'event.broadcaster_user_id'), $this->webhookCall->payload]);
+                Log::error('Channel not found', ['twitch_id' => $broadcasterId, 'payload' => $this->webhookCall->payload]);
             }
         }
     }

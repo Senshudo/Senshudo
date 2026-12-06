@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import EmbedLayout from '@/layouts/embed.vue'
+import EmbedLayout from '@/layouts/embed.vue';
 
-defineProps<{ video: string }>()
-
-defineLayout([EmbedLayout])
+defineProps<{ video: string }>();
 </script>
 
 <template>

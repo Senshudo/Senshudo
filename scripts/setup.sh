@@ -6,7 +6,7 @@ trap 'echo "Script interrupted. Exiting."; exit 1' INT TERM
 # Variables
 HOSTS_FILE="/etc/hosts"
 CERT_PATH="$(pwd)/data/caddy/pki/authorities/local/root.crt"
-DOMAINS=("amp.senshudo.local" "ws.senshudo.local" "senshudo.local")
+DOMAINS=("amp.senshudo.dev" "ws.senshudo.dev" "senshudo.dev")
 
 # Add domains to /etc/hosts if not present
 for DOMAIN in "${DOMAINS[@]}"; do

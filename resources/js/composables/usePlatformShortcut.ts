@@ -1,7 +1,10 @@
-import { useMagicKeys, whenever } from '@vueuse/core'
+import { useMagicKeys, whenever } from '@vueuse/core';
 
 export function usePlatformShortcut(shortcut: string, callback: () => void) {
-    const isMac = typeof navigator !== 'undefined' ? navigator.userAgent.includes('Mac OS') : false
+    const isMac =
+        typeof navigator !== 'undefined'
+            ? navigator.userAgent.includes('Mac OS')
+            : false;
 
     const { current } = useMagicKeys({
         passive: false,
@@ -11,15 +14,16 @@ export function usePlatformShortcut(shortcut: string, callback: () => void) {
                 e.key === shortcut &&
                 e.type === 'keydown'
             ) {
-                e.preventDefault()
+                e.preventDefault();
             }
         },
-    })
+    });
 
     whenever(
         () =>
-            ((!isMac && current.has('control')) || (isMac && current.has('meta'))) &&
+            ((!isMac && current.has('control')) ||
+                (isMac && current.has('meta'))) &&
             current.has(shortcut),
         () => callback(),
-    )
+    );
 }

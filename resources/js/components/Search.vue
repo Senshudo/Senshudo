@@ -1,73 +1,83 @@
 <script lang="ts" setup>
-import { ArrowPathIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
-import { onClickOutside, onKeyUp, watchDebounced } from '@vueuse/core'
+import { ArrowPathIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid';
+import { onClickOutside, onKeyUp, watchDebounced } from '@vueuse/core';
+import { ref, computed, watch } from 'vue';
+import useAxios from '@/composables/useAxios';
+import { navigateTo } from '@/composables/navigateTo';
+import { usePlatformShortcut } from '@/composables/usePlatformShortcut';
 
-const showModal = ref(false)
+const showModal = ref(false);
 
-const isLoading = ref(false)
+const isLoading = ref(false);
 
-const search = ref('')
+const search = ref('');
 
-const searchInput = ref<HTMLInputElement | null>(null)
+const searchInput = ref<HTMLInputElement | null>(null);
 
-const hasResults = ref(false)
+const hasResults = ref(false);
 
-const results = ref<App.Article[]>([])
+const results = ref<App.Article[]>([]);
 
-const searchBox = ref(null)
+const searchBox = ref(null);
 
 const isMac = computed(() =>
-    typeof navigator !== 'undefined' ? navigator.userAgent.includes('Mac OS') : false,
-)
+    typeof navigator !== 'undefined'
+        ? navigator.userAgent.includes('Mac OS')
+        : false,
+);
 
-usePlatformShortcut('k', () => (!showModal.value ? (showModal.value = true) : undefined))
+usePlatformShortcut('k', () =>
+    !showModal.value ? (showModal.value = true) : undefined,
+);
 
-onClickOutside(searchBox, handleClose)
+onClickOutside(searchBox, handleClose);
 
-onKeyUp('Escape', handleClose)
+onKeyUp('Escape', handleClose);
 
 watch(
     () => showModal,
     (value) => {
         if (value) {
-            setTimeout(() => searchInput.value?.focus(), 500)
+            setTimeout(() => searchInput.value?.focus(), 500);
         }
     },
     {
         immediate: true,
         deep: true,
     },
-)
+);
 
-watchDebounced(search, () => handleSearch(), { debounce: 500, maxWait: 1000 })
+watchDebounced(search, () => handleSearch(), { debounce: 500, maxWait: 1000 });
 
 async function handleSearch() {
     if (search.value.trim() === '') {
-        return
+        return;
     }
 
     await useAxios()
-        .get<any, App.Article[]>('/search', { params: { q: search.value.trim() } })
+        .get<any, App.Article[]>('/search', {
+            params: { q: search.value.trim() },
+        })
         .then((data) => {
-            results.value = data
-            hasResults.value = true
+            results.value = data;
+            hasResults.value = true;
         })
         .catch(() => {
-            hasResults.value = false
-        })
+            hasResults.value = false;
+        });
 }
 
 function handleRedirect(item: App.Article) {
-    navigateTo(`/news/${item.slug}`)
+    navigateTo(`/news/${item.slug}`);
 
-    handleClose()
+    handleClose();
 }
 
 function handleClose() {
-    search.value = ''
-    results.value = []
-    hasResults.value = false
-    showModal.value = false
+    search.value = '';
+    results.value = [];
+    hasResults.value = false;
+    showModal.value = false;
 }
 </script>
 
@@ -75,8 +85,13 @@ function handleClose() {
     <div class="hidden w-full max-w-lg sm:block lg:max-w-xs">
         <label for="search" class="sr-only">Search</label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <MagnifyingGlassIcon class="h-5 w-5 text-gray-400" aria-hidden="true" />
+            <div
+                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
+            >
+                <MagnifyingGlassIcon
+                    class="h-5 w-5 text-gray-400"
+                    aria-hidden="true"
+                />
             </div>
             <div class="absolute inset-y-[0.3rem] right-1 space-x-1">
                 <kbd class="kbd">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
@@ -84,7 +99,7 @@ function handleClose() {
             <input
                 id="search"
                 name="search"
-                class="dark:border-base-content/20 dark:ring-base-content/10 dark:focus:border-base-content dark:focus:ring-base-content block w-full rounded-md border-0 bg-white py-1.5 pr-3 pl-10 text-gray-900 ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-indigo-600 focus:ring-inset sm:text-sm sm:leading-6 dark:bg-gray-700 dark:text-gray-200 dark:placeholder:text-gray-200"
+                class="block w-full rounded-md border-0 bg-white py-1.5 pr-3 pl-10 text-gray-900 ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-indigo-600 focus:ring-inset sm:text-sm sm:leading-6 dark:border-base-content/20 dark:bg-gray-700 dark:text-gray-200 dark:ring-base-content/10 dark:placeholder:text-gray-200 dark:focus:border-base-content dark:focus:ring-base-content"
                 placeholder="Search"
                 type="search"
                 @click="showModal = true"
@@ -108,7 +123,10 @@ function handleClose() {
             leave-active-class="ease-in-out transition-all duration-300"
             leave-to-class="opacity-0"
         >
-            <div v-if="showModal" class="fixed inset-0 bg-slate-900/25 backdrop-blur"></div>
+            <div
+                v-if="showModal"
+                class="fixed inset-0 bg-slate-900/25 backdrop-blur"
+            ></div>
         </transition>
 
         <transition
@@ -125,11 +143,11 @@ function handleClose() {
             >
                 <div
                     ref="searchBox"
-                    class="ring-opacity-5 dark:divide-base-content dark:bg-neutral mx-auto max-w-xl transform divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black transition-all"
+                    class="ring-opacity-5 mx-auto max-w-xl transform divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black transition-all dark:divide-base-content dark:bg-neutral"
                 >
                     <div class="relative flex items-center gap-3 px-4">
                         <MagnifyingGlassIcon
-                            class="dark:text-base-content h-6 w-6 align-middle text-gray-500"
+                            class="h-6 w-6 align-middle text-gray-500 dark:text-base-content"
                             aria-hidden="true"
                         />
 
@@ -137,7 +155,7 @@ function handleClose() {
                             ref="searchInput"
                             v-model="search"
                             type="text"
-                            class="dark:text-base-content dark:placeholder-base-content/40 h-12 flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:border-0 focus:ring-0 focus:outline-none dark:focus:border-0 dark:focus:ring-0"
+                            class="h-12 flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:border-0 focus:ring-0 focus:outline-none dark:text-base-content dark:placeholder-base-content/40 dark:focus:border-0 dark:focus:ring-0"
                             placeholder="Search..."
                             role="combobox"
                             aria-expanded="false"
@@ -146,7 +164,7 @@ function handleClose() {
 
                         <ArrowPathIcon
                             v-if="isLoading"
-                            class="dark:text-base-content h-6 w-6 animate-spin align-middle text-gray-500"
+                            class="h-6 w-6 animate-spin align-middle text-gray-500 dark:text-base-content"
                         />
                     </div>
 
@@ -167,14 +185,18 @@ function handleClose() {
                                 v-for="(item, index) in results"
                                 :key="`searchResult${index}`"
                                 role="option"
-                                class="dark:text-base-content/80 dark:hover:bg-base-100 dark:hover:text-base-content flex cursor-pointer items-center gap-3 px-4 py-2 transition-all select-none hover:bg-gray-500 hover:text-white"
+                                class="flex cursor-pointer items-center gap-3 px-4 py-2 transition-all select-none hover:bg-gray-500 hover:text-white dark:text-base-content/80 dark:hover:bg-base-100 dark:hover:text-base-content"
                                 tabindex="-1"
                                 @click="handleRedirect(item)"
                             >
-                                <span class="flex-1 truncate overflow-hidden font-semibold">
+                                <span
+                                    class="flex-1 truncate overflow-hidden font-semibold"
+                                >
                                     {{ item.title }}
                                 </span>
-                                <span class="italic">{{ item.author?.name }}</span>
+                                <span class="italic">{{
+                                    item.author?.name
+                                }}</span>
                             </li>
                         </ul>
                     </template>

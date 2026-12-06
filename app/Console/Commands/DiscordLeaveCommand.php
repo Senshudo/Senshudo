@@ -9,15 +9,15 @@ namespace App\Console\Commands;
 use Discord\Discord;
 use Discord\Parts\Guild\Guild;
 use Discord\WebSockets\Intents;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Psr\Log\NullLogger;
 
+#[Description('Tell the bot to leave the Discord server.')]
+#[Signature('app:discord:leave')]
 class DiscordLeaveCommand extends Command
 {
-    protected $signature = 'app:discord:leave';
-
-    protected $description = 'Tell the bot to leave the Discord server.';
-
     public function handle(): void
     {
         if (! config('services.discord.bot_token')) {

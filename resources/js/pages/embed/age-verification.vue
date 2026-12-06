@@ -1,20 +1,21 @@
 <script lang="ts" setup>
-import EmbedLayout from '@/layouts/embed.vue'
+import { store } from '@/routes/video_verification';
+import { computed } from 'vue';
+import useDayJs from '@/composables/useDayJs';
+import { useForm } from '@inertiajs/vue3';
 
-const props = defineProps<{ video: string }>()
+const props = defineProps<{ video: string }>();
 
-defineLayout([EmbedLayout])
-
-const days = computed(() => useDayJs().daysInMonth())
+const days = computed(() => useDayJs().daysInMonth());
 
 const months = computed(() => {
-    return Array.from({ length: 12 }, (_, i) => i)
-})
+    return Array.from({ length: 12 }, (_, i) => i);
+});
 
 const years = computed(() => {
-    const currentYear = new Date().getFullYear()
-    return Array.from({ length: 100 }, (_, i) => currentYear - i)
-})
+    const currentYear = new Date().getFullYear();
+    return Array.from({ length: 100 }, (_, i) => currentYear - i);
+});
 
 const formData = useForm(() => ({
     day: '',
@@ -22,19 +23,19 @@ const formData = useForm(() => ({
     year: '',
     date_of_birth: '',
     video: props.video,
-}))
+}));
 
 function verifyAge() {
     formData
         .transform((data) => {
             return {
                 ...data,
-                date_of_birth: useDayJs(`${data.year}-${data.month}-${data.day}`).format(
-                    'DD-MM-YYYY',
-                ),
-            }
+                date_of_birth: useDayJs(
+                    `${data.year}-${data.month}-${data.day}`,
+                ).format('DD-MM-YYYY'),
+            };
         })
-        .post(route('video_verification.store'))
+        .post(store.url());
 }
 </script>
 
@@ -45,13 +46,19 @@ function verifyAge() {
                 <div>
                     <select v-model="formData.day" class="form-input">
                         <option value="" disabled selected>Day</option>
-                        <option v-for="day in days" :key="day" :value="day">{{ day }}</option>
+                        <option v-for="day in days" :key="day" :value="day">
+                            {{ day }}
+                        </option>
                     </select>
                 </div>
                 <div>
                     <select v-model="formData.month" class="form-input">
                         <option value="" disabled selected>Month</option>
-                        <option v-for="month in months" :key="month" :value="month">
+                        <option
+                            v-for="month in months"
+                            :key="month"
+                            :value="month"
+                        >
                             {{ useDayJs().month(month).format('MMM') }}
                         </option>
                     </select>
@@ -59,7 +66,9 @@ function verifyAge() {
                 <div>
                     <select v-model="formData.year" class="form-input">
                         <option value="" disabled selected>Year</option>
-                        <option v-for="year in years" :key="year" :value="year">{{ year }}</option>
+                        <option v-for="year in years" :key="year" :value="year">
+                            {{ year }}
+                        </option>
                     </select>
                 </div>
 
@@ -72,7 +81,11 @@ function verifyAge() {
                 </div>
 
                 <div class="col-span-3">
-                    <button type="button" class="btn-primary" @click.prevent="verifyAge">
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        @click.prevent="verifyAge"
+                    >
                         Verify Age
                     </button>
                 </div>

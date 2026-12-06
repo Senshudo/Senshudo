@@ -1,37 +1,44 @@
-import Layout from '@/layouts/default.vue'
-import routes from '@/routes/routes.json'
-import { createInertiaApp } from '@inertiajs/vue3'
-import createServer from '@inertiajs/vue3/server'
-import { renderToString } from '@vue/server-renderer'
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
-import { trail } from 'momentum-trail'
-import { createSSRApp, DefineComponent, h } from 'vue'
+import { createInertiaApp } from '@inertiajs/vue3';
+import createServer from '@inertiajs/vue3/server';
+import { configureEcho } from '@laravel/echo-vue';
+import { createSSRApp, DefineComponent, h } from 'vue';
+import { renderToString } from '@vue/server-renderer';
+import Layout from '@/layouts/default.vue';
+import EmbedLayout from '@/layouts/embed.vue';
+
+configureEcho({
+    broadcaster: 'null',
+});
 
 createServer(
     (page) =>
         createInertiaApp({
             page,
             render: renderToString,
-            resolve: (name: string) =>
-                resolvePageComponent(
-                    `./pages/${name}.vue`,
-                    import.meta.glob<DefineComponent>('./pages/**/*.vue'),
-                ).then((module) => {
-                    const page = module.default
-
-                    page.layout = page.layout || Layout
-
-                    return page
-                }) as Promise<DefineComponent>,
+            title: (title) => {
+                return title
+                    ? `${title} - Senshudo`
+                    : 'Senshudo - Video Game News, Game Reviews, Game Rankings';
+            },
+            resolve: (name) => {
+                const pages = import.meta.glob<DefineComponent>(
+                    './pages/**/*.vue',
+                );
+                return pages[`./pages/${name}.vue`]();
+            },
+            layout: (name) => {
+                switch (true) {
+                    case name.startsWith('embed/'):
+                        return EmbedLayout;
+                    default:
+                        return Layout;
+                }
+            },
             setup({ App, props, plugin }) {
-                const app = createSSRApp({
+                return createSSRApp({
                     render: () => h(App, props),
-                })
-                    .use(plugin)
-                    .use(trail, { routes, absolute: true })
-
-                return app
+                }).use(plugin);
             },
         }),
     { cluster: true, port: 13716 },
-)
+);

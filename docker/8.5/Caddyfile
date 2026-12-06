@@ -42,7 +42,7 @@
 	header @static Cache-Control max-age=5184000
 }
 
-amp.senshudo.local, senshudo.local {
+amp.senshudo.dev, senshudo.dev {
     log {
         level {$CADDY_SERVER_LOG_LEVEL}
 
@@ -81,7 +81,7 @@ amp.senshudo.local, senshudo.local {
     }
 }
 
-ws.senshudo.local {
+ws.senshudo.dev {
 	tls {
 		issuer internal {
 			lifetime 365d
