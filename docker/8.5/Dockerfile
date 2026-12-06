@@ -11,7 +11,7 @@ WORKDIR /var/www/html
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
-ENV SUPERVISOR_PHP_COMMAND="/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --watch --caddyfile=./docker/8.6/Caddyfile --host=senshudo.local --port=443 --admin-port=2019 --https"
+ENV SUPERVISOR_PHP_COMMAND="/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --watch --caddyfile=./docker/8.5/Caddyfile --host=senshudo.local --port=443 --admin-port=2019 --https"
 ENV SUPERVISOR_PHP_USER="sail"
 ENV PLAYWRIGHT_BROWSERS_PATH=0
 
@@ -29,31 +29,31 @@ RUN apt-get update && apt-get upgrade -y \
     && apt-get update \
     && apt-get install -y \
         libgd3 \
-        php8.6-cli \
-        php8.6-dev \
-        php8.6-pgsql \
-        php8.6-sqlite3 \
-        php8.6-gd \
-        php8.6-curl \
-        php8.6-mongodb \
-        php8.6-imap \
-        php8.6-mysql \
-        php8.6-mbstring \
-        php8.6-xml \
-        php8.6-zip \
-        php8.6-bcmath \
-        php8.6-soap \
-        php8.6-intl \
-        php8.6-readline \
-        php8.6-ldap \
-        php8.6-msgpack \
-        php8.6-igbinary \
-        php8.6-redis \
-        #php8.6-swoole \
-        php8.6-memcached \
-        php8.6-pcov \
-        php8.6-imagick \
-        #php8.6-xdebug \
+        php8.5-cli \
+        php8.5-dev \
+        php8.5-pgsql \
+        php8.5-sqlite3 \
+        php8.5-gd \
+        php8.5-curl \
+        php8.5-mongodb \
+        php8.5-imap \
+        php8.5-mysql \
+        php8.5-mbstring \
+        php8.5-xml \
+        php8.5-zip \
+        php8.5-bcmath \
+        php8.5-soap \
+        php8.5-intl \
+        php8.5-readline \
+        php8.5-ldap \
+        php8.5-msgpack \
+        php8.5-igbinary \
+        php8.5-redis \
+        #php8.5-swoole \
+        php8.5-memcached \
+        php8.5-pcov \
+        php8.5-imagick \
+        #php8.5-xdebug \
     && curl -sLS https://getcomposer.org/installer | php -- --install-dir=/usr/bin/ --filename=composer \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
     && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_VERSION.x nodistro main" > /etc/apt/sources.list.d/nodesource.list \
@@ -74,7 +74,7 @@ RUN apt-get update && apt-get upgrade -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN setcap "cap_net_bind_service=+ep" /usr/bin/php8.6
+RUN setcap "cap_net_bind_service=+ep" /usr/bin/php8.5
 
 RUN userdel -r ubuntu
 RUN groupadd --force -g $WWWGROUP sail
@@ -84,8 +84,8 @@ RUN git config --global --add safe.directory /var/www/html
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY start-container /usr/local/bin/start-container
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-COPY php.ini /etc/php/8.6/cli/conf.d/99-sail.ini
-COPY xdebug.ini /etc/php/8.6/cli/conf.d/99_xdebug.ini
+COPY php.ini /etc/php/8.5/cli/conf.d/99-sail.ini
+COPY xdebug.ini /etc/php/8.5/cli/conf.d/99_xdebug.ini
 RUN chmod +x /usr/local/bin/start-container
 
 EXPOSE 80/tcp
