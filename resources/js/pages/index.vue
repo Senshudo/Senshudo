@@ -1,10 +1,18 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import AppHead from '@/components/AppHead.vue';
+import ArticlesFeaturedSection from '@/components/Articles/FeaturedSection.vue';
+import ArticlesCard from '@/components/Articles/Card.vue';
+import LiveStream from '@/components/LiveStream.vue';
+import { index as newsIndex } from '@/routes/news';
+import { reviews as reviewsRoute } from '@/routes';
+
 defineProps<{
-    featured: App.Article[]
-    articles: App.Article[]
-    liveStream: App.Channel | null
-    reviews: App.Article[]
-}>()
+    featured: App.Article[];
+    articles: App.Article[];
+    liveStream: App.Channel | null;
+    reviews: App.Article[];
+}>();
 </script>
 
 <template>
@@ -20,7 +28,7 @@ defineProps<{
                 class="mb-4 flex items-center justify-between gap-4 border-b border-b-gray-200 pb-1"
             >
                 <h2 class="text-2xl font-bold">Articles</h2>
-                <InertiaLink :href="route('news.index')">View All</InertiaLink>
+                <Link :href="newsIndex.url()">View All</Link>
             </div>
 
             <div class="grid grid-cols-1 gap-4 lg:grid-cols-6">
@@ -35,7 +43,7 @@ defineProps<{
                 class="mb-4 flex items-center justify-between gap-4 border-b border-b-gray-200 pb-1"
             >
                 <h2 class="text-2xl font-bold">Reviews</h2>
-                <InertiaLink :href="route('reviews')">View All</InertiaLink>
+                <Link :href="reviewsRoute.url()">View All</Link>
             </div>
 
             <div class="grid grid-cols-1 gap-4 lg:grid-cols-6">

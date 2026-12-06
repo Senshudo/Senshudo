@@ -1,19 +1,28 @@
 <script lang="ts" setup>
-import { Link as InertiaLink } from '@inertiajs/vue3'
-import { useGetImage } from '@/composables/useGetImage'
+import { Link } from '@inertiajs/vue3';
+import { useGetImage } from '@/composables/useGetImage';
+import useDayJs from '@/composables/useDayJs';
+import { show } from '@/routes/news';
 
-withDefaults(defineProps<{ article?: App.Article; author?: App.Author; isLoading?: boolean }>(), {
-    article: undefined,
-    author: undefined,
-    isLoading: false,
-})
+withDefaults(
+    defineProps<{
+        article?: App.Article;
+        author?: App.Author;
+        isLoading?: boolean;
+    }>(),
+    {
+        article: undefined,
+        author: undefined,
+        isLoading: false,
+    },
+);
 </script>
 
 <template>
     <component
-        :is="isLoading ? 'div' : InertiaLink"
+        :is="isLoading ? 'div' : Link"
         class="relative lg:col-span-2"
-        :href="isLoading ? undefined : route('news.show', article?.slug ?? '')"
+        :href="isLoading ? undefined : show.url(article?.slug ?? '')"
     >
         <div class="absolute inset-px rounded-lg bg-white dark:bg-slate-700" />
         <div
@@ -69,7 +78,10 @@ withDefaults(defineProps<{ article?: App.Article; author?: App.Author; isLoading
                 loading="lazy"
                 decoding="async"
             />
-            <div v-if="article?.review" class="hexagon absolute top-2 right-2 w-[50px]">
+            <div
+                v-if="article?.review"
+                class="hexagon absolute top-2 right-2 w-[50px]"
+            >
                 <div>{{ article?.review?.overall }}</div>
             </div>
             <div class="p-6 pt-4 md:p-10">
@@ -78,10 +90,14 @@ withDefaults(defineProps<{ article?: App.Article; author?: App.Author; isLoading
                 >
                     <span>{{ article?.author?.name }}</span>
                     <span>
-                        {{ useDayJs(article?.published_at).format('DD/MM/YYYY') }}
+                        {{
+                            useDayJs(article?.published_at).format('DD/MM/YYYY')
+                        }}
                     </span>
                 </h3>
-                <p class="mt-2 text-lg font-medium tracking-tight text-gray-950 dark:text-white">
+                <p
+                    class="mt-2 text-lg font-medium tracking-tight text-gray-950 dark:text-white"
+                >
                     {{ article?.title }}
                 </p>
                 <p

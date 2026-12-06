@@ -5,5 +5,5 @@ export default function useFormatNumber(
     return Intl.NumberFormat(
         typeof navigator !== 'undefined' ? navigator.language : 'en-GB',
         options,
-    ).format(value)
+    ).format(value);
 }

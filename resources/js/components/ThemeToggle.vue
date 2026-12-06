@@ -1,13 +1,19 @@
 <script lang="ts" setup>
-import { ComputerDesktopIcon, MoonIcon, SunIcon } from '@heroicons/vue/24/solid'
-import { BasicColorSchema, useColorMode, useCycleList } from '@vueuse/core'
-import { watchEffect } from 'vue-demi'
+import {
+    ComputerDesktopIcon,
+    MoonIcon,
+    SunIcon,
+} from '@heroicons/vue/24/solid';
+import { BasicColorSchema, useColorMode, useCycleList } from '@vueuse/core';
+import { watchEffect } from 'vue-demi';
 
-const mode = useColorMode({ emitAuto: true })
+const mode = useColorMode({ emitAuto: true });
 
-const { state, next } = useCycleList(['dark', 'light', 'auto'], { initialValue: mode })
+const { state, next } = useCycleList(['dark', 'light', 'auto'], {
+    initialValue: mode,
+});
 
-watchEffect(() => (mode.value = state.value as BasicColorSchema))
+watchEffect(() => (mode.value = state.value as BasicColorSchema));
 </script>
 
 <template>

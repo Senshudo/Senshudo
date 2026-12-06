@@ -1,73 +1,83 @@
 <script lang="ts" setup>
-import { ArrowPathIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid'
-import { onClickOutside, onKeyUp, watchDebounced } from '@vueuse/core'
+import { ArrowPathIcon, MagnifyingGlassIcon } from '@heroicons/vue/20/solid';
+import { onClickOutside, onKeyUp, watchDebounced } from '@vueuse/core';
+import { ref, computed, watch } from 'vue';
+import useAxios from '@/composables/useAxios';
+import { navigateTo } from '@/composables/navigateTo';
+import { usePlatformShortcut } from '@/composables/usePlatformShortcut';
 
-const showModal = ref(false)
+const showModal = ref(false);
 
-const isLoading = ref(false)
+const isLoading = ref(false);
 
-const search = ref('')
+const search = ref('');
 
-const searchInput = ref<HTMLInputElement | null>(null)
+const searchInput = ref<HTMLInputElement | null>(null);
 
-const hasResults = ref(false)
+const hasResults = ref(false);
 
-const results = ref<App.Article[]>([])
+const results = ref<App.Article[]>([]);
 
-const searchBox = ref(null)
+const searchBox = ref(null);
 
 const isMac = computed(() =>
-    typeof navigator !== 'undefined' ? navigator.userAgent.includes('Mac OS') : false,
-)
+    typeof navigator !== 'undefined'
+        ? navigator.userAgent.includes('Mac OS')
+        : false,
+);
 
-usePlatformShortcut('k', () => (!showModal.value ? (showModal.value = true) : undefined))
+usePlatformShortcut('k', () =>
+    !showModal.value ? (showModal.value = true) : undefined,
+);
 
-onClickOutside(searchBox, handleClose)
+onClickOutside(searchBox, handleClose);
 
-onKeyUp('Escape', handleClose)
+onKeyUp('Escape', handleClose);
 
 watch(
     () => showModal,
     (value) => {
         if (value) {
-            setTimeout(() => searchInput.value?.focus(), 500)
+            setTimeout(() => searchInput.value?.focus(), 500);
         }
     },
     {
         immediate: true,
         deep: true,
     },
-)
+);
 
-watchDebounced(search, () => handleSearch(), { debounce: 500, maxWait: 1000 })
+watchDebounced(search, () => handleSearch(), { debounce: 500, maxWait: 1000 });
 
 async function handleSearch() {
     if (search.value.trim() === '') {
-        return
+        return;
     }
 
     await useAxios()
-        .get<any, App.Article[]>('/search', { params: { q: search.value.trim() } })
+        .get<any, App.Article[]>('/search', {
+            params: { q: search.value.trim() },
+        })
         .then((data) => {
-            results.value = data
-            hasResults.value = true
+            results.value = data;
+            hasResults.value = true;
         })
         .catch(() => {
-            hasResults.value = false
-        })
+            hasResults.value = false;
+        });
 }
 
 function handleRedirect(item: App.Article) {
-    navigateTo(`/news/${item.slug}`)
+    navigateTo(`/news/${item.slug}`);
 
-    handleClose()
+    handleClose();
 }
 
 function handleClose() {
-    search.value = ''
-    results.value = []
-    hasResults.value = false
-    showModal.value = false
+    search.value = '';
+    results.value = [];
+    hasResults.value = false;
+    showModal.value = false;
 }
 </script>
 
@@ -75,8 +85,13 @@ function handleClose() {
     <div class="hidden w-full max-w-lg sm:block lg:max-w-xs">
         <label for="search" class="sr-only">Search</label>
         <div class="relative">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                <MagnifyingGlassIcon class="h-5 w-5 text-gray-400" aria-hidden="true" />
+            <div
+                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
+            >
+                <MagnifyingGlassIcon
+                    class="h-5 w-5 text-gray-400"
+                    aria-hidden="true"
+                />
             </div>
             <div class="absolute inset-y-[0.3rem] right-1 space-x-1">
                 <kbd class="kbd">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
@@ -108,7 +123,10 @@ function handleClose() {
             leave-active-class="ease-in-out transition-all duration-300"
             leave-to-class="opacity-0"
         >
-            <div v-if="showModal" class="fixed inset-0 bg-slate-900/25 backdrop-blur"></div>
+            <div
+                v-if="showModal"
+                class="fixed inset-0 bg-slate-900/25 backdrop-blur"
+            ></div>
         </transition>
 
         <transition
@@ -171,10 +189,14 @@ function handleClose() {
                                 tabindex="-1"
                                 @click="handleRedirect(item)"
                             >
-                                <span class="flex-1 truncate overflow-hidden font-semibold">
+                                <span
+                                    class="flex-1 truncate overflow-hidden font-semibold"
+                                >
                                     {{ item.title }}
                                 </span>
-                                <span class="italic">{{ item.author?.name }}</span>
+                                <span class="italic">{{
+                                    item.author?.name
+                                }}</span>
                             </li>
                         </ul>
                     </template>

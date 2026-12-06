@@ -1,8 +1,11 @@
 <script lang="ts" setup>
+import { onMounted } from 'vue';
+import useDayJs from '@/composables/useDayJs';
+
 onMounted(() => {
-    const timezone = useDayJs.tz.guess() ?? 'Europe/London'
-    useDayJs.tz.setDefault(timezone)
-})
+    const timezone = useDayJs.tz.guess() ?? 'Europe/London';
+    useDayJs.tz.setDefault(timezone);
+});
 </script>
 
 <template>

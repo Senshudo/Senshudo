@@ -1,30 +1,25 @@
-import Echo from 'laravel-echo'
-import Pusher from 'pusher-js'
+import { configureEcho, echo, echoIsConfigured } from '@laravel/echo-vue';
+import Pusher from 'pusher-js';
+import { usePage } from '@inertiajs/vue3';
 
 export default () => {
     if (typeof window === 'undefined') {
-        return null
+        return null;
     }
 
-    const options = {
-        key: import.meta.env.VITE_REVERB_APP_KEY,
-        wsHost: import.meta.env.VITE_REVERB_HOST,
-        wsPort: import.meta.env.VITE_REVERB_PORT,
-        wssPort: import.meta.env.VITE_REVERB_PORT,
-        forceTLS: (import.meta.env.VITE_REVERB_SCHEME ?? 'https') === 'https',
-        enabledTransports: ['ws', 'wss'],
-    }
-
-    if (!options.key) {
-        return null
+    if (!import.meta.env.VITE_REVERB_APP_KEY) {
+        return null;
     }
 
     if (['local', 'staging'].includes(usePage().props.env)) {
-        Pusher.logToConsole = true
+        Pusher.logToConsole = true;
     }
 
-    return new Echo({
-        broadcaster: 'reverb',
-        ...options,
-    })
-}
+    if (!echoIsConfigured()) {
+        configureEcho({
+            broadcaster: 'reverb',
+        });
+    }
+
+    return echo();
+};

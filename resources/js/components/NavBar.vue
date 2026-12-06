@@ -1,56 +1,88 @@
 <script lang="ts" setup>
-import type { RouterGlobal } from 'momentum-trail/dist/types/router'
-import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
-import { Link as InertiaLink } from '@inertiajs/vue3'
+import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue';
+import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { index as newsIndex } from '@/routes/news';
+import { reviews, schedule } from '@/routes';
+import { ref, onBeforeMount } from 'vue';
+import ThemeToggle from '@/components/ThemeToggle.vue';
+
+function matchesRoute(pattern: string): boolean {
+    const routeName = usePage().props.route;
+
+    if (!routeName) {
+        return false;
+    }
+
+    if (pattern.endsWith('.*')) {
+        const prefix = pattern.slice(0, -2);
+
+        return routeName === prefix || routeName.startsWith(`${prefix}.`);
+    }
+
+    return routeName === pattern;
+}
 
 const navigationItems = ref<
     {
-        name: string
-        route: keyof RouterGlobal['routes'] | keyof RouterGlobal['wildcards']
-        href: string
-        current: boolean
+        name: string;
+        route: string;
+        href: string;
+        current: boolean;
     }[]
 >([
-    { name: 'News', href: '/news', route: 'news.*', current: false },
-    { name: 'Reviews', href: '/reviews', route: 'reviews', current: false },
+    { name: 'News', href: newsIndex.url(), route: 'news.*', current: false },
+    { name: 'Reviews', href: reviews.url(), route: 'reviews', current: false },
     //{ name: 'Guides', href: '/guides', route: 'guides', current: false },
-    { name: 'Schedule', href: '/schedule', route: 'schedule', current: false },
+    {
+        name: 'Schedule',
+        href: schedule.url(),
+        route: 'schedule',
+        current: false,
+    },
     //{ name: 'About', href: '/about', route: 'about', current: false },
-])
+]);
 
 onBeforeMount(() => {
     router.on('navigate', () => {
-        const currentActive = navigationItems.value.findIndex((item) => item.current === true)
+        const currentActive = navigationItems.value.findIndex(
+            (item) => item.current === true,
+        );
         const newActive = navigationItems.value.findIndex((item) => {
             if (item.route === null) {
-                return false
+                return false;
             }
 
-            return current(item.route)
-        })
+            return matchesRoute(item.route);
+        });
 
         if (newActive === -1 && currentActive !== -1) {
-            navigationItems.value[currentActive].current = false
+            navigationItems.value[currentActive].current = false;
         }
 
         if (newActive > -1 && currentActive !== newActive) {
             if (currentActive !== -1) {
-                navigationItems.value[currentActive].current = false
+                navigationItems.value[currentActive].current = false;
             }
 
-            navigationItems.value[newActive].current = true
+            navigationItems.value[newActive].current = true;
         }
-    })
-})
+    });
+});
 </script>
 
 <template>
-    <Disclosure v-slot="{ open }" as="header" class="bg-white shadow dark:bg-neutral">
-        <div class="mx-auto max-w-7xl px-2 sm:px-4 lg:divide-y lg:divide-gray-700 lg:px-8">
+    <Disclosure
+        v-slot="{ open }"
+        as="header"
+        class="bg-white shadow dark:bg-neutral"
+    >
+        <div
+            class="mx-auto max-w-7xl px-2 sm:px-4 lg:divide-y lg:divide-gray-700 lg:px-8"
+        >
             <div class="relative flex h-16 justify-between">
                 <div class="relative z-10 flex px-2 lg:px-0">
-                    <InertiaLink href="/" class="flex flex-shrink-0 items-center">
+                    <Link href="/" class="flex flex-shrink-0 items-center">
                         <img
                             loading="lazy"
                             decoding="async"
@@ -65,7 +97,7 @@ onBeforeMount(() => {
                             src="@/../images/logo-white.svg"
                             alt="Senshudo"
                         />
-                    </InertiaLink>
+                    </Link>
                 </div>
                 <div
                     class="relative flex flex-1 items-center justify-center px-2 sm:absolute sm:inset-0"
@@ -81,16 +113,29 @@ onBeforeMount(() => {
                     >
                         <span class="absolute -inset-0.5" />
                         <span class="sr-only">Open menu</span>
-                        <Bars3Icon v-if="!open" class="block size-6" aria-hidden="true" />
-                        <XMarkIcon v-else class="block size-6" aria-hidden="true" />
+                        <Bars3Icon
+                            v-if="!open"
+                            class="block size-6"
+                            aria-hidden="true"
+                        />
+                        <XMarkIcon
+                            v-else
+                            class="block size-6"
+                            aria-hidden="true"
+                        />
                     </DisclosureButton>
                 </div>
-                <div class="hidden lg:relative lg:z-10 lg:ml-4 lg:flex lg:items-center">
+                <div
+                    class="hidden lg:relative lg:z-10 lg:ml-4 lg:flex lg:items-center"
+                >
                     <ThemeToggle />
                 </div>
             </div>
-            <nav class="hidden lg:flex lg:justify-center lg:space-x-8 lg:py-2" aria-label="Global">
-                <InertiaLink
+            <nav
+                class="hidden lg:flex lg:justify-center lg:space-x-8 lg:py-2"
+                aria-label="Global"
+            >
+                <Link
                     v-for="item in navigationItems"
                     :key="item.name"
                     :href="item.href"
@@ -103,7 +148,7 @@ onBeforeMount(() => {
                     :aria-current="item.current ? 'page' : undefined"
                 >
                     {{ item.name }}
-                </InertiaLink>
+                </Link>
             </nav>
         </div>
 
@@ -112,7 +157,7 @@ onBeforeMount(() => {
                 <DisclosureButton
                     v-for="item in navigationItems"
                     :key="item.name"
-                    :as="InertiaLink"
+                    :as="Link"
                     :href="item.href"
                     :class="[
                         item.current

@@ -7,7 +7,12 @@
         "jsxImportSource": "vue",
         "module": "ESNext",
         "moduleResolution": "bundler",
-        "types": ["vite/client", "node", "@inertiajs/vue3", "./resources/js/types/app.d.ts"],
+        "types": [
+            "vite/client",
+            "node",
+            "@inertiajs/vue3",
+            "./resources/js/types/app.d.ts"
+        ],
         "resolveJsonModule": true,
         "allowJs": true,
         "sourceMap": true,
@@ -27,6 +32,5 @@
         "resources/js/**/*.d.ts",
         "resources/js/**/*.tsx",
         "resources/js/**/*.vue"
-    ],
-    "exclude": ["./oxlint.config.ts", "./oxfmt.config.ts"]
+    ]
 }

@@ -1,23 +1,30 @@
 <script lang="ts" setup>
-defineProps<{ article: App.Article }>()
+import { onMounted } from 'vue';
+import AppHead from '@/components/AppHead.vue';
+import { author as authorRoute } from '@/routes';
+import useDayJs from '@/composables/useDayJs';
+import { useGetImage } from '@/composables/useGetImage';
+import { Link } from '@inertiajs/vue3';
+
+defineProps<{ article: App.Article }>();
 
 onMounted(() => {
     if (typeof window !== 'undefined') {
         if (document.querySelector('#twitterSDK')) {
-            document.querySelector('#twitterSDK')?.remove()
+            document.querySelector('#twitterSDK')?.remove();
         } else {
-            const script = document.createElement('script')
-            script.id = 'twitterSDK'
-            script.src = 'https://platform.twitter.com/widgets.js'
-            script.charset = 'utf-8'
-            script.async = true
-            document.body.appendChild(script)
+            const script = document.createElement('script');
+            script.id = 'twitterSDK';
+            script.src = 'https://platform.twitter.com/widgets.js';
+            script.charset = 'utf-8';
+            script.async = true;
+            document.body.appendChild(script);
         }
     }
-})
+});
 
 function getPercentage(value: number) {
-    return (100 * value) / 10
+    return (100 * value) / 10;
 }
 </script>
 
@@ -32,10 +39,14 @@ function getPercentage(value: number) {
             :keywords="article?.keywords"
             :thumbnail="article?.socialThumbnail ?? undefined"
             :published-at="
-                article?.published_at ? useDayJs(article?.published_at).toISOString() : undefined
+                article?.published_at
+                    ? useDayJs(article?.published_at).toISOString()
+                    : undefined
             "
             :updated-at="
-                article?.updated_at ? useDayJs(article?.updated_at).toISOString() : undefined
+                article?.updated_at
+                    ? useDayJs(article?.updated_at).toISOString()
+                    : undefined
             "
         />
 
@@ -52,14 +63,14 @@ function getPercentage(value: number) {
                 <h1>{{ article?.title }}</h1>
                 <p>
                     By
-                    <InertiaLink :href="route('author', article?.author?.slug)">
+                    <Link :href="authorRoute.url(article?.author?.slug ?? '')">
                         {{ article?.author?.name }}
-                    </InertiaLink>
+                    </Link>
                     on
                     {{
-                        useDayJs(article?.published_at ?? article?.created_at).format(
-                            'DD/MM/YYYY HH:mm z',
-                        )
+                        useDayJs(
+                            article?.published_at ?? article?.created_at,
+                        ).format('DD/MM/YYYY HH:mm z')
                     }}
                 </p>
                 <div class="scroll-indicator">
@@ -72,7 +83,9 @@ function getPercentage(value: number) {
             <div
                 class="relative inset-px flex flex-col rounded-lg bg-white p-6 pt-4 md:p-10 dark:bg-slate-700"
             >
-                <div class="absolute inset-px rounded-lg bg-white dark:bg-slate-700" />
+                <div
+                    class="absolute inset-px rounded-lg bg-white dark:bg-slate-700"
+                />
                 <article
                     class="relative prose flex h-full max-w-fit flex-col dark:prose-invert"
                     v-html="article?.content"
@@ -91,7 +104,9 @@ function getPercentage(value: number) {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <span class="text-sm text-gray-500 dark:text-gray-400">
+                            <span
+                                class="text-sm text-gray-500 dark:text-gray-400"
+                            >
                                 {{ source.name }}
                             </span>
                         </a>
@@ -106,7 +121,9 @@ function getPercentage(value: number) {
                 v-if="article?.review"
                 class="relative inset-px flex flex-col rounded-lg bg-white p-6 pt-4 md:p-10 dark:bg-slate-700"
             >
-                <div class="absolute inset-px rounded-lg bg-white dark:bg-slate-700" />
+                <div
+                    class="absolute inset-px rounded-lg bg-white dark:bg-slate-700"
+                />
                 <div
                     class="relative flex h-full flex-col gap-6 overflow-hidden rounded-[calc(var(--radius-lg)+1px)] sm:flex-row"
                 >
@@ -125,12 +142,19 @@ function getPercentage(value: number) {
 
                         <div>
                             <div class="mb-1 flex justify-between">
-                                <span class="text-base font-medium dark:text-white">Story</span>
-                                <span class="text-sm font-medium dark:text-white">
+                                <span
+                                    class="text-base font-medium dark:text-white"
+                                    >Story</span
+                                >
+                                <span
+                                    class="text-sm font-medium dark:text-white"
+                                >
                                     {{ getPercentage(article?.review?.story) }}%
                                 </span>
                             </div>
-                            <div class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800">
+                            <div
+                                class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800"
+                            >
                                 <div
                                     class="h-2.5 rounded-full bg-indigo-500"
                                     :style="{
@@ -142,12 +166,23 @@ function getPercentage(value: number) {
 
                         <div>
                             <div class="mb-1 flex justify-between">
-                                <span class="text-base font-medium dark:text-white">Gameplay</span>
-                                <span class="text-sm font-medium dark:text-white">
-                                    {{ getPercentage(article?.review?.gameplay) }}%
+                                <span
+                                    class="text-base font-medium dark:text-white"
+                                    >Gameplay</span
+                                >
+                                <span
+                                    class="text-sm font-medium dark:text-white"
+                                >
+                                    {{
+                                        getPercentage(
+                                            article?.review?.gameplay,
+                                        )
+                                    }}%
                                 </span>
                             </div>
-                            <div class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800">
+                            <div
+                                class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800"
+                            >
                                 <div
                                     class="h-2.5 rounded-full bg-indigo-500"
                                     :style="{
@@ -159,12 +194,23 @@ function getPercentage(value: number) {
 
                         <div>
                             <div class="mb-1 flex justify-between">
-                                <span class="text-base font-medium dark:text-white">Graphics</span>
-                                <span class="text-sm font-medium dark:text-white">
-                                    {{ getPercentage(article?.review?.graphics) }}%
+                                <span
+                                    class="text-base font-medium dark:text-white"
+                                    >Graphics</span
+                                >
+                                <span
+                                    class="text-sm font-medium dark:text-white"
+                                >
+                                    {{
+                                        getPercentage(
+                                            article?.review?.graphics,
+                                        )
+                                    }}%
                                 </span>
                             </div>
-                            <div class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800">
+                            <div
+                                class="h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-800"
+                            >
                                 <div
                                     class="h-2.5 rounded-full bg-indigo-500"
                                     :style="{
