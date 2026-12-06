@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\ArticleStatus;
 use App\Http\Resources\ArticleResource;
 use App\Models\Article;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Response;
 
@@ -21,18 +20,16 @@ class NewsController extends Controller
         ])
             ->where('status', ArticleStatus::PUBLISHED)
             ->orderByDesc('id')
-            ->paginate((int) $request->query('perPage', '17'));
+            ->paginate($this->listingPageSize($request));
 
         return inertia('news/index', [
             'articles' => ArticleResource::collection($articles),
         ]);
     }
 
-    public function show(Request $request, Article $article): Response
+    public function show(Article $article): Response
     {
-        if (! user() instanceof User) {
-            abort_if($article->status !== ArticleStatus::PUBLISHED, 404);
-        }
+        abort_unless($article->isVisibleTo(user()), 404);
 
         $article->load([
             'categories',

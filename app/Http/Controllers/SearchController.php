@@ -13,7 +13,17 @@ class SearchController extends Controller
 {
     public function __invoke(Request $request): JsonResource
     {
-        $articles = Article::search($request->query('q'))
+        $validated = $request->validate([
+            'q' => ['required', 'string', 'min:1', 'max:100'],
+        ]);
+
+        $term = trim($validated['q']);
+
+        if ($term === '') {
+            return ArticleResource::collection(collect());
+        }
+
+        $articles = Article::search($term)
             ->query(fn (Builder $query) => $query->with([
                 'categories',
                 'author',
@@ -21,6 +31,7 @@ class SearchController extends Controller
                 'media',
             ])->where('status', ArticleStatus::PUBLISHED))
             ->orderBy('published_at', 'desc')
+            ->take(20)
             ->get();
 
         return ArticleResource::collection($articles);

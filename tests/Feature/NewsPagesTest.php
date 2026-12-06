@@ -46,3 +46,21 @@ it('renders public news, author, and review pages', function () {
         ->where('route', 'author')
         ->where('author.slug', 'verify-author'));
 });
+
+it('caps the news page size at 30', function () {
+    Article::withoutEvents(fn () => Article::factory()->count(31)->create([
+        'status' => ArticleStatus::PUBLISHED,
+        'published_at' => now(),
+        'excerpt' => 'Short excerpt',
+        'content' => '<p>Hello</p>',
+    ]));
+
+    get('/news?perPage=500')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->has('articles.data', 30)
+        ->where('articles.meta.per_page', 30));
+});
+
+it('keeps the default page size when per page is not numeric', function () {
+    get('/news?perPage[]=500')->assertOk();
+    get('/reviews?perPage=-4')->assertOk();
+});

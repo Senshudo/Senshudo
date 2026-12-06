@@ -10,6 +10,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\VideoVerificationController;
+use App\Http\Requests\AgeVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -38,7 +39,9 @@ Route::get('about', AboutController::class)->name('about');
 Route::prefix('/embed/video_verification')->name('video_verification.')->group(function () {
     Route::get('/', [VideoVerificationController::class, 'index'])->name('index');
     Route::post('/', [VideoVerificationController::class, 'store'])->name('store');
-    Route::get('/{video}', [VideoVerificationController::class, 'show'])->name('show');
+    Route::get('/{video}', [VideoVerificationController::class, 'show'])
+        ->where('video', AgeVerificationRequest::VIDEO_ID_PATTERN)
+        ->name('show');
 });
 
 Route::get('/ajax/video_verify.php', function (Request $request) {
@@ -46,7 +49,9 @@ Route::get('/ajax/video_verify.php', function (Request $request) {
 });
 
 Route::prefix('media')->name('media.')->group(function () {
-    Route::get('{media:uuid}/conversions/{conversionName}/{filename?}', MediaConversionController::class)->name('conversion');
+    Route::get('{media:uuid}/conversions/{conversionName}/{filename?}', MediaConversionController::class)
+        ->where('conversionName', 'webp')
+        ->name('conversion');
     Route::get('{media:uuid}/{filename?}', MediaController::class)->name('show');
 });
 

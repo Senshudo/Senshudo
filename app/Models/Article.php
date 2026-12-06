@@ -177,6 +177,23 @@ class Article extends Model implements HasMedia, Sitemapable
         return $this->belongsTo(Review::class, 'id', 'article_id');
     }
 
+    public function isVisibleTo(?User $user): bool
+    {
+        if ($this->status === ArticleStatus::PUBLISHED) {
+            return true;
+        }
+
+        if (! $user instanceof User) {
+            return false;
+        }
+
+        if ($user->is_super) {
+            return true;
+        }
+
+        return $user->author?->id === $this->author_id;
+    }
+
     /** @return Attribute<bool, never> */
     protected function isPublished(): Attribute
     {

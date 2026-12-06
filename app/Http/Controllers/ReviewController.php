@@ -21,7 +21,7 @@ class ReviewController extends Controller
             ->whereHas('review')
             ->where('status', ArticleStatus::PUBLISHED)
             ->orderByDesc('id')
-            ->paginate((int) $request->query('perPage', '17'));
+            ->paginate($this->listingPageSize($request));
 
         return inertia('news/index', [
             'articles' => ArticleResource::collection($articles),

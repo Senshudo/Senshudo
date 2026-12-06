@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Enums\ArticleStatus;
 use App\Models\Article;
-use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 
@@ -23,9 +21,7 @@ class AmpController extends Controller
         // TODO: Include scripts for specific AMP Tags
         // https://amp.dev/documentation/examples/websites/introduction/hello_world/
 
-        if (! user() instanceof User) {
-            abort_if($article->status !== ArticleStatus::PUBLISHED, 404);
-        }
+        abort_unless($article->isVisibleTo(user()), 404);
 
         $article->load([
             'categories',
