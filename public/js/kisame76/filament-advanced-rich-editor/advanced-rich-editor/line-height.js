@@ -17,48 +17,48 @@
  * types they name, so Filament's own nodes keep their definition, styles written by several
  * attributes are merged into one `style`, and the PHP half can mirror this exactly.
  */
-const MIN = 0.5;
+const MIN = 0.5
 
-const MAX = 5;
+const MAX = 5
 
 const normalise = (value) => {
     if (typeof value === 'number') {
-        value = String(value);
+        value = String(value)
     }
 
     if (typeof value !== 'string') {
-        return null;
+        return null
     }
 
-    const trimmed = value.trim();
+    const trimmed = value.trim()
 
     if (!/^\d+(\.\d+)?$/.test(trimmed)) {
-        return null;
+        return null
     }
 
-    const number = Number(trimmed);
+    const number = Number(trimmed)
 
     if (!Number.isFinite(number) || number < MIN || number > MAX) {
-        return null;
+        return null
     }
 
     // `1.50` and `1.5` are the same spacing, and the toolbar compares the stored value
     // against the one its button carries - so only one of the two spellings may be stored.
-    return String(number);
-};
+    return String(number)
+}
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor line height extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     return Extension.create({
         name: 'arteLineHeight',
@@ -66,7 +66,7 @@ export default () => {
         addOptions() {
             return {
                 types: ['paragraph', 'heading', 'blockquote', 'listItem'],
-            };
+            }
         },
 
         addGlobalAttributes() {
@@ -79,20 +79,16 @@ export default () => {
                             parseHTML: (element) =>
                                 normalise(
                                     element.style?.lineHeight ||
-                                        element.getAttribute(
-                                            'data-line-height',
-                                        ),
+                                        element.getAttribute('data-line-height'),
                                 ),
                             renderHTML: (attributes) =>
                                 attributes.lineHeight
-                                    ? {
-                                          style: `line-height: ${attributes.lineHeight}`,
-                                      }
+                                    ? { style: `line-height: ${attributes.lineHeight}` }
                                     : {},
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -103,35 +99,27 @@ export default () => {
                 (lineHeight) =>
                 ({ state, tr, dispatch }) => {
                     const types = new Set(
-                        this.options.types.filter(
-                            (type) => state.schema.nodes[type],
-                        ),
-                    );
+                        this.options.types.filter((type) => state.schema.nodes[type]),
+                    )
 
-                    const { from, to } = state.selection;
+                    const { from, to } = state.selection
 
-                    let changed = false;
+                    let changed = false
 
                     state.doc.nodesBetween(from, to, (node, pos) => {
-                        if (
-                            !types.has(node.type.name) ||
-                            node.attrs.lineHeight === lineHeight
-                        ) {
-                            return;
+                        if (!types.has(node.type.name) || node.attrs.lineHeight === lineHeight) {
+                            return
                         }
 
-                        changed = true;
+                        changed = true
 
                         if (dispatch) {
-                            tr.setNodeMarkup(pos, undefined, {
-                                ...node.attrs,
-                                lineHeight,
-                            });
+                            tr.setNodeMarkup(pos, undefined, { ...node.attrs, lineHeight })
                         }
-                    });
+                    })
 
-                    return changed;
-                };
+                    return changed
+                }
 
             return {
                 setLineHeight: (lineHeight) => write(normalise(lineHeight)),
@@ -147,7 +135,7 @@ export default () => {
                         editor.isActive({ lineHeight: normalise(lineHeight) })
                             ? commands.unsetLineHeight()
                             : commands.setLineHeight(lineHeight),
-            };
+            }
         },
-    });
-};
+    })
+}

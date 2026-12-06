@@ -16,15 +16,15 @@
  * term. Neither key ever leaves the editor from inside a list.
  */
 
-const TERM = 'descriptionTerm';
-const DETAILS = 'descriptionDetails';
+const TERM = 'descriptionTerm'
+const DETAILS = 'descriptionDetails'
 
 /**
  * Whether a transaction is a shared document's - another person's change arriving, or the
  * document being bound - see `collaboration/index.js`.
  */
 export function fromSharedDocument(tr) {
-    return tr.getMeta('y-sync$') !== undefined;
+    return tr.getMeta('y-sync$') !== undefined
 }
 
 /**
@@ -33,9 +33,7 @@ export function fromSharedDocument(tr) {
  * of writing rather than a mistake.
  */
 export function alternated(blocks, term, details) {
-    return blocks.map((block, index) =>
-        (index % 2 === 0 ? term : details).create(null, block.content),
-    );
+    return blocks.map((block, index) => (index % 2 === 0 ? term : details).create(null, block.content))
 }
 
 /**
@@ -48,38 +46,38 @@ export function alternated(blocks, term, details) {
  * of its own, and anything with blocks inside, a nested list say, gives up its words.
  */
 export function inlineContentOf(fragment, hardBreak) {
-    const inline = [];
+    const inline = []
 
     const add = (node) => {
         if (node.isInline) {
-            inline.push(node);
+            inline.push(node)
 
-            return;
+            return
         }
 
         if (node.isTextblock && inline.length > 0 && hardBreak) {
-            inline.push(hardBreak.create());
+            inline.push(hardBreak.create())
         }
 
-        node.forEach(add);
-    };
+        node.forEach(add)
+    }
 
-    fragment.forEach(add);
+    fragment.forEach(add)
 
-    return inline;
+    return inline
 }
 
 /**
  * Every part of a list as a paragraph of its own, text and marks kept.
  */
 export function unwrapped(list, paragraph) {
-    const paragraphs = [];
+    const paragraphs = []
 
     list.forEach((part) => {
-        paragraphs.push(paragraph.create(null, part.content));
-    });
+        paragraphs.push(paragraph.create(null, part.content))
+    })
 
-    return paragraphs;
+    return paragraphs
 }
 
 /**
@@ -92,16 +90,15 @@ export function unwrapped(list, paragraph) {
  * @returns {{nodes: Array, caret: number}}
  */
 export function liftedOut(list, index, paragraph) {
-    const parts = [];
+    const parts = []
 
     list.forEach((part) => {
-        parts.push(part);
-    });
+        parts.push(part)
+    })
 
-    const before = parts.slice(0, index);
-    const after = parts.slice(index + 1);
-    const head =
-        before.length > 0 ? [list.type.create(list.attrs, before)] : [];
+    const before = parts.slice(0, index)
+    const after = parts.slice(index + 1)
+    const head = before.length > 0 ? [list.type.create(list.attrs, before)] : []
 
     return {
         nodes: [
@@ -110,7 +107,7 @@ export function liftedOut(list, index, paragraph) {
             ...(after.length > 0 ? [list.type.create(list.attrs, after)] : []),
         ],
         caret: (head[0]?.nodeSize ?? 0) + 1,
-    };
+    }
 }
 
 /**
@@ -127,18 +124,18 @@ export function liftedOut(list, index, paragraph) {
  * Only asked of a list that was cut off another one: see `splitOff()`.
  */
 export function strayParts(list, pos, { from, to }) {
-    const stray = [];
+    const stray = []
 
     list.forEach((part, offset) => {
-        const start = pos + 1 + offset + 1;
-        const end = start + part.content.size;
+        const start = pos + 1 + offset + 1
+        const end = start + part.content.size
 
         if (part.content.size === 0 && !(from <= end && to >= start)) {
-            stray.unshift(pos + 1 + offset);
+            stray.unshift(pos + 1 + offset)
         }
-    });
+    })
 
-    return stray;
+    return stray
 }
 
 /**
@@ -152,11 +149,11 @@ export function strayParts(list, pos, { from, to }) {
 export function splitOff($before, type) {
     for (let depth = $before.depth; depth > 0; depth--) {
         if ($before.node(depth).type === type) {
-            return true;
+            return true
         }
     }
 
-    return false;
+    return false
 }
 
 /**
@@ -165,34 +162,33 @@ export function splitOff($before, type) {
  * @returns {Array<[number, number]>}
  */
 function changedRanges(transactions) {
-    const ranges = [];
+    const ranges = []
 
     transactions.forEach((tr, index) => {
         tr.mapping.maps.forEach((stepMap, step) => {
-            const rest = tr.mapping.slice(step + 1);
+            const rest = tr.mapping.slice(step + 1)
 
             stepMap.forEach((_oldStart, _oldEnd, start, end) => {
-                let from = rest.map(start, -1);
-                let to = rest.map(end, 1);
+                let from = rest.map(start, -1)
+                let to = rest.map(end, 1)
 
                 for (const later of transactions.slice(index + 1)) {
-                    from = later.mapping.map(from, -1);
-                    to = later.mapping.map(to, 1);
+                    from = later.mapping.map(from, -1)
+                    to = later.mapping.map(to, 1)
                 }
 
-                ranges.push([from, to]);
-            });
-        });
-    });
+                ranges.push([from, to])
+            })
+        })
+    })
 
-    return ranges;
+    return ranges
 }
 
 export default () => {
-    const { Node, mergeAttributes } = window.FilamentRichEditor.tiptap.core;
-    const { Plugin, PluginKey, Selection, TextSelection } =
-        window.FilamentRichEditor.tiptap.pmState;
-    const { DOMParser, Fragment } = window.FilamentRichEditor.tiptap.pmModel;
+    const { Node, mergeAttributes } = window.FilamentRichEditor.tiptap.core
+    const { Plugin, PluginKey, Selection, TextSelection } = window.FilamentRichEditor.tiptap.pmState
+    const { DOMParser, Fragment } = window.FilamentRichEditor.tiptap.pmModel
 
     // `defining`, so that pasting over the whole of a part keeps it a part rather than
     // turning it into whatever was copied.
@@ -210,22 +206,20 @@ export default () => {
                         getContent: (dom, schema) =>
                             Fragment.fromArray(
                                 inlineContentOf(
-                                    DOMParser.fromSchema(schema).parseSlice(dom)
-                                        .content,
+                                    DOMParser.fromSchema(schema).parseSlice(dom).content,
                                     schema.nodes.hardBreak,
                                 ),
                             ),
                     },
-                ];
+                ]
             },
 
             renderHTML({ HTMLAttributes }) {
-                return [tag, mergeAttributes(HTMLAttributes), 0];
+                return [tag, mergeAttributes(HTMLAttributes), 0]
             },
-        });
+        })
 
-    const isPart = (node) =>
-        node.type.name === TERM || node.type.name === DETAILS;
+    const isPart = (node) => node.type.name === TERM || node.type.name === DETAILS
 
     return Node.create({
         name: 'descriptionList',
@@ -239,23 +233,17 @@ export default () => {
         content: `(${TERM} | ${DETAILS})+`,
 
         addExtensions() {
-            return [part(TERM, 'dt'), part(DETAILS, 'dd')];
+            return [part(TERM, 'dt'), part(DETAILS, 'dd')]
         },
 
         parseHTML() {
-            return [{ tag: 'dl' }];
+            return [{ tag: 'dl' }]
         },
 
         renderHTML({ HTMLAttributes }) {
             // The class is baked into the markup, as the task list's is: a stored document is
             // also drawn outside a form, by a front end that has never heard of this package.
-            return [
-                'dl',
-                mergeAttributes(HTMLAttributes, {
-                    class: 'fi-arte-description-list',
-                }),
-                0,
-            ];
+            return ['dl', mergeAttributes(HTMLAttributes, { class: 'fi-arte-description-list' }), 0]
         },
 
         addCommands() {
@@ -269,90 +257,59 @@ export default () => {
                 toggleDescriptionList:
                     () =>
                     ({ state, tr, dispatch }) => {
-                        const { $from, $to, from, to } = state.selection;
-                        const paragraph = state.schema.nodes.paragraph;
+                        const { $from, $to, from, to } = state.selection
+                        const paragraph = state.schema.nodes.paragraph
 
                         for (let depth = $from.depth; depth > 0; depth--) {
-                            const list = $from.node(depth);
+                            const list = $from.node(depth)
 
                             if (list.type !== this.type) {
-                                continue;
+                                continue
                             }
 
                             if (dispatch) {
-                                const start = $from.before(depth);
-                                const end = start + list.nodeSize;
-                                const moved = (pos) =>
-                                    pos < end ? pos - 1 : pos - 2;
+                                const start = $from.before(depth)
+                                const end = start + list.nodeSize
+                                const moved = (pos) => (pos < end ? pos - 1 : pos - 2)
 
-                                tr.replaceWith(
-                                    start,
-                                    end,
-                                    unwrapped(list, paragraph),
-                                );
-                                tr.setSelection(
-                                    TextSelection.create(
-                                        tr.doc,
-                                        moved(from),
-                                        moved(to),
-                                    ),
-                                );
+                                tr.replaceWith(start, end, unwrapped(list, paragraph))
+                                tr.setSelection(TextSelection.create(tr.doc, moved(from), moved(to)))
                             }
 
-                            return true;
+                            return true
                         }
 
-                        const range = $from.blockRange($to);
+                        const range = $from.blockRange($to)
 
                         if (!range) {
-                            return false;
+                            return false
                         }
 
-                        const blocks = [];
+                        const blocks = []
 
-                        for (
-                            let index = range.startIndex;
-                            index < range.endIndex;
-                            index++
-                        ) {
-                            blocks.push(range.parent.child(index));
+                        for (let index = range.startIndex; index < range.endIndex; index++) {
+                            blocks.push(range.parent.child(index))
                         }
 
                         if (
-                            !blocks.every(
-                                (block) =>
-                                    block.isTextblock && !block.type.spec.code,
-                            ) ||
-                            !range.parent.canReplaceWith(
-                                range.startIndex,
-                                range.endIndex,
-                                this.type,
-                            )
+                            !blocks.every((block) => block.isTextblock && !block.type.spec.code) ||
+                            !range.parent.canReplaceWith(range.startIndex, range.endIndex, this.type)
                         ) {
-                            return false;
+                            return false
                         }
 
                         if (dispatch) {
-                            const { schema } = state;
+                            const { schema } = state
 
                             tr.replaceWith(
                                 range.start,
                                 range.end,
-                                this.type.create(
-                                    null,
-                                    alternated(
-                                        blocks,
-                                        schema.nodes[TERM],
-                                        schema.nodes[DETAILS],
-                                    ),
-                                ),
-                            );
-                            tr.setSelection(
-                                TextSelection.create(tr.doc, from + 1, to + 1),
-                            );
+                                this.type.create(null, alternated(blocks, schema.nodes[TERM], schema.nodes[DETAILS])),
+                            )
+                            tr.setSelection(TextSelection.create(tr.doc, from + 1, to + 1))
                         }
 
-                        return true;
+                        return true
                     },
 
                 /**
@@ -366,30 +323,19 @@ export default () => {
                 splitDescriptionPart:
                     () =>
                     ({ state, tr, dispatch }) => {
-                        const { $from, empty } = state.selection;
+                        const { $from, empty } = state.selection
 
-                        if (
-                            !empty ||
-                            !isPart($from.parent) ||
-                            $from.node(-1).type !== this.type
-                        ) {
-                            return false;
+                        if (!empty || !isPart($from.parent) || $from.node(-1).type !== this.type) {
+                            return false
                         }
 
                         if (dispatch) {
-                            const other =
-                                state.schema.nodes[
-                                    $from.parent.type.name === TERM
-                                        ? DETAILS
-                                        : TERM
-                                ];
+                            const other = state.schema.nodes[$from.parent.type.name === TERM ? DETAILS : TERM]
 
-                            tr.split($from.pos, 1, [
-                                { type: other },
-                            ]).scrollIntoView();
+                            tr.split($from.pos, 1, [{ type: other }]).scrollIntoView()
                         }
 
-                        return true;
+                        return true
                     },
 
                 /**
@@ -400,41 +346,37 @@ export default () => {
                 setDescriptionPart:
                     (name) =>
                     ({ state, tr, dispatch }) => {
-                        const type = state.schema.nodes[name];
+                        const type = state.schema.nodes[name]
 
                         if (!type || !isPart({ type })) {
-                            return false;
+                            return false
                         }
 
-                        const changing = [];
+                        const changing = []
 
-                        state.doc.nodesBetween(
-                            state.selection.from,
-                            state.selection.to,
-                            (node, pos) => {
-                                if (!isPart(node)) {
-                                    return true;
-                                }
+                        state.doc.nodesBetween(state.selection.from, state.selection.to, (node, pos) => {
+                            if (!isPart(node)) {
+                                return true
+                            }
 
-                                if (node.type !== type) {
-                                    changing.push(pos);
-                                }
+                            if (node.type !== type) {
+                                changing.push(pos)
+                            }
 
-                                return false;
-                            },
-                        );
+                            return false
+                        })
 
                         if (changing.length === 0) {
-                            return false;
+                            return false
                         }
 
                         if (dispatch) {
                             for (const pos of changing) {
-                                tr.setNodeMarkup(pos, type);
+                                tr.setNodeMarkup(pos, type)
                             }
                         }
 
-                        return true;
+                        return true
                     },
 
                 /**
@@ -443,41 +385,28 @@ export default () => {
                 liftDescriptionPart:
                     () =>
                     ({ state, tr, dispatch }) => {
-                        const { $from } = state.selection;
+                        const { $from } = state.selection
 
-                        if (
-                            $from.depth < 2 ||
-                            !isPart($from.parent) ||
-                            $from.node(-1).type !== this.type
-                        ) {
-                            return false;
+                        if ($from.depth < 2 || !isPart($from.parent) || $from.node(-1).type !== this.type) {
+                            return false
                         }
 
                         if (dispatch) {
-                            const start = $from.before(-1);
-                            const list = $from.node(-1);
-                            const { nodes, caret } = liftedOut(
-                                list,
-                                $from.index(-1),
-                                state.schema.nodes.paragraph,
-                            );
+                            const start = $from.before(-1)
+                            const list = $from.node(-1)
+                            const { nodes, caret } = liftedOut(list, $from.index(-1), state.schema.nodes.paragraph)
 
-                            tr.replaceWith(start, start + list.nodeSize, nodes);
-                            tr.setSelection(
-                                TextSelection.create(
-                                    tr.doc,
-                                    start + caret + $from.parentOffset,
-                                ),
-                            );
+                            tr.replaceWith(start, start + list.nodeSize, nodes)
+                            tr.setSelection(TextSelection.create(tr.doc, start + caret + $from.parentOffset))
                         }
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
 
         addProseMirrorPlugins() {
-            const type = this.type;
+            const type = this.type
 
             return [
                 new Plugin({
@@ -491,23 +420,21 @@ export default () => {
                         // editor. Putting it right again here would be the same fix made
                         // twice, at once, by two people - and a shared document keeps both.
                         if (transactions.some(fromSharedDocument)) {
-                            return null;
+                            return null
                         }
 
                         // Where the list starting here began before these edits.
                         const before = (pos) => {
-                            let mapped = pos;
+                            let mapped = pos
 
                             for (const tr of [...transactions].reverse()) {
-                                mapped = tr.mapping.invert().map(mapped, 1);
+                                mapped = tr.mapping.invert().map(mapped, 1)
                             }
 
-                            return oldState.doc.resolve(
-                                Math.min(mapped, oldState.doc.content.size),
-                            );
-                        };
+                            return oldState.doc.resolve(Math.min(mapped, oldState.doc.content.size))
+                        }
 
-                        const stray = new Map();
+                        const stray = new Map()
 
                         for (const [from, to] of changedRanges(transactions)) {
                             state.doc.nodesBetween(
@@ -515,45 +442,30 @@ export default () => {
                                 Math.min(state.doc.content.size, to + 1),
                                 (node, pos) => {
                                     if (node.type !== type) {
-                                        return !node.isTextblock;
+                                        return !node.isTextblock
                                     }
 
-                                    if (
-                                        !stray.has(pos) &&
-                                        splitOff(before(pos), type)
-                                    ) {
-                                        stray.set(pos, {
-                                            node,
-                                            parts: strayParts(
-                                                node,
-                                                pos,
-                                                state.selection,
-                                            ),
-                                        });
+                                    if (!stray.has(pos) && splitOff(before(pos), type)) {
+                                        stray.set(pos, { node, parts: strayParts(node, pos, state.selection) })
                                     }
 
-                                    return false;
+                                    return false
                                 },
-                            );
+                            )
                         }
 
-                        const tr = state.tr;
+                        const tr = state.tr
 
-                        for (const [pos, { node, parts }] of [...stray].sort(
-                            ([a], [b]) => b - a,
-                        )) {
+                        for (const [pos, { node, parts }] of [...stray].sort(([a], [b]) => b - a)) {
                             try {
                                 if (parts.length === node.childCount) {
-                                    tr.delete(pos, pos + node.nodeSize);
+                                    tr.delete(pos, pos + node.nodeSize)
 
-                                    continue;
+                                    continue
                                 }
 
                                 for (const part of parts) {
-                                    tr.delete(
-                                        part,
-                                        part + tr.doc.nodeAt(part).nodeSize,
-                                    );
+                                    tr.delete(part, part + tr.doc.nodeAt(part).nodeSize)
                                 }
                             } catch {
                                 // A container that may not be left empty keeps it.
@@ -561,53 +473,53 @@ export default () => {
                         }
 
                         if (!tr.docChanged) {
-                            return null;
+                            return null
                         }
 
                         // A caret left between tags by the command that made the remainder is
                         // put where it can stand.
                         if (!tr.selection.$from.parent.inlineContent) {
-                            tr.setSelection(Selection.near(tr.selection.$from));
+                            tr.setSelection(Selection.near(tr.selection.$from))
                         }
 
-                        return tr;
+                        return tr
                     },
                 }),
-            ];
+            ]
         },
 
         addKeyboardShortcuts() {
             const partAtCaret = () => {
-                const { $from, empty } = this.editor.state.selection;
+                const { $from, empty } = this.editor.state.selection
 
-                return empty && isPart($from.parent) ? $from : null;
-            };
+                return empty && isPart($from.parent) ? $from : null
+            }
 
             return {
                 Enter: () => {
-                    const $from = partAtCaret();
+                    const $from = partAtCaret()
 
                     if (!$from) {
-                        return false;
+                        return false
                     }
 
                     if ($from.parent.content.size === 0) {
-                        return this.editor.commands.liftDescriptionPart();
+                        return this.editor.commands.liftDescriptionPart()
                     }
 
-                    return this.editor.commands.splitDescriptionPart();
+                    return this.editor.commands.splitDescriptionPart()
                 },
 
                 // At the very start of the list the part has nothing above it to join, so it
                 // leaves the list instead - as a list item does.
                 Backspace: () => {
-                    const $from = partAtCaret();
+                    const $from = partAtCaret()
 
                     if ($from?.parentOffset !== 0 || $from.index(-1) !== 0) {
-                        return false;
+                        return false
                     }
 
-                    return this.editor.commands.liftDescriptionPart();
+                    return this.editor.commands.liftDescriptionPart()
                 },
 
                 // Inside a list Tab never leaves the editor. A handler that declines hands the
@@ -619,31 +531,28 @@ export default () => {
                 // does.
                 Tab: () => {
                     if (!isPart(this.editor.state.selection.$from.parent)) {
-                        return false;
+                        return false
                     }
 
-                    this.editor.commands.setDescriptionPart(DETAILS);
+                    this.editor.commands.setDescriptionPart(DETAILS)
 
-                    return true;
+                    return true
                 },
 
                 'Shift-Tab': () => {
-                    const { $from, empty } = this.editor.state.selection;
+                    const { $from, empty } = this.editor.state.selection
 
                     if (!isPart($from.parent)) {
-                        return false;
+                        return false
                     }
 
-                    if (
-                        !this.editor.commands.setDescriptionPart(TERM) &&
-                        empty
-                    ) {
-                        this.editor.commands.liftDescriptionPart();
+                    if (!this.editor.commands.setDescriptionPart(TERM) && empty) {
+                        this.editor.commands.liftDescriptionPart()
                     }
 
-                    return true;
+                    return true
                 },
-            };
+            }
         },
-    });
-};
+    })
+}

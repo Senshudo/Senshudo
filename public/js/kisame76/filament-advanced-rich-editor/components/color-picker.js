@@ -29,25 +29,18 @@ const MARKS = {
         set: (chain, color) => chain.setTextBackground(color),
         unset: (chain) => chain.unsetTextBackground(),
     },
-};
+}
 
-export default ({
-    mode = 'text',
-    colors = [],
-    menuPosition = null,
-    menuUpClass = 'fi-arte-menu-up',
-} = {}) => {
-    const marks = MARKS[mode] ?? MARKS.text;
+export default ({ mode = 'text', colors = [], menuPosition = null, menuUpClass = 'fi-arte-menu-up' } = {}) => {
+    const marks = MARKS[mode] ?? MARKS.text
 
     // Without a selection the whole run under the caret is meant, which is what a reader
     // expects when recolouring a word they clicked into.
     const chainFor = (editor) => {
-        const chain = editor.chain().focus();
+        const chain = editor.chain().focus()
 
-        return editor.state.selection.empty
-            ? chain.extendMarkRange(marks.mark)
-            : chain;
-    };
+        return editor.state.selection.empty ? chain.extendMarkRange(marks.mark) : chain
+    }
 
     return {
         open: false,
@@ -59,55 +52,47 @@ export default ({
         // Turned upwards where there is no room below; the measuring is `menu-position.js`,
         // whose URL the field hands over so it carries the version the field was rendered with.
         positionMenu() {
-            this.dropUp = false;
+            this.dropUp = false
 
             if (menuPosition) {
-                import(menuPosition).then(({ positionMenu }) =>
-                    positionMenu(this),
-                );
+                import(menuPosition).then(({ positionMenu }) => positionMenu(this))
             }
         },
 
         sync() {
-            this.current =
-                this.$getEditor()?.getAttributes(marks.mark)?.[
-                    marks.attribute
-                ] ?? null;
+            this.current = this.$getEditor()?.getAttributes(marks.mark)?.[marks.attribute] ?? null
         },
 
         // The colour a value is painted in on the trigger: a palette entry's own, or the value
         // itself for one picked freely.
         swatch(value) {
-            return (
-                this.colors.find((color) => color.value === value)?.color ??
-                value
-            );
+            return this.colors.find((color) => color.value === value)?.color ?? value
         },
 
         apply(color) {
-            const editor = this.$getEditor();
+            const editor = this.$getEditor()
 
             if (!editor) {
-                return;
+                return
             }
 
-            marks.set(chainFor(editor), color).run();
+            marks.set(chainFor(editor), color).run()
 
-            this.current = color;
-            this.open = false;
+            this.current = color
+            this.open = false
         },
 
         clear() {
-            const editor = this.$getEditor();
+            const editor = this.$getEditor()
 
             if (!editor) {
-                return;
+                return
             }
 
-            marks.unset(chainFor(editor)).run();
+            marks.unset(chainFor(editor)).run()
 
-            this.current = null;
-            this.open = false;
+            this.current = null
+            this.open = false
         },
-    };
-};
+    }
+}

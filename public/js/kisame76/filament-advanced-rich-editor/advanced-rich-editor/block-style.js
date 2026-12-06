@@ -17,31 +17,25 @@
  * and the PHP half mirrors it with the same mechanism.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor block style extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     return Extension.create({
         name: 'arteBlockStyle',
 
         addOptions() {
             return {
-                types: [
-                    'paragraph',
-                    'heading',
-                    'blockquote',
-                    'listItem',
-                    'codeBlock',
-                ],
-            };
+                types: ['paragraph', 'heading', 'blockquote', 'listItem', 'codeBlock'],
+            }
         },
 
         addGlobalAttributes() {
@@ -60,7 +54,7 @@ export default () => {
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -68,35 +62,30 @@ export default () => {
                 (key) =>
                 ({ state, tr, dispatch }) => {
                     const types = new Set(
-                        this.options.types.filter(
-                            (type) => state.schema.nodes[type],
-                        ),
-                    );
+                        this.options.types.filter((type) => state.schema.nodes[type]),
+                    )
 
-                    const { from, to } = state.selection;
+                    const { from, to } = state.selection
 
-                    let changed = false;
+                    let changed = false
 
                     state.doc.nodesBetween(from, to, (node, pos) => {
-                        if (
-                            !types.has(node.type.name) ||
-                            node.attrs.arteStyle === key
-                        ) {
-                            return;
+                        if (!types.has(node.type.name) || node.attrs.arteStyle === key) {
+                            return
                         }
 
-                        changed = true;
+                        changed = true
 
                         if (dispatch) {
                             tr.setNodeMarkup(pos, undefined, {
                                 ...node.attrs,
                                 arteStyle: key,
-                            });
+                            })
                         }
-                    });
+                    })
 
-                    return changed;
-                };
+                    return changed
+                }
 
             return {
                 setBlockStyle: (key) => write(key),
@@ -113,7 +102,7 @@ export default () => {
                         editor.isActive({ arteStyle: key })
                             ? commands.unsetBlockStyle()
                             : commands.setBlockStyle(key),
-            };
+            }
         },
-    });
-};
+    })
+}

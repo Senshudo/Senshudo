@@ -12,17 +12,17 @@
  * database and through the PHP renderer.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor font size extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Mark, mergeAttributes } = tiptap;
+    const { Mark, mergeAttributes } = tiptap
 
     return Mark.create({
         name: 'fontSize',
@@ -35,7 +35,7 @@ export default () => {
                 step: 1,
                 defaultSize: 16,
                 unit: 'px',
-            };
+            }
         },
 
         addAttributes() {
@@ -48,7 +48,7 @@ export default () => {
                             ? { style: `font-size: ${attributes.size}` }
                             : {},
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -57,10 +57,9 @@ export default () => {
                     tag: 'span',
                     // Only spans that actually carry a size, so this rule never competes
                     // with Filament's own span based marks.
-                    getAttrs: (element) =>
-                        element.style?.fontSize ? {} : false,
+                    getAttrs: (element) => (element.style?.fontSize ? {} : false),
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -68,34 +67,34 @@ export default () => {
                 'span',
                 mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
             const clamp = (value) =>
-                Math.min(this.options.max, Math.max(this.options.min, value));
+                Math.min(this.options.max, Math.max(this.options.min, value))
 
             const toNumber = (value) => {
-                const parsed = Number.parseFloat(value);
+                const parsed = Number.parseFloat(value)
 
-                return Number.isFinite(parsed) ? parsed : null;
-            };
+                return Number.isFinite(parsed) ? parsed : null
+            }
 
             return {
                 setFontSize:
                     (size) =>
                     ({ chain }) => {
-                        const value = toNumber(size);
+                        const value = toNumber(size)
 
                         if (value === null) {
-                            return chain().unsetMark(this.name).run();
+                            return chain().unsetMark(this.name).run()
                         }
 
                         return chain()
                             .setMark(this.name, {
                                 size: `${clamp(value)}${this.options.unit}`,
                             })
-                            .run();
+                            .run()
                     },
 
                 unsetFontSize:
@@ -109,15 +108,15 @@ export default () => {
                     ({ editor, chain }) => {
                         const current =
                             toNumber(editor.getAttributes(this.name)?.size) ??
-                            this.options.defaultSize;
+                            this.options.defaultSize
 
                         return chain()
                             .setMark(this.name, {
                                 size: `${clamp(current + delta)}${this.options.unit}`,
                             })
-                            .run();
+                            .run()
                     },
-            };
+            }
         },
-    });
-};
+    })
+}

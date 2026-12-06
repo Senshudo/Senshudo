@@ -22,9 +22,9 @@
 const TYPES = {
     orderedList: ['1', 'a', 'A', 'i', 'I'],
     bulletList: ['disc', 'circle', 'square'],
-};
+}
 
-const MAX_START = 100000;
+const MAX_START = 100000
 
 /**
  * What each marker is called in CSS. Mirrors `ListProperties::CSS` in PHP.
@@ -47,13 +47,13 @@ const CSS = {
     disc: 'disc',
     circle: 'circle',
     square: 'square',
-};
+}
 
 /** The `style` a marker renders as, or nothing. */
 function markerStyle(value, list) {
-    const type = listType(value, list);
+    const type = listType(value, list)
 
-    return type ? { style: `list-style-type: ${CSS[type]};` } : {};
+    return type ? { style: `list-style-type: ${CSS[type]};` } : {}
 }
 
 /**
@@ -61,9 +61,9 @@ function markerStyle(value, list) {
  * `a` and `A` are different alphabets and `i` and `I` are different numerals.
  */
 export function listType(value, listType) {
-    const type = String(value ?? '').trim();
+    const type = String(value ?? '').trim()
 
-    return (TYPES[listType] ?? []).includes(type) ? type : null;
+    return (TYPES[listType] ?? []).includes(type) ? type : null
 }
 
 /**
@@ -71,7 +71,7 @@ export function listType(value, listType) {
  * `AdvancedRichEditor::getDefaultFloatingToolbars()`: Filament names a bubble menu's plugin
  * after the node it is keyed on, and that name is what a message to it is addressed to.
  */
-export const TOOLBARS = ['bulletList', 'orderedList'];
+export const TOOLBARS = ['bulletList', 'orderedList']
 
 /**
  * Whether a toolbar is holding the interaction the editor has just lost.
@@ -84,16 +84,16 @@ export const TOOLBARS = ['bulletList', 'orderedList'];
  * that caused the blur - the press that is on its way to the checkbox next to it.
  */
 export function holdsInteraction(element, pressed = null) {
-    if (!element) {
-        return false;
+    if (! element) {
+        return false
     }
 
-    const focused = element.ownerDocument?.activeElement ?? null;
+    const focused = element.ownerDocument?.activeElement ?? null
 
     return (
         (focused !== null && element.contains(focused)) ||
         (pressed !== null && element.contains(pressed))
-    );
+    )
 }
 
 /**
@@ -120,19 +120,15 @@ export function listToolbarVisibility(
     { hasTextToolbar = false, pressed = () => null } = {},
 ) {
     return ({ editor, element }) => {
-        if (
-            hasTextToolbar &&
-            !editor.state.selection.empty &&
-            editor.isActive('paragraph')
-        ) {
-            return false;
+        if (hasTextToolbar && ! editor.state.selection.empty && editor.isActive('paragraph')) {
+            return false
         }
 
         return (
             editor.isActive(nodeName) &&
             (editor.isFocused || holdsInteraction(element, pressed()))
-        );
-    };
+        )
+    }
 }
 
 /**
@@ -140,32 +136,30 @@ export function listToolbarVisibility(
  * every document saying exactly what its absence says.
  */
 export function listStart(value) {
-    const start = Number.parseInt(String(value ?? '').trim(), 10);
+    const start = Number.parseInt(String(value ?? '').trim(), 10)
 
-    return Number.isFinite(start) && start > 1 && start <= MAX_START
-        ? start
-        : null;
+    return Number.isFinite(start) && start > 1 && start <= MAX_START ? start : null
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor list properties extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     return Extension.create({
         name: 'arteListProperties',
 
         addStorage() {
             // What the pointer is currently pressed on, and the way to stop watching for it.
-            return { pressed: null, release: null };
+            return { pressed: null, release: null }
         },
 
         /**
@@ -182,40 +176,38 @@ export default () => {
          * safe to send both without asking whether the panel was configured.
          */
         onCreate() {
-            const { editor } = this;
-            const storage = this.storage;
-            const root = editor.view.dom.parentElement;
-            const owner = editor.view.dom.ownerDocument;
+            const { editor } = this
+            const storage = this.storage
+            const root = editor.view.dom.parentElement
+            const owner = editor.view.dom.ownerDocument
 
             const press = (event) => {
-                storage.pressed =
-                    event.target instanceof Node ? event.target : null;
-            };
+                storage.pressed = event.target instanceof Node ? event.target : null
+            }
 
             // Let go of once the click is over. A flag left standing would hold a bar open
             // long after the press that set it, and every later question would answer with
             // where the pointer last happened to be.
             const release = () => {
-                storage.pressed = null;
-            };
+                storage.pressed = null
+            }
 
-            owner.addEventListener('pointerdown', press, true);
-            owner.addEventListener('pointerup', release, true);
-            owner.addEventListener('pointercancel', release, true);
+            owner.addEventListener('pointerdown', press, true)
+            owner.addEventListener('pointerup', release, true)
+            owner.addEventListener('pointercancel', release, true)
 
             storage.release = () => {
-                owner.removeEventListener('pointerdown', press, true);
-                owner.removeEventListener('pointerup', release, true);
-                owner.removeEventListener('pointercancel', release, true);
-            };
+                owner.removeEventListener('pointerdown', press, true)
+                owner.removeEventListener('pointerup', release, true)
+                owner.removeEventListener('pointercancel', release, true)
+            }
 
             // Filament only registers the text toolbar where the field was given one, and
             // its rule for every other bubble stands down for it. Asked of the markup, which
             // is where the answer is: the toolbars are declared inside the element TipTap
             // mounts into, and Alpine leaves `x-ref` on them.
             const hasTextToolbar =
-                root?.querySelector('[x-ref="floatingToolbar::paragraph"]') !=
-                null;
+                root?.querySelector('[x-ref="floatingToolbar::paragraph"]') != null
 
             editor.view.dispatch(
                 TOOLBARS.reduce(
@@ -231,11 +223,11 @@ export default () => {
                         }),
                     editor.state.tr.setMeta('addToHistory', false),
                 ),
-            );
+            )
         },
 
         onDestroy() {
-            this.storage.release?.();
+            this.storage.release?.()
         },
 
         addGlobalAttributes() {
@@ -246,22 +238,13 @@ export default () => {
                         type: {
                             default: null,
                             parseHTML: (element) =>
-                                listType(
-                                    element.getAttribute('type'),
-                                    'bulletList',
-                                ),
+                                listType(element.getAttribute('type'), 'bulletList'),
                             renderHTML: (attributes) => {
-                                const type = listType(
-                                    attributes.type,
-                                    'bulletList',
-                                );
+                                const type = listType(attributes.type, 'bulletList')
 
                                 return type
-                                    ? {
-                                          type,
-                                          ...markerStyle(type, 'bulletList'),
-                                      }
-                                    : {};
+                                    ? { type, ...markerStyle(type, 'bulletList') }
+                                    : {}
                             },
                         },
                     },
@@ -295,23 +278,18 @@ export default () => {
                             // true would mean disagreeing with whoever typed it.
                             parseHTML: (element) =>
                                 element.hasAttribute('reversed') &&
-                                element
-                                    .getAttribute('reversed')
-                                    ?.toLowerCase()
-                                    .trim() !== 'false'
+                                element.getAttribute('reversed')?.toLowerCase().trim() !== 'false'
                                     ? true
                                     : null,
                             // The attribute's own name as its value, which is how a boolean
                             // attribute is written in XHTML and is read as present by every
                             // parser, this package's PHP one included.
                             renderHTML: (attributes) =>
-                                attributes.reversed === true
-                                    ? { reversed: 'reversed' }
-                                    : {},
+                                attributes.reversed === true ? { reversed: 'reversed' } : {},
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -321,40 +299,36 @@ export default () => {
              * list is found the same way.
              */
             const activeList = (editor) =>
-                ['bulletList', 'orderedList'].find((type) =>
-                    editor.isActive(type),
-                ) ?? null;
+                ['bulletList', 'orderedList'].find((type) => editor.isActive(type)) ?? null
 
             return {
                 setListType:
                     (type) =>
                     ({ editor, commands }) => {
-                        const list = activeList(editor);
-                        const value = list ? listType(type, list) : null;
+                        const list = activeList(editor)
+                        const value = list ? listType(type, list) : null
 
                         return value === null
                             ? false
-                            : commands.updateAttributes(list, { type: value });
+                            : commands.updateAttributes(list, { type: value })
                     },
 
                 unsetListType:
                     () =>
                     ({ editor, commands }) => {
-                        const list = activeList(editor);
+                        const list = activeList(editor)
 
-                        return list
-                            ? commands.updateAttributes(list, { type: null })
-                            : false;
+                        return list ? commands.updateAttributes(list, { type: null }) : false
                     },
 
                 setListStart:
                     (start) =>
                     ({ editor, commands }) =>
                         editor.isActive('orderedList')
-                            ? // Back to `1` rather than to null: TipTap's own `orderedList`
-                              // defaults the attribute to 1 and writes nothing for it, so 1
-                              // is how "from the beginning" is spelled in that schema.
-                              commands.updateAttributes('orderedList', {
+                            // Back to `1` rather than to null: TipTap's own `orderedList`
+                            // defaults the attribute to 1 and writes nothing for it, so 1
+                            // is how "from the beginning" is spelled in that schema.
+                            ? commands.updateAttributes('orderedList', {
                                   start: listStart(start) ?? 1,
                               })
                             : false,
@@ -372,10 +346,9 @@ export default () => {
                     () =>
                     ({ editor, commands }) =>
                         commands.setListReversed(
-                            editor.getAttributes('orderedList')?.reversed !==
-                                true,
+                            editor.getAttributes('orderedList')?.reversed !== true,
                         ),
-            };
+            }
         },
-    });
-};
+    })
+}

@@ -20,25 +20,25 @@
  * @returns {Array<{from: number, to: number}>}
  */
 export function focusedBlocks(state) {
-    const { selection, doc } = state;
+    const { selection, doc } = state
 
     if (selection.node && !selection.node.isInline) {
-        return [{ from: selection.from, to: selection.to }];
+        return [{ from: selection.from, to: selection.to }]
     }
 
-    const found = [];
+    const found = []
 
     doc.nodesBetween(selection.from, selection.to, (node, pos) => {
         if (node.isTextblock) {
-            found.push({ from: pos, to: pos + node.nodeSize });
+            found.push({ from: pos, to: pos + node.nodeSize })
 
-            return false;
+            return false
         }
 
-        return true;
-    });
+        return true
+    })
 
-    return found;
+    return found
 }
 
 /**
@@ -47,22 +47,15 @@ export function focusedBlocks(state) {
  * for the page.
  */
 export function scrollerOf(element) {
-    for (
-        let node = element;
-        node && node !== document.body;
-        node = node.parentElement
-    ) {
-        const { overflowY } = getComputedStyle(node);
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+        const { overflowY } = getComputedStyle(node)
 
-        if (
-            (overflowY === 'auto' || overflowY === 'scroll') &&
-            node.scrollHeight > node.clientHeight
-        ) {
-            return node;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight) {
+            return node
         }
     }
 
-    return null;
+    return null
 }
 
 /**
@@ -71,9 +64,9 @@ export function scrollerOf(element) {
  * typed into is worse than one a hair off the middle.
  */
 export function centeringDelta(top, bottom, viewTop, viewHeight) {
-    const delta = Math.round((top + bottom) / 2 - (viewTop + viewHeight / 2));
+    const delta = Math.round((top + bottom) / 2 - (viewTop + viewHeight / 2))
 
-    return Math.abs(delta) < 4 ? 0 : delta;
+    return Math.abs(delta) < 4 ? 0 : delta
 }
 
 /**
@@ -82,54 +75,49 @@ export function centeringDelta(top, bottom, viewTop, viewHeight) {
  * reader asked for less motion.
  */
 export function center(view, { typing = false } = {}) {
-    let coords;
+    let coords
 
     try {
-        coords = view.coordsAtPos(view.state.selection.head);
+        coords = view.coordsAtPos(view.state.selection.head)
     } catch {
-        return;
+        return
     }
 
-    const scroller = scrollerOf(view.dom);
+    const scroller = scrollerOf(view.dom)
     const delta = centeringDelta(
         coords.top,
         coords.bottom,
         scroller ? scroller.getBoundingClientRect().top : 0,
         scroller ? scroller.clientHeight : window.innerHeight,
-    );
+    )
 
     if (delta === 0) {
-        return;
+        return
     }
 
-    const still =
-        typing ||
-        window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const still = typing || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
 
-    (scroller ?? window).scrollBy({
-        top: delta,
-        behavior: still ? 'instant' : 'smooth',
-    });
+    ;(scroller ?? window).scrollBy({ top: delta, behavior: still ? 'instant' : 'smooth' })
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
-    const pmView = window.FilamentRichEditor?.tiptap?.pmView;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
+    const pmView = window.FilamentRichEditor?.tiptap?.pmView
 
     if (!tiptap || !pmState || !pmView) {
         console.error(
             'The advanced rich editor focus mode extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
-    const { Plugin, PluginKey } = pmState;
-    const { Decoration, DecorationSet } = pmView;
+    const { Extension } = tiptap
+    const { Plugin, PluginKey } = pmState
+    const { Decoration, DecorationSet } = pmView
 
-    const key = new PluginKey('arteFocusMode');
+    const key = new PluginKey('arteFocusMode')
 
     return Extension.create({
         name: 'arteFocusMode',
@@ -141,7 +129,7 @@ export default () => {
                 // neither the selection nor the document, so the view would otherwise wait for
                 // the next keystroke.
                 pending: false,
-            };
+            }
         },
 
         addCommands() {
@@ -152,18 +140,18 @@ export default () => {
                     () =>
                     ({ tr, dispatch }) => {
                         if (dispatch) {
-                            this.storage.on = !this.storage.on;
-                            this.storage.pending = this.storage.on;
-                            tr.setMeta(key, this.storage.on);
+                            this.storage.on = !this.storage.on
+                            this.storage.pending = this.storage.on
+                            tr.setMeta(key, this.storage.on)
                         }
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
 
         addProseMirrorPlugins() {
-            const storage = this.storage;
+            const storage = this.storage
 
             return [
                 new Plugin({
@@ -176,48 +164,39 @@ export default () => {
                                 ? DecorationSet.create(
                                       state.doc,
                                       focusedBlocks(state).map(({ from, to }) =>
-                                          Decoration.node(from, to, {
-                                              class: 'fi-arte-focus-current',
-                                          }),
+                                          Decoration.node(from, to, { class: 'fi-arte-focus-current' }),
                                       ),
                                   )
                                 : DecorationSet.empty,
-                        attributes: () =>
-                            storage.on ? { class: 'fi-arte-focus-mode' } : {},
+                        attributes: () => (storage.on ? { class: 'fi-arte-focus-mode' } : {}),
                     },
                     view: () => {
-                        let frame = null;
+                        let frame = null
 
                         return {
                             update: (view, previous) => {
                                 if (!storage.on || !view.hasFocus()) {
-                                    return;
+                                    return
                                 }
 
-                                const typing = !previous.doc.eq(view.state.doc);
+                                const typing = !previous.doc.eq(view.state.doc)
 
-                                if (
-                                    !storage.pending &&
-                                    !typing &&
-                                    previous.selection.eq(view.state.selection)
-                                ) {
-                                    return;
+                                if (!storage.pending && !typing && previous.selection.eq(view.state.selection)) {
+                                    return
                                 }
 
-                                storage.pending = false;
+                                storage.pending = false
 
                                 // After the browser has laid out what changed, so the caret is
                                 // measured where it is rather than where it was.
-                                cancelAnimationFrame(frame);
-                                frame = requestAnimationFrame(() =>
-                                    center(view, { typing }),
-                                );
+                                cancelAnimationFrame(frame)
+                                frame = requestAnimationFrame(() => center(view, { typing }))
                             },
                             destroy: () => cancelAnimationFrame(frame),
-                        };
+                        }
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

@@ -32,7 +32,7 @@
  */
 
 /** Everything this package writes lives under one prefix, so it can find its own again. */
-export const PREFIX = 'arte-draft:';
+export const PREFIX = 'arte-draft:'
 
 /**
  * Whether the sweeping up has already happened on this page.
@@ -40,7 +40,7 @@ export const PREFIX = 'arte-draft:';
  * It is the same walk over the same storage whichever field asks for it, so a form with
  * four editors on it would otherwise do it four times before any of them could be typed in.
  */
-let swept = false;
+let swept = false
 
 /**
  * The key one field's draft lives under.
@@ -50,7 +50,7 @@ let swept = false;
  * the browser knows the page but nothing about what is in it.
  */
 export function draftKey(identity, path) {
-    return `${PREFIX}${path}::${identity}`;
+    return `${PREFIX}${path}::${identity}`
 }
 
 /**
@@ -60,25 +60,25 @@ export function draftKey(identity, path) {
  * that matters is the one where a draft is about to be offered.
  */
 export function readDraft(storage, key, { now = 0, ttl = 0 } = {}) {
-    let draft;
+    let draft
 
     try {
-        draft = JSON.parse(storage.getItem(key) ?? 'null');
+        draft = JSON.parse(storage.getItem(key) ?? 'null')
     } catch {
-        draft = null;
+        draft = null
     }
 
-    if (!draft?.content || typeof draft.savedAt !== 'number') {
-        return null;
+    if (! draft?.content || typeof draft.savedAt !== 'number') {
+        return null
     }
 
     if (ttl > 0 && now - draft.savedAt > ttl) {
-        storage.removeItem(key);
+        storage.removeItem(key)
 
-        return null;
+        return null
     }
 
-    return draft;
+    return draft
 }
 
 /**
@@ -89,35 +89,35 @@ export function readDraft(storage, key, { now = 0, ttl = 0 } = {}) {
  */
 export function prune(storage, { now = 0, ttl = 0 } = {}) {
     if (ttl <= 0) {
-        return [];
+        return []
     }
 
     // Every key first, and only then a word about any of them. `readDraft` removes what it
     // finds expired, and removing from a storage shifts every key after it down one - so a
     // walk that reads by index while that is happening steps over whatever moved into the
     // place just freed, and leaves every second expired draft exactly where it was.
-    const ours = [];
+    const ours = []
 
     for (let index = 0; index < storage.length; index++) {
-        const key = storage.key(index);
+        const key = storage.key(index)
 
         if (key?.startsWith(PREFIX)) {
-            ours.push(key);
+            ours.push(key)
         }
     }
 
-    const stale = [];
+    const stale = []
 
     for (const key of ours) {
         // Anything unreadable counts as expired too - a draft this version cannot parse is
         // a draft from a version that is gone.
-        if (!readDraft(storage, key, { now, ttl })) {
-            stale.push(key);
-            storage.removeItem(key);
+        if (! readDraft(storage, key, { now, ttl })) {
+            stale.push(key)
+            storage.removeItem(key)
         }
     }
 
-    return stale;
+    return stale
 }
 
 /**
@@ -129,39 +129,39 @@ export function prune(storage, { now = 0, ttl = 0 } = {}) {
  * than the one being written now.
  */
 export function writeDraft(storage, key, content, { now = 0 } = {}) {
-    const draft = JSON.stringify({ content, savedAt: now });
+    const draft = JSON.stringify({ content, savedAt: now })
 
     try {
-        storage.setItem(key, draft);
+        storage.setItem(key, draft)
 
-        return true;
+        return true
     } catch {
         // Everything of ours except this field's own, oldest first, until it fits.
-        const others = [];
+        const others = []
 
         for (let index = 0; index < storage.length; index++) {
-            const other = storage.key(index);
+            const other = storage.key(index)
 
             if (other?.startsWith(PREFIX) && other !== key) {
-                others.push([other, readDraft(storage, other)?.savedAt ?? 0]);
+                others.push([other, readDraft(storage, other)?.savedAt ?? 0])
             }
         }
 
-        others.sort((one, two) => one[1] - two[1]);
+        others.sort((one, two) => one[1] - two[1])
 
         for (const [other] of others) {
-            storage.removeItem(other);
+            storage.removeItem(other)
 
             try {
-                storage.setItem(key, draft);
+                storage.setItem(key, draft)
 
-                return true;
+                return true
             } catch {
                 // Still too big. Drop the next oldest draft and try again.
             }
         }
 
-        return false;
+        return false
     }
 }
 
@@ -173,31 +173,25 @@ export function writeDraft(storage, key, content, { now = 0 } = {}) {
  * same question would come back on the next opening.
  */
 export function shouldOffer(draft, current) {
-    return (
-        Boolean(draft) &&
-        JSON.stringify(draft.content) !== JSON.stringify(current)
-    );
+    return Boolean(draft) && JSON.stringify(draft.content) !== JSON.stringify(current)
 }
 
 /**
  * What the field configured, off the element the editor was mounted on.
  */
 function settingsOf(editor) {
-    const raw = editor.options.element?.dataset?.arteAutosave;
+    const raw = editor.options.element?.dataset?.arteAutosave
 
-    if (!raw) {
-        return null;
+    if (! raw) {
+        return null
     }
 
     try {
-        return JSON.parse(raw);
+        return JSON.parse(raw)
     } catch (error) {
-        console.error(
-            'The advanced rich editor could not read its autosave settings:',
-            error,
-        );
+        console.error('The advanced rich editor could not read its autosave settings:', error)
 
-        return null;
+        return null
     }
 }
 
@@ -210,34 +204,34 @@ function settingsOf(editor) {
  */
 function storageOf() {
     try {
-        const storage = window.localStorage;
-        const probe = `${PREFIX}probe`;
+        const storage = window.localStorage
+        const probe = `${PREFIX}probe`
 
-        storage.setItem(probe, '1');
-        storage.removeItem(probe);
+        storage.setItem(probe, '1')
+        storage.removeItem(probe)
 
-        return storage;
+        return storage
     } catch {
-        return null;
+        return null
     }
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
-    const pmModel = window.FilamentRichEditor?.tiptap?.pmModel;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
+    const pmModel = window.FilamentRichEditor?.tiptap?.pmModel
 
-    if (!tiptap || !pmState || !pmModel) {
+    if (! tiptap || ! pmState || ! pmModel) {
         console.error(
             'The advanced rich editor autosave needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
-    const { Plugin, PluginKey } = pmState;
-    const { Node } = pmModel;
+    const { Extension } = tiptap
+    const { Plugin, PluginKey } = pmState
+    const { Node } = pmModel
 
     /**
      * One field's draft: the key it lives under, the timer that writes it, the bar that
@@ -245,43 +239,40 @@ export default () => {
      */
     class Autosave {
         constructor(view, editor, settings, storage) {
-            this.view = view;
-            this.editor = editor;
-            this.settings = settings;
-            this.storage = storage;
+            this.view = view
+            this.editor = editor
+            this.settings = settings
+            this.storage = storage
 
-            this.key = draftKey(settings.key, window.location.pathname);
-            this.timer = null;
+            this.key = draftKey(settings.key, window.location.pathname)
+            this.timer = null
 
             // What the server rendered. Everything this decides is decided against it: a
             // document that says this again is a document with nothing unsaved in it.
-            this.saved = JSON.stringify(view.state.doc.toJSON());
+            this.saved = JSON.stringify(view.state.doc.toJSON())
 
-            if (!swept) {
-                swept = true;
+            if (! swept) {
+                swept = true
 
-                prune(this.storage, {
-                    now: Date.now(),
-                    ttl: this.settings.ttl,
-                });
+                prune(this.storage, { now: Date.now(), ttl: this.settings.ttl })
             }
 
-            this.offer();
-            this.listen();
+            this.offer()
+            this.listen()
         }
 
         listen() {
-            this.onSubmit = () => this.submitted();
-            this.onBeforeUnload = (event) => this.warn(event);
+            this.onSubmit = () => this.submitted()
+            this.onBeforeUnload = (event) => this.warn(event)
 
             // The form is the only thing that knows a submit happened, and a submit is the
             // only moment where what is on screen is on its way to the server. Whether it
             // arrives is a different question, which the next opening answers.
-            this.form = this.view.dom.closest('form');
-            this.form?.addEventListener('submit', this.onSubmit);
+            this.form = this.view.dom.closest('form')
+            this.form?.addEventListener('submit', this.onSubmit)
 
             if (this.settings.warnOnLeave) {
-                window.addEventListener('beforeunload', this.onBeforeUnload);
+                window.addEventListener('beforeunload', this.onBeforeUnload)
             }
         }
 
@@ -296,15 +287,15 @@ export default () => {
          * dirty - asking "leave site?" on the way out of work that was saved ten minutes ago.
          */
         submitted() {
-            this.saved = JSON.stringify(this.view.state.doc.toJSON());
-            this.forget();
+            this.saved = JSON.stringify(this.view.state.doc.toJSON())
+            this.forget()
         }
 
         /**
          * Whether the document says something the server has not been told.
          */
         isDirty() {
-            return JSON.stringify(this.view.state.doc.toJSON()) !== this.saved;
+            return JSON.stringify(this.view.state.doc.toJSON()) !== this.saved
         }
 
         /**
@@ -313,77 +304,72 @@ export default () => {
          */
         changed(previous) {
             if (previous.doc.eq(this.view.state.doc)) {
-                return;
+                return
             }
 
-            clearTimeout(this.timer);
+            clearTimeout(this.timer)
 
-            this.timer = setTimeout(() => this.store(), this.settings.debounce);
+            this.timer = setTimeout(() => this.store(), this.settings.debounce)
         }
 
         store() {
-            if (!this.isDirty()) {
+            if (! this.isDirty()) {
                 // Typed back to where it started. There is nothing to recover, and leaving
                 // the old draft would mean offering it after the next reload.
-                return this.forget();
+                return this.forget()
             }
 
-            writeDraft(this.storage, this.key, this.view.state.doc.toJSON(), {
-                now: Date.now(),
-            });
+            writeDraft(this.storage, this.key, this.view.state.doc.toJSON(), { now: Date.now() })
         }
 
         forget() {
-            clearTimeout(this.timer);
-            this.storage.removeItem(this.key);
+            clearTimeout(this.timer)
+            this.storage.removeItem(this.key)
         }
 
         /**
          * The bar, when there is a draft that says something else.
          */
         offer() {
-            const draft = readDraft(this.storage, this.key, {
-                now: Date.now(),
-                ttl: this.settings.ttl,
-            });
+            const draft = readDraft(this.storage, this.key, { now: Date.now(), ttl: this.settings.ttl })
 
-            if (!shouldOffer(draft, this.view.state.doc.toJSON())) {
+            if (! shouldOffer(draft, this.view.state.doc.toJSON())) {
                 // Same document, so the work reached the server after all.
                 if (draft) {
-                    this.forget();
+                    this.forget()
                 }
 
-                return;
+                return
             }
 
-            this.bar = document.createElement('div');
-            this.bar.className = 'fi-arte-draft-bar';
+            this.bar = document.createElement('div')
+            this.bar.className = 'fi-arte-draft-bar'
 
-            const message = document.createElement('p');
-            message.className = 'fi-arte-draft-message';
+            const message = document.createElement('p')
+            message.className = 'fi-arte-draft-message'
             message.textContent = (this.settings.labels?.found ?? '').replace(
                 ':time',
                 // Formatted by the browser, which is the only party here that knows what
                 // the reader's clock and calendar look like.
                 new Date(draft.savedAt).toLocaleString(),
-            );
+            )
 
-            const restore = document.createElement('button');
-            restore.type = 'button';
-            restore.className = 'fi-arte-draft-restore';
-            restore.textContent = this.settings.labels?.restore ?? '';
-            restore.addEventListener('click', () => this.restore(draft));
+            const restore = document.createElement('button')
+            restore.type = 'button'
+            restore.className = 'fi-arte-draft-restore'
+            restore.textContent = this.settings.labels?.restore ?? ''
+            restore.addEventListener('click', () => this.restore(draft))
 
-            const discard = document.createElement('button');
-            discard.type = 'button';
-            discard.className = 'fi-arte-draft-discard';
-            discard.textContent = this.settings.labels?.discard ?? '';
+            const discard = document.createElement('button')
+            discard.type = 'button'
+            discard.className = 'fi-arte-draft-discard'
+            discard.textContent = this.settings.labels?.discard ?? ''
             discard.addEventListener('click', () => {
-                this.forget();
-                this.close();
-            });
+                this.forget()
+                this.close()
+            })
 
-            this.bar.append(message, restore, discard);
+            this.bar.append(message, restore, discard)
 
             // Between the toolbar and the document, which is the one place in this field
             // that is the full width of it: from `2xl` up Filament lays the box holding the
@@ -394,15 +380,12 @@ export default () => {
             // on, and asking the wrong parent to insert before it throws.
             const main = this.view.dom
                 .closest('.fi-fo-rich-editor')
-                ?.querySelector('.fi-fo-rich-editor-main');
+                ?.querySelector('.fi-fo-rich-editor-main')
 
             if (main) {
-                main.before(this.bar);
+                main.before(this.bar)
             } else {
-                this.view.dom.parentElement?.insertBefore(
-                    this.bar,
-                    this.view.dom,
-                );
+                this.view.dom.parentElement?.insertBefore(this.bar, this.view.dom)
             }
         }
 
@@ -415,56 +398,49 @@ export default () => {
          * happened to the editor.
          */
         restore(draft) {
-            let content;
+            let content
 
             try {
-                content = Node.fromJSON(this.view.state.schema, draft.content);
+                content = Node.fromJSON(this.view.state.schema, draft.content)
             } catch (error) {
-                console.error(
-                    'The advanced rich editor could not restore a draft:',
-                    error,
-                );
+                console.error('The advanced rich editor could not restore a draft:', error)
 
-                this.forget();
+                this.forget()
 
-                return this.close();
+                return this.close()
             }
 
             this.view.dispatch(
                 this.view.state.tr
-                    .replaceWith(
-                        0,
-                        this.view.state.doc.content.size,
-                        content.content,
-                    )
+                    .replaceWith(0, this.view.state.doc.content.size, content.content)
                     .scrollIntoView(),
-            );
+            )
 
-            this.view.focus();
-            this.close();
+            this.view.focus()
+            this.close()
         }
 
         close() {
-            this.bar?.remove();
-            this.bar = null;
+            this.bar?.remove()
+            this.bar = null
         }
 
         warn(event) {
-            if (!this.isDirty()) {
-                return;
+            if (! this.isDirty()) {
+                return
             }
 
             // The wording is the browser's own and has been for years; what a page says here
             // is only whether to ask at all.
-            event.preventDefault();
-            event.returnValue = '';
+            event.preventDefault()
+            event.returnValue = ''
         }
 
         destroy() {
-            clearTimeout(this.timer);
-            this.form?.removeEventListener('submit', this.onSubmit);
-            window.removeEventListener('beforeunload', this.onBeforeUnload);
-            this.close();
+            clearTimeout(this.timer)
+            this.form?.removeEventListener('submit', this.onSubmit)
+            window.removeEventListener('beforeunload', this.onBeforeUnload)
+            this.close()
         }
     }
 
@@ -472,33 +448,28 @@ export default () => {
         name: 'arteAutosave',
 
         addProseMirrorPlugins() {
-            const editor = this.editor;
+            const editor = this.editor
 
             return [
                 new Plugin({
                     key: new PluginKey('arteAutosave'),
                     view: (view) => {
-                        const settings = settingsOf(editor);
-                        const storage = settings ? storageOf() : null;
+                        const settings = settingsOf(editor)
+                        const storage = settings ? storageOf() : null
 
-                        if (!settings || !storage) {
-                            return {};
+                        if (! settings || ! storage) {
+                            return {}
                         }
 
-                        const autosave = new Autosave(
-                            view,
-                            editor,
-                            settings,
-                            storage,
-                        );
+                        const autosave = new Autosave(view, editor, settings, storage)
 
                         return {
                             update: (_, previous) => autosave.changed(previous),
                             destroy: () => autosave.destroy(),
-                        };
+                        }
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

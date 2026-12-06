@@ -11,17 +11,17 @@
  * back, so a typeface survives the save and the server side renderer.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor font family extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Mark, mergeAttributes } = tiptap;
+    const { Mark, mergeAttributes } = tiptap
 
     // A font stack and nothing else: this value is written into an attribute nothing
     // downstream validates. The PHP half applies the same rule to what comes back in.
@@ -30,13 +30,13 @@ export default () => {
         family.length <= 200 &&
         /^[\p{L}\p{N} ,'"\-_]+$/u.test(family.trim())
             ? family.trim()
-            : null;
+            : null
 
     return Mark.create({
         name: 'fontFamily',
 
         addOptions() {
-            return { HTMLAttributes: {} };
+            return { HTMLAttributes: {} }
         },
 
         addAttributes() {
@@ -45,14 +45,12 @@ export default () => {
                     default: null,
                     parseHTML: (element) => clean(element.style?.fontFamily),
                     renderHTML: (attributes) => {
-                        const family = clean(attributes.family);
+                        const family = clean(attributes.family)
 
-                        return family
-                            ? { style: `font-family: ${family}` }
-                            : {};
+                        return family ? { style: `font-family: ${family}` } : {}
                     },
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -60,18 +58,13 @@ export default () => {
                 {
                     tag: 'span',
                     // Spans without a family are left to whichever mark does claim them.
-                    getAttrs: (element) =>
-                        clean(element.style?.fontFamily) ? {} : false,
+                    getAttrs: (element) => (clean(element.style?.fontFamily) ? {} : false),
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
-            return [
-                'span',
-                mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
-                0,
-            ];
+            return ['span', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes), 0]
         },
 
         addCommands() {
@@ -85,7 +78,7 @@ export default () => {
                     () =>
                     ({ commands }) =>
                         commands.unsetMark(this.name),
-            };
+            }
         },
-    });
-};
+    })
+}

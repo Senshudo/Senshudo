@@ -42,13 +42,13 @@
  */
 
 /** A copy from a ProseMirror editor - this one, or the field next to it. */
-export const EDITOR = 'editor';
+export const EDITOR = 'editor'
 
 /** Word, and everything that writes Word's HTML: Outlook, and Excel via the same clipboard. */
-export const WORD = 'word';
+export const WORD = 'word'
 
 /** Google Docs, and Google Slides with it. */
-export const GOOGLE_DOCS = 'googleDocs';
+export const GOOGLE_DOCS = 'googleDocs'
 
 /**
  * The style properties that survive a cleaned paste when the element carries no settings
@@ -60,7 +60,7 @@ export const GOOGLE_DOCS = 'googleDocs';
  * alignment is the one thing in Word's `style` that a reader would notice the absence of,
  * and the shape of an embed is what the embed is.
  */
-export const KEPT_STYLES = ['text-align', 'aspect-ratio'];
+export const KEPT_STYLES = ['text-align', 'aspect-ratio']
 
 /**
  * Attributes worth keeping, by the element carrying them. Anything not named here goes,
@@ -80,25 +80,8 @@ const KEPT_ATTRIBUTES = {
     // this package rendered would come back as nothing at all. Which frames are allowed to
     // stand is not decided here - the schema takes only a frame inside an embed whose host
     // it recognises, and the sanitiser narrows it again on the way out.
-    iframe: [
-        'src',
-        'title',
-        'allow',
-        'allowfullscreen',
-        'referrerpolicy',
-        'width',
-        'height',
-        'loading',
-    ],
-    video: [
-        'src',
-        'poster',
-        'controls',
-        'width',
-        'height',
-        'preload',
-        'playsinline',
-    ],
+    iframe: ['src', 'title', 'allow', 'allowfullscreen', 'referrerpolicy', 'width', 'height', 'loading'],
+    video: ['src', 'poster', 'controls', 'width', 'height', 'preload', 'playsinline'],
     audio: ['src', 'controls', 'preload'],
     source: ['src', 'srcset', 'type', 'media', 'sizes'],
     track: ['src', 'kind', 'srclang', 'label', 'default'],
@@ -107,7 +90,7 @@ const KEPT_ATTRIBUTES = {
     ol: ['start', 'type'],
     li: ['value'],
     time: ['datetime'],
-};
+}
 
 /**
  * Elements removed with everything inside them.
@@ -119,22 +102,15 @@ const KEPT_ATTRIBUTES = {
  * the VML shapes hold a drawing no browser has rendered since 2011.
  */
 const DROPPED_ELEMENTS = new Set([
-    'style',
-    'script',
-    'meta',
-    'link',
-    'title',
-    'base',
-    'noscript',
-    'xml',
-]);
+    'style', 'script', 'meta', 'link', 'title', 'base', 'noscript', 'xml',
+])
 
 /**
  * Namespaced tags, by their prefix. Word writes `<o:p>`, `<w:sdt>`, `<v:shape>`, `<m:oMath>`
  * and `<st1:city>`, and an HTML parser keeps all of them as elements with a colon in the
  * name.
  */
-const DROPPED_PREFIXES = ['o:', 'w:', 'v:', 'm:', 'st1:', 'x:'];
+const DROPPED_PREFIXES = ['o:', 'w:', 'v:', 'm:', 'st1:', 'x:']
 
 /**
  * Ids that are a generator's bookkeeping rather than an anchor somebody chose.
@@ -143,8 +119,7 @@ const DROPPED_PREFIXES = ['o:', 'w:', 'v:', 'm:', 'st1:', 'x:'];
  * them all and every paste from Word plants `_Toc496` in the document, drop them all and a
  * paste from a page this package rendered loses the anchors it was written with.
  */
-const NOISE_IDS =
-    /^(docs-internal-guid|_Toc|_Ref|_Hlk|_GoBack|m_-?\d|gmail-|isPasted)/i;
+const NOISE_IDS = /^(docs-internal-guid|_Toc|_Ref|_Hlk|_GoBack|m_-?\d|gmail-|isPasted)/i
 
 /**
  * What says the markup came out of Word.
@@ -152,14 +127,13 @@ const NOISE_IDS =
  * Any one of these is enough, and there are several because which of them shows up depends
  * on the version, the platform and whether it went through Outlook on the way.
  */
-const WORD_MARKERS =
-    /mso-|urn:schemas-microsoft-com|<\/?[owvm]:|class="?Mso|<!--\[if [^\]]*mso/i;
+const WORD_MARKERS = /mso-|urn:schemas-microsoft-com|<\/?[owvm]:|class="?Mso|<!--\[if [^\]]*mso/i
 
 /** Google Docs wraps the whole selection in one element carrying this id. */
-const DOCS_MARKER = /docs-internal-guid-/i;
+const DOCS_MARKER = /docs-internal-guid-/i
 
 /** ProseMirror's own marker, written onto the clipboard by every editor built on it. */
-const SLICE_MARKER = /data-pm-slice/i;
+const SLICE_MARKER = /data-pm-slice/i
 
 /**
  * A fragment that is not a whole element: table rows without their table, list items
@@ -170,8 +144,7 @@ const SLICE_MARKER = /data-pm-slice/i;
  * untouched. ProseMirror knows how to wrap it and this does not, and losing the table is a
  * worse outcome than keeping Word's fonts in it.
  */
-const PARTIAL_FRAGMENT =
-    /^\s*<(tr|td|th|tbody|thead|tfoot|colgroup|col|li|dt|dd|option)\b/i;
+const PARTIAL_FRAGMENT = /^\s*<(tr|td|th|tbody|thead|tfoot|colgroup|col|li|dt|dd|option)\b/i
 
 /**
  * The `<meta charset='utf-8'>` a browser puts in front of what it hands over.
@@ -181,7 +154,7 @@ const PARTIAL_FRAGMENT =
  * `prosemirror-view` does before the same question, and the reason this is a copy of its
  * pattern rather than an idea of its own.
  */
-const LEADING_META = /^(\s*<meta [^>]*>)*/i;
+const LEADING_META = /^(\s*<meta [^>]*>)*/i
 
 /**
  * Where the markup came from, or null when nothing in it says.
@@ -191,22 +164,22 @@ const LEADING_META = /^(\s*<meta [^>]*>)*/i;
  */
 export function sourceOf(html) {
     if (typeof html !== 'string' || html === '') {
-        return null;
+        return null
     }
 
     if (SLICE_MARKER.test(html)) {
-        return EDITOR;
+        return EDITOR
     }
 
     if (WORD_MARKERS.test(html)) {
-        return WORD;
+        return WORD
     }
 
     if (DOCS_MARKER.test(html)) {
-        return GOOGLE_DOCS;
+        return GOOGLE_DOCS
     }
 
-    return null;
+    return null
 }
 
 /**
@@ -217,90 +190,84 @@ export function sourceOf(html) {
  * @returns {string}
  */
 export function cleanPastedHtml(html, { keepStyles = KEPT_STYLES } = {}) {
-    if (typeof html !== 'string' || !html.includes('<')) {
-        return html;
+    if (typeof html !== 'string' || ! html.includes('<')) {
+        return html
     }
 
-    const source = sourceOf(html);
+    const source = sourceOf(html)
 
     // Already a document. Cleaning it would be this package taking colours off its own
     // content on the way from one field to the one beside it. The original is handed back
     // rather than the one without its `<meta>`, because ProseMirror drops that itself.
-    if (
-        source === EDITOR ||
-        PARTIAL_FRAGMENT.test(html.replace(LEADING_META, ''))
-    ) {
-        return html;
+    if (source === EDITOR || PARTIAL_FRAGMENT.test(html.replace(LEADING_META, ''))) {
+        return html
     }
 
-    const body = new DOMParser().parseFromString(html, 'text/html').body;
+    const body = new DOMParser().parseFromString(html, 'text/html').body
 
-    if (!body) {
-        return html;
+    if (! body) {
+        return html
     }
 
-    const kept = new Set(keepStyles);
+    const kept = new Set(keepStyles)
 
-    dropNoise(body);
+    dropNoise(body)
 
     if (source === WORD) {
         // Before the attributes go: a Word list is only a list for as long as `mso-list` is
         // still standing in the style attribute that is about to be thrown away, and a
         // section is only nameable while it still has the class saying which one it is.
-        unwrapWordSections(body);
-        rebuildWordLists(body);
+        unwrapWordSections(body)
+        rebuildWordLists(body)
     }
 
-    dropFakeEmphasis(body);
-    promoteSemantics(body, kept);
-    stripAttributes(body, kept);
-    unwrapBareInline(body);
+    dropFakeEmphasis(body)
+    promoteSemantics(body, kept)
+    stripAttributes(body, kept)
+    unwrapBareInline(body)
 
     if (source === WORD) {
         // After the wrappers, not before: Word's blank line is a paragraph holding one span
         // holding one non-breaking space, and it only reads as empty once the span it was
         // wearing has been taken off.
-        dropWordFillers(body);
+        dropWordFillers(body)
     }
 
     // Unwrapping left the text of two spans as two text nodes, and a run of spaces split
     // across a seam is not a run to anything reading one node at a time.
-    body.normalize();
-    collapseSpaces(body);
+    body.normalize()
+    collapseSpaces(body)
 
-    return body.innerHTML;
+    return body.innerHTML
 }
 
 /**
  * Comments, stylesheets and the tags Word invented, gone with what they contain.
  */
 function dropNoise(root) {
-    const document = root.ownerDocument;
+    const document = root.ownerDocument
 
     // Comments hold the conditional blocks Word wraps its bullets in, and a `NodeIterator`
     // is the only way to reach a node the selectors cannot name.
-    const comments = document.createNodeIterator(root, 128 /* SHOW_COMMENT */);
+    const comments = document.createNodeIterator(root, 128 /* SHOW_COMMENT */)
 
-    const found = [];
+    const found = []
 
-    let comment;
+    let comment
 
     while ((comment = comments.nextNode())) {
-        found.push(comment);
+        found.push(comment)
     }
 
     for (const node of found) {
-        node.remove();
+        node.remove()
     }
 
     for (const element of Array.from(root.querySelectorAll('*'))) {
-        const name = element.tagName.toLowerCase();
+        const name = element.tagName.toLowerCase()
 
-        if (
-            DROPPED_ELEMENTS.has(name) ||
-            DROPPED_PREFIXES.some((prefix) => name.startsWith(prefix))
-        ) {
-            element.remove();
+        if (DROPPED_ELEMENTS.has(name) || DROPPED_PREFIXES.some((prefix) => name.startsWith(prefix))) {
+            element.remove()
         }
     }
 }
@@ -311,24 +278,24 @@ function dropNoise(root) {
  * capitals because a value can be a name.
  */
 function declarationsOf(style) {
-    const declarations = {};
+    const declarations = {}
 
     for (const part of String(style ?? '').split(';')) {
-        const colon = part.indexOf(':');
+        const colon = part.indexOf(':')
 
         if (colon < 1) {
-            continue;
+            continue
         }
 
-        const property = part.slice(0, colon).trim().toLowerCase();
-        const value = part.slice(colon + 1).trim();
+        const property = part.slice(0, colon).trim().toLowerCase()
+        const value = part.slice(colon + 1).trim()
 
         if (property && value) {
-            declarations[property] = value;
+            declarations[property] = value
         }
     }
 
-    return declarations;
+    return declarations
 }
 
 /**
@@ -340,27 +307,24 @@ function declarationsOf(style) {
  */
 export function wordListLevel(element) {
     if (element.nodeType !== 1 || element.tagName.toLowerCase() !== 'p') {
-        return null;
+        return null
     }
 
-    const style = element.getAttribute('style') ?? '';
-    const level = /mso-list\s*:\s*l\d+\s+level(\d+)/i.exec(style);
+    const style = element.getAttribute('style') ?? ''
+    const level = /mso-list\s*:\s*l\d+\s+level(\d+)/i.exec(style)
 
     if (level) {
-        return Number(level[1]);
+        return Number(level[1])
     }
 
     // Word Online and a few older versions write the class and leave the style out. The
     // marker span is what makes it a list item either way, so the class alone is not taken
     // as an answer.
-    if (
-        /MsoListParagraph/i.test(element.getAttribute('class') ?? '') &&
-        markerSpanIn(element)
-    ) {
-        return 1;
+    if (/MsoListParagraph/i.test(element.getAttribute('class') ?? '') && markerSpanIn(element)) {
+        return 1
     }
 
-    return null;
+    return null
 }
 
 /**
@@ -369,11 +333,11 @@ export function wordListLevel(element) {
 function markerSpanIn(element) {
     for (const span of element.querySelectorAll('span[style]')) {
         if (/mso-list\s*:\s*ignore/i.test(span.getAttribute('style') ?? '')) {
-            return span;
+            return span
         }
     }
 
-    return null;
+    return null
 }
 
 /**
@@ -386,9 +350,7 @@ function markerSpanIn(element) {
  * Word ships, and no bullet it draws looks anything like them.
  */
 export function markerKind(marker) {
-    return /^\(?[0-9A-Za-z]+(?:[.)][0-9A-Za-z]+)*[.)]$/.test(marker)
-        ? 'ordered'
-        : 'bullet';
+    return /^\(?[0-9A-Za-z]+(?:[.)][0-9A-Za-z]+)*[.)]$/.test(marker) ? 'ordered' : 'bullet'
 }
 
 /**
@@ -398,39 +360,34 @@ export function markerKind(marker) {
  * marker - nothing else in the paste says so.
  */
 export function markerStart(marker) {
-    const first = /^\(?(\d+)[.)]/.exec(marker);
+    const first = /^\(?(\d+)[.)]/.exec(marker)
 
-    return first ? Number(first[1]) : 1;
+    return first ? Number(first[1]) : 1
 }
 
 /**
  * Takes the marker out of a list item and says what it was.
  */
 function takeMarker(element) {
-    const span = markerSpanIn(element);
+    const span = markerSpanIn(element)
 
-    if (!span) {
-        return '';
+    if (! span) {
+        return ''
     }
 
-    const marker = (span.textContent ?? '').replace(/[\s\u00A0]+/g, ' ').trim();
+    const marker = (span.textContent ?? '').replace(/[\s\u00A0]+/g, ' ').trim()
 
     // The marker usually sits inside a second span carrying the Symbol font it is drawn
     // with, and that one is left holding nothing.
-    const parent = span.parentElement;
+    const parent = span.parentElement
 
-    span.remove();
+    span.remove()
 
-    if (
-        parent &&
-        parent !== element &&
-        parent.tagName.toLowerCase() === 'span' &&
-        !parent.textContent.trim()
-    ) {
-        parent.remove();
+    if (parent && parent !== element && parent.tagName.toLowerCase() === 'span' && ! parent.textContent.trim()) {
+        parent.remove()
     }
 
-    return marker;
+    return marker
 }
 
 /**
@@ -444,7 +401,7 @@ function takeMarker(element) {
 function unwrapWordSections(root) {
     for (const section of Array.from(root.querySelectorAll('div[class]'))) {
         if (/WordSection\d/i.test(section.getAttribute('class'))) {
-            unwrap(section);
+            unwrap(section)
         }
     }
 }
@@ -456,16 +413,16 @@ function unwrapWordSections(root) {
  * in the cell and a run interrupted by a heading is two lists rather than one.
  */
 function rebuildWordLists(root) {
-    const parents = new Set();
+    const parents = new Set()
 
     for (const paragraph of root.querySelectorAll('p')) {
         if (wordListLevel(paragraph) !== null && paragraph.parentNode) {
-            parents.add(paragraph.parentNode);
+            parents.add(paragraph.parentNode)
         }
     }
 
     for (const parent of parents) {
-        buildListsIn(parent);
+        buildListsIn(parent)
     }
 }
 
@@ -478,74 +435,70 @@ function rebuildWordLists(root) {
  * into a break rather than into a gap in the numbering.
  */
 function buildListsIn(parent) {
-    const document = parent.ownerDocument;
+    const document = parent.ownerDocument
 
-    let stack = [];
+    let stack = []
 
     for (const node of Array.from(parent.childNodes)) {
         // Whitespace between two items is the newline Word wrote between them.
-        if (node.nodeType === 3 && !node.textContent.trim()) {
-            continue;
+        if (node.nodeType === 3 && ! node.textContent.trim()) {
+            continue
         }
 
-        const level = node.nodeType === 1 ? wordListLevel(node) : null;
+        const level = node.nodeType === 1 ? wordListLevel(node) : null
 
         if (level === null) {
-            stack = [];
+            stack = []
 
-            continue;
+            continue
         }
 
-        const marker = takeMarker(node);
-        const kind = markerKind(marker);
+        const marker = takeMarker(node)
+        const kind = markerKind(marker)
 
         while (stack.length && stack[stack.length - 1].level > level) {
-            stack.pop();
+            stack.pop()
         }
 
-        let top = stack[stack.length - 1];
+        let top = stack[stack.length - 1]
 
-        if (!top || top.level < level || top.kind !== kind) {
-            const list = document.createElement(
-                kind === 'ordered' ? 'ol' : 'ul',
-            );
-            const start = kind === 'ordered' ? markerStart(marker) : 1;
+        if (! top || top.level < level || top.kind !== kind) {
+            const list = document.createElement(kind === 'ordered' ? 'ol' : 'ul')
+            const start = kind === 'ordered' ? markerStart(marker) : 1
 
             if (start > 1) {
-                list.setAttribute('start', String(start));
+                list.setAttribute('start', String(start))
             }
 
             if (top && top.level < level) {
                 // A nested list belongs inside the item above it. Where a document skips a
                 // level - one, then three - there is no item to put it in, so one is made:
                 // an empty bullet is closer to what was meant than a list hanging off a list.
-                const host =
-                    top.list.lastElementChild ??
-                    top.list.appendChild(document.createElement('li'));
+                const host = top.list.lastElementChild ?? top.list.appendChild(document.createElement('li'))
 
-                host.appendChild(list);
+                host.appendChild(list)
             } else if (top) {
                 // Same level, other kind: bullets that turn into numbers halfway down are
                 // two lists, side by side.
-                stack.pop();
-                top.list.parentNode.insertBefore(list, top.list.nextSibling);
+                stack.pop()
+                top.list.parentNode.insertBefore(list, top.list.nextSibling)
             } else {
-                parent.insertBefore(list, node);
+                parent.insertBefore(list, node)
             }
 
-            stack.push({ level, kind, list });
-            top = stack[stack.length - 1];
+            stack.push({ level, kind, list })
+            top = stack[stack.length - 1]
         }
 
-        const item = document.createElement('li');
+        const item = document.createElement('li')
 
         while (node.firstChild) {
-            item.appendChild(node.firstChild);
+            item.appendChild(node.firstChild)
         }
 
-        trimEdges(item);
-        top.list.appendChild(item);
-        node.remove();
+        trimEdges(item)
+        top.list.appendChild(item)
+        node.remove()
     }
 }
 
@@ -553,17 +506,14 @@ function buildListsIn(parent) {
  * The whitespace a marker left behind at either end of a list item.
  */
 function trimEdges(element) {
-    const empty = (node) =>
-        node &&
-        node.nodeType === 3 &&
-        !node.textContent.replace(/[\s\u00A0]+/g, '').length;
+    const empty = (node) => node && node.nodeType === 3 && ! node.textContent.replace(/[\s\u00A0]+/g, '').length
 
     while (empty(element.firstChild)) {
-        element.firstChild.remove();
+        element.firstChild.remove()
     }
 
     while (empty(element.lastChild)) {
-        element.lastChild.remove();
+        element.lastChild.remove()
     }
 }
 
@@ -576,11 +526,8 @@ function trimEdges(element) {
  */
 function dropWordFillers(root) {
     for (const paragraph of Array.from(root.querySelectorAll('p'))) {
-        if (
-            paragraph.children.length === 0 &&
-            !paragraph.textContent.replace(/[\s\u00A0]+/g, '').length
-        ) {
-            paragraph.remove();
+        if (paragraph.children.length === 0 && ! paragraph.textContent.replace(/[\s\u00A0]+/g, '').length) {
+            paragraph.remove()
         }
     }
 }
@@ -594,21 +541,16 @@ function dropWordFillers(root) {
  * not, so the tag goes.
  */
 function dropFakeEmphasis(root) {
-    for (const element of Array.from(
-        root.querySelectorAll('b[style], strong[style], i[style], em[style]'),
-    )) {
-        const declarations = declarationsOf(element.getAttribute('style'));
-        const name = element.tagName.toLowerCase();
+    for (const element of Array.from(root.querySelectorAll('b[style], strong[style], i[style], em[style]'))) {
+        const declarations = declarationsOf(element.getAttribute('style'))
+        const name = element.tagName.toLowerCase()
 
-        const isFake =
-            name === 'b' || name === 'strong'
-                ? /^(normal|400|lighter|300|200|100)$/.test(
-                      declarations['font-weight'] ?? '',
-                  )
-                : (declarations['font-style'] ?? '') === 'normal';
+        const isFake = (name === 'b' || name === 'strong')
+            ? /^(normal|400|lighter|300|200|100)$/.test(declarations['font-weight'] ?? '')
+            : (declarations['font-style'] ?? '') === 'normal'
 
         if (isFake) {
-            unwrap(element);
+            unwrap(element)
         }
     }
 }
@@ -625,36 +567,33 @@ function dropFakeEmphasis(root) {
  */
 function promoteSemantics(root, kept) {
     for (const element of Array.from(root.querySelectorAll('[style]'))) {
-        if (!element.firstChild) {
-            continue;
+        if (! element.firstChild) {
+            continue
         }
 
-        const document = element.ownerDocument;
-        const tags = semanticTagsFor(
-            declarationsOf(element.getAttribute('style')),
-            kept,
-        )
+        const document = element.ownerDocument
+        const tags = semanticTagsFor(declarationsOf(element.getAttribute('style')), kept)
             // An element already saying it: `<em style="font-style:italic">` is one emphasis.
-            .filter((tag) => !SYNONYMS[tag].has(element.tagName.toLowerCase()));
+            .filter((tag) => ! SYNONYMS[tag].has(element.tagName.toLowerCase()))
 
-        if (!tags.length) {
-            continue;
+        if (! tags.length) {
+            continue
         }
 
-        let content = document.createDocumentFragment();
+        let content = document.createDocumentFragment()
 
         while (element.firstChild) {
-            content.appendChild(element.firstChild);
+            content.appendChild(element.firstChild)
         }
 
         for (const tag of tags) {
-            const wrapper = document.createElement(tag);
+            const wrapper = document.createElement(tag)
 
-            wrapper.appendChild(content);
-            content = wrapper;
+            wrapper.appendChild(content)
+            content = wrapper
         }
 
-        element.appendChild(content);
+        element.appendChild(content)
     }
 }
 
@@ -669,7 +608,7 @@ const SYNONYMS = {
     s: new Set(['s', 'strike', 'del']),
     sup: new Set(['sup']),
     sub: new Set(['sub']),
-};
+}
 
 /**
  * The tags a set of declarations is worth.
@@ -679,50 +618,47 @@ const SYNONYMS = {
  * taken at face value.
  */
 export function semanticTagsFor(declarations, kept = new Set()) {
-    const tags = [];
-    const dropped = (property) => !kept.has(property);
+    const tags = []
+    const dropped = (property) => ! kept.has(property)
 
-    const weight = declarations['font-weight'] ?? '';
+    const weight = declarations['font-weight'] ?? ''
 
     if (dropped('font-weight') && /^(bold|bolder|[6-9]00)$/.test(weight)) {
-        tags.push('strong');
+        tags.push('strong')
     }
 
-    if (
-        dropped('font-style') &&
-        /^(italic|oblique)/.test(declarations['font-style'] ?? '')
-    ) {
-        tags.push('em');
+    if (dropped('font-style') && /^(italic|oblique)/.test(declarations['font-style'] ?? '')) {
+        tags.push('em')
     }
 
     // Both are read, and together rather than one instead of the other: Google Docs writes
     // `text-decoration: none` and then says what it meant in the longhand beside it, so a
     // rule taking the first one present finds the `none` and loses the underline.
-    const decoration = `${declarations['text-decoration'] ?? ''} ${declarations['text-decoration-line'] ?? ''}`;
+    const decoration = `${declarations['text-decoration'] ?? ''} ${declarations['text-decoration-line'] ?? ''}`
 
     if (dropped('text-decoration') && dropped('text-decoration-line')) {
         if (decoration.includes('underline')) {
-            tags.push('u');
+            tags.push('u')
         }
 
         if (decoration.includes('line-through')) {
-            tags.push('s');
+            tags.push('s')
         }
     }
 
-    const vertical = declarations['vertical-align'] ?? '';
+    const vertical = declarations['vertical-align'] ?? ''
 
     if (dropped('vertical-align')) {
         if (vertical === 'super') {
-            tags.push('sup');
+            tags.push('sup')
         }
 
         if (vertical === 'sub') {
-            tags.push('sub');
+            tags.push('sub')
         }
     }
 
-    return tags;
+    return tags
 }
 
 /**
@@ -732,15 +668,12 @@ function isKept(name, tag) {
     // Never dropped, and the reason the round trip through a rendered page works at all:
     // a mention, an anchor and a named style are `data-*` and nothing else.
     if (name.startsWith('data-')) {
-        return true;
+        return true
     }
 
     // `style`, `class` and `id` get through here and are cut down below rather than kept
     // whole - each of the three carries one thing worth having among several that are not.
-    return (
-        KEPT_ATTRIBUTES['*'].includes(name) ||
-        (KEPT_ATTRIBUTES[tag] ?? []).includes(name)
-    );
+    return KEPT_ATTRIBUTES['*'].includes(name) || (KEPT_ATTRIBUTES[tag] ?? []).includes(name)
 }
 
 /**
@@ -749,49 +682,36 @@ function isKept(name, tag) {
  */
 function stripAttributes(root, kept) {
     for (const element of Array.from(root.querySelectorAll('*'))) {
-        const tag = element.tagName.toLowerCase();
+        const tag = element.tagName.toLowerCase()
 
         for (const name of element.getAttributeNames()) {
-            if (!isKept(name, tag)) {
-                element.removeAttribute(name);
+            if (! isKept(name, tag)) {
+                element.removeAttribute(name)
             }
         }
 
         if (element.hasAttribute('style')) {
-            const style = Object.entries(
-                declarationsOf(element.getAttribute('style')),
-            )
-                .filter(
-                    ([property, value]) =>
-                        kept.has(property) && !/mso-/i.test(value),
-                )
+            const style = Object.entries(declarationsOf(element.getAttribute('style')))
+                .filter(([property, value]) => kept.has(property) && ! /mso-/i.test(value))
                 .map(([property, value]) => `${property}: ${value}`)
-                .join('; ');
+                .join('; ')
 
-            style
-                ? element.setAttribute('style', style)
-                : element.removeAttribute('style');
+            style ? element.setAttribute('style', style) : element.removeAttribute('style')
         }
 
         if (element.hasAttribute('class')) {
             // The language on a code block is a class and is the document's, not the
             // stylesheet's. Everything else belongs to a theme this page is not wearing.
-            const classes = element
-                .getAttribute('class')
+            const classes = element.getAttribute('class')
                 .split(/\s+/)
                 .filter((name) => name.startsWith('language-'))
-                .join(' ');
+                .join(' ')
 
-            classes
-                ? element.setAttribute('class', classes)
-                : element.removeAttribute('class');
+            classes ? element.setAttribute('class', classes) : element.removeAttribute('class')
         }
 
-        if (
-            element.hasAttribute('id') &&
-            NOISE_IDS.test(element.getAttribute('id'))
-        ) {
-            element.removeAttribute('id');
+        if (element.hasAttribute('id') && NOISE_IDS.test(element.getAttribute('id'))) {
+            element.removeAttribute('id')
         }
     }
 }
@@ -806,11 +726,8 @@ function stripAttributes(root, kept) {
  */
 function unwrapBareInline(root) {
     for (const element of Array.from(root.querySelectorAll('span, font'))) {
-        if (
-            element.tagName.toLowerCase() === 'font' ||
-            element.getAttributeNames().length === 0
-        ) {
-            unwrap(element);
+        if (element.tagName.toLowerCase() === 'font' || element.getAttributeNames().length === 0) {
+            unwrap(element)
         }
     }
 }
@@ -819,17 +736,17 @@ function unwrapBareInline(root) {
  * An element replaced by what was inside it.
  */
 function unwrap(element) {
-    const parent = element.parentNode;
+    const parent = element.parentNode
 
-    if (!parent) {
-        return;
+    if (! parent) {
+        return
     }
 
     while (element.firstChild) {
-        parent.insertBefore(element.firstChild, element);
+        parent.insertBefore(element.firstChild, element)
     }
 
-    element.remove();
+    element.remove()
 }
 
 /**
@@ -841,26 +758,23 @@ function unwrap(element) {
  * the document is concerned they are letters.
  */
 function collapseSpaces(root) {
-    const document = root.ownerDocument;
-    const text = document.createNodeIterator(root, 4 /* SHOW_TEXT */);
+    const document = root.ownerDocument
+    const text = document.createNodeIterator(root, 4 /* SHOW_TEXT */)
 
-    const found = [];
+    const found = []
 
-    let node;
+    let node
 
     while ((node = text.nextNode())) {
-        found.push(node);
+        found.push(node)
     }
 
     for (const candidate of found) {
         if (candidate.parentElement?.closest('pre, code')) {
-            continue;
+            continue
         }
 
-        candidate.textContent = candidate.textContent.replace(
-            /\u00A0{2,}/g,
-            ' ',
-        );
+        candidate.textContent = candidate.textContent.replace(/\u00A0{2,}/g, ' ')
     }
 }
 
@@ -869,46 +783,43 @@ function collapseSpaces(root) {
  * and this only decides what the paste is made of.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
 
-    if (!tiptap || !pmState) {
+    if (! tiptap || ! pmState) {
         console.error(
             'The advanced rich editor paste extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
-    const { Plugin, PluginKey } = pmState;
+    const { Extension } = tiptap
+    const { Plugin, PluginKey } = pmState
 
     const settingsOf = (editor) => {
-        const raw = editor?.options?.element?.dataset?.artePaste;
+        const raw = editor?.options?.element?.dataset?.artePaste
 
-        if (!raw) {
-            return { keepStyles: KEPT_STYLES };
+        if (! raw) {
+            return { keepStyles: KEPT_STYLES }
         }
 
         try {
-            const settings = JSON.parse(raw);
+            const settings = JSON.parse(raw)
 
-            return { keepStyles: settings?.keepStyles ?? KEPT_STYLES };
+            return { keepStyles: settings?.keepStyles ?? KEPT_STYLES }
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not read its paste settings:',
-                error,
-            );
+            console.error('The advanced rich editor could not read its paste settings:', error)
 
-            return { keepStyles: KEPT_STYLES };
+            return { keepStyles: KEPT_STYLES }
         }
-    };
+    }
 
     return Extension.create({
         name: 'artePasteCleanup',
 
         addProseMirrorPlugins() {
-            const editor = this.editor;
+            const editor = this.editor
 
             return [
                 new Plugin({
@@ -919,11 +830,10 @@ export default () => {
                         // version. Filament's file handler calls it by hand on the markup
                         // it rebuilt after uploading the images out of a paste, so a Word
                         // document with a picture in it is cleaned once, either way in.
-                        transformPastedHTML: (html) =>
-                            cleanPastedHtml(html, settingsOf(editor)),
+                        transformPastedHTML: (html) => cleanPastedHtml(html, settingsOf(editor)),
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

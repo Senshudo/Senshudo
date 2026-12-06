@@ -17,45 +17,38 @@
  * multiplied together - the page view's, around a picture on a zoomed sheet. Mirrors
  * `effectiveZoom()` in `page-view.js`; neither can import the other.
  */
-export function zoomAround(
-    element,
-    style = (node) => window.getComputedStyle(node),
-) {
-    let zoom = 1;
+export function zoomAround(element, style = (node) => window.getComputedStyle(node)) {
+    let zoom = 1
 
-    for (
-        let node = element;
-        node && node.nodeType === 1;
-        node = node.parentElement
-    ) {
-        const own = Number.parseFloat(style(node)?.zoom);
+    for (let node = element; node && node.nodeType === 1; node = node.parentElement) {
+        const own = Number.parseFloat(style(node)?.zoom)
 
         if (Number.isFinite(own) && own > 0) {
-            zoom *= own;
+            zoom *= own
         }
     }
 
-    return zoom;
+    return zoom
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap;
+    const tiptap = window.FilamentRichEditor?.tiptap
 
     if (!tiptap?.core) {
         console.error(
             'The advanced rich editor image resize assist needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap.core;
-    const { Plugin, PluginKey } = tiptap.pmState;
+    const { Extension } = tiptap.core
+    const { Plugin, PluginKey } = tiptap.pmState
 
     // TipTap leaves both minimums undefined here, and `Math.max(undefined, n)` is NaN as
     // soon as the aspect ratio no longer forces a value - which is exactly what unlocking
     // does. A real floor is therefore installed alongside the unlock.
-    const MIN_SIZE = { width: 8, height: 8 };
+    const MIN_SIZE = { width: 8, height: 8 }
 
     /**
      * Which way each handle points, in screen directions. The rotation extension gives a
@@ -72,7 +65,7 @@ export default () => {
         left: [-1, 0],
         bottom: [0, 1],
         top: [0, -1],
-    };
+    }
 
     /**
      * What each screen edge is called in the element's own axes, per quarter turn.
@@ -89,7 +82,7 @@ export default () => {
         90: { right: 'top', bottom: 'right', left: 'bottom', top: 'left' },
         180: { right: 'left', left: 'right', top: 'bottom', bottom: 'top' },
         270: { right: 'bottom', bottom: 'left', left: 'top', top: 'right' },
-    };
+    }
 
     /**
      * The pointer, read in the element's axes instead of the screen's: the inverse of the
@@ -100,7 +93,7 @@ export default () => {
         90: (deltaX, deltaY) => [deltaY, -deltaX],
         180: (deltaX, deltaY) => [-deltaX, -deltaY],
         270: (deltaX, deltaY) => [-deltaY, deltaX],
-    };
+    }
 
     /**
      * Keeps a turned picture's layout box on its live size while it is being dragged.
@@ -114,27 +107,23 @@ export default () => {
      */
     const followTurnedSize = (image, angle, width, height) => {
         if (!image) {
-            return;
+            return
         }
 
-        if (
-            angle % 180 === 0 ||
-            !Number.isFinite(width) ||
-            !Number.isFinite(height)
-        ) {
-            return;
+        if (angle % 180 === 0 || !Number.isFinite(width) || !Number.isFinite(height)) {
+            return
         }
 
-        image.style.marginBlock = `${(width - height) / 2}px`;
-        image.style.marginInline = `${(height - width) / 2}px`;
-    };
+        image.style.marginBlock = `${(width - height) / 2}px`
+        image.style.marginInline = `${(height - width) / 2}px`
+    }
 
     /** The angle an image is drawn at, as one of the four quarter turns. */
     const angleOf = (nodeView) => {
-        const rotate = Number.parseFloat(nodeView?.node?.attrs?.rotate) || 0;
+        const rotate = Number.parseFloat(nodeView?.node?.attrs?.rotate) || 0
 
-        return (((Math.round(rotate / 90) * 90) % 360) + 360) % 360;
-    };
+        return (((Math.round(rotate / 90) * 90) % 360) + 360) % 360
+    }
 
     /**
      * `bottom-right` at 90 degrees is the element's `top-right`, and so on. Written back the
@@ -142,31 +131,24 @@ export default () => {
      * would have produced itself.
      */
     const renameHandle = (handleName, angle) => {
-        const edges = EDGE_AT_ANGLE[angle];
+        const edges = EDGE_AT_ANGLE[angle]
 
         if (!edges || !handleName) {
-            return handleName;
+            return handleName
         }
 
-        const renamed = handleName
-            .split('-')
-            .map((edge) => edges[edge] ?? edge);
+        const renamed = handleName.split('-').map((edge) => edges[edge] ?? edge)
 
-        const vertical = renamed.find(
-            (edge) => edge === 'top' || edge === 'bottom',
-        );
-        const horizontal = renamed.find(
-            (edge) => edge === 'left' || edge === 'right',
-        );
+        const vertical = renamed.find((edge) => edge === 'top' || edge === 'bottom')
+        const horizontal = renamed.find((edge) => edge === 'left' || edge === 'right')
 
-        return [vertical, horizontal].filter(Boolean).join('-');
-    };
+        return [vertical, horizontal].filter(Boolean).join('-')
+    }
 
     // Re-selecting the picture needs the class a node selection is made of. Missing only on
     // a build that does not expose ProseMirror's state module, where the toolbar goes back
     // to blinking out and nothing else breaks.
-    const NodeSelection =
-        window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null;
+    const NodeSelection = window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null
 
     /**
      * Puts the selection back on the picture.
@@ -177,62 +159,55 @@ export default () => {
      * than a selection of it. Both would close the bar under the pointer that is using it.
      */
     const reselect = (editorView, nodeView) => {
-        if (
-            !NodeSelection ||
-            !editorView ||
-            typeof nodeView?.getPos !== 'function'
-        ) {
-            return;
+        if (!NodeSelection || !editorView || typeof nodeView?.getPos !== 'function') {
+            return
         }
 
-        const position = nodeView.getPos();
+        const position = nodeView.getPos()
 
         if (typeof position !== 'number') {
-            return;
+            return
         }
 
-        const { state } = editorView;
-        const node = state.doc.nodeAt(position);
+        const { state } = editorView
+        const node = state.doc.nodeAt(position)
 
         if (!node || !NodeSelection.isSelectable(node)) {
-            return;
+            return
         }
 
         if (state.selection.from === position && state.selection.node) {
-            return;
+            return
         }
 
         editorView.dispatch(
             state.tr
                 .setMeta('addToHistory', false)
                 .setSelection(NodeSelection.create(state.doc, position)),
-        );
-    };
+        )
+    }
 
     const findNodeView = (element) => {
-        let candidate = element?.closest?.('[data-resize-container]');
+        let candidate = element?.closest?.('[data-resize-container]')
 
         while (candidate) {
-            const description = candidate.pmViewDesc;
+            const description = candidate.pmViewDesc
 
-            if (
-                description?.spec &&
-                'preserveAspectRatio' in description.spec
-            ) {
-                return description.spec;
+            if (description?.spec && 'preserveAspectRatio' in description.spec) {
+                return description.spec
             }
 
-            candidate = candidate.parentElement;
+            candidate = candidate.parentElement
         }
 
-        return null;
-    };
+        return null
+    }
 
     return Extension.create({
         name: 'arteImageResize',
 
         addStorage() {
-            return { unlocked: false, resizing: false };
+            return { unlocked: false, resizing: false }
         },
 
         onCreate() {
@@ -249,7 +224,7 @@ export default () => {
              * Done through the bubble menu plugin's own `updateOptions` message rather than
              * by touching Filament's component, and only for the image toolbar.
              */
-            const { editor } = this;
+            const { editor } = this
 
             const shouldShow = ({ editor: currentEditor, element }) =>
                 // A drag holds the bar open on its own. The transaction that commits one
@@ -258,7 +233,7 @@ export default () => {
                 this.storage.resizing ||
                 (currentEditor.isActive('image') &&
                     (currentEditor.isFocused ||
-                        element?.contains(document.activeElement) === true));
+                        element?.contains(document.activeElement) === true))
 
             editor.view.dispatch(
                 editor.state.tr
@@ -267,11 +242,11 @@ export default () => {
                         type: 'updateOptions',
                         options: { shouldShow },
                     }),
-            );
+            )
         },
 
         addProseMirrorPlugins() {
-            const storage = this.storage;
+            const storage = this.storage
 
             return [
                 new Plugin({
@@ -293,16 +268,13 @@ export default () => {
                             // reads as broken. ProseMirror takes that attribute for an edit
                             // and parses the paragraph again, and a document opened and left
                             // alone came back changed.
-                            const wrapper = image.closest(
-                                '[data-resize-wrapper]',
-                            );
+                            const wrapper = image.closest('[data-resize-wrapper]')
 
                             if (!wrapper) {
-                                return;
+                                return
                             }
 
-                            const broken =
-                                image.complete && image.naturalWidth === 0;
+                            const broken = image.complete && image.naturalWidth === 0
 
                             // Only a broken picture is marked, and a mark is taken away again
                             // when the file arrives after all. This attribute sits inside the
@@ -312,25 +284,19 @@ export default () => {
                             // this used to, was one of those per picture: 30 of them, 114 ms
                             // of a page with one editor before it could draw.
                             if (broken) {
-                                if (
-                                    wrapper.getAttribute('data-arte-image') !==
-                                    'error'
-                                ) {
-                                    wrapper.setAttribute(
-                                        'data-arte-image',
-                                        'error',
-                                    );
+                                if (wrapper.getAttribute('data-arte-image') !== 'error') {
+                                    wrapper.setAttribute('data-arte-image', 'error')
                                 }
 
-                                return;
+                                return
                             }
 
                             if (wrapper.hasAttribute('data-arte-image')) {
-                                wrapper.removeAttribute('data-arte-image');
+                                wrapper.removeAttribute('data-arte-image')
                             }
 
-                            pinTurnedSize(image);
-                        };
+                            pinTurnedSize(image)
+                        }
 
                         /*
                          * A turned picture needs a width and a height of its own: they are
@@ -343,37 +309,35 @@ export default () => {
                          * chance, taken the moment the file arrives.
                          */
                         const pinTurnedSize = (image) => {
-                            const nodeView = findNodeView(image);
-                            const attrs = nodeView?.node?.attrs;
+                            const nodeView = findNodeView(image)
+                            const attrs = nodeView?.node?.attrs
 
                             if (!attrs?.rotate) {
-                                return;
+                                return
                             }
 
                             if (
-                                Number.isFinite(
-                                    Number.parseFloat(attrs.width),
-                                ) &&
+                                Number.isFinite(Number.parseFloat(attrs.width)) &&
                                 Number.isFinite(Number.parseFloat(attrs.height))
                             ) {
-                                return;
+                                return
                             }
 
                             if (!image.offsetWidth || !image.offsetHeight) {
-                                return;
+                                return
                             }
 
-                            const position = nodeView.getPos?.();
+                            const position = nodeView.getPos?.()
 
                             if (typeof position !== 'number') {
-                                return;
+                                return
                             }
 
-                            const { state: editorState } = editorView;
-                            const node = editorState.doc.nodeAt(position);
+                            const { state: editorState } = editorView
+                            const node = editorState.doc.nodeAt(position)
 
                             if (node?.type.name !== 'image') {
-                                return;
+                                return
                             }
 
                             editorView.dispatch(
@@ -384,14 +348,14 @@ export default () => {
                                         width: image.offsetWidth,
                                         height: image.offsetHeight,
                                     }),
-                            );
-                        };
+                            )
+                        }
 
                         const onImageEvent = (event) => {
                             if (event.target?.tagName === 'IMG') {
-                                markImage(event.target);
+                                markImage(event.target)
                             }
-                        };
+                        }
 
                         /*
                          * TipTap hides every picture it makes resizable until the file has
@@ -408,12 +372,10 @@ export default () => {
                          * later is held back and shown the way TipTap does it: one picture,
                          * one read.
                          */
-                        for (const container of editorView.dom.querySelectorAll(
-                            '[data-resize-container]',
-                        )) {
+                        for (const container of editorView.dom.querySelectorAll('[data-resize-container]')) {
                             if (container.style.visibility === 'hidden') {
-                                container.style.visibility = '';
-                                container.style.pointerEvents = '';
+                                container.style.visibility = ''
+                                container.style.pointerEvents = ''
                             }
                         }
 
@@ -422,36 +384,25 @@ export default () => {
                         // sweeping the document on every editor update would write into
                         // the editable DOM continuously and hand ProseMirror a mutation to
                         // re-inspect each time.
-                        editorView.dom.addEventListener(
-                            'error',
-                            onImageEvent,
-                            true,
-                        );
-                        editorView.dom.addEventListener(
-                            'load',
-                            onImageEvent,
-                            true,
-                        );
+                        editorView.dom.addEventListener('error', onImageEvent, true)
+                        editorView.dom.addEventListener('load', onImageEvent, true)
 
                         // Images restored from cache are already decided by the time this
                         // runs, so they never fire an event of their own. One pass, once.
                         const initialSweep = setTimeout(() => {
-                            editorView.dom
-                                .querySelectorAll('img')
-                                .forEach((image) => {
-                                    if (image.complete) {
-                                        markImage(image);
-                                    }
-                                });
-                        }, 0);
+                            editorView.dom.querySelectorAll('img').forEach((image) => {
+                                if (image.complete) {
+                                    markImage(image)
+                                }
+                            })
+                        }, 0)
 
                         const onResizeStart = (event) => {
-                            const handle = event.target?.closest?.(
-                                '[data-resize-handle]',
-                            );
+                            const handle =
+                                event.target?.closest?.('[data-resize-handle]')
 
                             if (!handle) {
-                                return;
+                                return
                             }
 
                             /*
@@ -465,33 +416,30 @@ export default () => {
                              * view is listening on. The context menu is its own event and
                              * still opens.
                              */
-                            if (
-                                event.button !== undefined &&
-                                event.button !== 0
-                            ) {
-                                event.stopPropagation();
+                            if (event.button !== undefined && event.button !== 0) {
+                                event.stopPropagation()
 
-                                return;
+                                return
                             }
 
-                            const nodeView = findNodeView(handle);
+                            const nodeView = findNodeView(handle)
 
                             if (!nodeView) {
-                                return;
+                                return
                             }
 
                             // Clicking a handle is clicking the picture: the bar opens, and
                             // stays open, exactly as it does when the picture itself is
                             // clicked. Without this the node view swallows the event and a
                             // handle grabbed on an unselected image opens nothing.
-                            reselect(editorView, nodeView);
+                            reselect(editorView, nodeView)
 
-                            storage.resizing = true;
+                            storage.resizing = true
 
-                            nodeView.minSize = { ...MIN_SIZE };
+                            nodeView.minSize = { ...MIN_SIZE }
                             // Shift still forces the ratio while unlocked, because the
                             // node view ORs the two together - a welcome accident.
-                            nodeView.preserveAspectRatio = !storage.unlocked;
+                            nodeView.preserveAspectRatio = !storage.unlocked
 
                             /*
                              * The node view listens for the shift key only while a drag is
@@ -499,43 +447,33 @@ export default () => {
                              * flag standing - and every later drag keeps the ratio however
                              * the lock is set. Re-read from the event that starts this drag.
                              */
-                            nodeView.isShiftKeyPressed =
-                                event.shiftKey === true;
+                            nodeView.isShiftKeyPressed = event.shiftKey === true
 
-                            const handleName =
-                                handle.getAttribute('data-resize-handle');
-                            const outward = OUTWARD[handleName];
+                            const handleName = handle.getAttribute('data-resize-handle')
+                            const outward = OUTWARD[handleName]
 
                             if (outward) {
                                 // A drag whose end was never heard would otherwise leave its
                                 // wrapper in place, and this one would wrap the wrapper.
-                                handle.__arteRestoreResize?.();
+                                handle.__arteRestoreResize?.()
 
-                                const [outwardX, outwardY] = outward;
-                                const angle = angleOf(nodeView);
-                                const rotateDelta =
-                                    DELTA_AT_ANGLE[angle] ?? DELTA_AT_ANGLE[0];
-                                const renamedHandle = renameHandle(
-                                    handleName,
-                                    angle,
-                                );
-                                const widthGrowsWithPositiveDelta =
-                                    handleName.includes('right');
+                                const [outwardX, outwardY] = outward
+                                const angle = angleOf(nodeView)
+                                const rotateDelta = DELTA_AT_ANGLE[angle] ?? DELTA_AT_ANGLE[0]
+                                const renamedHandle = renameHandle(handleName, angle)
+                                const widthGrowsWithPositiveDelta = handleName.includes('right')
 
-                                const originalHandleResize =
-                                    nodeView.handleResize.bind(nodeView);
+                                const originalHandleResize = nodeView.handleResize.bind(nodeView)
 
                                 // On a zoomed page the pointer moves in screen pixels and the
                                 // picture is sized in the page's own: at 50 % it grew at half
                                 // the speed of the cursor. The drag is measured back into the
                                 // page's pixels before anything else reads it.
-                                const zoom = zoomAround(
-                                    nodeView.element ?? handle,
-                                );
+                                const zoom = zoomAround(nodeView.element ?? handle)
 
                                 nodeView.handleResize = (screenX, screenY) => {
-                                    const deltaX = screenX / zoom;
-                                    const deltaY = screenY / zoom;
+                                    const deltaX = screenX / zoom
+                                    const deltaY = screenY / zoom
 
                                     /*
                                      * With the ratio kept, one number drives both sides -
@@ -547,28 +485,21 @@ export default () => {
                                      * direction the handle points in, and that one distance
                                      * is what grows the picture.
                                      */
-                                    if (
-                                        nodeView.preserveAspectRatio ||
-                                        nodeView.isShiftKeyPressed
-                                    ) {
-                                        const byX = outwardX * deltaX;
-                                        const byY = outwardY * deltaY;
+                                    if (nodeView.preserveAspectRatio || nodeView.isShiftKeyPressed) {
+                                        const byX = outwardX * deltaX
+                                        const byY = outwardY * deltaY
 
                                         // The axis the pointer moved furthest along, not the
                                         // average of the two: averaging would make the handle
                                         // travel at half the speed of the cursor whenever the
                                         // drag is along one axis only.
                                         const outwardBy =
-                                            Math.abs(byX) >= Math.abs(byY)
-                                                ? byX
-                                                : byY;
+                                            Math.abs(byX) >= Math.abs(byY) ? byX : byY
 
                                         return originalHandleResize(
-                                            widthGrowsWithPositiveDelta
-                                                ? outwardBy
-                                                : -outwardBy,
+                                            widthGrowsWithPositiveDelta ? outwardBy : -outwardBy,
                                             0,
-                                        );
+                                        )
                                     }
 
                                     /*
@@ -579,70 +510,61 @@ export default () => {
                                      * view then does its own arithmetic, unchanged, and gets
                                      * it right at every angle - corners and edges alike.
                                      */
-                                    const realHandle = nodeView.activeHandle;
+                                    const realHandle = nodeView.activeHandle
 
-                                    nodeView.activeHandle = renamedHandle;
+                                    nodeView.activeHandle = renamedHandle
 
                                     try {
-                                        return originalHandleResize(
-                                            ...rotateDelta(deltaX, deltaY),
-                                        );
+                                        return originalHandleResize(...rotateDelta(deltaX, deltaY))
                                     } finally {
-                                        nodeView.activeHandle = realHandle;
+                                        nodeView.activeHandle = realHandle
                                     }
-                                };
+                                }
 
                                 // Back to the node view's own method when the drag ends, so
                                 // nothing of this survives into the next one.
                                 handle.__arteRestoreResize = () => {
-                                    delete nodeView.handleResize;
-                                };
+                                    delete nodeView.handleResize
+                                }
                             }
 
-                            const wrapper = handle.closest(
-                                '[data-resize-wrapper]',
-                            );
-                            const image = nodeView.element;
+                            const wrapper = handle.closest('[data-resize-wrapper]')
+                            const image = nodeView.element
 
                             if (!wrapper || !image) {
-                                return;
+                                return
                             }
 
-                            const badge = document.createElement('div');
-                            badge.className = 'fi-arte-image-size';
-                            badge.setAttribute('aria-hidden', 'true');
+                            const badge = document.createElement('div')
+                            badge.className = 'fi-arte-image-size'
+                            badge.setAttribute('aria-hidden', 'true')
 
                             const write = (width, height) => {
-                                badge.textContent = `${Math.round(width)} × ${Math.round(height)}`;
-                            };
+                                badge.textContent = `${Math.round(width)} × ${Math.round(height)}`
+                            }
 
-                            write(image.offsetWidth, image.offsetHeight);
-                            wrapper.appendChild(badge);
+                            write(image.offsetWidth, image.offsetHeight)
+                            wrapper.appendChild(badge)
 
                             // The node view reports every step of the drag through this
                             // callback, so the readout needs no polling.
-                            const previousOnResize = nodeView.onResize;
+                            const previousOnResize = nodeView.onResize
 
-                            const angleWhileDragging = angleOf(nodeView);
+                            const angleWhileDragging = angleOf(nodeView)
 
                             nodeView.onResize = (width, height) => {
-                                previousOnResize?.(width, height);
-                                write(width, height);
-                                followTurnedSize(
-                                    image,
-                                    angleWhileDragging,
-                                    width,
-                                    height,
-                                );
-                            };
+                                previousOnResize?.(width, height)
+                                write(width, height)
+                                followTurnedSize(image, angleWhileDragging, width, height)
+                            }
 
                             const finish = () => {
-                                nodeView.onResize = previousOnResize;
+                                nodeView.onResize = previousOnResize
 
-                                handle.__arteRestoreResize?.();
-                                delete handle.__arteRestoreResize;
+                                handle.__arteRestoreResize?.()
+                                delete handle.__arteRestoreResize
 
-                                badge.remove();
+                                badge.remove()
 
                                 // After the commit that ends the drag has landed, not before
                                 // it: the node view dispatches that one from its own mouseup
@@ -651,30 +573,24 @@ export default () => {
                                 // tab is in the background and the selection would be left
                                 // dropped until it was looked at again.
                                 setTimeout(() => {
-                                    reselect(editorView, nodeView);
-                                    storage.resizing = false;
-                                }, 0);
+                                    reselect(editorView, nodeView)
+                                    storage.resizing = false
+                                }, 0)
 
-                                document.removeEventListener('mouseup', finish);
-                                document.removeEventListener(
-                                    'touchend',
-                                    finish,
-                                );
-                                document.removeEventListener(
-                                    'touchcancel',
-                                    finish,
-                                );
-                                window.removeEventListener('blur', finish);
-                            };
+                                document.removeEventListener('mouseup', finish)
+                                document.removeEventListener('touchend', finish)
+                                document.removeEventListener('touchcancel', finish)
+                                window.removeEventListener('blur', finish)
+                            }
 
-                            document.addEventListener('mouseup', finish);
-                            document.addEventListener('touchend', finish);
-                            document.addEventListener('touchcancel', finish);
+                            document.addEventListener('mouseup', finish)
+                            document.addEventListener('touchend', finish)
+                            document.addEventListener('touchcancel', finish)
                             // A button released outside the window can leave the mouseup
                             // unheard, and everything this drag put in place would stay -
                             // including a floating bar that never closes again.
-                            window.addEventListener('blur', finish);
-                        };
+                            window.addEventListener('blur', finish)
+                        }
 
                         // Capture phase: the node view's own handler stops propagation, so
                         // a bubbling listener would never see the drag start.
@@ -682,42 +598,42 @@ export default () => {
                             'mousedown',
                             onResizeStart,
                             true,
-                        );
+                        )
                         editorView.dom.addEventListener(
                             'touchstart',
                             onResizeStart,
                             true,
-                        );
+                        )
 
                         return {
                             destroy: () => {
-                                clearTimeout(initialSweep);
+                                clearTimeout(initialSweep)
 
                                 editorView.dom.removeEventListener(
                                     'mousedown',
                                     onResizeStart,
                                     true,
-                                );
+                                )
                                 editorView.dom.removeEventListener(
                                     'touchstart',
                                     onResizeStart,
                                     true,
-                                );
+                                )
                                 editorView.dom.removeEventListener(
                                     'error',
                                     onImageEvent,
                                     true,
-                                );
+                                )
                                 editorView.dom.removeEventListener(
                                     'load',
                                     onImageEvent,
                                     true,
-                                );
+                                )
                             },
-                        };
+                        }
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

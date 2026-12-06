@@ -15,7 +15,7 @@
  * bundle has populated `window.FilamentRichEditor`.
  */
 export default () => {
-    const { Node, mergeAttributes } = window.FilamentRichEditor.tiptap.core;
+    const { Node, mergeAttributes } = window.FilamentRichEditor.tiptap.core
 
     return Node.create({
         name: 'taskList',
@@ -24,13 +24,13 @@ export default () => {
             return {
                 itemTypeName: 'taskItem',
                 HTMLAttributes: {},
-            };
+            }
         },
 
         group: 'block list',
 
         content() {
-            return `${this.options.itemTypeName}+`;
+            return `${this.options.itemTypeName}+`
         },
 
         parseHTML() {
@@ -41,7 +41,7 @@ export default () => {
                     tag: `ul[data-type="${this.name}"]`,
                     priority: 51,
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -56,7 +56,7 @@ export default () => {
                     class: 'fi-arte-task-list',
                 }),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
@@ -74,13 +74,13 @@ export default () => {
                             this.name,
                             this.options.itemTypeName,
                         ),
-            };
+            }
         },
 
         addKeyboardShortcuts() {
             return {
                 'Mod-Shift-9': () => this.editor.commands.toggleTaskList(),
-            };
+            }
         },
-    });
-};
+    })
+}

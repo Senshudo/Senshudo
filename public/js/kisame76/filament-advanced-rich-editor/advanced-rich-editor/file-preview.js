@@ -25,39 +25,38 @@
  */
 
 /** How long the pointer rests on a card before the file is loaded, in milliseconds. */
-export const DELAY = 300;
+export const DELAY = 300
 
 /** How long the preview waits for a pointer travelling from the card into it. */
-export const GRACE = 200;
+export const GRACE = 200
 
 /** The size the preview would like, before the window has its say. */
-export const SIZE = { width: 420, height: 560 };
+export const SIZE = { width: 420, height: 560 }
 
-const LINK = 'a[data-arte-file-preview]';
+const LINK = 'a[data-arte-file-preview]'
 
 /** Between the card and the preview, and between the preview and the window's edge. */
-const GAP = 8;
+const GAP = 8
 
-const installed = new WeakSet();
+const installed = new WeakSet()
 
-let shown = null;
-let shownFor = null;
-let opening = null;
-let closing = null;
+let shown = null
+let shownFor = null
+let opening = null
+let closing = null
 
 /** The preview on the page, or null. */
-export const current = () => shown;
+export const current = () => shown
 
 /**
  * Whether the screen has a pointer that can rest. A browser too old to say is taken at its
  * word that it has a mouse: the worst it gets is a preview it did not ask for.
  */
 const canHover = () =>
-    typeof window.matchMedia !== 'function' ||
-    window.matchMedia('(hover: hover)').matches === true;
+    typeof window.matchMedia !== 'function' || window.matchMedia('(hover: hover)').matches === true
 
 /** The shortest preview worth drawing beside a card rather than over it. */
-const MIN_HEIGHT = 200;
+const MIN_HEIGHT = 200
 
 /**
  * Where the preview goes: under the card from its left edge, above it where there is no room
@@ -73,82 +72,78 @@ const MIN_HEIGHT = 200;
  * @param {{width: number, height: number}} size
  */
 export function place(anchor, viewport, size = SIZE) {
-    const width = Math.max(0, Math.min(size.width, viewport.width - GAP * 2));
-    let height = Math.max(0, Math.min(size.height, viewport.height - GAP * 2));
+    const width = Math.max(0, Math.min(size.width, viewport.width - GAP * 2))
+    let height = Math.max(0, Math.min(size.height, viewport.height - GAP * 2))
 
-    const roomBelow = viewport.height - GAP - (anchor.bottom + GAP);
-    const roomAbove = anchor.top - GAP - GAP;
+    const roomBelow = viewport.height - GAP - (anchor.bottom + GAP)
+    const roomAbove = anchor.top - GAP - GAP
 
-    let side;
+    let side
 
     if (height <= roomBelow) {
-        side = 'below';
+        side = 'below'
     } else if (height <= roomAbove) {
-        side = 'above';
+        side = 'above'
     } else {
-        side = roomBelow >= roomAbove ? 'below' : 'above';
+        side = roomBelow >= roomAbove ? 'below' : 'above'
 
-        const room = Math.max(roomBelow, roomAbove);
+        const room = Math.max(roomBelow, roomAbove)
 
         if (room >= MIN_HEIGHT) {
-            height = room;
+            height = room
         }
     }
 
-    let top =
-        side === 'below' ? anchor.bottom + GAP : anchor.top - GAP - height;
+    let top = side === 'below' ? anchor.bottom + GAP : anchor.top - GAP - height
 
-    top = Math.min(Math.max(top, GAP), viewport.height - GAP - height);
+    top = Math.min(Math.max(top, GAP), viewport.height - GAP - height)
 
-    const left = Math.max(
-        GAP,
-        Math.min(anchor.left, viewport.width - GAP - width),
-    );
+    const left = Math.max(GAP, Math.min(anchor.left, viewport.width - GAP - width))
 
-    return { top, left, width, height, side };
+    return { top, left, width, height, side }
 }
 
 const cancel = () => {
-    clearTimeout(opening);
-    clearTimeout(closing);
-    opening = null;
-    closing = null;
-};
+    clearTimeout(opening)
+    clearTimeout(closing)
+    opening = null
+    closing = null
+}
 
 /** Takes the preview off the page, and the file with it. */
 export function dismiss() {
-    cancel();
+    cancel()
 
-    shown?.remove();
-    shown = null;
-    shownFor = null;
+    shown?.remove()
+    shown = null
+    shownFor = null
 }
 
 function position() {
     if (!shown) {
-        return;
+        return
     }
 
     // Swapped out from under it - a Livewire update, a client-side navigation.
     if (!shownFor?.isConnected) {
-        dismiss();
+        dismiss()
 
-        return;
+        return
     }
 
     const placed = place(shownFor.getBoundingClientRect(), {
         width: window.innerWidth,
         height: window.innerHeight,
-    });
+    })
 
     Object.assign(shown.style, {
         top: `${placed.top}px`,
         left: `${placed.left}px`,
         width: `${placed.width}px`,
         height: `${placed.height}px`,
-    });
+    })
 
-    shown.dataset.side = placed.side;
+    shown.dataset.side = placed.side
 }
 
 /**
@@ -157,14 +152,14 @@ function position() {
  * security policy still allows.
  */
 function open(link) {
-    dismiss();
+    dismiss()
 
-    const dark = document.documentElement.classList.contains('dark');
+    const dark = document.documentElement.classList.contains('dark')
 
-    const box = document.createElement('div');
-    box.className = 'fi-arte-file-preview';
-    box.dataset.theme = dark ? 'dark' : 'light';
-    box.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('div')
+    box.className = 'fi-arte-file-preview'
+    box.dataset.theme = dark ? 'dark' : 'light'
+    box.setAttribute('aria-hidden', 'true')
 
     Object.assign(box.style, {
         position: 'fixed',
@@ -175,98 +170,97 @@ function open(link) {
         border: `1px solid ${dark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(113, 113, 122, 0.25)'}`,
         backgroundColor: dark ? 'rgb(24, 24, 27)' : 'rgb(255, 255, 255)',
         boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.3)',
-    });
+    })
 
-    const frame = document.createElement('iframe');
-    frame.setAttribute('src', link.getAttribute('href'));
-    frame.setAttribute('title', link.dataset.arteFilePreview ?? '');
-    frame.setAttribute('tabindex', '-1');
+    const frame = document.createElement('iframe')
+    frame.setAttribute('src', link.getAttribute('href'))
+    frame.setAttribute('title', link.dataset.arteFilePreview ?? '')
+    frame.setAttribute('tabindex', '-1')
 
     Object.assign(frame.style, {
         display: 'block',
         width: '100%',
         height: '100%',
         border: '0',
-    });
+    })
 
-    box.append(frame);
-    document.body.append(box);
+    box.append(frame)
+    document.body.append(box)
 
-    shown = box;
-    shownFor = link;
+    shown = box
+    shownFor = link
 
-    position();
+    position()
 }
 
-const inside = (node, element) =>
-    !!node && !!element && (node === element || element.contains(node));
+const inside = (node, element) => !!node && !!element && (node === element || element.contains(node))
 
-const isPart = (node) => inside(node, shown) || inside(node, shownFor);
+const isPart = (node) => inside(node, shown) || inside(node, shownFor)
 
 function onOver(event) {
     if (inside(event.target, shown)) {
-        clearTimeout(closing);
-        closing = null;
+        clearTimeout(closing)
+        closing = null
 
-        return;
+        return
     }
 
-    const link = event.target?.closest?.(LINK);
+    const link = event.target?.closest?.(LINK)
 
     // Somewhere that is neither the card nor the preview. Usually the `mouseout` before this
     // said so already; coming back out of the file it did not, because the frame is another
     // document and the page only hears where the pointer landed.
     if (shown && link !== shownFor && !closing) {
-        closing = setTimeout(dismiss, GRACE);
+        closing = setTimeout(dismiss, GRACE)
     }
 
     if (!link || !canHover()) {
-        return;
+        return
     }
 
     if (link === shownFor) {
-        clearTimeout(closing);
-        closing = null;
+        clearTimeout(closing)
+        closing = null
 
-        return;
+        return
     }
 
-    clearTimeout(opening);
+    clearTimeout(opening)
     opening = setTimeout(() => {
-        opening = null;
+        opening = null
 
         if (link.isConnected) {
-            open(link);
+            open(link)
         }
-    }, DELAY);
+    }, DELAY)
 }
 
 function onOut(event) {
-    const link = event.target?.closest?.(LINK);
+    const link = event.target?.closest?.(LINK)
 
     // Leaving a card before its preview came: it never comes.
     if (link && opening && !inside(event.relatedTarget, link)) {
-        clearTimeout(opening);
-        opening = null;
+        clearTimeout(opening)
+        opening = null
     }
 
     if (!shown || !isPart(event.target) || isPart(event.relatedTarget)) {
-        return;
+        return
     }
 
-    clearTimeout(closing);
-    closing = setTimeout(dismiss, GRACE);
+    clearTimeout(closing)
+    closing = setTimeout(dismiss, GRACE)
 }
 
 function onKey(event) {
     if (event.key === 'Escape' && (shown || opening)) {
-        dismiss();
+        dismiss()
     }
 }
 
 function onPointerDown(event) {
     if (!inside(event.target, shown)) {
-        dismiss();
+        dismiss()
     }
 }
 
@@ -276,24 +270,21 @@ function onPointerDown(event) {
  */
 export function install(root) {
     if (installed.has(root)) {
-        return;
+        return
     }
 
-    installed.add(root);
-    root.addEventListener('mouseover', onOver);
-    root.addEventListener('mouseout', onOut);
-    root.addEventListener('keydown', onKey);
-    root.addEventListener('pointerdown', onPointerDown, true);
+    installed.add(root)
+    root.addEventListener('mouseover', onOver)
+    root.addEventListener('mouseout', onOut)
+    root.addEventListener('keydown', onKey)
+    root.addEventListener('pointerdown', onPointerDown, true)
 
     if (root === document && typeof window !== 'undefined') {
-        window.addEventListener('scroll', position, {
-            capture: true,
-            passive: true,
-        });
-        window.addEventListener('resize', position, { passive: true });
+        window.addEventListener('scroll', position, { capture: true, passive: true })
+        window.addEventListener('resize', position, { passive: true })
     }
 }
 
 if (typeof document !== 'undefined') {
-    install(document);
+    install(document)
 }

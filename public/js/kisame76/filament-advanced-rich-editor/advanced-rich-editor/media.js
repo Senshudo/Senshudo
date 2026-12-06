@@ -18,16 +18,16 @@
  */
 
 /** Mirrors `MediaUrl::KINDS`. */
-export const KINDS = ['video', 'audio'];
+export const KINDS = ['video', 'audio']
 
 /** Mirrors `MediaUrl::PRELOADS`. */
-export const PRELOADS = ['none', 'metadata', 'auto'];
+export const PRELOADS = ['none', 'metadata', 'auto']
 
 /** Mirrors the video and audio halves of `Media/MediaKinds::TYPES`. */
 export const EXTENSIONS = {
     video: ['mp4', 'm4v', 'webm', 'ogv', 'mov'],
     audio: ['mp3', 'm4a', 'aac', 'oga', 'ogg', 'opus', 'wav', 'flac', 'weba'],
-};
+}
 
 /**
  * Whether a string holds whitespace or a control character - the two things a scheme can
@@ -41,15 +41,15 @@ export const EXTENSIONS = {
  */
 const hidden = (value) => {
     for (const character of value) {
-        const code = character.codePointAt(0);
+        const code = character.codePointAt(0)
 
         if (code <= 0x20 || code === 0x7f) {
-            return true;
+            return true
         }
     }
 
-    return false;
-};
+    return false
+}
 
 /**
  * An address this package is willing to point an element at, or null.
@@ -60,44 +60,43 @@ const hidden = (value) => {
  */
 export const mediaSrc = (value) => {
     if (typeof value !== 'string') {
-        return null;
+        return null
     }
 
-    const src = value.trim();
+    const src = value.trim()
 
     if (src === '' || hidden(src)) {
-        return null;
+        return null
     }
 
-    const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(src);
+    const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(src)
 
     if (scheme && !['http', 'https'].includes(scheme[1].toLowerCase())) {
-        return null;
+        return null
     }
 
-    return src;
-};
+    return src
+}
 
 /** The kind an address looks like, or null where its ending says nothing. */
 export const guessKind = (src) => {
     if (typeof src !== 'string' || src === '') {
-        return null;
+        return null
     }
 
     // The path alone: a query string carries tokens, and none of them is the file's name.
-    const path = src.split(/[?#]/)[0];
-    const extension = (path.split('.').pop() ?? '').toLowerCase();
+    const path = src.split(/[?#]/)[0]
+    const extension = (path.split('.').pop() ?? '').toLowerCase()
 
-    return KINDS.find((kind) => EXTENSIONS[kind].includes(extension)) ?? null;
-};
+    return KINDS.find((kind) => EXTENSIONS[kind].includes(extension)) ?? null
+}
 
 /** Which element to draw. Mirrors `MediaUrl::kind`. */
 export const mediaKind = (kind, src = null) =>
-    KINDS.includes(kind) ? kind : (guessKind(src) ?? 'video');
+    KINDS.includes(kind) ? kind : (guessKind(src) ?? 'video')
 
 /** Mirrors `MediaUrl::preload`. */
-export const mediaPreload = (value) =>
-    PRELOADS.includes(value) ? value : 'metadata';
+export const mediaPreload = (value) => (PRELOADS.includes(value) ? value : 'metadata')
 
 /**
  * The address an element points at: its own `src`, or the first `<source>` inside it -
@@ -106,7 +105,7 @@ export const mediaPreload = (value) =>
 export const readSrc = (element) =>
     element?.getAttribute?.('src') ||
     element?.querySelector?.('source')?.getAttribute('src') ||
-    null;
+    null
 
 /**
  * The element to draw and what to put on it, or null where there is nothing to play.
@@ -115,14 +114,14 @@ export const readSrc = (element) =>
  * writes cannot drift apart - the one place this node decides anything.
  */
 export const mediaElement = (attrs) => {
-    const src = mediaSrc(attrs.src);
+    const src = mediaSrc(attrs.src)
 
     if (src === null) {
-        return null;
+        return null
     }
 
-    const kind = mediaKind(attrs.kind, src);
-    const poster = kind === 'video' ? mediaSrc(attrs.poster) : null;
+    const kind = mediaKind(attrs.kind, src)
+    const poster = kind === 'video' ? mediaSrc(attrs.poster) : null
 
     return {
         kind,
@@ -141,26 +140,23 @@ export const mediaElement = (attrs) => {
             // Inline rather than left to the class, the way the embed's shape is: this
             // package's stylesheet is loaded into the admin panel and the page the content
             // ends up on is somebody else's.
-            style:
-                kind === 'video'
-                    ? 'width: 100%; height: auto;'
-                    : 'width: 100%;',
+            style: kind === 'video' ? 'width: 100%; height: auto;' : 'width: 100%;',
         },
-    };
-};
+    }
+}
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor media extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, mergeAttributes } = tiptap;
+    const { Node, mergeAttributes } = tiptap
 
     return Node.create({
         name: 'media',
@@ -179,10 +175,7 @@ export default () => {
                     default: 'video',
                     // The tag itself, which is the one place the answer cannot be wrong.
                     parseHTML: (element) =>
-                        mediaKind(
-                            element.tagName.toLowerCase(),
-                            readSrc(element),
-                        ),
+                        mediaKind(element.tagName.toLowerCase(), readSrc(element)),
                     renderHTML: () => ({}),
                 },
                 src: {
@@ -192,26 +185,22 @@ export default () => {
                 },
                 id: {
                     default: null,
-                    parseHTML: (element) =>
-                        element.getAttribute('data-id') || null,
+                    parseHTML: (element) => element.getAttribute('data-id') || null,
                     renderHTML: () => ({}),
                 },
                 poster: {
                     default: null,
-                    parseHTML: (element) =>
-                        mediaSrc(element.getAttribute('poster')),
+                    parseHTML: (element) => mediaSrc(element.getAttribute('poster')),
                     renderHTML: () => ({}),
                 },
                 title: {
                     default: null,
-                    parseHTML: (element) =>
-                        element.getAttribute('title') || null,
+                    parseHTML: (element) => element.getAttribute('title') || null,
                     renderHTML: () => ({}),
                 },
                 preload: {
                     default: 'metadata',
-                    parseHTML: (element) =>
-                        mediaPreload(element.getAttribute('preload')),
+                    parseHTML: (element) => mediaPreload(element.getAttribute('preload')),
                     renderHTML: () => ({}),
                 },
                 loop: {
@@ -219,24 +208,24 @@ export default () => {
                     parseHTML: (element) => element.hasAttribute('loop'),
                     renderHTML: () => ({}),
                 },
-            };
+            }
         },
 
         parseHTML() {
-            return [{ tag: 'video' }, { tag: 'audio' }];
+            return [{ tag: 'video' }, { tag: 'audio' }]
         },
 
         renderHTML({ node }) {
-            const resolved = mediaElement(node.attrs);
+            const resolved = mediaElement(node.attrs)
 
             // Nothing to play. An element with no `src` is a broken control bar in the
             // middle of the page, so an empty marker goes out instead of a player - and
             // the PHP half drops the node entirely on its way to the reader.
             if (resolved === null) {
-                return ['div', { 'data-type': 'media' }];
+                return ['div', { 'data-type': 'media' }]
             }
 
-            return [resolved.kind, mergeAttributes(resolved.attributes)];
+            return [resolved.kind, mergeAttributes(resolved.attributes)]
         },
 
         /**
@@ -250,29 +239,27 @@ export default () => {
          */
         addNodeView() {
             return ({ node }) => {
-                const block = document.createElement('div');
-                block.className = 'fi-arte-media-block';
-                block.dataset.type = 'media';
-                block.dataset.dragHandle = '';
-                block.contentEditable = 'false';
+                const block = document.createElement('div')
+                block.className = 'fi-arte-media-block'
+                block.dataset.type = 'media'
+                block.dataset.dragHandle = ''
+                block.contentEditable = 'false'
 
-                const resolved = mediaElement(node.attrs);
+                const resolved = mediaElement(node.attrs)
 
                 if (resolved === null) {
-                    block.classList.add('fi-arte-media-block-empty');
+                    block.classList.add('fi-arte-media-block-empty')
 
-                    return { dom: block };
+                    return { dom: block }
                 }
 
-                const element = document.createElement(resolved.kind);
+                const element = document.createElement(resolved.kind)
 
-                for (const [name, value] of Object.entries(
-                    resolved.attributes,
-                )) {
-                    element.setAttribute(name, value);
+                for (const [name, value] of Object.entries(resolved.attributes)) {
+                    element.setAttribute(name, value)
                 }
 
-                block.append(element);
+                block.append(element)
 
                 return {
                     dom: block,
@@ -281,8 +268,8 @@ export default () => {
                     // plays, and ProseMirror handed those mutations would try to read them
                     // back as text. `task-item.js` and `code-block.js` guard the same way.
                     ignoreMutation: () => true,
-                };
-            };
+                }
+            }
         },
 
         addCommands() {
@@ -290,11 +277,8 @@ export default () => {
                 setMedia:
                     (attributes) =>
                     ({ commands }) =>
-                        commands.insertContent({
-                            type: this.name,
-                            attrs: attributes,
-                        }),
-            };
+                        commands.insertContent({ type: this.name, attrs: attributes }),
+            }
         },
-    });
-};
+    })
+}

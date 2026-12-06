@@ -22,18 +22,18 @@
  * A variant may name a class and a JavaScript identifier. Mirrors `Callouts::NAME` in PHP;
  * both halves have to agree, because one of them writes what the other reads.
  */
-const NAME = /^[a-z][a-z0-9-]*$/;
+const NAME = /^[a-z][a-z0-9-]*$/
 
-const DEFAULT_VARIANT = 'note';
+const DEFAULT_VARIANT = 'note'
 
-const CLASS_PREFIX = 'fi-arte-callout-';
+const CLASS_PREFIX = 'fi-arte-callout-'
 
 export function calloutVariant(value) {
     const name = String(value ?? '')
         .trim()
-        .toLowerCase();
+        .toLowerCase()
 
-    return NAME.test(name) ? name : null;
+    return NAME.test(name) ? name : null
 }
 
 /**
@@ -44,31 +44,31 @@ export function calloutVariant(value) {
 export function variantFromClassList(classes) {
     for (const name of String(classes ?? '').split(/\s+/)) {
         if (!name.startsWith(CLASS_PREFIX)) {
-            continue;
+            continue
         }
 
-        const variant = calloutVariant(name.slice(CLASS_PREFIX.length));
+        const variant = calloutVariant(name.slice(CLASS_PREFIX.length))
 
         if (variant) {
-            return variant;
+            return variant
         }
     }
 
-    return null;
+    return null
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor callout extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, findParentNode, mergeAttributes, wrappingInputRule } = tiptap;
+    const { Node, findParentNode, mergeAttributes, wrappingInputRule } = tiptap
 
     return Node.create({
         name: 'callout',
@@ -91,7 +91,7 @@ export default () => {
             return {
                 HTMLAttributes: {},
                 defaultVariant: DEFAULT_VARIANT,
-            };
+            }
         },
 
         addAttributes() {
@@ -106,7 +106,7 @@ export default () => {
                     // not an attribute HTML has and not one the sanitiser keeps.
                     renderHTML: () => ({}),
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -118,13 +118,11 @@ export default () => {
                     tag: 'div[data-type="callout"]',
                     priority: 51,
                 },
-            ];
+            ]
         },
 
         renderHTML({ node, HTMLAttributes }) {
-            const variant =
-                calloutVariant(node.attrs.variant) ??
-                this.options.defaultVariant;
+            const variant = calloutVariant(node.attrs.variant) ?? this.options.defaultVariant
 
             return [
                 'div',
@@ -133,7 +131,7 @@ export default () => {
                     'data-type': this.name,
                 }),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
@@ -163,23 +161,17 @@ export default () => {
                     (variant) =>
                     ({ state, tr, dispatch, commands }) => {
                         const attributes = {
-                            variant:
-                                calloutVariant(variant) ??
-                                this.options.defaultVariant,
-                        };
-
-                        if (commands.wrapIn(this.name, attributes)) {
-                            return true;
+                            variant: calloutVariant(variant) ?? this.options.defaultVariant,
                         }
 
-                        const { $from, $to } = state.selection;
+                        if (commands.wrapIn(this.name, attributes)) {
+                            return true
+                        }
 
-                        for (
-                            let depth = $from.sharedDepth($to.pos);
-                            depth > 0;
-                            depth--
-                        ) {
-                            const parent = $from.node(depth - 1);
+                        const { $from, $to } = state.selection
+
+                        for (let depth = $from.sharedDepth($to.pos); depth > 0; depth--) {
+                            const parent = $from.node(depth - 1)
 
                             if (
                                 !parent.canReplaceWith(
@@ -188,15 +180,15 @@ export default () => {
                                     this.type,
                                 )
                             ) {
-                                continue;
+                                continue
                             }
 
-                            const start = $from.before(depth);
-                            const end = $to.after(depth);
-                            const content = state.doc.slice(start, end).content;
+                            const start = $from.before(depth)
+                            const end = $to.after(depth)
+                            const content = state.doc.slice(start, end).content
 
                             if (!this.type.validContent(content)) {
-                                continue;
+                                continue
                             }
 
                             if (dispatch) {
@@ -204,13 +196,13 @@ export default () => {
                                     start,
                                     end,
                                     this.type.create(attributes, content),
-                                ).scrollIntoView();
+                                ).scrollIntoView()
                             }
 
-                            return true;
+                            return true
                         }
 
-                        return false;
+                        return false
                     },
 
                 /**
@@ -225,12 +217,12 @@ export default () => {
                 unsetCallout:
                     () =>
                     ({ state, tr, dispatch }) => {
-                        const found = findParentNode(
-                            (node) => node.type === this.type,
-                        )(state.selection);
+                        const found = findParentNode((node) => node.type === this.type)(
+                            state.selection,
+                        )
 
                         if (!found) {
-                            return false;
+                            return false
                         }
 
                         if (dispatch) {
@@ -238,10 +230,10 @@ export default () => {
                                 found.pos,
                                 found.pos + found.node.nodeSize,
                                 found.node.content,
-                            ).scrollIntoView();
+                            ).scrollIntoView()
                         }
 
-                        return true;
+                        return true
                     },
 
                 /**
@@ -252,21 +244,17 @@ export default () => {
                 toggleCallout:
                     (variant) =>
                     ({ editor, commands }) => {
-                        const value =
-                            calloutVariant(variant) ??
-                            this.options.defaultVariant;
+                        const value = calloutVariant(variant) ?? this.options.defaultVariant
 
                         if (!editor.isActive(this.name)) {
-                            return commands.setCallout(value);
+                            return commands.setCallout(value)
                         }
 
                         return editor.isActive(this.name, { variant: value })
                             ? commands.unsetCallout()
-                            : commands.updateAttributes(this.name, {
-                                  variant: value,
-                              });
+                            : commands.updateAttributes(this.name, { variant: value })
                     },
-            };
+            }
         },
 
         addInputRules() {
@@ -285,12 +273,10 @@ export default () => {
                     find: /^:::([a-z][a-z0-9-]*)[\s\n]$/,
                     type: this.type,
                     getAttributes: (match) => ({
-                        variant:
-                            calloutVariant(match[1]) ??
-                            this.options.defaultVariant,
+                        variant: calloutVariant(match[1]) ?? this.options.defaultVariant,
                     }),
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

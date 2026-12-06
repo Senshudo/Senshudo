@@ -112,11 +112,7 @@
 }
 
 .fi-arte-shortcut:where(.dark, .dark *) {
-    border-block-end-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 8%,
-        transparent
-    );
+    border-block-end-color: color-mix(in oklab, var(--color-white, #fff) 8%, transparent);
 }
 
 .fi-arte-shortcut-label {
@@ -164,16 +160,8 @@
 }
 
 .fi-arte-shortcuts kbd:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 7%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+    background-color: color-mix(in oklab, var(--color-white, #fff) 7%, transparent);
     color: var(--gray-200, #e4e4e7);
 }
 
@@ -304,8 +292,7 @@
     justify-content: space-between;
     gap: 0.125rem;
     padding-block-end: 0.375rem;
-    border-block-end: 1px solid
-        var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
+    border-block-end: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
 }
 
 .fi-arte-emoji-tabs:where(.dark, .dark *),
@@ -364,8 +351,7 @@
     overflow-y: auto;
     flex: 1 1 auto;
     /* The emoji font, so the grid does not fall back to whatever the panel inherited. */
-    font-family:
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }
 
 /*
@@ -941,11 +927,7 @@
  */
 .fi-arte-media-dropping {
     border-color: var(--fi-arte-media-picked);
-    background-color: color-mix(
-        in srgb,
-        var(--fi-arte-media-picked) 8%,
-        transparent
-    );
+    background-color: color-mix(in srgb, var(--fi-arte-media-picked) 8%, transparent);
 }
 
 .fi-arte-media-drop-note {
@@ -1396,11 +1378,7 @@
 }
 
 .fi-arte-find:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
     background-color: var(--gray-900, #18181b);
 }
 
@@ -1455,16 +1433,8 @@
 }
 
 .fi-arte-find-input:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 5%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+    background-color: color-mix(in oklab, var(--color-white, #fff) 5%, transparent);
 }
 
 .fi-arte-find-input:focus {
@@ -1539,11 +1509,7 @@
 }
 
 .fi-arte-find-toggle-on {
-    background-color: color-mix(
-        in oklab,
-        var(--primary-500, #3b82f6) 15%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--primary-500, #3b82f6) 15%, transparent);
     color: var(--primary-600, #2563eb);
 }
 
@@ -1561,11 +1527,7 @@
 }
 
 .fi-arte-find-action:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
 }
 
 /*
@@ -1692,18 +1654,12 @@
  * their own frame already says what they are.
  */
 .fi-arte-show-blocks {
-    --fi-arte-block-outline-color: var(
-        --fi-arte-block-outline,
-        var(--gray-300)
-    );
+    --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-300));
     --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-500));
 }
 
 .fi-arte-show-blocks:where(.dark, .dark *) {
-    --fi-arte-block-outline-color: var(
-        --fi-arte-block-outline,
-        var(--gray-600)
-    );
+    --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-600));
     --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-400));
 }
 
@@ -1766,12 +1722,7 @@
     inset-block-start: 0.125rem;
     inset-inline-start: 0.25rem;
     color: var(--fi-arte-block-label-color);
-    font:
-        600 0.5625rem / 1 ui-monospace,
-        SFMono-Regular,
-        Menlo,
-        Consolas,
-        monospace;
+    font: 600 0.5625rem / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     letter-spacing: 0.04em;
     text-transform: none;
     pointer-events: none;
@@ -1838,6 +1789,7 @@
     content: 'DD';
 }
 
+
 /* -------------------------------------------------------------------------- */
 /* Accessibility report                                                       */
 /* -------------------------------------------------------------------------- */
@@ -1858,19 +1810,13 @@
     border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
     border-radius: 0.5rem;
     background-color: var(--color-white, #fff);
-    box-shadow:
-        0 10px 15px -3px rgba(0, 0, 0, 0.1),
-        0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
     font-size: 0.8125rem;
     color: var(--gray-950, #09090b);
 }
 
 .fi-arte-a11y:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
     background-color: var(--gray-900, #18181b);
     color: var(--gray-100, #f4f4f5);
 }
@@ -1886,11 +1832,7 @@
 }
 
 .fi-arte-a11y-header:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
 }
 
 .fi-arte-a11y-grip {
@@ -1925,11 +1867,7 @@
 }
 
 .fi-arte-a11y-close:where(.dark, .dark *):hover {
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 10%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
 .fi-arte-a11y-close svg {
@@ -1971,11 +1909,7 @@
 }
 
 .fi-arte-a11y-finding:where(.dark, .dark *):hover {
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 8%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--color-white, #fff) 8%, transparent);
 }
 
 .fi-arte-a11y-rule {
@@ -2053,16 +1987,7 @@
 .fi-arte-focus-mode dt,
 .fi-arte-focus-mode dd,
 .fi-arte-focus-mode
-    > :not(
-        ul,
-        ol,
-        blockquote,
-        dl,
-        .tableWrapper,
-        .fi-arte-callout,
-        [data-type='details'],
-        [data-type='grid']
-    ) {
+    > :not(ul, ol, blockquote, dl, .tableWrapper, .fi-arte-callout, [data-type='details'], [data-type='grid']) {
     opacity: var(--fi-arte-focus-dim, 0.3);
 }
 

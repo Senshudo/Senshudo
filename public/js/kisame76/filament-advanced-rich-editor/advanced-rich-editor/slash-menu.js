@@ -23,12 +23,12 @@
  * box it opens in would be unusable on the last line.
  */
 
-const WIDTH = 16 * 16;
-const MAX_HEIGHT = 320;
-const MARGIN = 8;
-const GAP = 6;
+const WIDTH = 16 * 16
+const MAX_HEIGHT = 320
+const MARGIN = 8
+const GAP = 6
 
-const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
  * The menu the field configured, read off the element the editor was mounted on.
@@ -38,21 +38,18 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * the field it belongs to.
  */
 function readMenu(editor) {
-    const raw = editor.options.element?.dataset?.arteSlash;
+    const raw = editor.options.element?.dataset?.arteSlash
 
     if (!raw) {
-        return null;
+        return null
     }
 
     try {
-        return JSON.parse(raw);
+        return JSON.parse(raw)
     } catch (error) {
-        console.error(
-            'The advanced rich editor could not read its slash menu:',
-            error,
-        );
+        console.error('The advanced rich editor could not read its slash menu:', error)
 
-        return null;
+        return null
     }
 }
 
@@ -64,43 +61,31 @@ function readMenu(editor) {
  * is nearly always code.
  */
 function activeQuery(state, char) {
-    const { selection } = state;
+    const { selection } = state
 
     if (!selection.empty) {
-        return null;
+        return null
     }
 
-    const { $from } = selection;
+    const { $from } = selection
 
     if ($from.parent.type.spec.code) {
-        return null;
+        return null
     }
 
     // `￼` stands in for every leaf the block holds, so an image or a merge tag counts
     // as one character rather than as nothing and the offsets stay true.
-    const before = $from.parent.textBetween(
-        0,
-        $from.parentOffset,
-        undefined,
-        '￼',
-    );
-    const escaped = escapeRegExp(char);
-    const match = new RegExp(`(?:^|\\s)(${escaped}[^\\s${escaped}]*)$`).exec(
-        before,
-    );
+    const before = $from.parent.textBetween(0, $from.parentOffset, undefined, '￼')
+    const escaped = escapeRegExp(char)
+    const match = new RegExp(`(?:^|\\s)(${escaped}[^\\s${escaped}]*)$`).exec(before)
 
     if (!match) {
-        return null;
+        return null
     }
 
-    const from =
-        $from.start() + match.index + (match[0].length - match[1].length);
+    const from = $from.start() + match.index + (match[0].length - match[1].length)
 
-    return {
-        from,
-        to: $from.pos,
-        query: match[1].slice(char.length).toLowerCase(),
-    };
+    return { from, to: $from.pos, query: match[1].slice(char.length).toLowerCase() }
 }
 
 /**
@@ -110,21 +95,18 @@ function activeQuery(state, char) {
  * not fall apart into a letter and a mark, so they stay what they are.
  */
 function folded(value) {
-    return String(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    return String(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 
 // Every word an entry is found by, folded - once per entry rather than once per keystroke.
-const searchable = new WeakMap();
+const searchable = new WeakMap()
 
 function wordsOf(item) {
     if (!searchable.has(item)) {
-        searchable.set(
-            item,
-            [item.label, item.name, ...(item.aliases ?? [])].map(folded),
-        );
+        searchable.set(item, [item.label, item.name, ...(item.aliases ?? [])].map(folded))
     }
 
-    return searchable.get(item);
+    return searchable.get(item)
 }
 
 /**
@@ -136,20 +118,20 @@ function wordsOf(item) {
  */
 function filterGroups(groups, query) {
     if (!query) {
-        return groups;
+        return groups
     }
 
-    query = folded(query);
+    query = folded(query)
 
     const rank = (item) => {
-        const haystacks = wordsOf(item);
+        const haystacks = wordsOf(item)
 
         if (haystacks.some((value) => value.startsWith(query))) {
-            return 0;
+            return 0
         }
 
-        return haystacks.some((value) => value.includes(query)) ? 1 : null;
-    };
+        return haystacks.some((value) => value.includes(query)) ? 1 : null
+    }
 
     return groups
         .map((group) => ({
@@ -160,218 +142,207 @@ function filterGroups(groups, query) {
                 .sort((a, b) => a.rank - b.rank)
                 .map(({ item }) => item),
         }))
-        .filter((group) => group.items.length > 0);
+        .filter((group) => group.items.length > 0)
 }
 
 class SlashMenu {
     constructor(editor) {
-        this.editor = editor;
-        this.menu = readMenu(editor);
-        this.panel = null;
-        this.list = null;
-        this.items = [];
-        this.active = 0;
-        this.range = null;
-        this.dismissed = false;
+        this.editor = editor
+        this.menu = readMenu(editor)
+        this.panel = null
+        this.list = null
+        this.items = []
+        this.active = 0
+        this.range = null
+        this.dismissed = false
 
         this.onOutsideClick = (event) => {
             if (this.panel && !this.panel.contains(event.target)) {
-                this.close();
+                this.close()
             }
-        };
+        }
     }
 
     get isOpen() {
-        return this.panel !== null;
+        return this.panel !== null
     }
 
     update() {
         if (!this.menu) {
-            return;
+            return
         }
 
-        const query = activeQuery(this.editor.state, this.menu.char);
+        const query = activeQuery(this.editor.state, this.menu.char)
 
         if (!query) {
-            this.dismissed = false;
-            this.close();
+            this.dismissed = false
+            this.close()
 
-            return;
+            return
         }
 
         // Escape closes the menu for the word being typed rather than for good: it reopens
         // as soon as this slash is finished with and another one is started.
         if (this.dismissed) {
-            return;
+            return
         }
 
-        this.range = { from: query.from, to: query.to };
+        this.range = { from: query.from, to: query.to }
 
-        const groups = filterGroups(this.menu.groups, query.query);
+        const groups = filterGroups(this.menu.groups, query.query)
 
-        this.items = groups.flatMap((group) => group.items);
-        this.active = 0;
+        this.items = groups.flatMap((group) => group.items)
+        this.active = 0
 
-        this.render(groups);
-        this.position();
+        this.render(groups)
+        this.position()
     }
 
     render(groups) {
         if (!this.panel) {
-            this.panel = document.createElement('div');
-            this.panel.className = 'fi-arte-slash';
+            this.panel = document.createElement('div')
+            this.panel.className = 'fi-arte-slash'
 
             // The scrolling is the inner element's, so the bar it draws is held clear of
             // the rounded corners - see the stylesheet. The list is what carries the role:
             // the options are inside it, and a listbox has to be the thing that holds them.
-            this.list = document.createElement('div');
-            this.list.className = 'fi-arte-slash-list';
-            this.list.setAttribute('role', 'listbox');
-            this.panel.append(this.list);
+            this.list = document.createElement('div')
+            this.list.className = 'fi-arte-slash-list'
+            this.list.setAttribute('role', 'listbox')
+            this.panel.append(this.list)
 
-            document.body.append(this.panel);
-            document.addEventListener('mousedown', this.onOutsideClick, true);
+            document.body.append(this.panel)
+            document.addEventListener('mousedown', this.onOutsideClick, true)
         }
 
-        this.list.replaceChildren();
+        this.list.replaceChildren()
 
         if (groups.length === 0) {
-            const empty = document.createElement('div');
-            empty.className = 'fi-arte-slash-empty';
-            empty.textContent = this.menu.empty;
-            this.list.append(empty);
+            const empty = document.createElement('div')
+            empty.className = 'fi-arte-slash-empty'
+            empty.textContent = this.menu.empty
+            this.list.append(empty)
 
-            return;
+            return
         }
 
-        let index = 0;
+        let index = 0
 
         for (const group of groups) {
-            const section = document.createElement('div');
-            section.className = 'fi-arte-slash-group';
+            const section = document.createElement('div')
+            section.className = 'fi-arte-slash-group'
 
-            const label = document.createElement('div');
-            label.className = 'fi-arte-slash-group-label';
-            label.textContent = group.label;
-            section.append(label);
+            const label = document.createElement('div')
+            label.className = 'fi-arte-slash-group-label'
+            label.textContent = group.label
+            section.append(label)
 
             for (const item of group.items) {
-                section.append(this.button(item, index));
-                index++;
+                section.append(this.button(item, index))
+                index++
             }
 
-            this.list.append(section);
+            this.list.append(section)
         }
 
-        this.paint();
+        this.paint()
     }
 
     button(item, index) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'fi-arte-slash-item';
-        button.dataset.index = String(index);
-        button.setAttribute('role', 'option');
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'fi-arte-slash-item'
+        button.dataset.index = String(index)
+        button.setAttribute('role', 'option')
 
-        const icon = document.createElement('span');
-        icon.className = 'fi-arte-slash-item-icon';
+        const icon = document.createElement('span')
+        icon.className = 'fi-arte-slash-item-icon'
         // The icon is Blade Icons output built in PHP: markup this package produced, not
         // anything a person typed into the editor.
-        icon.innerHTML = item.icon ?? '';
+        icon.innerHTML = item.icon ?? ''
 
-        const label = document.createElement('span');
-        label.className = 'fi-arte-slash-item-label';
-        label.textContent = item.label;
+        const label = document.createElement('span')
+        label.className = 'fi-arte-slash-item-label'
+        label.textContent = item.label
 
-        button.append(icon, label);
+        button.append(icon, label)
 
         // `mousedown` rather than `click`: a click would move focus out of the editor
         // first, and the command needs the selection it is standing on.
         button.addEventListener('mousedown', (event) => {
-            event.preventDefault();
-            this.choose(index);
-        });
+            event.preventDefault()
+            this.choose(index)
+        })
 
         button.addEventListener('mouseenter', () => {
-            this.active = index;
-            this.paint();
-        });
+            this.active = index
+            this.paint()
+        })
 
-        return button;
+        return button
     }
 
     paint() {
-        for (const button of this.list.querySelectorAll(
-            '.fi-arte-slash-item',
-        )) {
-            const isActive = Number(button.dataset.index) === this.active;
+        for (const button of this.list.querySelectorAll('.fi-arte-slash-item')) {
+            const isActive = Number(button.dataset.index) === this.active
 
-            button.classList.toggle('fi-arte-slash-item-active', isActive);
-            button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            button.classList.toggle('fi-arte-slash-item-active', isActive)
+            button.setAttribute('aria-selected', isActive ? 'true' : 'false')
 
             if (isActive) {
-                button.scrollIntoView({ block: 'nearest' });
+                button.scrollIntoView({ block: 'nearest' })
             }
         }
     }
 
     position() {
-        const coords = this.editor.view.coordsAtPos(this.range.from);
-        const height = Math.min(
-            this.panel.offsetHeight || MAX_HEIGHT,
-            MAX_HEIGHT,
-        );
+        const coords = this.editor.view.coordsAtPos(this.range.from)
+        const height = Math.min(this.panel.offsetHeight || MAX_HEIGHT, MAX_HEIGHT)
 
         // Below the line by default, above it when the line is too close to the bottom -
         // the menu opens where there is room for it rather than where it is asked to.
-        const below = coords.bottom + GAP;
-        const fitsBelow = below + height + MARGIN <= window.innerHeight;
-        const top = fitsBelow
-            ? below
-            : Math.max(MARGIN, coords.top - GAP - height);
+        const below = coords.bottom + GAP
+        const fitsBelow = below + height + MARGIN <= window.innerHeight
+        const top = fitsBelow ? below : Math.max(MARGIN, coords.top - GAP - height)
 
         // The right edge is only worth avoiding while there is room to avoid it: on a window
         // narrower than the panel the inner term goes negative, and clamping to it would
         // push the menu off the left of the screen instead.
-        const left = Math.max(
-            MARGIN,
-            Math.min(coords.left, window.innerWidth - WIDTH - MARGIN),
-        );
+        const left = Math.max(MARGIN, Math.min(coords.left, window.innerWidth - WIDTH - MARGIN))
 
-        this.panel.style.left = `${left}px`;
-        this.panel.style.top = `${top}px`;
+        this.panel.style.left = `${left}px`
+        this.panel.style.top = `${top}px`
     }
 
     move(offset) {
         if (this.items.length === 0) {
-            return;
+            return
         }
 
-        this.active =
-            (this.active + offset + this.items.length) % this.items.length;
-        this.paint();
+        this.active = (this.active + offset + this.items.length) % this.items.length
+        this.paint()
     }
 
     choose(index) {
-        const item = this.items[index];
+        const item = this.items[index]
 
         if (!item) {
-            return;
+            return
         }
 
-        const range = this.range;
-        const element = this.editor.options.element;
+        const range = this.range
+        const element = this.editor.options.element
 
-        this.close();
+        this.close()
 
         // The typed `/query` goes first, so the command acts on the block as it will be
         // rather than on one with a stray word in it.
-        this.editor.chain().focus().deleteRange(range).run();
+        this.editor.chain().focus().deleteRange(range).run()
 
         // A tick later: handlers read `editorSelection`, which the Alpine component keeps
         // in step with the editor through its own listener, and that listener has not run
         // yet at this point in the transaction.
-        setTimeout(() => this.run(item, element), 0);
+        setTimeout(() => this.run(item, element), 0)
     }
 
     /**
@@ -383,117 +354,109 @@ class SlashMenu {
      * which is why the menu asks it rather than reimplementing any command.
      */
     run(item, element) {
-        const Alpine = window.Alpine;
+        const Alpine = window.Alpine
 
         if (!Alpine?.evaluate) {
-            console.error(
-                'The advanced rich editor slash menu needs Alpine to run a command.',
-            );
+            console.error('The advanced rich editor slash menu needs Alpine to run a command.')
 
-            return;
+            return
         }
 
         try {
             // Some handlers anchor a popup to the element that was clicked. There was no
             // click, so the editor stands in for it. Extra variables go in as `scope`: that is
             // the shape Alpine's evaluator takes, and a bare `{ $event }` reaches nothing.
-            Alpine.evaluate(element, item.handler, {
-                scope: { $event: { currentTarget: element } },
-            });
+            Alpine.evaluate(element, item.handler, { scope: { $event: { currentTarget: element } } })
         } catch (error) {
-            console.error(
-                `The advanced rich editor could not run [${item.name}]:`,
-                error,
-            );
+            console.error(`The advanced rich editor could not run [${item.name}]:`, error)
         }
     }
 
     close() {
         if (!this.panel) {
-            return;
+            return
         }
 
-        document.removeEventListener('mousedown', this.onOutsideClick, true);
-        this.panel.remove();
-        this.panel = null;
-        this.list = null;
-        this.items = [];
-        this.range = null;
+        document.removeEventListener('mousedown', this.onOutsideClick, true)
+        this.panel.remove()
+        this.panel = null
+        this.list = null
+        this.items = []
+        this.range = null
     }
 
     handleKeyDown(event) {
         if (!this.isOpen) {
-            return false;
+            return false
         }
 
         if (event.key === 'Escape') {
-            this.dismissed = true;
-            this.close();
+            this.dismissed = true
+            this.close()
 
-            return true;
+            return true
         }
 
         if (event.key === 'ArrowDown') {
-            this.move(1);
+            this.move(1)
 
-            return true;
+            return true
         }
 
         if (event.key === 'ArrowUp') {
-            this.move(-1);
+            this.move(-1)
 
-            return true;
+            return true
         }
 
         if (event.key === 'Enter' || event.key === 'Tab') {
             if (this.items.length === 0) {
-                return false;
+                return false
             }
 
-            this.choose(this.active);
+            this.choose(this.active)
 
-            return true;
+            return true
         }
 
-        return false;
+        return false
     }
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
 
     if (!tiptap || !pmState) {
         console.error(
             'The advanced rich editor slash menu needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
-    const { Plugin, PluginKey } = pmState;
+    const { Extension } = tiptap
+    const { Plugin, PluginKey } = pmState
 
     return Extension.create({
         name: 'arteSlashMenu',
 
         addProseMirrorPlugins() {
-            const editor = this.editor;
-            const menu = new SlashMenu(editor);
+            const editor = this.editor
+            const menu = new SlashMenu(editor)
 
             return [
                 new Plugin({
                     key: new PluginKey('arteSlashMenu'),
                     props: {
-                        handleKeyDown: (_view, event) =>
-                            menu.handleKeyDown(event),
+                        handleKeyDown: (_view, event) => menu.handleKeyDown(event),
                     },
                     view: () => ({
                         update: () => menu.update(),
                         destroy: () => menu.close(),
                     }),
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

@@ -42,27 +42,27 @@ export const TYPOGRAPHY = {
         closeSingle: '’',
         dash: '—',
     },
-};
+}
 
-TYPOGRAPHY.default = TYPOGRAPHY.en;
+TYPOGRAPHY.default = TYPOGRAPHY.en
 
 /** Every language writes an elision with the same mark, whichever quotes it uses. */
-const APOSTROPHE = '’';
+const APOSTROPHE = '’'
 
-const ELLIPSIS = '…';
+const ELLIPSIS = '…'
 
 // Where a quotation may begin: nothing before it, whitespace, or something that opens.
-const BEFORE_AN_OPENING = /[\s([{<„“‘‚«‹—–]$/u;
+const BEFORE_AN_OPENING = /[\s([{<„“‘‚«‹—–]$/u
 
 // What a single quote follows when it is shortening a word rather than closing a quotation:
 // `geht's`, `don't`, `the 90's`, `'89`.
-const A_SHORTENED_WORD = /[\p{L}\p{N}]$/u;
+const A_SHORTENED_WORD = /[\p{L}\p{N}]$/u
 
 /**
  * Two hyphens straight after a word - `9--17`, `word--word` - set as the second is typed.
  * Something has to stand in front of them, so a line opening with `--` is left alone.
  */
-export const DASH_AFTER_A_WORD = /(?<=\S)--$/u;
+export const DASH_AFTER_A_WORD = /(?<=\S)--$/u
 
 /**
  * Two hyphens standing between spaces after a word, which is how a German Gedankenstrich is
@@ -71,26 +71,24 @@ export const DASH_AFTER_A_WORD = /(?<=\S)--$/u;
  * in a sentence is not a dash. A non-breaking space counts as a space and is kept, since
  * whoever typed one before a dash meant it.
  */
-export const DASH_BETWEEN_SPACES = /(?<=\S)([  ])--([  ])$/u;
+export const DASH_BETWEEN_SPACES = /(?<=\S)([  ])--([  ])$/u
 
 /**
  * The table for a locale, however it is spelled. `app()->getLocale()` answers `de_DE` as
  * readily as `de`, and a browser says `de-AT`; only the language in front matters here.
  */
 export function typographyFor(language) {
-    if (!language) {
-        return TYPOGRAPHY.default;
+    if (! language) {
+        return TYPOGRAPHY.default
     }
 
-    const tag = String(language).toLowerCase().split(/[-_]/)[0];
+    const tag = String(language).toLowerCase().split(/[-_]/)[0]
 
-    return TYPOGRAPHY[tag] ?? TYPOGRAPHY.default;
+    return TYPOGRAPHY[tag] ?? TYPOGRAPHY.default
 }
 
 export function doubleQuoteFor(before, table) {
-    return BEFORE_AN_OPENING.test(before) || before === ''
-        ? table.open
-        : table.close;
+    return BEFORE_AN_OPENING.test(before) || before === '' ? table.open : table.close
 }
 
 /**
@@ -108,30 +106,28 @@ export function doubleQuoteFor(before, table) {
  */
 export function singleQuoteFor(before, table) {
     if (hasAnUnclosedQuotation(before, table)) {
-        return table.closeSingle;
+        return table.closeSingle
     }
 
     if (A_SHORTENED_WORD.test(before)) {
-        return APOSTROPHE;
+        return APOSTROPHE
     }
 
-    return BEFORE_AN_OPENING.test(before) || before === ''
-        ? table.openSingle
-        : table.closeSingle;
+    return BEFORE_AN_OPENING.test(before) || before === '' ? table.openSingle : table.closeSingle
 }
 
 function hasAnUnclosedQuotation(before, table) {
-    let depth = 0;
+    let depth = 0
 
     for (const character of before) {
         if (character === table.openSingle) {
-            depth++;
+            depth++
         } else if (character === table.closeSingle && depth > 0) {
-            depth--;
+            depth--
         }
     }
 
-    return depth > 0;
+    return depth > 0
 }
 
 /*
@@ -142,10 +138,10 @@ function hasAnUnclosedQuotation(before, table) {
  * to TipTap.
  */
 
-const SETTINGS = 'arteTypography';
+const SETTINGS = 'arteTypography'
 
 export default () => {
-    const { Extension, InputRule } = window.FilamentRichEditor.tiptap.core;
+    const { Extension, InputRule } = window.FilamentRichEditor.tiptap.core
 
     return Extension.create({
         name: 'arteTypography',
@@ -155,25 +151,20 @@ export default () => {
             // fallback, which matters because `addInputRules()` is called first: the rules
             // are built once and must therefore read the table when they fire rather than
             // when they are made.
-            return { table: TYPOGRAPHY.default };
+            return { table: TYPOGRAPHY.default }
         },
 
         onCreate() {
-            const element = this.editor.options.element;
+            const element = this.editor.options.element
 
             try {
-                const settings = JSON.parse(
-                    element.dataset[SETTINGS] ?? 'null',
-                );
+                const settings = JSON.parse(element.dataset[SETTINGS] ?? 'null')
 
                 if (settings) {
-                    this.storage.table = settings;
+                    this.storage.table = settings
                 }
             } catch (error) {
-                console.error(
-                    'The advanced rich editor could not read its typography settings:',
-                    error,
-                );
+                console.error('The advanced rich editor could not read its typography settings:', error)
             }
         },
 
@@ -201,17 +192,17 @@ export default () => {
                             choose(match[1], this.storage.table),
                             range.to,
                             range.to,
-                        );
+                        )
                     },
-                });
+                })
 
             const replaceWith = (find, character) =>
                 new InputRule({
                     find,
                     handler: ({ state, range }) => {
-                        state.tr.insertText(character(), range.from, range.to);
+                        state.tr.insertText(character(), range.from, range.to)
                     },
-                });
+                })
 
             return [
                 quote('"', doubleQuoteFor),
@@ -228,10 +219,10 @@ export default () => {
                             `${match[1]}${this.storage.table.dash}${match[2]}`,
                             range.from,
                             range.to,
-                        );
+                        )
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

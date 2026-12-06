@@ -13,7 +13,7 @@
  */
 
 /** Mirrors `Nodes/LinkPreview::*_LENGTH`. */
-export const LENGTHS = { title: 200, description: 300, site: 80, icon: 16384 };
+export const LENGTHS = { title: 200, description: 300, site: 80, icon: 16384 }
 
 /** Mirrors `Nodes/LinkPreview::ICON_TYPES`. */
 export const ICON_TYPES = [
@@ -24,7 +24,7 @@ export const ICON_TYPES = [
     'image/x-icon',
     'image/vnd.microsoft.icon',
     'image/svg+xml',
-];
+]
 
 /** Mirrors the inline styles on `Nodes/LinkPreview`. */
 export const STYLES = {
@@ -34,7 +34,7 @@ export const STYLES = {
         'display: -webkit-box; margin: 0; overflow: hidden; font-size: 0.875rem; line-height: 1.4; opacity: 0.75; -webkit-box-orient: vertical; -webkit-line-clamp: 2;',
     site: 'display: flex; align-items: center; gap: 0.375rem; margin: 0.25rem 0 0; font-size: 0.75rem; line-height: 1.2; opacity: 0.6;',
     icon: 'flex: 0 0 auto; width: 1rem; height: 1rem; margin: 0;',
-};
+}
 
 /**
  * Whether a string holds whitespace or a control character - the two things a scheme can hide
@@ -43,95 +43,88 @@ export const STYLES = {
  */
 const hidden = (value) => {
     for (const character of value) {
-        const code = character.codePointAt(0);
+        const code = character.codePointAt(0)
 
         if (code <= 0x20 || code === 0x7f) {
-            return true;
+            return true
         }
     }
 
-    return false;
-};
+    return false
+}
 
 /** Mirrors `Nodes/LinkPreview::href`: a page on the web, and nothing a browser would run. */
 export const previewHref = (href) => {
     if (typeof href !== 'string') {
-        return null;
+        return null
     }
 
-    const trimmed = href.trim();
+    const trimmed = href.trim()
 
     // A control character or a space inside the scheme is how `java\nscript:` gets past a
     // check that only reads the front of the string.
     if (hidden(trimmed)) {
-        return null;
+        return null
     }
 
     // Spelled out the way PHP's `parse_url()` needs to find a host. The browser's parser is
     // kinder - it reads `https:example.com` and `https:\\example.com` as addresses - and a card
     // the editor drew from one was dropped by the server on the next save.
     if (!/^https?:\/\//i.test(trimmed)) {
-        return null;
+        return null
     }
 
-    let url;
+    let url
 
     try {
-        url = new URL(trimmed);
+        url = new URL(trimmed)
     } catch {
-        return null;
+        return null
     }
 
-    return ['http:', 'https:'].includes(url.protocol) && url.hostname !== ''
-        ? trimmed
-        : null;
-};
+    return ['http:', 'https:'].includes(url.protocol) && url.hostname !== '' ? trimmed : null
+}
 
 /** Mirrors `Nodes/LinkPreview::text`: one line, cut to a length, or null where nothing is left. */
 export const previewText = (text, length) => {
     if (typeof text !== 'string') {
-        return null;
+        return null
     }
 
-    const line = text.replace(/\s+/gu, ' ').trim();
+    const line = text.replace(/\s+/gu, ' ').trim()
 
     if (line === '') {
-        return null;
+        return null
     }
 
-    const characters = [...line];
+    const characters = [...line]
 
-    return characters.length <= length
-        ? line
-        : `${characters.slice(0, length).join('').trimEnd()}…`;
-};
+    return characters.length <= length ? line : `${characters.slice(0, length).join('').trimEnd()}…`
+}
 
 /** Mirrors `Nodes/LinkPreview::site`: the name given, or the host without `www.`. */
 export const previewSite = (site, href) =>
-    previewText(site, LENGTHS.site) ??
-    new URL(href).hostname.replace(/^www\./iu, '');
+    previewText(site, LENGTHS.site) ?? new URL(href).hostname.replace(/^www\./iu, '')
 
 /** Mirrors `Nodes/LinkPreview::icon`: a small picture in a `data:` address, and nothing else. */
 export const previewIcon = (icon) => {
     if (typeof icon !== 'string' || icon.length > LENGTHS.icon) {
-        return null;
+        return null
     }
 
-    const match = /^data:([a-z0-9.+/-]+);base64,[A-Za-z0-9+/]+={0,2}$/iu.exec(
-        icon,
-    );
+    const match = /^data:([a-z0-9.+/-]+);base64,[A-Za-z0-9+/]+={0,2}$/iu.exec(icon)
 
-    return match && ICON_TYPES.includes(match[1].toLowerCase()) ? icon : null;
-};
+    return match && ICON_TYPES.includes(match[1].toLowerCase()) ? icon : null
+}
 
 /**
  * The card's parts, or null where there is no page to point at.
  */
 export const linkPreview = (attrs) => {
-    const href = previewHref(attrs?.href);
+    const href = previewHref(attrs?.href)
 
     if (href === null) {
-        return null;
+        return null
     }
 
     return {
@@ -146,24 +139,23 @@ export const linkPreview = (attrs) => {
             href,
             style: STYLES.card,
         },
-    };
-};
+    }
+}
 
-const partOf = (element, name) =>
-    element.querySelector(`.fi-arte-link-preview-${name}`);
+const partOf = (element, name) => element.querySelector(`.fi-arte-link-preview-${name}`)
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor link card extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, mergeAttributes } = tiptap;
+    const { Node, mergeAttributes } = tiptap
 
     return Node.create({
         name: 'linkPreview',
@@ -180,46 +172,31 @@ export default () => {
             return {
                 href: {
                     default: null,
-                    parseHTML: (element) =>
-                        previewHref(element.getAttribute('href')),
+                    parseHTML: (element) => previewHref(element.getAttribute('href')),
                     renderHTML: () => ({}),
                 },
                 title: {
                     default: null,
-                    parseHTML: (element) =>
-                        previewText(
-                            partOf(element, 'title')?.textContent,
-                            LENGTHS.title,
-                        ),
+                    parseHTML: (element) => previewText(partOf(element, 'title')?.textContent, LENGTHS.title),
                     renderHTML: () => ({}),
                 },
                 description: {
                     default: null,
                     parseHTML: (element) =>
-                        previewText(
-                            partOf(element, 'description')?.textContent,
-                            LENGTHS.description,
-                        ),
+                        previewText(partOf(element, 'description')?.textContent, LENGTHS.description),
                     renderHTML: () => ({}),
                 },
                 site: {
                     default: null,
-                    parseHTML: (element) =>
-                        previewText(
-                            partOf(element, 'site')?.textContent,
-                            LENGTHS.site,
-                        ),
+                    parseHTML: (element) => previewText(partOf(element, 'site')?.textContent, LENGTHS.site),
                     renderHTML: () => ({}),
                 },
                 icon: {
                     default: null,
-                    parseHTML: (element) =>
-                        previewIcon(
-                            partOf(element, 'icon')?.getAttribute('src'),
-                        ),
+                    parseHTML: (element) => previewIcon(partOf(element, 'icon')?.getAttribute('src')),
                     renderHTML: () => ({}),
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -229,43 +206,30 @@ export default () => {
                     // Above the link mark, which takes the same `<a>` by its `href`: ProseMirror
                     // asks marks before nodes at equal priority - see `file-card.js`.
                     priority: 60,
-                    getAttrs: (element) =>
-                        previewHref(element.getAttribute('href')) === null
-                            ? false
-                            : null,
+                    getAttrs: (element) => (previewHref(element.getAttribute('href')) === null ? false : null),
                 },
-            ];
+            ]
         },
 
         renderHTML({ node }) {
-            const card = linkPreview(node.attrs);
+            const card = linkPreview(node.attrs)
 
             // Nothing to point at. The PHP half drops the node on its way to a reader.
             if (card === null) {
-                return ['a', { 'data-type': 'link-preview' }];
+                return ['a', { 'data-type': 'link-preview' }]
             }
 
             // The spaces between the parts are separators - see `Nodes/LinkPreview::renderHTML()`.
             return [
                 'a',
                 mergeAttributes(card.attributes),
-                [
-                    'span',
-                    {
-                        class: 'fi-arte-link-preview-title',
-                        style: STYLES.title,
-                    },
-                    card.title,
-                ],
+                ['span', { class: 'fi-arte-link-preview-title', style: STYLES.title }, card.title],
                 ...(card.description
                     ? [
                           ' ',
                           [
                               'span',
-                              {
-                                  class: 'fi-arte-link-preview-description',
-                                  style: STYLES.description,
-                              },
+                              { class: 'fi-arte-link-preview-description', style: STYLES.description },
                               card.description,
                           ],
                       ]
@@ -293,7 +257,7 @@ export default () => {
                         : []),
                     card.site,
                 ],
-            ];
+            ]
         },
 
         /**
@@ -303,57 +267,55 @@ export default () => {
          */
         addNodeView() {
             return ({ node }) => {
-                const dom = document.createElement('a');
-                const card = linkPreview(node.attrs);
+                const dom = document.createElement('a')
+                const card = linkPreview(node.attrs)
 
-                dom.className = 'fi-arte-link-preview';
-                dom.dataset.type = 'link-preview';
-                dom.contentEditable = 'false';
-                dom.addEventListener('click', (event) =>
-                    event.preventDefault(),
-                );
+                dom.className = 'fi-arte-link-preview'
+                dom.dataset.type = 'link-preview'
+                dom.contentEditable = 'false'
+                dom.addEventListener('click', (event) => event.preventDefault())
 
                 if (card === null) {
-                    return { dom };
+                    return { dom }
                 }
 
                 for (const [name, value] of Object.entries(card.attributes)) {
-                    dom.setAttribute(name, value);
+                    dom.setAttribute(name, value)
                 }
 
                 const part = (name, text) => {
-                    const element = document.createElement('span');
-                    element.className = `fi-arte-link-preview-${name}`;
-                    element.setAttribute('style', STYLES[name]);
-                    element.textContent = text ?? '';
+                    const element = document.createElement('span')
+                    element.className = `fi-arte-link-preview-${name}`
+                    element.setAttribute('style', STYLES[name])
+                    element.textContent = text ?? ''
 
-                    return element;
-                };
+                    return element
+                }
 
-                dom.append(part('title', card.title));
+                dom.append(part('title', card.title))
 
                 if (card.description) {
-                    dom.append(part('description', card.description));
+                    dom.append(part('description', card.description))
                 }
 
-                const site = part('site', card.site);
+                const site = part('site', card.site)
 
                 if (card.icon) {
-                    const icon = document.createElement('img');
-                    icon.className = 'fi-arte-link-preview-icon';
-                    icon.src = card.icon;
-                    icon.setAttribute('role', 'presentation');
-                    icon.alt = '';
-                    icon.width = 16;
-                    icon.height = 16;
-                    icon.setAttribute('style', STYLES.icon);
-                    site.prepend(icon);
+                    const icon = document.createElement('img')
+                    icon.className = 'fi-arte-link-preview-icon'
+                    icon.src = card.icon
+                    icon.setAttribute('role', 'presentation')
+                    icon.alt = ''
+                    icon.width = 16
+                    icon.height = 16
+                    icon.setAttribute('style', STYLES.icon)
+                    site.prepend(icon)
                 }
 
-                dom.append(site);
+                dom.append(site)
 
-                return { dom };
-            };
+                return { dom }
+            }
         },
 
         addCommands() {
@@ -361,11 +323,8 @@ export default () => {
                 setLinkPreview:
                     (attributes) =>
                     ({ commands }) =>
-                        commands.insertContent({
-                            type: this.name,
-                            attrs: attributes,
-                        }),
-            };
+                        commands.insertContent({ type: this.name, attrs: attributes }),
+            }
         },
-    });
-};
+    })
+}

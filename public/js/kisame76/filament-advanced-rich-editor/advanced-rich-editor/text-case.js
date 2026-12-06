@@ -19,27 +19,25 @@
  */
 
 /** In the order `Shift+F3` walks them. */
-export const CASE_MODES = ['sentence', 'lower', 'upper'];
+export const CASE_MODES = ['sentence', 'lower', 'upper']
 
-const TERMINATORS = new Set(['.', '!', '?', '…', '。', '！', '？']);
+const TERMINATORS = new Set(['.', '!', '?', '…', '。', '！', '？'])
 
 // Characters a sentence may open with without having started yet. Whitespace, and the marks
 // that come before the first word rather than counting as it. A digit is deliberately not
 // here: "3 things happened" has begun, it just did not begin with a letter.
-const BEFORE_THE_FIRST_WORD = /[\s"'«»„“‘([{]/u;
+const BEFORE_THE_FIRST_WORD = /[\s"'«»„“‘([{]/u
 
-const LETTER = /\p{L}/u;
+const LETTER = /\p{L}/u
 
 /**
  * The next mode in the cycle. Anything unrecognised - including nothing at all, which is
  * what the first press hands in - starts at the beginning.
  */
 export function nextCaseMode(current) {
-    const index = CASE_MODES.indexOf(current);
+    const index = CASE_MODES.indexOf(current)
 
-    return index === -1
-        ? CASE_MODES[0]
-        : CASE_MODES[(index + 1) % CASE_MODES.length];
+    return index === -1 ? CASE_MODES[0] : CASE_MODES[(index + 1) % CASE_MODES.length]
 }
 
 /**
@@ -53,46 +51,46 @@ export function nextCaseMode(current) {
  */
 export function applyCase(text, mode, atSentenceStart = true) {
     if (mode === 'upper') {
-        return { text: text.toUpperCase(), atSentenceStart };
+        return { text: text.toUpperCase(), atSentenceStart }
     }
 
     if (mode === 'lower') {
-        return { text: text.toLowerCase(), atSentenceStart };
+        return { text: text.toLowerCase(), atSentenceStart }
     }
 
-    let start = atSentenceStart;
-    let out = '';
+    let start = atSentenceStart
+    let out = ''
 
     for (let index = 0; index < text.length; index++) {
-        const character = text[index];
+        const character = text[index]
 
         if (LETTER.test(character)) {
-            const lowered = character.toLowerCase();
+            const lowered = character.toLowerCase()
 
-            out += start ? lowered.toUpperCase() : lowered;
-            start = false;
+            out += start ? lowered.toUpperCase() : lowered
+            start = false
 
-            continue;
+            continue
         }
 
-        out += character.toLowerCase();
+        out += character.toLowerCase()
 
         if (TERMINATORS.has(character)) {
             // Only when something follows it that a sentence could end before. Without this,
             // `readme.md` and `1.5` each begin a sentence in the middle of themselves.
-            const next = text[index + 1];
+            const next = text[index + 1]
 
-            start = next === undefined || /\s/u.test(next);
+            start = next === undefined || /\s/u.test(next)
 
-            continue;
+            continue
         }
 
         if (!BEFORE_THE_FIRST_WORD.test(character)) {
-            start = false;
+            start = false
         }
     }
 
-    return { text: out, atSentenceStart: start };
+    return { text: out, atSentenceStart: start }
 }
 
 /**
@@ -111,44 +109,44 @@ export function applyCase(text, mode, atSentenceStart = true) {
  */
 export function caseEditsIn(doc, from, to, mode) {
     if (from >= to) {
-        return [];
+        return []
     }
 
-    const edits = [];
+    const edits = []
 
     // A selection opens a sentence: whatever stands before it is not part of what is being
     // changed, so there is nothing to continue.
-    let atSentenceStart = true;
+    let atSentenceStart = true
 
     doc.nodesBetween(from, to, (node, position) => {
         if (!node.isText) {
             if (node.isBlock) {
-                atSentenceStart = true;
+                atSentenceStart = true
             }
 
-            return;
+            return
         }
 
-        const start = Math.max(from, position);
-        const end = Math.min(to, position + node.text.length);
+        const start = Math.max(from, position)
+        const end = Math.min(to, position + node.text.length)
 
         if (start >= end) {
-            return;
+            return
         }
 
-        const slice = node.text.slice(start - position, end - position);
-        const result = applyCase(slice, mode, atSentenceStart);
+        const slice = node.text.slice(start - position, end - position)
+        const result = applyCase(slice, mode, atSentenceStart)
 
-        atSentenceStart = result.atSentenceStart;
+        atSentenceStart = result.atSentenceStart
 
         // A node the mode leaves alone is left alone, so that a document already in the
         // right case is not rewritten into an undo step that changed nothing.
         if (result.text !== slice) {
-            edits.push({ from: start, to: end, text: result.text });
+            edits.push({ from: start, to: end, text: result.text })
         }
-    });
+    })
 
-    return edits.reverse();
+    return edits.reverse()
 }
 
 /*
@@ -160,8 +158,8 @@ export function caseEditsIn(doc, from, to, mode) {
  */
 
 export default () => {
-    const { Extension } = window.FilamentRichEditor.tiptap.core;
-    const { TextSelection } = window.FilamentRichEditor.tiptap.pmState;
+    const { Extension } = window.FilamentRichEditor.tiptap.core
+    const { TextSelection } = window.FilamentRichEditor.tiptap.pmState
 
     return Extension.create({
         name: 'arteTextCase',
@@ -173,7 +171,7 @@ export default () => {
                 // one", not "carry on from whatever the last word ended up as".
                 lastMode: null,
                 lastAt: null,
-            };
+            }
         },
 
         addCommands() {
@@ -189,16 +187,16 @@ export default () => {
              * written without `dispatch`, which is how a command is told it is really running.
              */
             const applyTo = (tr, dispatch, mode) => {
-                const { from, to } = tr.selection;
-                const doc = tr.doc;
+                const { from, to } = tr.selection
+                const doc = tr.doc
 
-                const edits = caseEditsIn(doc, from, to, mode);
+                const edits = caseEditsIn(doc, from, to, mode)
 
                 if (!dispatch || edits.length === 0) {
                     // Still a success where there is nothing to write: the selection is already
                     // in that case, and reporting failure would let the key fall through to
                     // the browser.
-                    return true;
+                    return true
                 }
 
                 for (const edit of edits) {
@@ -206,85 +204,79 @@ export default () => {
                     // to infer. `insertText()` reads them off the position, and a position
                     // that sits exactly between two differently marked nodes is the one case
                     // where that answers with the wrong node's marks.
-                    const node = doc.nodeAt(edit.from);
+                    const node = doc.nodeAt(edit.from)
 
                     tr.replaceWith(
                         edit.from,
                         edit.to,
-                        doc.type.schema.text(
-                            edit.text,
-                            node ? node.marks : null,
-                        ),
-                    );
+                        doc.type.schema.text(edit.text, node ? node.marks : null),
+                    )
                 }
 
                 // One transaction, so one step in the undo chain. Without the selection being
                 // put back, it collapses to the caret - and the second press of the cycle
                 // would then have nothing to work on.
                 const grew = edits.reduce(
-                    (total, edit) =>
-                        total + edit.text.length - (edit.to - edit.from),
+                    (total, edit) => total + edit.text.length - (edit.to - edit.from),
                     0,
-                );
+                )
 
-                tr.setSelection(TextSelection.create(tr.doc, from, to + grew));
+                tr.setSelection(TextSelection.create(tr.doc, from, to + grew))
 
-                return true;
-            };
+                return true
+            }
 
             return {
                 setTextCase:
                     (mode) =>
                     ({ tr, dispatch, editor }) => {
                         if (tr.selection.empty) {
-                            return false;
+                            return false
                         }
 
                         if (dispatch) {
-                            editor.storage.arteTextCase.lastMode = mode;
-                            editor.storage.arteTextCase.lastAt = null;
+                            editor.storage.arteTextCase.lastMode = mode
+                            editor.storage.arteTextCase.lastAt = null
                         }
 
-                        return applyTo(tr, dispatch, mode);
+                        return applyTo(tr, dispatch, mode)
                     },
 
                 cycleTextCase:
                     () =>
                     ({ tr, dispatch, editor }) => {
-                        const { from, to, empty } = tr.selection;
+                        const { from, to, empty } = tr.selection
 
                         if (empty) {
-                            return false;
+                            return false
                         }
 
                         if (!dispatch) {
-                            return true;
+                            return true
                         }
 
-                        const storage = editor.storage.arteTextCase;
-                        const at = `${from}:${to}`;
-                        const mode = nextCaseMode(
-                            storage.lastAt === at ? storage.lastMode : null,
-                        );
+                        const storage = editor.storage.arteTextCase
+                        const at = `${from}:${to}`
+                        const mode = nextCaseMode(storage.lastAt === at ? storage.lastMode : null)
 
-                        storage.lastMode = mode;
+                        storage.lastMode = mode
 
-                        applyTo(tr, dispatch, mode);
+                        applyTo(tr, dispatch, mode)
 
                         // The selection may have grown, so the next press has to recognise
                         // the same selection under its new measurements.
-                        storage.lastAt = `${tr.selection.from}:${tr.selection.to}`;
+                        storage.lastAt = `${tr.selection.from}:${tr.selection.to}`
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
 
         addKeyboardShortcuts() {
             // What Word binds it to, and free in a browser.
             return {
                 'Shift-F3': () => this.editor.commands.cycleTextCase(),
-            };
+            }
         },
-    });
-};
+    })
+}

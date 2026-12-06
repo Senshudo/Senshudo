@@ -36,14 +36,14 @@ const CLASSES = {
     grid: 'fi-arte-emoji-grid',
     empty: 'fi-arte-emoji-empty',
     item: 'fi-arte-emoji-item',
-};
+}
 
-const WIDTH = 22 * 16;
+const WIDTH = 22 * 16
 
-const RECENT_KEY = 'arte-emoji-recent';
+const RECENT_KEY = 'arte-emoji-recent'
 
-let shell = null;
-let shellPromise = null;
+let shell = null
+let shellPromise = null
 
 /**
  * The shell, loaded once per page. The URL is derived from this module's own so the two
@@ -52,58 +52,51 @@ let shellPromise = null;
  */
 function loadShell() {
     if (!shellPromise) {
-        const here = new URL(import.meta.url);
-        const url = new URL('./glyph-picker.js', here);
+        const here = new URL(import.meta.url)
+        const url = new URL('./glyph-picker.js', here)
 
-        url.search = here.search;
+        url.search = here.search
 
         shellPromise = import(url.href)
             .then((module) => (shell = module))
             .catch((error) => {
-                console.error(
-                    'The advanced rich editor could not load its glyph picker:',
-                    error,
-                );
+                console.error('The advanced rich editor could not load its glyph picker:', error)
 
-                shellPromise = null;
+                shellPromise = null
 
-                return null;
-            });
+                return null
+            })
     }
 
-    return shellPromise;
+    return shellPromise
 }
 
-let load = null;
+let load = null
 
 function loadEmojis() {
     if (!load) {
-        load = shell.dataLoader(
-            import.meta.url,
-            './emoji-data.js',
-            'emoji list',
-        );
+        load = shell.dataLoader(import.meta.url, './emoji-data.js', 'emoji list')
     }
 
-    return load();
+    return load()
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor emoji extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     // Warmed as soon as the extension loads, so the first press of the button opens rather
     // than waits. The list itself is not: that one is the 60 KB.
-    loadShell();
+    loadShell()
 
     return Extension.create({
         name: 'arteEmoji',
@@ -130,17 +123,13 @@ export default () => {
                                 width: WIDTH,
                                 load: loadEmojis,
                                 onPick: (target, emoji) =>
-                                    target
-                                        .chain()
-                                        .focus()
-                                        .insertEmoji(emoji)
-                                        .run(),
+                                    target.chain().focus().insertEmoji(emoji).run(),
                             }),
-                        );
+                        )
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
-    });
-};
+    })
+}

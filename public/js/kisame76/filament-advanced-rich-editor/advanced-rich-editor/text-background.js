@@ -16,23 +16,23 @@
  * sanitiser allow list.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor text background extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Mark, mergeAttributes } = tiptap;
+    const { Mark, mergeAttributes } = tiptap
 
     return Mark.create({
         name: 'textBackground',
 
         addOptions() {
-            return { HTMLAttributes: {} };
+            return { HTMLAttributes: {} }
         },
 
         addAttributes() {
@@ -51,7 +51,7 @@ export default () => {
                               }
                             : {},
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -62,7 +62,7 @@ export default () => {
                     tag: 'mark[data-color]',
                     priority: 51,
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -70,7 +70,7 @@ export default () => {
                 'mark',
                 mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
@@ -84,7 +84,7 @@ export default () => {
                     () =>
                     ({ commands }) =>
                         commands.unsetMark(this.name),
-            };
+            }
         },
-    });
-};
+    })
+}

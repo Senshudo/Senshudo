@@ -24,22 +24,22 @@
  * two of them there would be two things claiming to be the thing you just clicked.
  */
 
-const HEIGHT = 320;
-const MIN_HEIGHT = 200;
-const MARGIN = 8;
-const RESULT_LIMIT = 180;
-const RECENT_LIMIT = 32;
-const RECENT = 'recent';
+const HEIGHT = 320
+const MIN_HEIGHT = 200
+const MARGIN = 8
+const RESULT_LIMIT = 180
+const RECENT_LIMIT = 32
+const RECENT = 'recent'
 
-let popup = null;
-let anchorRect = null;
-let anchorElement = null;
-let editorElement = null;
-let drag = null;
-let preferredWidth = 0;
+let popup = null
+let anchorRect = null
+let anchorElement = null
+let editorElement = null
+let drag = null
+let preferredWidth = 0
 
 /** Which picker the open popup belongs to, so a second click on its own button closes it. */
-let openPicker = null;
+let openPicker = null
 
 /**
  * The characters last picked, newest first. Kept in `localStorage` because they belong to
@@ -48,24 +48,19 @@ let openPicker = null;
  */
 function readRecent(key) {
     try {
-        const stored = JSON.parse(window.localStorage.getItem(key) ?? '[]');
+        const stored = JSON.parse(window.localStorage.getItem(key) ?? '[]')
 
-        return Array.isArray(stored)
-            ? stored.filter((entry) => typeof entry === 'string')
-            : [];
+        return Array.isArray(stored) ? stored.filter((entry) => typeof entry === 'string') : []
     } catch {
-        return [];
+        return []
     }
 }
 
 function remember(key, value) {
     try {
-        const recent = [
-            value,
-            ...readRecent(key).filter((entry) => entry !== value),
-        ].slice(0, RECENT_LIMIT);
+        const recent = [value, ...readRecent(key).filter((entry) => entry !== value)].slice(0, RECENT_LIMIT)
 
-        window.localStorage.setItem(key, JSON.stringify(recent));
+        window.localStorage.setItem(key, JSON.stringify(recent))
     } catch {
         // Storage can be full or switched off. Losing the history is not worth an error.
     }
@@ -73,41 +68,41 @@ function remember(key, value) {
 
 export function close() {
     if (!popup) {
-        return;
+        return
     }
 
-    document.removeEventListener('pointerdown', onPointerDown, true);
-    document.removeEventListener('keydown', onKeyDown, true);
-    window.removeEventListener('resize', reposition);
+    document.removeEventListener('pointerdown', onPointerDown, true)
+    document.removeEventListener('keydown', onKeyDown, true)
+    window.removeEventListener('resize', reposition)
 
-    endDrag();
+    endDrag()
 
-    popup.remove();
-    popup = null;
-    openPicker = null;
-    anchorRect = null;
-    anchorElement = null;
-    editorElement = null;
+    popup.remove()
+    popup = null
+    openPicker = null
+    anchorRect = null
+    anchorElement = null
+    editorElement = null
 }
 
 function onPointerDown(event) {
     if (!popup || popup.contains(event.target)) {
-        return;
+        return
     }
 
     // A click in the editor is how the next insertion point gets chosen, so it is the one
     // outside click that must not take the picker away.
     if (editorElement?.contains(event.target)) {
-        return;
+        return
     }
 
-    close();
+    close()
 }
 
 function onKeyDown(event) {
     if (event.key === 'Escape') {
-        event.preventDefault();
-        close();
+        event.preventDefault()
+        close()
     }
 }
 
@@ -115,18 +110,18 @@ function reposition() {
     // Once it has been dragged the popup is where someone wanted it, and a window resize is
     // no reason to take that back.
     if (!popup || popup.dataset.dragged) {
-        return;
+        return
     }
 
     // The button that opened the picker is usually inside a dropdown that closed itself on
     // the very same click, so its rect is only trustworthy while it is still on screen.
-    const rect = anchorElement?.getBoundingClientRect();
+    const rect = anchorElement?.getBoundingClientRect()
 
     if (rect?.width) {
-        anchorRect = rect;
+        anchorRect = rect
     }
 
-    position(preferredWidth);
+    position(preferredWidth)
 }
 
 /**
@@ -136,72 +131,68 @@ function reposition() {
  */
 function caretRect(editor) {
     try {
-        const coords = editor.view.coordsAtPos(editor.state.selection.from);
+        const coords = editor.view.coordsAtPos(editor.state.selection.from)
 
-        return { top: coords.top, bottom: coords.bottom, left: coords.left };
+        return { top: coords.top, bottom: coords.bottom, left: coords.left }
     } catch {
-        return null;
+        return null
     }
 }
 
 function startDrag(event) {
-    const box = popup.getBoundingClientRect();
+    const box = popup.getBoundingClientRect()
 
-    drag = { x: event.clientX - box.left, y: event.clientY - box.top };
-    popup.dataset.dragged = '1';
+    drag = { x: event.clientX - box.left, y: event.clientY - box.top }
+    popup.dataset.dragged = '1'
 
-    document.addEventListener('pointermove', onDrag);
-    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('pointermove', onDrag)
+    document.addEventListener('pointerup', endDrag)
 }
 
 function onDrag(event) {
     if (!drag || !popup) {
-        return;
+        return
     }
 
-    const box = popup.getBoundingClientRect();
+    const box = popup.getBoundingClientRect()
 
     // Kept inside the window, or a picker dragged past the edge could not be dragged back.
-    popup.style.left = `${clamp(event.clientX - drag.x, window.innerWidth - box.width)}px`;
-    popup.style.top = `${clamp(event.clientY - drag.y, window.innerHeight - box.height)}px`;
+    popup.style.left = `${clamp(event.clientX - drag.x, window.innerWidth - box.width)}px`
+    popup.style.top = `${clamp(event.clientY - drag.y, window.innerHeight - box.height)}px`
 }
 
 function endDrag() {
-    drag = null;
+    drag = null
 
-    document.removeEventListener('pointermove', onDrag);
-    document.removeEventListener('pointerup', endDrag);
+    document.removeEventListener('pointermove', onDrag)
+    document.removeEventListener('pointerup', endDrag)
 }
 
 function clamp(value, max) {
-    return Math.min(Math.max(MARGIN, value), Math.max(MARGIN, max - MARGIN));
+    return Math.min(Math.max(MARGIN, value), Math.max(MARGIN, max - MARGIN))
 }
 
 function position(preferredWidth) {
-    const width = Math.min(preferredWidth, window.innerWidth - 2 * MARGIN);
+    const width = Math.min(preferredWidth, window.innerWidth - 2 * MARGIN)
 
     // Under the line being written rather than over it: the point of the picker is to put
     // something into that line, so the line has to stay in sight. A short window makes the
     // picker shorter before it makes it jump above the text - going over the line is the
     // last resort, not the first answer.
-    const below = window.innerHeight - anchorRect.bottom - 2 * MARGIN;
-    const above = anchorRect.top - 2 * MARGIN;
+    const below = window.innerHeight - anchorRect.bottom - 2 * MARGIN
+    const above = anchorRect.top - 2 * MARGIN
 
-    const isBelow = below >= MIN_HEIGHT || below >= above;
+    const isBelow = below >= MIN_HEIGHT || below >= above
     const height = Math.max(
         MIN_HEIGHT,
-        Math.min(
-            HEIGHT,
-            isBelow ? below : above,
-            window.innerHeight - 2 * MARGIN,
-        ),
-    );
+        Math.min(HEIGHT, isBelow ? below : above, window.innerHeight - 2 * MARGIN),
+    )
 
-    popup.style.width = `${width}px`;
-    popup.style.height = `${height}px`;
+    popup.style.width = `${width}px`
+    popup.style.height = `${height}px`
 
-    popup.style.top = `${clamp(isBelow ? anchorRect.bottom + MARGIN : anchorRect.top - height - MARGIN, window.innerHeight - height)}px`;
-    popup.style.left = `${clamp(anchorRect.left, window.innerWidth - width)}px`;
+    popup.style.top = `${clamp(isBelow ? anchorRect.bottom + MARGIN : anchorRect.top - height - MARGIN, window.innerHeight - height)}px`
+    popup.style.left = `${clamp(anchorRect.left, window.innerWidth - width)}px`
 }
 
 /**
@@ -209,7 +200,7 @@ function position(preferredWidth) {
  * grinning cat and "cat" alone still finds the whole litter.
  */
 export function matches(name, words) {
-    return words.every((word) => name.includes(word));
+    return words.every((word) => name.includes(word))
 }
 
 /**
@@ -220,97 +211,90 @@ export function search(groups, query, limit = RESULT_LIMIT) {
     const words = String(query ?? '')
         .toLowerCase()
         .split(/\s+/)
-        .filter(Boolean);
+        .filter(Boolean)
 
     if (!words.length) {
-        return null;
+        return null
     }
 
-    const found = [];
+    const found = []
 
     for (const [, entries] of groups) {
         for (const entry of entries) {
             if (matches(entry[1], words)) {
-                found.push(entry);
+                found.push(entry)
             }
 
             if (found.length >= limit) {
-                return found;
+                return found
             }
         }
     }
 
-    return found;
+    return found
 }
 
 function build(editor, groups, options) {
-    const { classes, labels, recentKey, width, onPick } = options;
+    const { classes, labels, recentKey, width, onPick } = options
 
-    const entriesOf = (key) =>
-        groups.find(([group]) => group === key)?.[1] ?? [];
+    const entriesOf = (key) => groups.find(([group]) => group === key)?.[1] ?? []
 
     // Recent picks are stored as bare characters, so the names come back out of the list.
     // The whole row is kept, not just the name: a recent pick has to come back with the
     // stand-in it is drawn by, or the non-breaking space would be a blank button again as
     // soon as somebody used it once.
-    const known = new Map(
-        groups.flatMap(([, entries]) =>
-            entries.map((entry) => [entry[0], entry]),
-        ),
-    );
+    const known = new Map(groups.flatMap(([, entries]) => entries.map((entry) => [entry[0], entry])))
     const recentEntries = () =>
-        readRecent(recentKey).map(
-            (value) => known.get(value) ?? [value, value],
-        );
+        readRecent(recentKey).map((value) => known.get(value) ?? [value, value])
 
-    popup = document.createElement('div');
-    popup.className = classes.popup;
-    popup.setAttribute('role', 'dialog');
-    popup.setAttribute('aria-label', labels.label);
+    popup = document.createElement('div')
+    popup.className = classes.popup
+    popup.setAttribute('role', 'dialog')
+    popup.setAttribute('aria-label', labels.label)
 
-    const header = document.createElement('div');
-    header.className = classes.header;
+    const header = document.createElement('div')
+    header.className = classes.header
 
-    const title = document.createElement('span');
-    title.className = classes.title;
-    title.textContent = labels.label;
+    const title = document.createElement('span')
+    title.className = classes.title
+    title.textContent = labels.label
 
-    const dismiss = document.createElement('button');
-    dismiss.type = 'button';
-    dismiss.className = classes.close;
-    dismiss.title = labels.close;
-    dismiss.setAttribute('aria-label', labels.close);
-    dismiss.innerHTML = labels.closeIcon;
-    dismiss.addEventListener('click', close);
+    const dismiss = document.createElement('button')
+    dismiss.type = 'button'
+    dismiss.className = classes.close
+    dismiss.title = labels.close
+    dismiss.setAttribute('aria-label', labels.close)
+    dismiss.innerHTML = labels.closeIcon
+    dismiss.addEventListener('click', close)
 
     // The bar the picker is titled by is also the one it is moved by, so nothing extra has
     // to be drawn for a handle. The close button is exempt, or it could not be clicked.
     header.addEventListener('pointerdown', (event) => {
         if (!dismiss.contains(event.target)) {
-            event.preventDefault();
-            startDrag(event);
+            event.preventDefault()
+            startDrag(event)
         }
-    });
+    })
 
-    header.append(title, dismiss);
+    header.append(title, dismiss)
 
-    const searchField = document.createElement('input');
-    searchField.type = 'search';
-    searchField.className = classes.search;
-    searchField.placeholder = labels.search;
-    searchField.setAttribute('aria-label', labels.search);
+    const searchField = document.createElement('input')
+    searchField.type = 'search'
+    searchField.className = classes.search
+    searchField.placeholder = labels.search
+    searchField.setAttribute('aria-label', labels.search)
 
-    const tabs = document.createElement('div');
-    tabs.className = classes.tabs;
-    tabs.setAttribute('role', 'tablist');
+    const tabs = document.createElement('div')
+    tabs.className = classes.tabs
+    tabs.setAttribute('role', 'tablist')
 
-    const grid = document.createElement('div');
-    grid.className = classes.grid;
-    grid.setAttribute('role', 'listbox');
+    const grid = document.createElement('div')
+    grid.className = classes.grid
+    grid.setAttribute('role', 'listbox')
 
-    const empty = document.createElement('p');
-    empty.className = classes.empty;
-    empty.hidden = true;
+    const empty = document.createElement('p')
+    empty.className = classes.empty
+    empty.hidden = true
 
     const paint = (entries, emptyText) => {
         // One string beats a thousand appendChild calls, and every character in it comes
@@ -323,91 +307,88 @@ function build(editor, groups, options) {
                 ([value, name, display]) =>
                     `<button type="button" tabindex="-1" role="option" class="${classes.item}" title="${name}" aria-label="${name}" data-glyph="${value}">${display ?? value}</button>`,
             )
-            .join('');
+            .join('')
 
-        empty.textContent = emptyText;
-        empty.hidden = entries.length > 0;
-        grid.scrollTop = 0;
-    };
+        empty.textContent = emptyText
+        empty.hidden = entries.length > 0
+        grid.scrollTop = 0
+    }
 
-    let current = null;
+    let current = null
 
     const paintTab = (key) => {
-        current = key;
+        current = key
 
         for (const tab of tabs.children) {
-            tab.classList.toggle('fi-active', tab.dataset.group === key);
-            tab.setAttribute(
-                'aria-selected',
-                String(tab.dataset.group === key),
-            );
+            tab.classList.toggle('fi-active', tab.dataset.group === key)
+            tab.setAttribute('aria-selected', String(tab.dataset.group === key))
         }
 
         paint(
             key === RECENT ? recentEntries() : entriesOf(key),
             key === RECENT ? labels.emptyRecent : labels.empty,
-        );
-    };
+        )
+    }
 
     for (const { key, label, icon } of labels.tabs) {
-        const tab = document.createElement('button');
+        const tab = document.createElement('button')
 
-        tab.type = 'button';
-        tab.tabIndex = -1;
-        tab.className = classes.tab;
-        tab.dataset.group = key;
-        tab.setAttribute('role', 'tab');
-        tab.title = label;
-        tab.setAttribute('aria-label', label);
+        tab.type = 'button'
+        tab.tabIndex = -1
+        tab.className = classes.tab
+        tab.dataset.group = key
+        tab.setAttribute('role', 'tab')
+        tab.title = label
+        tab.setAttribute('aria-label', label)
         // The icons are rendered by PHP through the package's icon registry, so a project
         // can swap them like every other icon - and so a row of coloured emoji does not
         // have to double as chrome.
-        tab.innerHTML = icon;
+        tab.innerHTML = icon
 
         tab.addEventListener('click', () => {
-            searchField.value = '';
-            paintTab(key);
-        });
+            searchField.value = ''
+            paintTab(key)
+        })
 
-        tabs.append(tab);
+        tabs.append(tab)
     }
 
     searchField.addEventListener('input', () => {
-        const found = search(groups, searchField.value);
+        const found = search(groups, searchField.value)
 
         if (found === null) {
-            paintTab(current);
+            paintTab(current)
 
-            return;
+            return
         }
 
         for (const tab of tabs.children) {
-            tab.classList.remove('fi-active');
-            tab.setAttribute('aria-selected', 'false');
+            tab.classList.remove('fi-active')
+            tab.setAttribute('aria-selected', 'false')
         }
 
-        paint(found, labels.empty);
-    });
+        paint(found, labels.empty)
+    })
 
     grid.addEventListener('click', (event) => {
-        const value = event.target.closest(`.${classes.item}`)?.dataset.glyph;
+        const value = event.target.closest(`.${classes.item}`)?.dataset.glyph
 
         if (!value) {
-            return;
+            return
         }
 
-        remember(recentKey, value);
-        onPick(editor, value);
+        remember(recentKey, value)
+        onPick(editor, value)
 
         // Staying open is the point, but the recent tab would then be showing a list it is
         // no longer telling the truth about.
         if (current === RECENT && !searchField.value) {
-            paintTab(RECENT);
+            paintTab(RECENT)
         }
-    });
+    })
 
-    popup.append(header, searchField, tabs, grid, empty);
-    document.body.append(popup);
+    popup.append(header, searchField, tabs, grid, empty)
+    document.body.append(popup)
 
     // The recent tab is where a picker is usually meant to stop: the same few characters
     // get reached for again and again. It opens on the first real group until there are any.
@@ -415,17 +396,17 @@ function build(editor, groups, options) {
         readRecent(recentKey).length
             ? RECENT
             : labels.tabs.find((tab) => tab.key !== RECENT)?.key,
-    );
-    position(width);
+    )
+    position(width)
 
     // After the click that opened it, or the picker would close on its own opening.
     setTimeout(() => {
-        document.addEventListener('pointerdown', onPointerDown, true);
-        document.addEventListener('keydown', onKeyDown, true);
-        window.addEventListener('resize', reposition);
+        document.addEventListener('pointerdown', onPointerDown, true)
+        document.addEventListener('keydown', onKeyDown, true)
+        window.addEventListener('resize', reposition)
 
-        searchField.focus();
-    }, 0);
+        searchField.focus()
+    }, 0)
 }
 
 /**
@@ -439,20 +420,15 @@ function build(editor, groups, options) {
  */
 export function labelsFor(editor, { labels = null, settings }) {
     if (labels) {
-        return labels;
+        return labels
     }
 
     try {
-        return JSON.parse(
-            editor?.options?.element?.dataset?.[settings] ?? 'null',
-        );
+        return JSON.parse(editor?.options?.element?.dataset?.[settings] ?? 'null')
     } catch (error) {
-        console.error(
-            `The advanced rich editor could not read its picker strings (${settings}):`,
-            error,
-        );
+        console.error(`The advanced rich editor could not read its picker strings (${settings}):`, error)
 
-        return null;
+        return null
     }
 }
 
@@ -463,41 +439,38 @@ export function labelsFor(editor, { labels = null, settings }) {
  * no business loading in an editor nobody clicks that button in.
  */
 export async function open(editor, anchor, options) {
-    const was = openPicker;
+    const was = openPicker
 
-    close();
+    close()
 
     // A second click on the same button closes what the first one opened. A click on the
     // other picker's button swaps the popup instead of closing it: there is only one, and
     // the two would otherwise both claim the same corner of the screen.
     if (was === options.name) {
-        return;
+        return
     }
 
-    const labels = labelsFor(editor, options);
+    const labels = labelsFor(editor, options)
 
     if (!anchor || !labels) {
-        return;
+        return
     }
 
     // Read now, not later: the dropdown the button sits in hides itself on this very click.
-    anchorElement = anchor;
-    editorElement =
-        editor.view?.dom?.closest('.fi-fo-rich-editor') ??
-        editor.view?.dom ??
-        null;
-    anchorRect = caretRect(editor) ?? anchor.getBoundingClientRect();
+    anchorElement = anchor
+    editorElement = editor.view?.dom?.closest('.fi-fo-rich-editor') ?? editor.view?.dom ?? null
+    anchorRect = caretRect(editor) ?? anchor.getBoundingClientRect()
 
-    const groups = await options.load();
+    const groups = await options.load()
 
     if (!groups.length || popup) {
-        return;
+        return
     }
 
-    preferredWidth = options.width;
-    openPicker = options.name;
+    preferredWidth = options.width
+    openPicker = options.name
 
-    build(editor, groups, { ...options, labels });
+    build(editor, groups, { ...options, labels })
 }
 
 /**
@@ -506,29 +479,26 @@ export async function open(editor, anchor, options) {
  * over, so a package upgrade is not served from a stale cache.
  */
 export function dataLoader(moduleUrl, file, description) {
-    let promise = null;
+    let promise = null
 
     return () => {
         if (!promise) {
-            const here = new URL(moduleUrl);
-            const url = new URL(file, here);
+            const here = new URL(moduleUrl)
+            const url = new URL(file, here)
 
-            url.search = here.search;
+            url.search = here.search
 
             promise = import(url.href)
                 .then((module) => module.default)
                 .catch((error) => {
-                    console.error(
-                        `The advanced rich editor could not load its ${description}:`,
-                        error,
-                    );
+                    console.error(`The advanced rich editor could not load its ${description}:`, error)
 
-                    promise = null;
+                    promise = null
 
-                    return [];
-                });
+                    return []
+                })
         }
 
-        return promise;
-    };
+        return promise
+    }
 }

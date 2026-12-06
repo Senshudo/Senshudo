@@ -86,10 +86,7 @@
     position: sticky;
     top: var(--fi-arte-sticky-offset, 4rem);
     z-index: 10;
-    background-color: var(
-        --fi-arte-sticky-bg,
-        var(--fi-arte-behind, var(--color-white, #fff))
-    );
+    background-color: var(--fi-arte-sticky-bg, var(--fi-arte-behind, var(--color-white, #fff)));
     border-bottom-style: solid;
     border-bottom-width: 1px;
     border-bottom-color: var(--gray-200, #e4e4e7);
@@ -108,20 +105,9 @@
 .fi-fo-rich-editor-toolbar.fi-arte-docked:where(.dark, .dark *) {
     background-color: var(
         --fi-arte-sticky-bg,
-        var(
-            --fi-arte-behind,
-            color-mix(
-                in oklab,
-                var(--color-white, #fff) 10%,
-                var(--gray-900, #18181b)
-            )
-        )
+        var(--fi-arte-behind, color-mix(in oklab, var(--color-white, #fff) 10%, var(--gray-900, #18181b)))
     );
-    border-bottom-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 10%,
-        transparent
-    );
+    border-bottom-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
 /*
@@ -135,8 +121,7 @@
  * logical ones, and a stuck bar is square at the top whichever way the text runs.
  */
 .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-sticky.fi-arte-stuck,
-.fi-arte
-    .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar.fi-arte-stuck {
+.fi-arte .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar.fi-arte-stuck {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
     border-top-left-radius: 0;
@@ -169,11 +154,7 @@
 }
 
 .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-docked:where(.dark, .dark *) {
-    border-top-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 10%,
-        transparent
-    );
+    border-top-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -215,27 +196,21 @@
     white-space: nowrap;
 }
 
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break:where(.dark, .dark *)::after {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-page-break:where(.dark, .dark *)::after {
     background-color: var(--gray-800, #27272a);
     color: var(--gray-300, #d4d4d8);
 }
 
-.fi-arte .fi-fo-rich-editor-content .fi-arte-page-break[data-label='']::after {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-page-break[data-label=""]::after {
     display: none;
 }
 
 /* Selected, to be dragged or deleted: the line and its label in the panel's colour. */
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break.ProseMirror-selectednode {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-page-break.ProseMirror-selectednode {
     border-color: var(--primary-500, #f59e0b);
 }
 
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break.ProseMirror-selectednode::after {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-page-break.ProseMirror-selectednode::after {
     background-color: var(--primary-500, #f59e0b);
     color: #ffffff;
 }
@@ -263,15 +238,13 @@
     background-color: var(--gray-100, #f4f4f5);
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content:where(.dark, .dark *) {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content:where(.dark, .dark *) {
     background-color: var(--gray-950, #09090b);
 }
 
 /* On the desk itself rather than the field: the field's attributes are Livewire's to reset
    on every round trip, the desk sits inside the part it leaves alone. */
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content.fi-arte-page-overflowing {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content.fi-arte-page-overflowing {
     overflow-x: auto;
 }
 
@@ -282,42 +255,28 @@
     /* As many pages as the text runs to, and the strips between them: the last sheet is a
        whole page however little is on it. The count is the script's, one until it has
        measured. */
-    min-height: calc(
-        var(--fi-arte-page-height) * var(--fi-arte-page-count, 1) + 1.25rem *
-            (var(--fi-arte-page-count, 1) - 1)
-    );
+    min-height: calc(var(--fi-arte-page-height) * var(--fi-arte-page-count, 1) + 1.25rem * (var(--fi-arte-page-count, 1) - 1));
     margin-inline: auto;
-    padding: var(--fi-arte-page-margin-top) var(--fi-arte-page-margin-right)
-        var(--fi-arte-page-margin-bottom) var(--fi-arte-page-margin-left);
+    padding: var(--fi-arte-page-margin-top) var(--fi-arte-page-margin-right) var(--fi-arte-page-margin-bottom) var(--fi-arte-page-margin-left);
     background-color: #ffffff;
-    box-shadow:
-        0 1px 3px rgb(0 0 0 / 0.12),
-        0 1px 2px rgb(0 0 0 / 0.06);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.06);
     zoom: var(--fi-arte-page-zoom, 1);
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    > .tiptap:where(.dark, .dark *) {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content > .tiptap:where(.dark, .dark *) {
     background-color: var(--gray-900, #18181b);
-    box-shadow:
-        0 0 0 1px rgb(255 255 255 / 0.06),
-        0 2px 6px rgb(0 0 0 / 0.5);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 6px rgb(0 0 0 / 0.5);
 }
 
 /* Under a height cap the sheet is the window that scrolls, so it cannot also insist on being
    a page tall. */
-.fi-fo-rich-editor.fi-arte.fi-arte-paged.fi-arte-max-height
-    .fi-fo-rich-editor-content
-    > .tiptap {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap {
     min-height: 0;
 }
 
 /* A page break is where the sheet ends: the rest of its page, a strip of desk, and the top
    margin of the next. */
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-break {
     height: 1.25rem;
     margin-top: var(--fi-arte-page-margin-bottom);
     margin-bottom: var(--fi-arte-page-margin-top);
@@ -325,29 +284,21 @@
     margin-right: calc(var(--fi-arte-page-margin-right) * -1);
     border: 0;
     background-color: var(--gray-100, #f4f4f5);
-    box-shadow:
-        inset 0 3px 3px -3px rgb(0 0 0 / 0.18),
-        inset 0 -3px 3px -3px rgb(0 0 0 / 0.18);
+    box-shadow: inset 0 3px 3px -3px rgb(0 0 0 / 0.18), inset 0 -3px 3px -3px rgb(0 0 0 / 0.18);
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break:where(.dark, .dark *) {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-break:where(.dark, .dark *) {
     background-color: var(--gray-950, #09090b);
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-break::after {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-break::after {
     inset-block-start: 50%;
 }
 
 /* Where one sheet ends and the next begins, between two blocks: the rest of the page in the
    sheet's white, then - where the gap has one - the strip of desk across the full width of
    the sheet, then the next page's top margin. Drawn by `page-view.js`, never saved. */
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-gap {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-gap {
     position: relative;
     margin: 0;
     padding: 0;
@@ -355,21 +306,15 @@
     user-select: none;
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-gap-strip {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-gap-strip {
     position: absolute;
     inset-inline-start: calc(var(--fi-arte-page-margin-left) * -1);
     inset-inline-end: calc(var(--fi-arte-page-margin-right) * -1);
     background-color: var(--gray-100, #f4f4f5);
-    box-shadow:
-        inset 0 3px 3px -3px rgb(0 0 0 / 0.18),
-        inset 0 -3px 3px -3px rgb(0 0 0 / 0.18);
+    box-shadow: inset 0 3px 3px -3px rgb(0 0 0 / 0.18), inset 0 -3px 3px -3px rgb(0 0 0 / 0.18);
 }
 
-.fi-fo-rich-editor.fi-arte.fi-arte-paged
-    .fi-fo-rich-editor-content
-    .fi-arte-page-gap-strip:where(.dark, .dark *) {
+.fi-fo-rich-editor.fi-arte.fi-arte-paged .fi-fo-rich-editor-content .fi-arte-page-gap-strip:where(.dark, .dark *) {
     background-color: var(--gray-950, #09090b);
 }
 
@@ -422,12 +367,12 @@
     background-color: var(--gray-800, #27272a);
 }
 
-.fi-arte-page-bar-button[aria-pressed='true'] {
+.fi-arte-page-bar-button[aria-pressed="true"] {
     background-color: var(--gray-200, #e4e4e7);
     color: var(--gray-950, #09090b);
 }
 
-.fi-arte-page-bar-button[aria-pressed='true']:where(.dark, .dark *) {
+.fi-arte-page-bar-button[aria-pressed="true"]:where(.dark, .dark *) {
     background-color: var(--gray-800, #27272a);
     color: #ffffff;
 }
@@ -453,11 +398,7 @@
     padding: 0.75rem 1rem;
     border: 1px dashed var(--gray-300, #d4d4d8);
     border-radius: 0.5rem;
-    background-color: color-mix(
-        in oklab,
-        var(--gray-500, #71717a) 6%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--gray-500, #71717a) 6%, transparent);
 }
 
 .fi-arte .fi-fo-rich-editor-content .fi-arte-locked:where(.dark, .dark *) {
@@ -478,9 +419,7 @@
     line-height: 1.25rem;
 }
 
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-locked:where(.dark, .dark *)::before {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-locked:where(.dark, .dark *)::before {
     background-color: var(--gray-800, #27272a);
     color: var(--gray-300, #d4d4d8);
 }
@@ -650,8 +589,7 @@
     color: var(--prose-color, var(--gray-700, #3f3f46));
 }
 
-.fi-arte-task-item[data-checked='true']
-    .fi-arte-task-list:where(.dark, .dark *) {
+.fi-arte-task-item[data-checked='true'] .fi-arte-task-list:where(.dark, .dark *) {
     color: var(--prose-color, var(--gray-300, #d4d4d8));
 }
 
@@ -678,24 +616,18 @@
     border-color: var(--gray-500, #71717a);
 }
 
-.fi-arte-task-item-checked
-    > .fi-arte-task-item-control
-    > .fi-arte-task-item-box {
+.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box {
     border-color: var(--primary-600, #2563eb);
     background-color: var(--primary-600, #2563eb);
 }
 
-.fi-arte-task-item-checked
-    > .fi-arte-task-item-control
-    > .fi-arte-task-item-box:where(.dark, .dark *) {
+.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box:where(.dark, .dark *) {
     border-color: var(--primary-500, #3b82f6);
     background-color: var(--primary-500, #3b82f6);
 }
 
 /* The tick, drawn as two borders rather than shipped as an asset. */
-.fi-arte-task-item-checked
-    > .fi-arte-task-item-control
-    > .fi-arte-task-item-box::after {
+.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box::after {
     content: '';
     position: absolute;
     inset-block-start: 0.0625rem;
@@ -867,15 +799,11 @@
     cursor: pointer;
 }
 
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-footnote-ref:where(.dark, .dark *) {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-footnote-ref:where(.dark, .dark *) {
     color: var(--primary-400, #fbbf24);
 }
 
-.fi-arte
-    .fi-fo-rich-editor-content
-    .fi-arte-footnote-ref.ProseMirror-selectednode {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-footnote-ref.ProseMirror-selectednode {
     background-color: var(--primary-500, #f59e0b);
     color: #ffffff;
 }
@@ -892,7 +820,7 @@
     text-transform: uppercase;
 }
 
-.fi-arte .fi-fo-rich-editor-content .fi-arte-footnotes[data-label='']::before {
+.fi-arte .fi-fo-rich-editor-content .fi-arte-footnotes[data-label=""]::before {
     display: none;
 }
 
@@ -1010,41 +938,25 @@
  */
 .fi-arte-callout-note {
     --fi-arte-callout-accent: var(--info-600, #2563eb);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--info-600, #2563eb) 7%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--info-600, #2563eb) 7%, transparent);
     --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-tip {
     --fi-arte-callout-accent: var(--success-600, #16a34a);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--success-600, #16a34a) 7%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--success-600, #16a34a) 7%, transparent);
     --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-warning {
     --fi-arte-callout-accent: var(--warning-600, #ca8a04);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--warning-600, #ca8a04) 9%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--warning-600, #ca8a04) 9%, transparent);
     --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-danger {
     --fi-arte-callout-accent: var(--danger-600, #dc2626);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--danger-600, #dc2626) 7%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--danger-600, #dc2626) 7%, transparent);
     --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z'/%3E%3C/svg%3E");
 }
 
@@ -1054,38 +966,22 @@
  */
 .fi-arte-callout-note:where(.dark, .dark *) {
     --fi-arte-callout-accent: var(--info-400, #60a5fa);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--info-400, #60a5fa) 10%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--info-400, #60a5fa) 10%, transparent);
 }
 
 .fi-arte-callout-tip:where(.dark, .dark *) {
     --fi-arte-callout-accent: var(--success-400, #4ade80);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--success-400, #4ade80) 10%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--success-400, #4ade80) 10%, transparent);
 }
 
 .fi-arte-callout-warning:where(.dark, .dark *) {
     --fi-arte-callout-accent: var(--warning-400, #facc15);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--warning-400, #facc15) 10%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--warning-400, #facc15) 10%, transparent);
 }
 
 .fi-arte-callout-danger:where(.dark, .dark *) {
     --fi-arte-callout-accent: var(--danger-400, #f87171);
-    --fi-arte-callout-wash: color-mix(
-        in oklab,
-        var(--danger-400, #f87171) 10%,
-        transparent
-    );
+    --fi-arte-callout-wash: color-mix(in oklab, var(--danger-400, #f87171) 10%, transparent);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1314,16 +1210,12 @@
  * 24rem is the widest group, the pinned half and the gap between them, with room to spare.
  */
 @container fi-arte-toolbar (inline-size < 24rem) {
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split
-        > .fi-arte-toolbar-pinned {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split > .fi-arte-toolbar-pinned {
         grid-row: 1;
         grid-column: 1 / -1;
     }
 
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split
-        > .fi-arte-toolbar-flow {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split > .fi-arte-toolbar-flow {
         grid-row: 2;
         grid-column: 1 / -1;
     }
@@ -1391,32 +1283,22 @@
      * column that centres the flow on the whole bar. The flow is still centred in its own
      * column whenever it fits.
      */
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start {
         grid-template-columns: auto minmax(0, 1fr);
     }
 
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end
-        > .fi-arte-toolbar-flow,
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start
-        > .fi-arte-toolbar-pinned {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-flow,
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-pinned {
         grid-row: 1;
         grid-column: 1;
     }
 
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end
-        > .fi-arte-toolbar-pinned,
-    .fi-arte
-        .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start
-        > .fi-arte-toolbar-flow {
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-pinned,
+    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-flow {
         grid-row: 1;
         grid-column: 2;
     }
@@ -1594,8 +1476,7 @@
         0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-.fi-fo-rich-editor-dropdown-tool
-    > .fi-fo-rich-editor-dropdown-tool-menu:where(.dark, .dark *) {
+.fi-fo-rich-editor-dropdown-tool > .fi-fo-rich-editor-dropdown-tool-menu:where(.dark, .dark *) {
     border-color: var(--gray-600);
     background-color: var(--gray-800);
 }
@@ -1685,9 +1566,7 @@
     padding-inline-start: 0.625rem;
 }
 
-.fi-arte-style-preview
-    .fi-fo-rich-editor-content
-    [data-style]:where(.dark, .dark *) {
+.fi-arte-style-preview .fi-fo-rich-editor-content [data-style]:where(.dark, .dark *) {
     border-color: var(--gray-600, #52525b);
 }
 
@@ -1791,11 +1670,7 @@
 .fi-fo-rich-editor.fi-arte-fullscreen:where(.dark, .dark *) {
     background-color: var(
         --fi-arte-fullscreen-bg,
-        color-mix(
-            in oklab,
-            var(--color-white, #fff) 10%,
-            var(--gray-900, #18181b)
-        )
+        color-mix(in oklab, var(--color-white, #fff) 10%, var(--gray-900, #18181b))
     );
 }
 
@@ -1885,9 +1760,7 @@
     scrollbar-color: var(--gray-300) transparent;
 }
 
-.fi-fo-rich-editor.fi-arte-max-height
-    .fi-fo-rich-editor-content
-    > .tiptap:where(.dark, .dark *),
+.fi-fo-rich-editor.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap:where(.dark, .dark *),
 .fi-arte-fullscreen .fi-fo-rich-editor-content:where(.dark, .dark *) {
     scrollbar-color: var(--gray-600) transparent;
 }
@@ -1980,19 +1853,13 @@ body.fi-arte-fullscreen-lock {
  * The stored markup carries its own copy, written in PHP - which is the half a save
  * renders from, and the only half a page ever sees.
  */
-.fi-arte
-    [data-resize-container]:has(
-        > [data-resize-wrapper] img[style*='float: left']
-    ) {
+.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='float: left']) {
     float: left;
     margin-inline-end: var(--fi-arte-image-float-gap, 1rem);
     margin-block-end: var(--fi-arte-image-float-gap, 1rem);
 }
 
-.fi-arte
-    [data-resize-container]:has(
-        > [data-resize-wrapper] img[style*='float: right']
-    ) {
+.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='float: right']) {
     float: right;
     margin-inline-start: var(--fi-arte-image-float-gap, 1rem);
     margin-block-end: var(--fi-arte-image-float-gap, 1rem);
@@ -2004,10 +1871,7 @@ body.fi-arte-fullscreen-lock {
  * `fit-content` is what keeps that block the width of the picture rather than the width of
  * the line - without it the automatic margins have nothing to share out.
  */
-.fi-arte
-    [data-resize-container]:has(
-        > [data-resize-wrapper] img[style*='margin-inline: auto']
-    ) {
+.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='margin-inline: auto']) {
     /*
      * `!important` on this one line, and it is load-bearing: the node view writes
      * `display: inline-flex` as an inline style on this element, which no ordinary rule
@@ -2128,10 +1992,7 @@ body.fi-arte-fullscreen-lock {
 
 .fi-arte-color-swatch:where(.dark, .dark *) {
     border-color: rgba(255, 255, 255, 0.15);
-    background-color: var(
-        --fi-arte-dark-color,
-        var(--fi-arte-color, transparent)
-    );
+    background-color: var(--fi-arte-dark-color, var(--fi-arte-color, transparent));
 }
 
 .fi-arte-color-swatch:hover {
@@ -2542,8 +2403,7 @@ body.fi-arte-fullscreen-lock {
  * the page is dimmed once rather than once per layer - but it looks for the later modal as a
  * sibling, and this one is a descendant. The same rule, for the other relation.
  */
-.fi-modal.fi-modal-open:has(.fi-arte-media-confirm.fi-modal-open)
-    > .fi-modal-close-overlay {
+.fi-modal.fi-modal-open:has(.fi-arte-media-confirm.fi-modal-open) > .fi-modal-close-overlay {
     opacity: 0;
 }
 
@@ -2720,9 +2580,7 @@ body.fi-arte-fullscreen-lock {
 
 .fi-arte-file-download {
     opacity: 0.65;
-    transition:
-        opacity 75ms ease,
-        background-color 75ms ease;
+    transition: opacity 75ms ease, background-color 75ms ease;
 }
 
 .fi-arte-file-download:hover,
@@ -3046,9 +2904,7 @@ body.fi-arte-fullscreen-lock {
     border-radius: 0.25rem;
     color: var(--gray-400, #a1a1aa);
     background-color: transparent;
-    transition:
-        background-color 75ms ease-out,
-        color 75ms ease-out;
+    transition: background-color 75ms ease-out, color 75ms ease-out;
 }
 
 .fi-arte-drag-handle-grip:hover,
@@ -3060,11 +2916,7 @@ body.fi-arte-fullscreen-lock {
 .fi-arte-drag-handle-grip:where(.dark, .dark *):hover,
 .fi-arte-drag-handle-insert:where(.dark, .dark *):hover {
     color: var(--color-white, #fff);
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 10%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
 .fi-arte-drag-handle-grip svg,
@@ -3123,16 +2975,8 @@ body.fi-arte-fullscreen-lock {
 }
 
 .fi-arte-draft-bar:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
-    background-color: color-mix(
-        in oklab,
-        var(--amber-400, #fbbf24) 12%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+    background-color: color-mix(in oklab, var(--amber-400, #fbbf24) 12%, transparent);
 }
 
 .fi-arte-draft-message {
@@ -3167,25 +3011,13 @@ body.fi-arte-fullscreen-lock {
 
 .fi-arte-draft-restore:where(.dark, .dark *),
 .fi-arte-draft-discard:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 10%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
 .fi-arte-draft-restore:where(.dark, .dark *):hover,
 .fi-arte-draft-discard:where(.dark, .dark *):hover {
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 18%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--color-white, #fff) 18%, transparent);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -3211,16 +3043,8 @@ body.fi-arte-fullscreen-lock {
 }
 
 .fi-arte-collaboration-bar:where(.dark, .dark *) {
-    border-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 15%,
-        transparent
-    );
-    background-color: color-mix(
-        in oklab,
-        var(--color-white, #fff) 5%,
-        transparent
-    );
+    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+    background-color: color-mix(in oklab, var(--color-white, #fff) 5%, transparent);
     color: var(--gray-300, #d4d4d8);
 }
 
@@ -3230,11 +3054,7 @@ body.fi-arte-fullscreen-lock {
 }
 
 .fi-arte-collaboration-bar[data-tone='warning']:where(.dark, .dark *) {
-    background-color: color-mix(
-        in oklab,
-        var(--amber-400, #fbbf24) 12%,
-        transparent
-    );
+    background-color: color-mix(in oklab, var(--amber-400, #fbbf24) 12%, transparent);
     color: var(--amber-200, #fde68a);
 }
 
@@ -3288,11 +3108,7 @@ body.fi-arte-fullscreen-lock {
 }
 
 .fi-arte-collaboration-selection {
-    background-color: color-mix(
-        in srgb,
-        var(--fi-arte-collaboration-color, #71717a) 25%,
-        transparent
-    );
+    background-color: color-mix(in srgb, var(--fi-arte-collaboration-color, #71717a) 25%, transparent);
 }
 
 /* -------------------------------------------------------------------------- */

@@ -27,20 +27,20 @@
 export const ALIGNMENT_KEYS = {
     'Mod-Shift-l': 'start',
     'Mod-Shift-r': 'end',
-};
+}
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor alignment extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     return Extension.create({
         name: 'arteAlignmentKeys',
@@ -54,7 +54,7 @@ export default () => {
                     // keeps the key away from the browser.
                     () => this.editor.commands.setTextAlign(alignment),
                 ]),
-            );
+            )
         },
-    });
-};
+    })
+}

@@ -32,10 +32,10 @@
  */
 
 /** How wide the two controls are together, and how far they sit from the text. */
-const WIDTH = 44;
-const HEIGHT = 24;
-const GAP = 6;
-const MARGIN = 2;
+const WIDTH = 44
+const HEIGHT = 24
+const GAP = 6
+const MARGIN = 2
 
 /**
  * Where the handle goes for a block, or null when the block is not on screen.
@@ -64,17 +64,17 @@ export function handlePosition(block, editor, options = {}) {
         margin = MARGIN,
         lineHeight = block.height,
         rtl = false,
-    } = options;
+    } = options
 
     // Scrolled out of the field's own window. A field with `maxHeight()` scrolls inside its
     // box, so a block can be above or below what is visible while the mouse is still in the
     // editor - and a handle drawn for it would be a handle floating over the toolbar.
     if (block.top >= editor.bottom || block.bottom <= editor.top) {
-        return null;
+        return null
     }
 
-    const first = Math.min(lineHeight || block.height, block.height);
-    let top = block.top + (first - height) / 2;
+    const first = Math.min(lineHeight || block.height, block.height)
+    let top = block.top + (first - height) / 2
 
     // Its start scrolled up out of the window, with the rest of it still in view. The handle
     // stays with the block, held at the top of the window, rather than following the first
@@ -82,10 +82,10 @@ export function handlePosition(block, editor, options = {}) {
     // tall, since held there any longer it would sit beside the block after it.
     if (block.top < editor.top) {
         if (block.bottom - editor.top < height) {
-            return null;
+            return null
         }
 
-        top = Math.max(top, editor.top);
+        top = Math.max(top, editor.top)
     }
 
     return {
@@ -93,7 +93,7 @@ export function handlePosition(block, editor, options = {}) {
             ? Math.min(editor.right - margin - width, block.right + gap)
             : Math.max(editor.left + margin, block.left - gap - width),
         top,
-    };
+    }
 }
 
 /**
@@ -117,7 +117,7 @@ export function visibleWindow(box, page) {
         right: box.right,
         top: Math.max(box.top, page.top),
         bottom: Math.min(box.bottom, page.bottom),
-    };
+    }
 }
 
 /**
@@ -129,7 +129,7 @@ export function visibleWindow(box, page) {
  * @param {{type: {name: string}, content: {size: number}}} node
  */
 export function reusesBlock(node) {
-    return node?.type?.name === 'paragraph' && node.content.size === 0;
+    return node?.type?.name === 'paragraph' && node.content.size === 0
 }
 
 /**
@@ -140,16 +140,16 @@ export function reusesBlock(node) {
  * is the whole of what it can honestly do without a list to offer.
  */
 function slashChar(editor) {
-    const raw = editor.options.element?.dataset?.arteSlash;
+    const raw = editor.options.element?.dataset?.arteSlash
 
     if (!raw) {
-        return null;
+        return null
     }
 
     try {
-        return JSON.parse(raw)?.char ?? null;
+        return JSON.parse(raw)?.char ?? null
     } catch {
-        return null;
+        return null
     }
 }
 
@@ -157,38 +157,35 @@ function slashChar(editor) {
  * What the field configured, off the element the editor was mounted on.
  */
 function settingsOf(editor) {
-    const raw = editor.options.element?.dataset?.arteDragHandle;
+    const raw = editor.options.element?.dataset?.arteDragHandle
 
     if (!raw) {
-        return null;
+        return null
     }
 
     try {
-        return JSON.parse(raw);
+        return JSON.parse(raw)
     } catch (error) {
-        console.error(
-            'The advanced rich editor could not read its drag handle settings:',
-            error,
-        );
+        console.error('The advanced rich editor could not read its drag handle settings:', error)
 
-        return null;
+        return null
     }
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
 
-    if (!tiptap || !pmState) {
+    if (! tiptap || ! pmState) {
         console.error(
             'The advanced rich editor drag handle needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
-    const { NodeSelection, Plugin, PluginKey, TextSelection } = pmState;
+    const { Extension } = tiptap
+    const { NodeSelection, Plugin, PluginKey, TextSelection } = pmState
 
     /**
      * One editor's handle: the element, what it is currently pointing at, and the listeners
@@ -196,21 +193,21 @@ export default () => {
      */
     class DragHandle {
         constructor(view, editor, settings) {
-            this.view = view;
-            this.editor = editor;
-            this.settings = settings;
+            this.view = view
+            this.editor = editor
+            this.settings = settings
 
             // The block the handle is currently for. Kept as a DOM node rather than as a
             // position, because a position goes stale on every keystroke and the element
             // does not - and the position is resolved from the element when it is needed.
-            this.block = null;
+            this.block = null
 
-            this.build();
-            this.listen();
+            this.build()
+            this.listen()
         }
 
         build() {
-            const element = document.createElement('div');
+            const element = document.createElement('div')
 
             // `fi-not-prose` is Filament's own way out of the typography, and this needs it
             // for the same reason its floating toolbars do: the handle is drawn inside
@@ -218,64 +215,56 @@ export default () => {
             // second of them. The handle itself is one - it follows the editable - and so is
             // the grip, which follows the plus. The class exempts the element and everything
             // in it, which is the whole handle rather than the one margin noticed first.
-            element.className = 'fi-arte-drag-handle fi-not-prose';
+            element.className = 'fi-arte-drag-handle fi-not-prose'
 
             if (this.settings.insert) {
-                this.insert = document.createElement('button');
-                this.insert.type = 'button';
-                this.insert.className = 'fi-arte-drag-handle-insert';
-                this.insert.title = this.settings.labels?.insert ?? '';
-                this.insert.setAttribute(
-                    'aria-label',
-                    this.settings.labels?.insert ?? '',
-                );
-                this.insert.innerHTML = this.settings.icons?.insert ?? '+';
-                element.append(this.insert);
+                this.insert = document.createElement('button')
+                this.insert.type = 'button'
+                this.insert.className = 'fi-arte-drag-handle-insert'
+                this.insert.title = this.settings.labels?.insert ?? ''
+                this.insert.setAttribute('aria-label', this.settings.labels?.insert ?? '')
+                this.insert.innerHTML = this.settings.icons?.insert ?? '+'
+                element.append(this.insert)
             }
 
-            this.grip = document.createElement('button');
-            this.grip.type = 'button';
-            this.grip.className = 'fi-arte-drag-handle-grip';
-            this.grip.draggable = true;
-            this.grip.title = this.settings.labels?.drag ?? '';
-            this.grip.setAttribute(
-                'aria-label',
-                this.settings.labels?.drag ?? '',
-            );
-            this.grip.innerHTML = this.settings.icons?.grip ?? '';
-            element.append(this.grip);
+            this.grip = document.createElement('button')
+            this.grip.type = 'button'
+            this.grip.className = 'fi-arte-drag-handle-grip'
+            this.grip.draggable = true
+            this.grip.title = this.settings.labels?.drag ?? ''
+            this.grip.setAttribute('aria-label', this.settings.labels?.drag ?? '')
+            this.grip.innerHTML = this.settings.icons?.grip ?? ''
+            element.append(this.grip)
 
-            this.element = element;
-            this.hide();
+            this.element = element
+            this.hide()
 
             // Beside the editor rather than inside it: anything appended to the editable
             // element is content as far as ProseMirror is concerned, and it would be typed
             // over, selected and saved along with the document.
-            this.view.dom.parentElement?.append(element);
+            this.view.dom.parentElement?.append(element)
         }
 
         listen() {
-            this.onPointerMove = (event) => this.track(event);
-            this.onPointerLeave = () => this.hide();
-            this.onScroll = () => this.follow();
+            this.onPointerMove = (event) => this.track(event)
+            this.onPointerLeave = () => this.hide()
+            this.onScroll = () => this.follow()
 
-            const container = this.view.dom.parentElement;
+            const container = this.view.dom.parentElement
 
-            container?.addEventListener('mousemove', this.onPointerMove);
-            container?.addEventListener('mouseleave', this.onPointerLeave);
+            container?.addEventListener('mousemove', this.onPointerMove)
+            container?.addEventListener('mouseleave', this.onPointerLeave)
 
             // Capturing, because the thing that scrolls is as often the field itself as the
             // page: `maxHeight()` makes the editor its own window, and a scroll inside an
             // element does not reach the one it bubbles to.
-            window.addEventListener('scroll', this.onScroll, true);
-            window.addEventListener('resize', this.onScroll);
+            window.addEventListener('scroll', this.onScroll, true)
+            window.addEventListener('resize', this.onScroll)
 
-            this.grip.addEventListener('mousedown', () => this.select());
-            this.grip.addEventListener('dragstart', (event) =>
-                this.start(event),
-            );
-            this.grip.addEventListener('dragend', () => this.end());
-            this.insert?.addEventListener('click', () => this.add());
+            this.grip.addEventListener('mousedown', () => this.select())
+            this.grip.addEventListener('dragstart', (event) => this.start(event))
+            this.grip.addEventListener('dragend', () => this.end())
+            this.insert?.addEventListener('click', () => this.add())
         }
 
         /**
@@ -288,54 +277,47 @@ export default () => {
          * state - it finds nothing for every paragraph in the document.
          */
         blockPos(candidate) {
-            if (
-                candidate === null ||
-                candidate === undefined ||
-                candidate < 0
-            ) {
-                return null;
+            if (candidate === null || candidate === undefined || candidate < 0) {
+                return null
             }
 
-            const { doc } = this.view.state;
+            const { doc } = this.view.state
 
             if (candidate > doc.content.size) {
-                return null;
+                return null
             }
 
-            const $pos = doc.resolve(candidate);
+            const $pos = doc.resolve(candidate)
 
             if ($pos.depth >= 1) {
-                return $pos.before(1);
+                return $pos.before(1)
             }
 
-            return doc.nodeAt(candidate) ? candidate : null;
+            return doc.nodeAt(candidate) ? candidate : null
         }
 
         /**
          * The top-level block under a point, as the element that draws it.
          */
         blockAt(event) {
-            const found = this.view.posAtCoords({
-                left: event.clientX,
-                top: event.clientY,
-            });
+            const found = this.view.posAtCoords({ left: event.clientX, top: event.clientY })
 
-            if (!found) {
-                return null;
+            if (! found) {
+                return null
             }
 
             // The position inside the text first, and the node the point sits in second:
             // `inside` is -1 whenever the point is between two blocks rather than in one,
             // which is most of the gutter this handle lives in.
-            const pos = this.blockPos(found.pos) ?? this.blockPos(found.inside);
+            const pos = this.blockPos(found.pos) ?? this.blockPos(found.inside)
 
             if (pos === null) {
-                return null;
+                return null
             }
 
-            const dom = this.view.nodeDOM(pos);
+            const dom = this.view.nodeDOM(pos)
 
-            return dom?.nodeType === 1 ? dom : null;
+            return dom?.nodeType === 1 ? dom : null
         }
 
         /**
@@ -343,23 +325,23 @@ export default () => {
          * rather than remembered: everything typed since the handle appeared has moved it.
          */
         position() {
-            if (!this.block?.isConnected) {
-                return null;
+            if (! this.block?.isConnected) {
+                return null
             }
 
-            return this.blockPos(this.view.posAtDOM(this.block, 0));
+            return this.blockPos(this.view.posAtDOM(this.block, 0))
         }
 
         track(event) {
             // A field nobody may type into is a field nobody may rearrange either, and the
             // handle would be the only part of it that still looked interactive.
-            if (!this.view.editable) {
-                return this.hide();
+            if (! this.view.editable) {
+                return this.hide()
             }
 
             // Moving over the handle is not moving off the block it belongs to.
             if (this.element.contains(event.target)) {
-                return;
+                return
             }
 
             // Still over the block the handle already points at, so there is nothing to
@@ -367,17 +349,17 @@ export default () => {
             // do it, and a mouse crossing a long article would ask it several hundred times
             // a second to be told the same answer.
             if (this.covers(event)) {
-                return;
+                return
             }
 
-            const block = this.blockAt(event);
+            const block = this.blockAt(event)
 
-            if (!block) {
-                return this.hide();
+            if (! block) {
+                return this.hide()
             }
 
-            this.block = block;
-            this.reposition();
+            this.block = block
+            this.reposition()
         }
 
         /**
@@ -385,71 +367,59 @@ export default () => {
          * the strip the handle itself sits in belongs to the block beside it.
          */
         covers(event) {
-            if (!this.block?.isConnected || !this.area) {
-                return false;
+            if (! this.block?.isConnected || ! this.area) {
+                return false
             }
 
-            return (
-                event.clientX >= this.area.left &&
-                event.clientX <= this.area.right &&
-                event.clientY >= this.area.top &&
-                event.clientY <= this.area.bottom
-            );
+            return event.clientX >= this.area.left && event.clientX <= this.area.right
+                && event.clientY >= this.area.top && event.clientY <= this.area.bottom
         }
 
         reposition() {
-            if (!this.block?.isConnected) {
-                return this.hide();
+            if (! this.block?.isConnected) {
+                return this.hide()
             }
 
             // Sideways, the box around the editable rather than the editable itself: the
             // gutter the handle sits in is that box's padding, so the editable's own left
             // edge is where the text starts and would clamp the handle on top of it. Up and
             // down, whichever of the two is the one that scrolls - see `visibleWindow()`.
-            const container = this.view.dom.parentElement ?? this.view.dom;
+            const container = this.view.dom.parentElement ?? this.view.dom
 
             // Measured rather than assumed: how big the two controls are is the
             // stylesheet's business, how tall a line is belongs to the theme, and which end
             // of a block is its start belongs to the block. A project that changed any of
             // the three would otherwise get a handle beside the line rather than on it.
-            const style = getComputedStyle(this.block);
+            const style = getComputedStyle(this.block)
 
             const where = handlePosition(
                 this.block.getBoundingClientRect(),
-                visibleWindow(
-                    container.getBoundingClientRect(),
-                    this.view.dom.getBoundingClientRect(),
-                ),
+                visibleWindow(container.getBoundingClientRect(), this.view.dom.getBoundingClientRect()),
                 {
                     width: this.element.offsetWidth || WIDTH,
                     height: this.element.offsetHeight || HEIGHT,
                     lineHeight: parseFloat(style.lineHeight),
                     rtl: style.direction === 'rtl',
                 },
-            );
+            )
 
-            if (!where) {
-                return this.hide();
+            if (! where) {
+                return this.hide()
             }
 
-            this.element.style.left = `${where.left}px`;
-            this.element.style.top = `${where.top}px`;
-            this.element.classList.add('fi-arte-drag-handle-visible');
+            this.element.style.left = `${where.left}px`
+            this.element.style.top = `${where.top}px`
+            this.element.classList.add('fi-arte-drag-handle-visible')
 
-            const box = this.block.getBoundingClientRect();
-            const reach = (this.element.offsetWidth || WIDTH) + GAP;
+            const box = this.block.getBoundingClientRect()
+            const reach = (this.element.offsetWidth || WIDTH) + GAP
 
             this.area = {
-                left:
-                    Math.min(box.left, where.left) -
-                    (style.direction === 'rtl' ? 0 : reach),
-                right: Math.max(
-                    box.right,
-                    where.left + (this.element.offsetWidth || WIDTH),
-                ),
+                left: Math.min(box.left, where.left) - (style.direction === 'rtl' ? 0 : reach),
+                right: Math.max(box.right, where.left + (this.element.offsetWidth || WIDTH)),
                 top: box.top,
                 bottom: box.bottom,
-            };
+            }
         }
 
         /**
@@ -460,16 +430,14 @@ export default () => {
          * over and over for a handle nobody is looking at.
          */
         follow() {
-            if (
-                this.element.classList.contains('fi-arte-drag-handle-visible')
-            ) {
-                this.reposition();
+            if (this.element.classList.contains('fi-arte-drag-handle-visible')) {
+                this.reposition()
             }
         }
 
         hide() {
-            this.area = null;
-            this.element.classList.remove('fi-arte-drag-handle-visible');
+            this.area = null
+            this.element.classList.remove('fi-arte-drag-handle-visible')
         }
 
         /**
@@ -477,47 +445,44 @@ export default () => {
          * does and what a drag needs to have happened before it starts.
          */
         select() {
-            const pos = this.position();
+            const pos = this.position()
 
             if (pos === null) {
-                return null;
+                return null
             }
 
-            const selection = NodeSelection.create(this.view.state.doc, pos);
+            const selection = NodeSelection.create(this.view.state.doc, pos)
 
-            this.view.dispatch(this.view.state.tr.setSelection(selection));
+            this.view.dispatch(this.view.state.tr.setSelection(selection))
 
-            return selection;
+            return selection
         }
 
         start(event) {
-            const selection = this.select();
+            const selection = this.select()
 
-            if (!selection) {
-                return event.preventDefault();
+            if (! selection) {
+                return event.preventDefault()
             }
 
             // From here it is ProseMirror's drag: it decides where the slice may land, it
             // draws the line saying so, and it removes the node from where it was. The
             // clipboard payload is only what a drop outside the editor would receive.
-            this.view.dragging = { slice: selection.content(), move: true };
+            this.view.dragging = { slice: selection.content(), move: true }
 
-            event.dataTransfer.effectAllowed = 'move';
-            event.dataTransfer.setData(
-                'text/plain',
-                this.block?.textContent ?? '',
-            );
+            event.dataTransfer.effectAllowed = 'move'
+            event.dataTransfer.setData('text/plain', this.block?.textContent ?? '')
 
             if (this.block) {
-                event.dataTransfer.setDragImage(this.block, 0, 0);
+                event.dataTransfer.setDragImage(this.block, 0, 0)
             }
 
-            this.view.dom.classList.add('fi-arte-dragging');
+            this.view.dom.classList.add('fi-arte-dragging')
         }
 
         end() {
-            this.view.dom.classList.remove('fi-arte-dragging');
-            this.view.dragging = null;
+            this.view.dom.classList.remove('fi-arte-dragging')
+            this.view.dragging = null
         }
 
         /**
@@ -526,32 +491,32 @@ export default () => {
          * paragraph, it is the list of everything that could go there.
          */
         add() {
-            const pos = this.position();
+            const pos = this.position()
 
             if (pos === null) {
-                return;
+                return
             }
 
-            const { state } = this.view;
-            const node = state.doc.nodeAt(pos);
+            const { state } = this.view
+            const node = state.doc.nodeAt(pos)
 
-            if (!node) {
-                return;
+            if (! node) {
+                return
             }
 
-            const paragraph = state.schema.nodes.paragraph;
+            const paragraph = state.schema.nodes.paragraph
 
-            let transaction = state.tr;
-            let caret = pos + 1;
+            let transaction = state.tr
+            let caret = pos + 1
 
-            if (!reusesBlock(node) && paragraph) {
-                const end = pos + node.nodeSize;
+            if (! reusesBlock(node) && paragraph) {
+                const end = pos + node.nodeSize
 
-                transaction = transaction.insert(end, paragraph.create());
-                caret = end + 1;
+                transaction = transaction.insert(end, paragraph.create())
+                caret = end + 1
             }
 
-            const char = slashChar(this.editor);
+            const char = slashChar(this.editor)
 
             // Typed rather than signalled: the menu opens on what the document says, so
             // putting the character there is the same event as somebody pressing the key,
@@ -560,28 +525,26 @@ export default () => {
             // one press of Ctrl+Z rather than two - the second of which would otherwise
             // leave an empty paragraph nobody asked for.
             if (char) {
-                transaction = transaction.insertText(char, caret);
-                caret += char.length;
+                transaction = transaction.insertText(char, caret)
+                caret += char.length
             }
 
-            transaction = transaction.setSelection(
-                TextSelection.create(transaction.doc, caret),
-            );
+            transaction = transaction.setSelection(TextSelection.create(transaction.doc, caret))
 
-            this.view.dispatch(transaction.scrollIntoView());
-            this.view.focus();
-            this.hide();
+            this.view.dispatch(transaction.scrollIntoView())
+            this.view.focus()
+            this.hide()
         }
 
         destroy() {
-            const container = this.view.dom.parentElement;
+            const container = this.view.dom.parentElement
 
-            container?.removeEventListener('mousemove', this.onPointerMove);
-            container?.removeEventListener('mouseleave', this.onPointerLeave);
-            window.removeEventListener('scroll', this.onScroll, true);
-            window.removeEventListener('resize', this.onScroll);
+            container?.removeEventListener('mousemove', this.onPointerMove)
+            container?.removeEventListener('mouseleave', this.onPointerLeave)
+            window.removeEventListener('scroll', this.onScroll, true)
+            window.removeEventListener('resize', this.onScroll)
 
-            this.element.remove();
+            this.element.remove()
         }
     }
 
@@ -589,29 +552,29 @@ export default () => {
         name: 'arteDragHandle',
 
         addProseMirrorPlugins() {
-            const editor = this.editor;
+            const editor = this.editor
 
             return [
                 new Plugin({
                     key: new PluginKey('arteDragHandle'),
                     view: (view) => {
-                        const settings = settingsOf(editor);
+                        const settings = settingsOf(editor)
 
-                        if (!settings) {
-                            return {};
+                        if (! settings) {
+                            return {}
                         }
 
-                        const handle = new DragHandle(view, editor, settings);
+                        const handle = new DragHandle(view, editor, settings)
 
                         return {
                             // The document changed under the handle: the block it points at
                             // may have grown, moved or gone.
                             update: () => handle.follow(),
                             destroy: () => handle.destroy(),
-                        };
+                        }
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

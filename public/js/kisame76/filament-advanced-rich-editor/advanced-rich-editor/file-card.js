@@ -41,10 +41,10 @@ export const TINTS = {
     rar: '#a16207',
     tar: '#a16207',
     zip: '#a16207',
-};
+}
 
 /** Mirrors `Media/FileTypes::DEFAULT_TINT`. */
-export const DEFAULT_TINT = '#52525b';
+export const DEFAULT_TINT = '#52525b'
 
 /**
  * Whether a string holds whitespace or a control character - the two things a scheme can
@@ -53,92 +53,86 @@ export const DEFAULT_TINT = '#52525b';
  */
 const hidden = (value) => {
     for (const character of value) {
-        const code = character.codePointAt(0);
+        const code = character.codePointAt(0)
 
         if (code <= 0x20 || code === 0x7f) {
-            return true;
+            return true
         }
     }
 
-    return false;
-};
+    return false
+}
 
 /**
  * An address this package is willing to point a card at, or null. Mirrors `MediaUrl::src`.
  */
 export const fileSrc = (value) => {
     if (typeof value !== 'string') {
-        return null;
+        return null
     }
 
-    const trimmed = value.trim();
+    const trimmed = value.trim()
 
     if (trimmed === '' || hidden(trimmed)) {
-        return null;
+        return null
     }
 
-    const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(trimmed)?.[1]?.toLowerCase();
+    const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(trimmed)?.[1]?.toLowerCase()
 
-    return scheme && scheme !== 'http' && scheme !== 'https' ? null : trimmed;
-};
+    return scheme && scheme !== 'http' && scheme !== 'https' ? null : trimmed
+}
 
 /** Mirrors `Media/FileTypes::extensionOf`. */
 const extensionOf = (value) => {
     if (typeof value !== 'string') {
-        return '';
+        return ''
     }
 
-    const path = value.split('#')[0].split('?')[0];
-    const extension =
-        (path.split('/').pop() ?? '').split('.').slice(1).pop() ?? '';
+    const path = value.split('#')[0].split('?')[0]
+    const extension = (path.split('/').pop() ?? '').split('.').slice(1).pop() ?? ''
 
-    return /^[a-z0-9]{1,8}$/.test(extension.toLowerCase())
-        ? extension.toLowerCase()
-        : '';
-};
+    return /^[a-z0-9]{1,8}$/.test(extension.toLowerCase()) ? extension.toLowerCase() : ''
+}
 
 /** Mirrors `Media/FileTypes::extension`: the name's ending, else the address's. */
-const extensionFor = (name, src) => extensionOf(name) || extensionOf(src);
+const extensionFor = (name, src) => extensionOf(name) || extensionOf(src)
 
 /** Mirrors `Media/FileTypes::label`. */
 export const fileLabel = (name, src) =>
-    (extensionFor(name, src) || 'file').slice(0, 4).toUpperCase();
+    (extensionFor(name, src) || 'file').slice(0, 4).toUpperCase()
 
 /** Mirrors `Media/FileTypes::tint`. */
-export const fileTint = (name, src) =>
-    TINTS[extensionFor(name, src)] ?? DEFAULT_TINT;
+export const fileTint = (name, src) => TINTS[extensionFor(name, src)] ?? DEFAULT_TINT
 
 /** Mirrors `Nodes/FileCard::filename`: what the card ends up calling the file. */
 export const fileName = (name, src) => {
     if (typeof name === 'string' && name.trim() !== '') {
-        return name.trim();
+        return name.trim()
     }
 
-    let basename = '';
+    let basename = ''
 
     try {
-        basename = decodeURIComponent(
-            src.split('#')[0].split('?')[0].split('/').pop() ?? '',
-        );
+        basename = decodeURIComponent(src.split('#')[0].split('?')[0].split('/').pop() ?? '')
     } catch {
         // A percent sign that is not an escape. The address is still an address; only its
         // last part is unreadable, and the whole of it is a better name than an empty one.
-        basename = '';
+        basename = ''
     }
 
-    return basename === '' ? src : basename;
-};
+    return basename === '' ? src : basename
+}
 
 /** Mirrors `Media/ByteSize::label`: a size somebody wrote, kept only where it is short. */
 export const fileSize = (value) => {
     if (typeof value !== 'string') {
-        return null;
+        return null
     }
 
-    const label = value.replace(/\s+/gu, ' ').trim();
+    const label = value.replace(/\s+/gu, ' ').trim()
 
-    return label === '' || label.length > 32 ? null : label;
-};
+    return label === '' || label.length > 32 ? null : label
+}
 
 /**
  * The card's parts, or null where there is no address to point at.
@@ -148,14 +142,14 @@ export const fileSize = (value) => {
  * project changing the card's look does it through the classes, which both halves emit.
  */
 export const fileCard = (attrs) => {
-    const src = fileSrc(attrs.src);
+    const src = fileSrc(attrs.src)
 
     if (src === null) {
-        return null;
+        return null
     }
 
-    const name = fileName(attrs.name, src);
-    const size = fileSize(attrs.size);
+    const name = fileName(attrs.name, src)
+    const size = fileSize(attrs.size)
 
     return {
         src,
@@ -191,8 +185,8 @@ export const fileCard = (attrs) => {
             'max-width: 100%; margin: 0; overflow-wrap: anywhere; font-weight: 500; line-height: 1.2;',
         sizeStyle:
             'align-self: flex-end; margin: 0; font-size: 0.75rem; line-height: 1.2; opacity: 0.6; font-variant-numeric: tabular-nums;',
-    };
-};
+    }
+}
 
 /**
  * The rule for the bar over a selected card, in place of Filament's.
@@ -209,7 +203,7 @@ export const fileToolbarVisibility =
     ({ editor, element }) =>
         editor?.state?.selection?.node?.type?.name === 'file' &&
         (editor.isFocused === true ||
-            element?.contains(element.ownerDocument?.activeElement) === true);
+            element?.contains(element.ownerDocument?.activeElement) === true)
 
 /**
  * The element carrying an attribute: the card itself where it is the link, else the first link
@@ -218,32 +212,32 @@ export const fileToolbarVisibility =
  */
 const linkOf = (element, attribute) => {
     if (element?.hasAttribute?.(attribute)) {
-        return element;
+        return element
     }
 
-    return element?.querySelector?.(`a[${attribute}]`) ?? null;
-};
+    return element?.querySelector?.(`a[${attribute}]`) ?? null
+}
 
 /** The text of the one child carrying a class, or null. Mirrors `FileCard::textOf`. */
 const textOf = (element, className) => {
-    const span = element?.querySelector?.(`span.${className}`);
-    const text = span?.textContent?.trim();
+    const span = element?.querySelector?.(`span.${className}`)
+    const text = span?.textContent?.trim()
 
-    return text ? text : null;
-};
+    return text ? text : null
+}
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor file extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, mergeAttributes } = tiptap;
+    const { Node, mergeAttributes } = tiptap
 
     return Node.create({
         name: 'file',
@@ -265,17 +259,14 @@ export default () => {
             return {
                 src: {
                     default: null,
-                    parseHTML: (element) =>
-                        fileSrc(linkOf(element, 'href')?.getAttribute('href')),
+                    parseHTML: (element) => fileSrc(linkOf(element, 'href')?.getAttribute('href')),
                     renderHTML: () => ({}),
                 },
                 name: {
                     default: null,
                     parseHTML: (element) =>
                         textOf(element, 'fi-arte-file-name') ||
-                        linkOf(element, 'download')
-                            ?.getAttribute('download')
-                            ?.trim() ||
+                        linkOf(element, 'download')?.getAttribute('download')?.trim() ||
                         // What the link said. A hand-written `<a download>Handbuch</a>`
                         // names the file, and only a card without a name span gets here -
                         // so this never reads a card's own three spans back as one name.
@@ -290,17 +281,15 @@ export default () => {
                 // would be gone by the time the page rendered. See `Media/ByteSize`.
                 size: {
                     default: null,
-                    parseHTML: (element) =>
-                        fileSize(textOf(element, 'fi-arte-file-size')),
+                    parseHTML: (element) => fileSize(textOf(element, 'fi-arte-file-size')),
                     renderHTML: () => ({}),
                 },
                 id: {
                     default: null,
-                    parseHTML: (element) =>
-                        element.getAttribute('data-id') || null,
+                    parseHTML: (element) => element.getAttribute('data-id') || null,
                     renderHTML: () => ({}),
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -316,9 +305,7 @@ export default () => {
                     // back as underlined text, and the next save stored that for good.
                     priority: 60,
                     getAttrs: (element) =>
-                        fileSrc(element.getAttribute('href')) === null
-                            ? false
-                            : null,
+                        fileSrc(element.getAttribute('href')) === null ? false : null,
                 },
                 {
                     // A card as a page draws it where cards open: a frame holding the link
@@ -328,22 +315,20 @@ export default () => {
                     tag: 'span[data-type="file"]',
                     priority: 60,
                     getAttrs: (element) =>
-                        fileSrc(
-                            linkOf(element, 'href')?.getAttribute('href'),
-                        ) === null
+                        fileSrc(linkOf(element, 'href')?.getAttribute('href')) === null
                             ? false
                             : null,
                 },
-            ];
+            ]
         },
 
         renderHTML({ node }) {
-            const card = fileCard(node.attrs);
+            const card = fileCard(node.attrs)
 
             // Nothing to fetch. An empty marker goes out rather than a link that does
             // nothing - and the PHP half drops the node entirely on its way to a reader.
             if (card === null) {
-                return ['a', { 'data-type': 'file' }];
+                return ['a', { 'data-type': 'file' }]
             }
 
             // The spaces between the spans are a separator, not stray whitespace: a flex
@@ -353,35 +338,24 @@ export default () => {
             return [
                 'a',
                 mergeAttributes(card.attributes),
-                [
-                    'span',
-                    { class: 'fi-arte-file-kind', style: card.kindStyle },
-                    card.label,
-                ],
+                ['span', { class: 'fi-arte-file-kind', style: card.kindStyle }, card.label],
                 ' ',
                 [
                     'span',
                     { class: 'fi-arte-file-text', style: card.textStyle },
-                    [
-                        'span',
-                        { class: 'fi-arte-file-name', style: card.nameStyle },
-                        card.name,
-                    ],
+                    ['span', { class: 'fi-arte-file-name', style: card.nameStyle }, card.name],
                     ...(card.size
                         ? [
                               ' ',
                               [
                                   'span',
-                                  {
-                                      class: 'fi-arte-file-size',
-                                      style: card.sizeStyle,
-                                  },
+                                  { class: 'fi-arte-file-size', style: card.sizeStyle },
                                   card.size,
                               ],
                           ]
                         : []),
                 ],
-            ];
+            ]
         },
 
         /**
@@ -395,58 +369,56 @@ export default () => {
          */
         addNodeView() {
             return ({ node }) => {
-                const dom = document.createElement('a');
-                const card = fileCard(node.attrs);
+                const dom = document.createElement('a')
+                const card = fileCard(node.attrs)
 
-                dom.className = 'fi-arte-file';
-                dom.dataset.type = 'file';
-                dom.contentEditable = 'false';
+                dom.className = 'fi-arte-file'
+                dom.dataset.type = 'file'
+                dom.contentEditable = 'false'
 
                 if (card === null) {
-                    dom.classList.add('fi-arte-file-empty');
+                    dom.classList.add('fi-arte-file-empty')
 
-                    return { dom };
+                    return { dom }
                 }
 
                 for (const [name, value] of Object.entries(card.attributes)) {
-                    dom.setAttribute(name, value);
+                    dom.setAttribute(name, value)
                 }
 
                 // Not a link while it is being written. Following it would leave the form
                 // with unsaved changes, and the editor is not where anyone reads a pdf.
-                dom.addEventListener('click', (event) =>
-                    event.preventDefault(),
-                );
+                dom.addEventListener('click', (event) => event.preventDefault())
 
-                const kind = document.createElement('span');
-                kind.className = 'fi-arte-file-kind';
-                kind.setAttribute('style', card.kindStyle);
-                kind.textContent = card.label;
+                const kind = document.createElement('span')
+                kind.className = 'fi-arte-file-kind'
+                kind.setAttribute('style', card.kindStyle)
+                kind.textContent = card.label
 
-                const text = document.createElement('span');
-                text.className = 'fi-arte-file-text';
-                text.setAttribute('style', card.textStyle);
+                const text = document.createElement('span')
+                text.className = 'fi-arte-file-text'
+                text.setAttribute('style', card.textStyle)
 
-                const name = document.createElement('span');
-                name.className = 'fi-arte-file-name';
-                name.setAttribute('style', card.nameStyle);
-                name.textContent = card.name;
+                const name = document.createElement('span')
+                name.className = 'fi-arte-file-name'
+                name.setAttribute('style', card.nameStyle)
+                name.textContent = card.name
 
-                text.append(name);
+                text.append(name)
 
                 if (card.size) {
-                    const size = document.createElement('span');
-                    size.className = 'fi-arte-file-size';
-                    size.setAttribute('style', card.sizeStyle);
-                    size.textContent = card.size;
+                    const size = document.createElement('span')
+                    size.className = 'fi-arte-file-size'
+                    size.setAttribute('style', card.sizeStyle)
+                    size.textContent = card.size
 
-                    text.append(size);
+                    text.append(size)
                 }
 
-                dom.append(kind, text);
+                dom.append(kind, text)
 
-                return { dom };
-            };
+                return { dom }
+            }
         },
 
         /*
@@ -455,16 +427,14 @@ export default () => {
          * A field that registered no bar for cards ignores the message.
          */
         onCreate() {
-            const { editor } = this;
+            const { editor } = this
 
             editor.view.dispatch(
-                editor.state.tr
-                    .setMeta('addToHistory', false)
-                    .setMeta('floatingToolbar::file', {
-                        type: 'updateOptions',
-                        options: { shouldShow: fileToolbarVisibility() },
-                    }),
-            );
+                editor.state.tr.setMeta('addToHistory', false).setMeta('floatingToolbar::file', {
+                    type: 'updateOptions',
+                    options: { shouldShow: fileToolbarVisibility() },
+                }),
+            )
         },
 
         addCommands() {
@@ -472,11 +442,8 @@ export default () => {
                 setFile:
                     (attributes) =>
                     ({ commands }) =>
-                        commands.insertContent({
-                            type: this.name,
-                            attrs: attributes,
-                        }),
-            };
+                        commands.insertContent({ type: this.name, attrs: attributes }),
+            }
         },
-    });
-};
+    })
+}

@@ -26,11 +26,11 @@
  */
 export default () => {
     const { Node, mergeAttributes, wrappingInputRule } =
-        window.FilamentRichEditor.tiptap.core;
+        window.FilamentRichEditor.tiptap.core
 
     // Turns a leading `[] ` or `[x] ` into a task item, the same shorthand the
     // upstream TipTap extension supports.
-    const inputRegex = /^\s*(\[([( |x])?\])\s$/;
+    const inputRegex = /^\s*(\[([( |x])?\])\s$/
 
     return Node.create({
         name: 'taskItem',
@@ -39,7 +39,7 @@ export default () => {
             return {
                 HTMLAttributes: {},
                 taskListTypeName: 'taskList',
-            };
+            }
         },
 
         // `block*` after the paragraph is what allows a nested task list, and
@@ -58,19 +58,19 @@ export default () => {
                     keepOnSplit: false,
 
                     parseHTML: (element) => {
-                        const value = element.getAttribute('data-checked');
+                        const value = element.getAttribute('data-checked')
 
                         // `Tiptap\Utils\HTML::renderAttributes()` casts booleans
                         // to the strings "true"/"false"; a bare `data-checked`
                         // attribute is treated as checked for hand-written HTML.
-                        return value === '' || value === 'true';
+                        return value === '' || value === 'true'
                     },
 
                     renderHTML: (attributes) => ({
                         'data-checked': attributes.checked,
                     }),
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -81,7 +81,7 @@ export default () => {
                     tag: `li[data-type="${this.name}"]`,
                     priority: 51,
                 },
-            ];
+            ]
         },
 
         renderHTML({ node, HTMLAttributes }) {
@@ -109,7 +109,7 @@ export default () => {
                     ['span', { class: 'fi-arte-task-item-box' }],
                 ],
                 ['div', { class: 'fi-arte-task-item-content' }, 0],
-            ];
+            ]
         },
 
         addKeyboardShortcuts() {
@@ -121,13 +121,13 @@ export default () => {
                 'Shift-Tab': () => this.editor.commands.liftListItem(this.name),
 
                 Backspace: () => {
-                    const { empty, $anchor } = this.editor.state.selection;
+                    const { empty, $anchor } = this.editor.state.selection
 
                     // Only a collapsed cursor at the very start of the item's
                     // first block should unwrap it; everywhere else the browser
                     // default is the correct behaviour.
                     if (!empty || $anchor.parentOffset !== 0) {
-                        return false;
+                        return false
                     }
 
                     if (
@@ -135,14 +135,14 @@ export default () => {
                         $anchor.node(-1).type.name !== this.name ||
                         $anchor.index(-1) !== 0
                     ) {
-                        return false;
+                        return false
                     }
 
                     // Lifts the item out one level, or out of the list entirely
                     // when it is already at the top level.
-                    return this.editor.commands.liftListItem(this.name);
+                    return this.editor.commands.liftListItem(this.name)
                 },
-            };
+            }
         },
 
         addInputRules() {
@@ -154,99 +154,97 @@ export default () => {
                         checked: match[match.length - 1] === 'x',
                     }),
                 }),
-            ];
+            ]
         },
 
         addNodeView() {
             return ({ node, HTMLAttributes, getPos, editor }) => {
-                const listItem = document.createElement('li');
-                const label = document.createElement('label');
-                const checkbox = document.createElement('input');
-                const checkboxDecoration = document.createElement('span');
-                const content = document.createElement('div');
+                const listItem = document.createElement('li')
+                const label = document.createElement('label')
+                const checkbox = document.createElement('input')
+                const checkboxDecoration = document.createElement('span')
+                const content = document.createElement('div')
 
                 // The label is chrome rather than document content, so it must
                 // stay outside the editable region.
-                label.contentEditable = 'false';
+                label.contentEditable = 'false'
 
-                checkbox.type = 'checkbox';
-                checkbox.checked = node.attrs.checked;
-                checkbox.disabled = !editor.isEditable;
+                checkbox.type = 'checkbox'
+                checkbox.checked = node.attrs.checked
+                checkbox.disabled = !editor.isEditable
 
                 // The `<label>` has no text of its own, so the checkbox would
                 // otherwise be announced without a name. Translations are not
                 // reachable from a bundler-less module, hence the item's own
                 // text is used verbatim.
                 const updateAccessibleName = (currentNode) => {
-                    const text = currentNode.textContent.trim();
+                    const text = currentNode.textContent.trim()
 
                     if (text === '') {
-                        checkbox.removeAttribute('aria-label');
+                        checkbox.removeAttribute('aria-label')
 
-                        return;
+                        return
                     }
 
-                    checkbox.setAttribute('aria-label', text);
-                };
+                    checkbox.setAttribute('aria-label', text)
+                }
 
                 // Without this the click would move the ProseMirror selection
                 // before the change handler gets to run.
                 checkbox.addEventListener('mousedown', (event) =>
                     event.preventDefault(),
-                );
+                )
 
                 checkbox.addEventListener('change', (event) => {
                     // A disabled or read-only editor must never be mutated from
                     // the DOM, so undo the browser's optimistic toggle.
                     if (!editor.isEditable || typeof getPos !== 'function') {
-                        checkbox.checked = !checkbox.checked;
+                        checkbox.checked = !checkbox.checked
 
-                        return;
+                        return
                     }
 
-                    const { checked } = event.target;
+                    const { checked } = event.target
 
                     editor
                         .chain()
                         .focus(undefined, { scrollIntoView: false })
                         .command(({ tr }) => {
-                            const position = getPos();
+                            const position = getPos()
 
                             if (typeof position !== 'number') {
-                                return false;
+                                return false
                             }
 
-                            const currentNode = tr.doc.nodeAt(position);
+                            const currentNode = tr.doc.nodeAt(position)
 
                             if (currentNode?.type !== this.type) {
-                                return false;
+                                return false
                             }
 
                             tr.setNodeMarkup(position, undefined, {
                                 ...currentNode.attrs,
                                 checked,
-                            });
+                            })
 
-                            return true;
+                            return true
                         })
-                        .run();
-                });
+                        .run()
+                })
 
-                Object.entries(this.options.HTMLAttributes).forEach(
-                    ([name, value]) => {
-                        listItem.setAttribute(name, value);
-                    },
-                );
+                Object.entries(this.options.HTMLAttributes).forEach(([name, value]) => {
+                    listItem.setAttribute(name, value)
+                })
 
                 Object.entries(HTMLAttributes).forEach(([name, value]) => {
-                    listItem.setAttribute(name, value);
-                });
+                    listItem.setAttribute(name, value)
+                })
 
                 // Applied last so a `class` coming from the attributes above
                 // cannot overwrite the styling hook.
-                listItem.setAttribute('data-type', this.name);
-                listItem.dataset.checked = node.attrs.checked;
-                listItem.classList.add('fi-arte-task-item');
+                listItem.setAttribute('data-type', this.name)
+                listItem.dataset.checked = node.attrs.checked
+                listItem.classList.add('fi-arte-task-item')
 
                 /*
                  * Keeps the checkbox on the optical centre of the item's FIRST line.
@@ -258,46 +256,39 @@ export default () => {
                  * to CSS, where the control is centred inside it.
                  */
                 const syncLineHeight = () => {
-                    const target = content.firstElementChild ?? content;
+                    const target = content.firstElementChild ?? content
 
                     if (!target?.isConnected) {
-                        return;
+                        return
                     }
 
-                    let rect = null;
+                    let rect = null
 
                     try {
-                        const range = document.createRange();
-                        range.selectNodeContents(target);
+                        const range = document.createRange()
+                        range.selectNodeContents(target)
 
                         // The first client rect covers the first line, whatever mix of
                         // font sizes it happens to contain.
-                        rect = range.getClientRects()[0] ?? null;
+                        rect = range.getClientRects()[0] ?? null
                     } catch {
-                        rect = null;
+                        rect = null
                     }
 
                     if (!rect?.height) {
-                        return;
+                        return
                     }
 
                     // A line box is taller than the text in it, and the extra leading sits
                     // above and below. Without the offset the control would be centred on
                     // the line box instead of on the text, which is a visible couple of
                     // pixels at body size and a lot more once the text is large.
-                    const offset =
-                        rect.top - content.getBoundingClientRect().top;
-                    const round = (value) => Math.round(value * 100) / 100;
+                    const offset = rect.top - content.getBoundingClientRect().top
+                    const round = (value) => Math.round(value * 100) / 100
 
-                    listItem.style.setProperty(
-                        '--fi-arte-task-line',
-                        `${round(rect.height)}px`,
-                    );
-                    listItem.style.setProperty(
-                        '--fi-arte-task-line-offset',
-                        `${round(Math.max(0, offset))}px`,
-                    );
-                };
+                    listItem.style.setProperty('--fi-arte-task-line', `${round(rect.height)}px`)
+                    listItem.style.setProperty('--fi-arte-task-line-offset', `${round(Math.max(0, offset))}px`)
+                }
 
                 /*
                  * Three passes, because none of them is reliable on its own: the
@@ -308,10 +299,10 @@ export default () => {
                  * soon as the layout has settled.
                  */
                 const scheduleSync = () => {
-                    syncLineHeight();
-                    setTimeout(syncLineHeight, 0);
-                    requestAnimationFrame(syncLineHeight);
-                };
+                    syncLineHeight()
+                    setTimeout(syncLineHeight, 0)
+                    requestAnimationFrame(syncLineHeight)
+                }
 
                 // Re-measured on layout changes as well as on document changes: a font size
                 // applied to the text does not necessarily reach this node view's own
@@ -322,20 +313,20 @@ export default () => {
                 const resizeObserver =
                     typeof ResizeObserver === 'undefined'
                         ? null
-                        : new ResizeObserver(() => syncLineHeight());
+                        : new ResizeObserver(() => syncLineHeight())
 
                 const mutationObserver =
                     typeof MutationObserver === 'undefined'
                         ? null
-                        : new MutationObserver(() => scheduleSync());
+                        : new MutationObserver(() => scheduleSync())
 
-                label.append(checkbox, checkboxDecoration);
-                listItem.append(label, content);
+                label.append(checkbox, checkboxDecoration)
+                listItem.append(label, content)
 
-                updateAccessibleName(node);
+                updateAccessibleName(node)
 
-                scheduleSync();
-                resizeObserver?.observe(content);
+                scheduleSync()
+                resizeObserver?.observe(content)
                 // The style attribute is where an inline font size lands.
                 mutationObserver?.observe(content, {
                     subtree: true,
@@ -343,7 +334,7 @@ export default () => {
                     characterData: true,
                     attributes: true,
                     attributeFilter: ['style', 'class'],
-                });
+                })
 
                 return {
                     dom: listItem,
@@ -352,22 +343,22 @@ export default () => {
 
                     update: (updatedNode) => {
                         if (updatedNode.type !== this.type) {
-                            return false;
+                            return false
                         }
 
-                        listItem.dataset.checked = updatedNode.attrs.checked;
-                        checkbox.checked = updatedNode.attrs.checked;
-                        checkbox.disabled = !editor.isEditable;
+                        listItem.dataset.checked = updatedNode.attrs.checked
+                        checkbox.checked = updatedNode.attrs.checked
+                        checkbox.disabled = !editor.isEditable
 
-                        updateAccessibleName(updatedNode);
-                        scheduleSync();
+                        updateAccessibleName(updatedNode)
+                        scheduleSync()
 
-                        return true;
+                        return true
                     },
 
                     destroy: () => {
-                        resizeObserver?.disconnect();
-                        mutationObserver?.disconnect();
+                        resizeObserver?.disconnect()
+                        mutationObserver?.disconnect()
                     },
 
                     // The checkbox and the `data-*` bookkeeping live outside
@@ -375,8 +366,8 @@ export default () => {
                     // as document content.
                     ignoreMutation: (mutation) =>
                         !content.contains(mutation.target),
-                };
-            };
+                }
+            }
         },
-    });
-};
+    })
+}

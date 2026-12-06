@@ -21,27 +21,24 @@
 // Exported so it can be checked against `ImageDecorative::isPresentational()` in PHP: one
 // half writes what the other reads, and the two have to agree.
 export const isPresentational = (role) =>
-    ['presentation', 'none'].includes(
-        typeof role === 'string' ? role.trim().toLowerCase() : '',
-    );
+    ['presentation', 'none'].includes(typeof role === 'string' ? role.trim().toLowerCase() : '')
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor decorative image needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     // Same reason as the float: `setNodeMarkup` leaves a caret where a node selection was,
     // and the floating toolbar goes away with it - along with the button just pressed.
-    const NodeSelection =
-        window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null;
+    const NodeSelection = window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null
 
     return Extension.create({
         name: 'arteImageDecorative',
@@ -54,8 +51,7 @@ export default () => {
                         decorative: {
                             default: false,
 
-                            parseHTML: (element) =>
-                                isPresentational(element.getAttribute('role')),
+                            parseHTML: (element) => isPresentational(element.getAttribute('role')),
 
                             renderHTML: (attributes) =>
                                 attributes.decorative === true
@@ -66,7 +62,7 @@ export default () => {
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -90,38 +86,32 @@ export default () => {
                 toggleImageDecorative:
                     () =>
                     ({ state, tr, dispatch }) => {
-                        const position = state.selection.from;
-                        const node = state.doc.nodeAt(position);
+                        const position = state.selection.from
+                        const node = state.doc.nodeAt(position)
 
                         if (node?.type.name !== 'image') {
-                            return false;
+                            return false
                         }
 
-                        const decorative = node.attrs.decorative === true;
+                        const decorative = node.attrs.decorative === true
 
                         if (dispatch) {
                             tr.setNodeMarkup(position, undefined, {
                                 ...node.attrs,
                                 decorative: !decorative,
                                 alt: decorative ? node.attrs.alt : '',
-                            });
+                            })
 
-                            if (
-                                NodeSelection?.isSelectable(
-                                    tr.doc.nodeAt(position),
-                                )
-                            ) {
-                                tr.setSelection(
-                                    NodeSelection.create(tr.doc, position),
-                                );
+                            if (NodeSelection?.isSelectable(tr.doc.nodeAt(position))) {
+                                tr.setSelection(NodeSelection.create(tr.doc, position))
                             }
 
-                            dispatch(tr);
+                            dispatch(tr)
                         }
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
-    });
-};
+    })
+}

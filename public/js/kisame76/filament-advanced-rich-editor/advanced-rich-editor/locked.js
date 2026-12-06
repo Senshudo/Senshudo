@@ -11,7 +11,7 @@
  * made to send anything.
  */
 
-export const NAME = 'locked';
+export const NAME = 'locked'
 
 /**
  * The settings the field handed over: whether this person may lock, unlock and change locked
@@ -20,14 +20,11 @@ export const NAME = 'locked';
  */
 export function settingsOf(element) {
     try {
-        const settings = JSON.parse(element?.dataset?.arteLocked ?? 'null');
+        const settings = JSON.parse(element?.dataset?.arteLocked ?? 'null')
 
-        return {
-            editable: settings?.editable === true,
-            label: String(settings?.label ?? ''),
-        };
+        return { editable: settings?.editable === true, label: String(settings?.label ?? '') }
     } catch {
-        return { editable: false, label: '' };
+        return { editable: false, label: '' }
     }
 }
 
@@ -36,19 +33,19 @@ export function settingsOf(element) {
  * never descended into: nothing locked lives inside a paragraph.
  */
 export function lockedParts(doc) {
-    const found = [];
+    const found = []
 
     doc.descendants((node) => {
         if (node.type.name === NAME) {
-            found.push(node);
+            found.push(node)
 
-            return false;
+            return false
         }
 
-        return !node.isTextblock;
-    });
+        return !node.isTextblock
+    })
 
-    return found;
+    return found
 }
 
 /**
@@ -57,24 +54,24 @@ export function lockedParts(doc) {
  * same rule `LockedRegions::kept()` applies to a save.
  */
 export function keepsLockedParts(before, after) {
-    const left = lockedParts(after);
-    const parts = lockedParts(before);
+    const left = lockedParts(after)
+    const parts = lockedParts(before)
 
     if (parts.length !== left.length) {
-        return false;
+        return false
     }
 
     return parts.every((part) => {
-        const index = left.findIndex((candidate) => candidate.eq(part));
+        const index = left.findIndex((candidate) => candidate.eq(part))
 
         if (index === -1) {
-            return false;
+            return false
         }
 
-        left.splice(index, 1);
+        left.splice(index, 1)
 
-        return true;
-    });
+        return true
+    })
 }
 
 /**
@@ -84,14 +81,14 @@ export function keepsLockedParts(before, after) {
  * as `preventUpdate`; an edit that happens to select everything says nothing.
  */
 export function isLoad(tr) {
-    const [step] = tr.steps;
+    const [step] = tr.steps
 
     return (
         tr.getMeta('preventUpdate') !== undefined &&
         tr.steps.length === 1 &&
         step.from === 0 &&
         step.to === tr.before.content.size
-    );
+    )
 }
 
 /**
@@ -101,23 +98,23 @@ export function isLoad(tr) {
  * nobody else has. Whoever made the change was held to the lock when they made it.
  */
 export function fromSharedDocument(tr) {
-    return tr.getMeta('y-sync$') !== undefined;
+    return tr.getMeta('y-sync$') !== undefined
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
 
     if (!tiptap || !pmState) {
         console.error(
             'The advanced rich editor locked parts extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, mergeAttributes } = tiptap;
-    const { Plugin, PluginKey } = pmState;
+    const { Node, mergeAttributes } = tiptap
+    const { Plugin, PluginKey } = pmState
 
     return Node.create({
         name: NAME,
@@ -133,12 +130,12 @@ export default () => {
         isolating: true,
 
         addOptions() {
-            return { HTMLAttributes: {} };
+            return { HTMLAttributes: {} }
         },
 
         parseHTML() {
             // Above the default 50, for the reasons `callout.js` gives.
-            return [{ tag: `div[data-type="${NAME}"]`, priority: 51 }];
+            return [{ tag: `div[data-type="${NAME}"]`, priority: 51 }]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -149,7 +146,7 @@ export default () => {
                     'data-type': NAME,
                 }),
                 0,
-            ];
+            ]
         },
 
         /**
@@ -159,25 +156,23 @@ export default () => {
          */
         addNodeView() {
             return () => {
-                const { editable, label } = settingsOf(
-                    this.editor.options.element,
-                );
-                const dom = document.createElement('div');
-                const contentDOM = document.createElement('div');
+                const { editable, label } = settingsOf(this.editor.options.element)
+                const dom = document.createElement('div')
+                const contentDOM = document.createElement('div')
 
-                dom.className = 'fi-arte-locked';
-                dom.dataset.type = NAME;
-                dom.dataset.label = label;
-                contentDOM.className = 'fi-arte-locked-content';
+                dom.className = 'fi-arte-locked'
+                dom.dataset.type = NAME
+                dom.dataset.label = label
+                contentDOM.className = 'fi-arte-locked-content'
 
                 if (!editable) {
-                    dom.contentEditable = 'false';
+                    dom.contentEditable = 'false'
                 }
 
-                dom.append(contentDOM);
+                dom.append(contentDOM)
 
-                return { dom, contentDOM };
-            };
+                return { dom, contentDOM }
+            }
         },
 
         addCommands() {
@@ -189,29 +184,25 @@ export default () => {
                 toggleLock:
                     () =>
                     ({ state, tr, dispatch, commands }) => {
-                        const { $from } = state.selection;
+                        const { $from } = state.selection
 
                         for (let depth = $from.depth; depth > 0; depth--) {
-                            const node = $from.node(depth);
+                            const node = $from.node(depth)
 
                             if (node.type.name !== NAME) {
-                                continue;
+                                continue
                             }
 
                             if (dispatch) {
-                                tr.replaceWith(
-                                    $from.before(depth),
-                                    $from.after(depth),
-                                    node.content,
-                                );
+                                tr.replaceWith($from.before(depth), $from.after(depth), node.content)
                             }
 
-                            return true;
+                            return true
                         }
 
-                        return commands.wrapIn(this.name);
+                        return commands.wrapIn(this.name)
                     },
-            };
+            }
         },
 
         addProseMirrorPlugins() {
@@ -219,19 +210,16 @@ export default () => {
             // the editor is still being built, and `options.element` is the one thing that is
             // already there.
             if (settingsOf(this.editor.options.element).editable) {
-                return [];
+                return []
             }
 
             return [
                 new Plugin({
                     key: new PluginKey('arteLocked'),
                     filterTransaction: (tr) =>
-                        !tr.docChanged ||
-                        isLoad(tr) ||
-                        fromSharedDocument(tr) ||
-                        keepsLockedParts(tr.before, tr.doc),
+                        !tr.docChanged || isLoad(tr) || fromSharedDocument(tr) || keepsLockedParts(tr.before, tr.doc),
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

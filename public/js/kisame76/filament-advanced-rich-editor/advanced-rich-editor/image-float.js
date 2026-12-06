@@ -16,32 +16,30 @@
  * `[data-resize-container]:has(> [data-resize-wrapper] img[style*='float: left'])`.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor image float needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     // The image has to stay selected after a side is chosen, and re-selecting it needs the
     // class the selection is made of. Missing only on a build that does not expose
     // ProseMirror's own state module, where the float still works and the toolbar blinks.
-    const NodeSelection =
-        window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null;
+    const NodeSelection = window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null
 
-    const PLACEMENTS = ['left', 'center', 'right'];
+    const PLACEMENTS = ['left', 'center', 'right']
 
     const normalise = (value) => {
-        const placement =
-            typeof value === 'string' ? value.trim().toLowerCase() : null;
+        const placement = typeof value === 'string' ? value.trim().toLowerCase() : null
 
-        return PLACEMENTS.includes(placement) ? placement : null;
-    };
+        return PLACEMENTS.includes(placement) ? placement : null
+    }
 
     /*
      * The placement and nothing else. The gap beside a floated picture is written by the
@@ -52,7 +50,7 @@ export default () => {
      */
     const styleFor = (placement) => {
         if (!placement) {
-            return {};
+            return {}
         }
 
         return {
@@ -60,8 +58,8 @@ export default () => {
                 placement === 'center'
                     ? 'display: block; margin-inline: auto'
                     : `float: ${placement}`,
-        };
-    };
+        }
+    }
 
     return Extension.create({
         name: 'arteImageFloat',
@@ -75,32 +73,23 @@ export default () => {
                             default: null,
 
                             parseHTML: (element) => {
-                                const style =
-                                    element.getAttribute('style') ?? '';
-                                const match =
-                                    /(?:^|[;\s])float\s*:\s*(left|right)/i.exec(
-                                        style,
-                                    );
+                                const style = element.getAttribute('style') ?? ''
+                                const match = /(?:^|[;\s])float\s*:\s*(left|right)/i.exec(style)
 
                                 if (match) {
-                                    return normalise(match[1]);
+                                    return normalise(match[1])
                                 }
 
                                 // The automatic margin is what centres the picture, so it
                                 // is what says it was centred.
-                                return /(?:^|[;\s])margin-inline\s*:\s*auto/i.test(
-                                    style,
-                                )
-                                    ? 'center'
-                                    : null;
+                                return /(?:^|[;\s])margin-inline\s*:\s*auto/i.test(style) ? 'center' : null
                             },
 
-                            renderHTML: (attributes) =>
-                                styleFor(normalise(attributes.float)),
+                            renderHTML: (attributes) => styleFor(normalise(attributes.float)),
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -120,21 +109,21 @@ export default () => {
                 setImageFloat:
                     (placement) =>
                     ({ state, tr, dispatch }) => {
-                        const position = state.selection.from;
-                        const node = state.doc.nodeAt(position);
+                        const position = state.selection.from
+                        const node = state.doc.nodeAt(position)
 
                         if (node?.type.name !== 'image') {
-                            return false;
+                            return false
                         }
 
-                        const wanted = normalise(placement);
-                        const current = normalise(node.attrs.float);
+                        const wanted = normalise(placement)
+                        const current = normalise(node.attrs.float)
 
                         if (dispatch) {
                             tr.setNodeMarkup(position, undefined, {
                                 ...node.attrs,
                                 float: current === wanted ? null : wanted,
-                            });
+                            })
 
                             /*
                              * `setNodeMarkup` writes a new node over the old one, and the
@@ -142,22 +131,16 @@ export default () => {
                              * selection OF it - which takes the floating toolbar away,
                              * along with the button that was just pressed.
                              */
-                            if (
-                                NodeSelection?.isSelectable(
-                                    tr.doc.nodeAt(position),
-                                )
-                            ) {
-                                tr.setSelection(
-                                    NodeSelection.create(tr.doc, position),
-                                );
+                            if (NodeSelection?.isSelectable(tr.doc.nodeAt(position))) {
+                                tr.setSelection(NodeSelection.create(tr.doc, position))
                             }
 
-                            dispatch(tr);
+                            dispatch(tr)
                         }
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
-    });
-};
+    })
+}

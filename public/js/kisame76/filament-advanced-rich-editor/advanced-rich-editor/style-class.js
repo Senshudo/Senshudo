@@ -10,17 +10,17 @@
  * nothing else can collide with it.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor style extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Mark, mergeAttributes } = tiptap;
+    const { Mark, mergeAttributes } = tiptap
 
     return Mark.create({
         name: 'styleClass',
@@ -28,21 +28,18 @@ export default () => {
         addOptions() {
             return {
                 HTMLAttributes: {},
-            };
+            }
         },
 
         addAttributes() {
             return {
                 name: {
                     default: null,
-                    parseHTML: (element) =>
-                        element.getAttribute('data-style') || null,
+                    parseHTML: (element) => element.getAttribute('data-style') || null,
                     renderHTML: (attributes) =>
-                        attributes.name
-                            ? { 'data-style': attributes.name }
-                            : {},
+                        attributes.name ? { 'data-style': attributes.name } : {},
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -54,7 +51,7 @@ export default () => {
                     getAttrs: (element) =>
                         element.getAttribute('data-style') ? {} : false,
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -62,7 +59,7 @@ export default () => {
                 'span',
                 mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
@@ -85,7 +82,7 @@ export default () => {
                         editor.isActive(this.name, { name })
                             ? commands.unsetStyleClass()
                             : commands.setStyleClass(name),
-            };
+            }
         },
-    });
-};
+    })
+}

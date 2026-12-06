@@ -18,50 +18,45 @@
  * decides what a paste turns into, that one what a save keeps.
  */
 
-let providers = [];
+let providers = []
 
 /**
  * The services links are read against, as PHP described them.
  */
 export function useProviders(list) {
-    providers = Array.isArray(list) ? list : [];
+    providers = Array.isArray(list) ? list : []
 }
 
-const providerNamed = (name) =>
-    providers.find((provider) => provider.name === name) ?? null;
+const providerNamed = (name) => providers.find((provider) => provider.name === name) ?? null
 
 /**
  * Seconds out of `90`, `1m30s` or `2h5m`, which are the three shapes a share button writes.
  */
 function seconds(value) {
     if (!value) {
-        return null;
+        return null
     }
 
-    const raw = String(value).toLowerCase().replace(/^t=/, '');
+    const raw = String(value).toLowerCase().replace(/^t=/, '')
 
     if (/^\d+$/.test(raw)) {
-        return Number(raw) > 0 ? Number(raw) : null;
+        return Number(raw) > 0 ? Number(raw) : null
     }
 
-    const match = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(raw);
+    const match = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(raw)
 
     if (!match) {
-        return null;
+        return null
     }
 
     const total =
-        Number(match[1] ?? 0) * 3600 +
-        Number(match[2] ?? 0) * 60 +
-        Number(match[3] ?? 0);
+        Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0)
 
-    return total > 0 ? total : null;
+    return total > 0 ? total : null
 }
 
 function accepts(provider, id) {
-    return (
-        typeof id === 'string' && new RegExp(`^(?:${provider.id})$`).test(id)
-    );
+    return typeof id === 'string' && new RegExp(`^(?:${provider.id})$`).test(id)
 }
 
 /**
@@ -70,22 +65,22 @@ function accepts(provider, id) {
  */
 function read(provider, subject) {
     for (const pattern of provider.patterns) {
-        const groups = new RegExp(pattern).exec(subject)?.groups;
+        const groups = new RegExp(pattern).exec(subject)?.groups
 
         if (!groups) {
-            continue;
+            continue
         }
 
         const id = Object.values(groups)
             .filter((part) => typeof part === 'string' && part !== '')
-            .join('/');
+            .join('/')
 
         if (accepts(provider, id)) {
-            return id;
+            return id
         }
     }
 
-    return null;
+    return null
 }
 
 /**
@@ -94,40 +89,38 @@ function read(provider, subject) {
  */
 export function parseEmbed(url) {
     if (!url) {
-        return null;
+        return null
     }
 
-    let link = String(url).trim();
+    let link = String(url).trim()
 
-    const code = /<iframe\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1/is.exec(link);
+    const code = /<iframe\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1/is.exec(link)
 
     if (code) {
-        const decoder = document.createElement('textarea');
-        decoder.innerHTML = code[2];
-        link = decoder.value.trim();
+        const decoder = document.createElement('textarea')
+        decoder.innerHTML = code[2]
+        link = decoder.value.trim()
     }
 
-    let parsed;
+    let parsed
 
     try {
-        parsed = new URL(link.includes('://') ? link : `https://${link}`);
+        parsed = new URL(link.includes('://') ? link : `https://${link}`)
     } catch {
-        return null;
+        return null
     }
 
-    const host = parsed.hostname.toLowerCase();
-    const provider = providers.find((candidate) =>
-        candidate.hosts.includes(host),
-    );
+    const host = parsed.hostname.toLowerCase()
+    const provider = providers.find((candidate) => candidate.hosts.includes(host))
 
     if (!provider) {
-        return null;
+        return null
     }
 
-    const id = read(provider, `${host}${parsed.pathname}${parsed.search}`);
+    const id = read(provider, `${host}${parsed.pathname}${parsed.search}`)
 
     if (!id) {
-        return null;
+        return null
     }
 
     return {
@@ -140,43 +133,34 @@ export function parseEmbed(url) {
                       parsed.hash.replace(/^#/, ''),
               )
             : null,
-    };
+    }
 }
 
 /**
  * The address a browser frames, or null for a service that is not on the list.
  */
 export function embedSrc(name, id, start) {
-    const provider = providerNamed(name);
+    const provider = providerNamed(name)
 
     if (!provider || !accepts(provider, id)) {
-        return null;
+        return null
     }
 
-    const parts = id.split('/');
-    const address = provider.src.replace(
-        /\{id(?::(\d+))?\}/g,
-        (_match, index) =>
-            index === undefined ? id : (parts[Number(index)] ?? ''),
-    );
+    const parts = id.split('/')
+    const address = provider.src.replace(/\{id(?::(\d+))?\}/g, (_match, index) =>
+        index === undefined ? id : (parts[Number(index)] ?? ''),
+    )
 
-    return start > 0 && provider.start
-        ? address + provider.start.replace('{start}', String(start))
-        : address;
+    return start > 0 && provider.start ? address + provider.start.replace('{start}', String(start)) : address
 }
 
 /**
  * A ratio in the one spelling the wrapper writes, or null.
  */
 function ratioOf(value) {
-    const match =
-        /^\s*([0-9]+(?:\.[0-9]+)?)\s*\/\s*([0-9]+(?:\.[0-9]+)?)\s*$/.exec(
-            String(value ?? ''),
-        );
+    const match = /^\s*([0-9]+(?:\.[0-9]+)?)\s*\/\s*([0-9]+(?:\.[0-9]+)?)\s*$/.exec(String(value ?? ''))
 
-    return match && Number(match[1]) > 0 && Number(match[2]) > 0
-        ? `${match[1]} / ${match[2]}`
-        : null;
+    return match && Number(match[1]) > 0 && Number(match[2]) > 0 ? `${match[1]} / ${match[2]}` : null
 }
 
 /**
@@ -184,57 +168,54 @@ function ratioOf(value) {
  * to the width of a phone where it stands upright.
  */
 export function embedBox(name, ratio) {
-    const provider = providerNamed(name);
+    const provider = providerNamed(name)
 
     if (provider?.height) {
-        return `width: 100%; height: ${provider.height}px;`;
+        return `width: 100%; height: ${provider.height}px;`
     }
 
-    const shape = ratioOf(ratio) ?? ratioOf(provider?.ratio) ?? '16 / 9';
-    const [width, height] = shape.split('/').map(Number);
+    const shape = ratioOf(ratio) ?? ratioOf(provider?.ratio) ?? '16 / 9'
+    const [width, height] = shape.split('/').map(Number)
 
-    return `aspect-ratio: ${shape}; width: 100%;${width < height ? ' max-width: 22.5rem;' : ''}`;
+    return `aspect-ratio: ${shape}; width: 100%;${width < height ? ' max-width: 22.5rem;' : ''}`
 }
 
 export function embedLabel(name) {
-    return providerNamed(name)?.label ?? name ?? '';
+    return providerNamed(name)?.label ?? name ?? ''
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
+    const pmState = window.FilamentRichEditor?.tiptap?.pmState
 
     if (!tiptap || !pmState) {
         console.error(
             'The advanced rich editor embed extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Node, mergeAttributes } = tiptap;
-    const { Plugin, PluginKey } = pmState;
+    const { Node, mergeAttributes } = tiptap
+    const { Plugin, PluginKey } = pmState
 
-    const readIframe = (element) => element.querySelector('iframe');
+    const readIframe = (element) => element.querySelector('iframe')
 
     const settingsOf = (editor) => {
-        const raw = editor?.options?.element?.dataset?.arteEmbed;
+        const raw = editor?.options?.element?.dataset?.arteEmbed
 
         if (!raw) {
-            return { providers: [] };
+            return { providers: [] }
         }
 
         try {
-            return { providers: [], ...JSON.parse(raw) };
+            return { providers: [], ...JSON.parse(raw) }
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not read its embed settings:',
-                error,
-            );
+            console.error('The advanced rich editor could not read its embed settings:', error)
 
-            return { providers: [] };
+            return { providers: [] }
         }
-    };
+    }
 
     return Node.create({
         name: 'embed',
@@ -253,36 +234,29 @@ export default () => {
          * is, since reading the content is reading links.
          */
         onBeforeCreate() {
-            useProviders(settingsOf(this.editor).providers);
+            useProviders(settingsOf(this.editor).providers)
         },
 
         addAttributes() {
             return {
                 provider: {
                     default: null,
-                    parseHTML: (element) =>
-                        parseEmbed(readIframe(element)?.getAttribute('src'))
-                            ?.provider ?? null,
+                    parseHTML: (element) => parseEmbed(readIframe(element)?.getAttribute('src'))?.provider ?? null,
                     renderHTML: () => ({}),
                 },
                 id: {
                     default: null,
-                    parseHTML: (element) =>
-                        parseEmbed(readIframe(element)?.getAttribute('src'))
-                            ?.id ?? null,
+                    parseHTML: (element) => parseEmbed(readIframe(element)?.getAttribute('src'))?.id ?? null,
                     renderHTML: () => ({}),
                 },
                 start: {
                     default: null,
-                    parseHTML: (element) =>
-                        parseEmbed(readIframe(element)?.getAttribute('src'))
-                            ?.start ?? null,
+                    parseHTML: (element) => parseEmbed(readIframe(element)?.getAttribute('src'))?.start ?? null,
                     renderHTML: () => ({}),
                 },
                 title: {
                     default: null,
-                    parseHTML: (element) =>
-                        readIframe(element)?.getAttribute('title') || null,
+                    parseHTML: (element) => readIframe(element)?.getAttribute('title') || null,
                     renderHTML: () => ({}),
                 },
                 // None until somebody picks one, as in PHP: the service's own shape is the
@@ -297,7 +271,7 @@ export default () => {
                         ),
                     renderHTML: () => ({}),
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -307,18 +281,16 @@ export default () => {
                     // checked rather than only the attribute.
                     tag: 'div[data-type="embed"]',
                     getAttrs: (element) =>
-                        parseEmbed(readIframe(element)?.getAttribute('src'))
-                            ? null
-                            : false,
+                        parseEmbed(readIframe(element)?.getAttribute('src')) ? null : false,
                 },
-            ];
+            ]
         },
 
         renderHTML({ node }) {
-            const { provider, id, start, title, ratio } = node.attrs;
+            const { provider, id, start, title, ratio } = node.attrs
 
             if (!provider || !id || !embedSrc(provider, id, start)) {
-                return ['div', { 'data-type': 'embed' }];
+                return ['div', { 'data-type': 'embed' }]
             }
 
             return [
@@ -340,40 +312,40 @@ export default () => {
                         style: 'width: 100%; height: 100%; border: 0;',
                     }),
                 ],
-            ];
+            ]
         },
 
         addNodeView() {
             return ({ node }) => {
-                const card = document.createElement('div');
+                const card = document.createElement('div')
                 // Out of the typography, as the drag handle is: `.fi-prose` puts a top margin
                 // on the second of two adjacent elements, and the title, beside the badge
                 // rather than under it, sat that far below the middle of the card.
-                card.className = 'fi-arte-embed-card fi-not-prose';
-                card.dataset.type = 'embed';
-                card.contentEditable = 'false';
+                card.className = 'fi-arte-embed-card fi-not-prose'
+                card.dataset.type = 'embed'
+                card.contentEditable = 'false'
 
-                const provider = document.createElement('span');
-                provider.className = 'fi-arte-embed-card-provider';
-                provider.textContent = embedLabel(node.attrs.provider);
+                const provider = document.createElement('span')
+                provider.className = 'fi-arte-embed-card-provider'
+                provider.textContent = embedLabel(node.attrs.provider)
 
-                const name = document.createElement('span');
-                name.className = 'fi-arte-embed-card-title';
-                name.textContent = node.attrs.title || node.attrs.id || '';
+                const name = document.createElement('span')
+                name.className = 'fi-arte-embed-card-title'
+                name.textContent = node.attrs.title || node.attrs.id || ''
 
-                card.append(provider, name);
+                card.append(provider, name)
 
                 if (node.attrs.start) {
-                    const start = document.createElement('span');
-                    start.className = 'fi-arte-embed-card-start';
-                    const minutes = Math.floor(node.attrs.start / 60);
-                    const rest = node.attrs.start % 60;
-                    start.textContent = `${minutes}:${String(rest).padStart(2, '0')}`;
-                    card.append(start);
+                    const start = document.createElement('span')
+                    start.className = 'fi-arte-embed-card-start'
+                    const minutes = Math.floor(node.attrs.start / 60)
+                    const rest = node.attrs.start % 60
+                    start.textContent = `${minutes}:${String(rest).padStart(2, '0')}`
+                    card.append(start)
                 }
 
-                return { dom: card };
-            };
+                return { dom: card }
+            }
         },
 
         addCommands() {
@@ -381,64 +353,50 @@ export default () => {
                 setEmbed:
                     (attributes) =>
                     ({ commands }) =>
-                        commands.insertContent({
-                            type: this.name,
-                            attrs: attributes,
-                        }),
-            };
+                        commands.insertContent({ type: this.name, attrs: attributes }),
+            }
         },
 
         addProseMirrorPlugins() {
-            const type = this.type;
+            const type = this.type
 
             return [
                 new Plugin({
                     key: new PluginKey('arteEmbedPaste'),
                     props: {
                         handlePaste: (view, event) => {
-                            const text = event.clipboardData
-                                ?.getData('text/plain')
-                                ?.trim();
+                            const text = event.clipboardData?.getData('text/plain')?.trim()
 
                             // A link is one word. The embed code a map or a pen is shared as
                             // is not, and is read the same way.
-                            if (
-                                !text ||
-                                (/\s/.test(text) && !/^<iframe\b/i.test(text))
-                            ) {
-                                return false;
+                            if (!text || (/\s/.test(text) && !/^<iframe\b/i.test(text))) {
+                                return false
                             }
 
-                            const embed = parseEmbed(text);
+                            const embed = parseEmbed(text)
 
                             if (!embed) {
-                                return false;
+                                return false
                             }
 
                             // Only where the link would be the whole line. Pasting a video
                             // URL into the middle of a sentence means the URL, not a player
                             // dropped into the paragraph.
-                            const { $from, empty } = view.state.selection;
+                            const { $from, empty } = view.state.selection
 
-                            if (
-                                !empty ||
-                                $from.parent.content.size > 0 ||
-                                $from.parent.type.spec.code
-                            ) {
-                                return false;
+                            if (!empty || $from.parent.content.size > 0 || $from.parent.type.spec.code) {
+                                return false
                             }
 
                             view.dispatch(
-                                view.state.tr.replaceSelectionWith(
-                                    type.create(embed),
-                                ),
-                            );
+                                view.state.tr.replaceSelectionWith(type.create(embed)),
+                            )
 
-                            return true;
+                            return true
                         },
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}

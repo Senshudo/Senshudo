@@ -14,36 +14,35 @@
  * validates CSS, so the angle is whitelisted here to quarter turns before it is written.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor image rotation needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     // The image has to stay selected after a turn, and re-selecting it needs the class the
     // selection is made of. Missing only on a build that does not expose ProseMirror's own
     // state module, where the turn still works and only the toolbar blinks out.
-    const NodeSelection =
-        window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null;
+    const NodeSelection = window.FilamentRichEditor?.tiptap?.pmState?.NodeSelection ?? null
 
     const normalise = (value) => {
-        const angle = Number.parseFloat(value);
+        const angle = Number.parseFloat(value)
 
         if (!Number.isFinite(angle)) {
-            return null;
+            return null
         }
 
-        const quarters = Math.round(angle / 90) * 90;
-        const wrapped = ((quarters % 360) + 360) % 360;
+        const quarters = Math.round(angle / 90) * 90
+        const wrapped = ((quarters % 360) + 360) % 360
 
-        return wrapped === 0 ? null : wrapped;
-    };
+        return wrapped === 0 ? null : wrapped
+    }
 
     /**
      * The width and height an image is actually drawn at, for the moment it is turned and
@@ -58,20 +57,18 @@ export default () => {
             Number.isFinite(Number.parseFloat(attributes?.width)) &&
             Number.isFinite(Number.parseFloat(attributes?.height))
         ) {
-            return {};
+            return {}
         }
 
-        const dom = view?.nodeDOM?.(position);
-        const image =
-            dom?.querySelector?.('img') ??
-            (dom?.tagName === 'IMG' ? dom : null);
+        const dom = view?.nodeDOM?.(position)
+        const image = dom?.querySelector?.('img') ?? (dom?.tagName === 'IMG' ? dom : null)
 
         if (!image?.offsetWidth || !image.offsetHeight) {
-            return {};
+            return {}
         }
 
-        return { width: image.offsetWidth, height: image.offsetHeight };
-    };
+        return { width: image.offsetWidth, height: image.offsetHeight }
+    }
 
     return Extension.create({
         name: 'arteImageRotate',
@@ -85,31 +82,24 @@ export default () => {
                             default: null,
 
                             parseHTML: (element) => {
-                                const match =
-                                    /rotate\(\s*(-?[\d.]+)deg\s*\)/i.exec(
-                                        element.getAttribute('style') ?? '',
-                                    );
+                                const match = /rotate\(\s*(-?[\d.]+)deg\s*\)/i.exec(
+                                    element.getAttribute('style') ?? '',
+                                )
 
-                                return match ? normalise(match[1]) : null;
+                                return match ? normalise(match[1]) : null
                             },
 
                             renderHTML: (attributes) => {
-                                const angle = normalise(attributes.rotate);
+                                const angle = normalise(attributes.rotate)
 
                                 if (!angle) {
-                                    return {};
+                                    return {}
                                 }
 
-                                const declarations = [
-                                    `transform: rotate(${angle}deg)`,
-                                ];
+                                const declarations = [`transform: rotate(${angle}deg)`]
 
-                                const width = Number.parseFloat(
-                                    attributes.width,
-                                );
-                                const height = Number.parseFloat(
-                                    attributes.height,
-                                );
+                                const width = Number.parseFloat(attributes.width)
+                                const height = Number.parseFloat(attributes.height)
 
                                 // A transform does not change the layout box, so a quarter
                                 // turned image would keep reserving its old footprint and
@@ -123,15 +113,15 @@ export default () => {
                                     declarations.push(
                                         `margin-block: ${(width - height) / 2}px`,
                                         `margin-inline: ${(height - width) / 2}px`,
-                                    );
+                                    )
                                 }
 
-                                return { style: declarations.join('; ') };
+                                return { style: declarations.join('; ') }
                             },
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -147,15 +137,14 @@ export default () => {
                 rotateImage:
                     (delta) =>
                     ({ state, tr, dispatch, view }) => {
-                        const position = state.selection.from;
-                        const node = state.doc.nodeAt(position);
+                        const position = state.selection.from
+                        const node = state.doc.nodeAt(position)
 
                         if (node?.type.name !== 'image') {
-                            return false;
+                            return false
                         }
 
-                        const current =
-                            Number.parseFloat(node.attrs.rotate) || 0;
+                        const current = Number.parseFloat(node.attrs.rotate) || 0
 
                         if (dispatch) {
                             /*
@@ -171,13 +160,13 @@ export default () => {
                              * it is on screen right now. It is also what someone doing it
                              * would expect: the picture keeps the size it had.
                              */
-                            const size = measure(view, position, node.attrs);
+                            const size = measure(view, position, node.attrs)
 
                             tr.setNodeMarkup(position, undefined, {
                                 ...node.attrs,
                                 ...size,
                                 rotate: normalise(current + delta),
-                            });
+                            })
 
                             /*
                              * `setNodeMarkup` writes a new node over the old one, and the
@@ -187,22 +176,16 @@ export default () => {
                              * the bar vanishes on the first turn - taking the button that
                              * was just pressed with it.
                              */
-                            if (
-                                NodeSelection?.isSelectable(
-                                    tr.doc.nodeAt(position),
-                                )
-                            ) {
-                                tr.setSelection(
-                                    NodeSelection.create(tr.doc, position),
-                                );
+                            if (NodeSelection?.isSelectable(tr.doc.nodeAt(position))) {
+                                tr.setSelection(NodeSelection.create(tr.doc, position))
                             }
 
-                            dispatch(tr);
+                            dispatch(tr)
                         }
 
-                        return true;
+                        return true
                     },
-            };
+            }
         },
-    });
-};
+    })
+}

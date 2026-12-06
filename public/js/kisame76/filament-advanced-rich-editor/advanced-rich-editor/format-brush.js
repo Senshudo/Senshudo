@@ -34,7 +34,7 @@
  * passage looks, it is what it is, and brushing it would tell a screen reader to read
  * German in a French voice because the two paragraphs happened to be the same size.
  */
-export const REFUSED_BY_NAME = ['language'];
+export const REFUSED_BY_NAME = ['language']
 
 /**
  * The marks this field's brush may carry, in the schema's own order.
@@ -43,27 +43,27 @@ export const REFUSED_BY_NAME = ['language'];
  * @returns {Array<string>}
  */
 export function carriedMarkNames(schema) {
-    const marks = schema?.marks ?? {};
+    const marks = schema?.marks ?? {}
 
     return Object.keys(marks).filter((name) => {
         if (REFUSED_BY_NAME.includes(name)) {
-            return false;
+            return false
         }
 
-        const spec = marks[name]?.spec ?? {};
+        const spec = marks[name]?.spec ?? {}
 
         // The mark that excludes everything. Measured in both orders: picked up alongside
         // others it arrives alone, and applied first it makes the others refuse.
         if (spec.excludes === '_') {
-            return false;
+            return false
         }
 
-        const attrs = spec.attrs ?? {};
+        const attrs = spec.attrs ?? {}
 
         // An address is not a look, and a fragment has to be unique - two passages
         // answering to one `#name` leaves the second unreachable.
-        return !('href' in attrs) && !('id' in attrs);
-    });
+        return !('href' in attrs) && !('id' in attrs)
+    })
 }
 
 /**
@@ -73,61 +73,53 @@ export function carriedMarkNames(schema) {
  * @returns {Array<{name: string, attrs: object}> | null}
  */
 export function pickFrom(state) {
-    const selection = state?.selection;
+    const selection = state?.selection
 
-    if (!selection) {
-        return null;
+    if (! selection) {
+        return null
     }
 
     // A selected picture is not a selection of text. An image declares no marks of its own,
     // so ProseMirror's default lets every mark onto it: the chain returns true, `can()`
     // returns true, and the document quietly gains a bold picture.
     if (selection.node) {
-        return null;
+        return null
     }
 
-    const carried = carriedMarkNames(state.schema);
-    const keep = (marks) =>
-        (marks ?? []).filter((mark) => carried.includes(mark?.type?.name));
+    const carried = carriedMarkNames(state.schema)
+    const keep = (marks) => (marks ?? []).filter((mark) => carried.includes(mark?.type?.name))
 
     if (selection.empty) {
-        return serialise(keep(state.storedMarks ?? selection.$from.marks()));
+        return serialise(keep(state.storedMarks ?? selection.$from.marks()))
     }
 
-    let common = null;
+    let common = null
 
     for (const range of selection.ranges ?? []) {
-        state.doc.nodesBetween(
-            range.$from.pos,
-            range.$to.pos,
-            (node, position, parent) => {
-                if (!node?.isText) {
-                    return true;
-                }
+        state.doc.nodesBetween(range.$from.pos, range.$to.pos, (node, position, parent) => {
+            if (! node?.isText) {
+                return true
+            }
 
-                // A code block declares `marks: ""`, so nothing in it carries formatting and
-                // nothing put there would stay. Counted towards what the selection has in
-                // common, every selection crossing one would pick up nothing at all - and the
-                // same goes for a node that names the marks it holds.
-                if (restrictsMarks(parent)) {
-                    return false;
-                }
+            // A code block declares `marks: ""`, so nothing in it carries formatting and
+            // nothing put there would stay. Counted towards what the selection has in
+            // common, every selection crossing one would pick up nothing at all - and the
+            // same goes for a node that names the marks it holds.
+            if (restrictsMarks(parent)) {
+                return false
+            }
 
-                const marks = keep(node.marks);
+            const marks = keep(node.marks)
 
-                common =
-                    common === null
-                        ? marks
-                        : common.filter((mark) =>
-                              marks.some((other) => mark.eq(other)),
-                          );
+            common = common === null
+                ? marks
+                : common.filter((mark) => marks.some((other) => mark.eq(other)))
 
-                return false;
-            },
-        );
+            return false
+        })
     }
 
-    return serialise(common ?? []);
+    return serialise(common ?? [])
 }
 
 /**
@@ -143,18 +135,15 @@ export function pickFrom(state) {
  * @returns {{unset: Array<string>, set: Array<{name: string, attrs: object}>}}
  */
 export function applicationFor(picked, carried, present = null) {
-    const set = picked ?? [];
-    const removable =
-        present === null
-            ? (carried ?? [])
-            : (carried ?? []).filter((name) => present.includes(name));
+    const set = picked ?? []
+    const removable = present === null
+        ? (carried ?? [])
+        : (carried ?? []).filter((name) => present.includes(name))
 
     return {
-        unset: removable.filter(
-            (name) => !set.some((mark) => mark.name === name),
-        ),
+        unset: removable.filter((name) => ! set.some((mark) => mark.name === name)),
         set,
-    };
+    }
 }
 
 /**
@@ -169,32 +158,28 @@ export function applicationFor(picked, carried, present = null) {
  * @returns {Array<string>}
  */
 export function marksInSelection(state) {
-    const carried = carriedMarkNames(state?.schema);
-    const found = new Set();
+    const carried = carriedMarkNames(state?.schema)
+    const found = new Set()
 
     for (const range of state?.selection?.ranges ?? []) {
-        state.doc.nodesBetween(
-            range.$from.pos,
-            range.$to.pos,
-            (node, position, parent) => {
-                if (!node?.isText) {
-                    return true;
-                }
+        state.doc.nodesBetween(range.$from.pos, range.$to.pos, (node, position, parent) => {
+            if (! node?.isText) {
+                return true
+            }
 
-                if (!restrictsMarks(parent)) {
-                    for (const mark of node.marks ?? []) {
-                        if (carried.includes(mark?.type?.name)) {
-                            found.add(mark.type.name);
-                        }
+            if (! restrictsMarks(parent)) {
+                for (const mark of node.marks ?? []) {
+                    if (carried.includes(mark?.type?.name)) {
+                        found.add(mark.type.name)
                     }
                 }
+            }
 
-                return false;
-            },
-        );
+            return false
+        })
     }
 
-    return [...found];
+    return [...found]
 }
 
 /**
@@ -210,10 +195,10 @@ export function marksInSelection(state) {
  */
 export function nextMode(mode) {
     if (mode === 'once') {
-        return 'sticky';
+        return 'sticky'
     }
 
-    return mode === 'sticky' ? null : 'once';
+    return mode === 'sticky' ? null : 'once'
 }
 
 /**
@@ -227,21 +212,15 @@ export function nextMode(mode) {
  * the brush reads whatever schema the field has, including a plugin's own nodes.
  */
 function restrictsMarks(parent) {
-    const spec = parent?.type?.spec ?? {};
+    const spec = parent?.type?.spec ?? {}
 
-    return (
-        spec.code === true ||
-        (typeof spec.marks === 'string' && spec.marks !== '_')
-    );
+    return spec.code === true || (typeof spec.marks === 'string' && spec.marks !== '_')
 }
 
 function serialise(marks) {
     return marks.length === 0
         ? null
-        : marks.map((mark) => ({
-              name: mark.type.name,
-              attrs: { ...(mark.attrs ?? {}) },
-          }));
+        : marks.map((mark) => ({ name: mark.type.name, attrs: { ...(mark.attrs ?? {}) } }))
 }
 
 /**
@@ -249,20 +228,20 @@ function serialise(marks) {
  * that decides when a stroke is painted.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap;
+    const tiptap = window.FilamentRichEditor?.tiptap
 
-    if (!tiptap?.core || !tiptap?.pmState) {
+    if (! tiptap?.core || ! tiptap?.pmState) {
         console.error(
             'The advanced rich editor format brush needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap.core;
-    const { Plugin, PluginKey } = tiptap.pmState;
+    const { Extension } = tiptap.core
+    const { Plugin, PluginKey } = tiptap.pmState
 
-    const key = new PluginKey('arteFormatBrush');
+    const key = new PluginKey('arteFormatBrush')
 
     /**
      * A transaction carrying no steps, which is how the button is told to look again.
@@ -274,16 +253,16 @@ export default () => {
      * repaints the button. The same trick `find-replace.js` uses to redraw its decorations.
      */
     const announce = (editor) => {
-        editor.view.dispatch(editor.state.tr.setMeta(key, true));
-    };
+        editor.view.dispatch(editor.state.tr.setMeta(key, true))
+    }
 
     const paint = (editor) => {
-        const { mode } = editor.storage.arteFormatBrush;
+        const { mode } = editor.storage.arteFormatBrush
 
-        editor.view.dom.classList.toggle('fi-arte-brush-armed', mode !== null);
+        editor.view.dom.classList.toggle('fi-arte-brush-armed', mode !== null)
 
-        announce(editor);
-    };
+        announce(editor)
+    }
 
     return Extension.create({
         name: 'arteFormatBrush',
@@ -293,7 +272,7 @@ export default () => {
                 picked: null,
                 mode: null,
                 escape: null,
-            };
+            }
         },
 
         onCreate() {
@@ -305,15 +284,12 @@ export default () => {
             // Nothing is swallowed here: the key still reaches whatever else wanted it, so
             // a modal above the field closes on the same press it disarms on.
             this.storage.escape = (event) => {
-                if (
-                    event.key === 'Escape' &&
-                    this.editor.storage.arteFormatBrush.mode !== null
-                ) {
-                    this.editor.commands.clearFormatBrush();
+                if (event.key === 'Escape' && this.editor.storage.arteFormatBrush.mode !== null) {
+                    this.editor.commands.clearFormatBrush()
                 }
-            };
+            }
 
-            document.addEventListener('keydown', this.storage.escape);
+            document.addEventListener('keydown', this.storage.escape)
         },
 
         onUpdate({ transaction }) {
@@ -326,25 +302,22 @@ export default () => {
             // A replacement rather than an edit: one step covering the whole of what the
             // document was. That is what `setContent` writes, and what selecting everything
             // and typing over it writes, and both are the case this is about.
-            const before = transaction.before?.content?.size;
+            const before = transaction.before?.content?.size
 
-            const replaced =
-                before !== undefined &&
-                transaction.steps.some(
-                    (step) => step.from === 0 && step.to === before,
-                );
+            const replaced = before !== undefined
+                && transaction.steps.some((step) => step.from === 0 && step.to === before)
 
             if (replaced && this.editor.storage.arteFormatBrush.mode !== null) {
-                this.editor.commands.clearFormatBrush();
+                this.editor.commands.clearFormatBrush()
             }
         },
 
         onDestroy() {
-            document.removeEventListener('keydown', this.storage.escape);
+            document.removeEventListener('keydown', this.storage.escape)
 
-            this.storage.escape = null;
-            this.storage.picked = null;
-            this.storage.mode = null;
+            this.storage.escape = null
+            this.storage.picked = null
+            this.storage.mode = null
         },
 
         addCommands() {
@@ -356,49 +329,49 @@ export default () => {
                 cycleFormatBrush:
                     () =>
                     ({ editor }) => {
-                        const storage = editor.storage.arteFormatBrush;
-                        const mode = nextMode(storage.mode);
+                        const storage = editor.storage.arteFormatBrush
+                        const mode = nextMode(storage.mode)
 
                         if (mode === 'once') {
-                            const picked = pickFrom(editor.state);
+                            const picked = pickFrom(editor.state)
 
                             // Refusing rather than arming with nothing is what makes the
                             // button's own state exact: `picked` is either null or a set
                             // with something in it, so the expression that lights the
                             // button is the truth rather than an approximation of it.
-                            if (!picked) {
-                                return false;
+                            if (! picked) {
+                                return false
                             }
 
-                            storage.picked = picked;
+                            storage.picked = picked
                         }
 
-                        storage.mode = mode;
+                        storage.mode = mode
 
                         if (mode === null) {
-                            storage.picked = null;
+                            storage.picked = null
                         }
 
-                        paint(editor);
+                        paint(editor)
 
-                        return true;
+                        return true
                     },
 
                 clearFormatBrush:
                     () =>
                     ({ editor }) => {
-                        const storage = editor.storage.arteFormatBrush;
+                        const storage = editor.storage.arteFormatBrush
 
                         if (storage.mode === null) {
-                            return false;
+                            return false
                         }
 
-                        storage.picked = null;
-                        storage.mode = null;
+                        storage.picked = null
+                        storage.mode = null
 
-                        paint(editor);
+                        paint(editor)
 
-                        return true;
+                        return true
                     },
 
                 /**
@@ -409,50 +382,46 @@ export default () => {
                 applyFormatBrush:
                     () =>
                     ({ editor, chain }) => {
-                        const storage = editor.storage.arteFormatBrush;
-                        const { selection } = editor.state;
+                        const storage = editor.storage.arteFormatBrush
+                        const { selection } = editor.state
 
-                        if (
-                            !storage.picked ||
-                            selection.empty ||
-                            selection.node
-                        ) {
-                            return false;
+                        if (! storage.picked || selection.empty || selection.node) {
+                            return false
                         }
 
                         const plan = applicationFor(
                             storage.picked,
                             carriedMarkNames(editor.schema),
                             marksInSelection(editor.state),
-                        );
-                        const stroke = chain().focus();
+                        )
+                        const stroke = chain().focus()
 
                         // Braced on purpose: the chain call returns the chain, and a
                         // `forEach` callback that returns a value is the shape that reads
                         // like a `map` somebody forgot to collect.
                         plan.unset.forEach((name) => {
-                            stroke.unsetMark(name);
-                        });
+                            stroke.unsetMark(name)
+                        })
                         plan.set.forEach((mark) => {
-                            stroke.setMark(mark.name, mark.attrs);
-                        });
+                            stroke.setMark(mark.name, mark.attrs)
+                        })
 
-                        const painted = stroke.run();
+                        const painted = stroke.run()
 
                         if (painted && storage.mode === 'once') {
-                            storage.picked = null;
-                            storage.mode = null;
+                            storage.picked = null
+                            storage.mode = null
 
-                            paint(editor);
+                            paint(editor)
                         }
 
-                        return painted;
+                        return painted
                     },
-            };
+            }
         },
 
         addProseMirrorPlugins() {
-            const editor = this.editor;
+            const editor = this.editor
 
             /**
              * Read off the editor, never off `this.storage`.
@@ -466,7 +435,7 @@ export default () => {
              * down did not work, and none of it was visible from the commands, which were
              * right all along.
              */
-            const brush = () => editor.storage.arteFormatBrush;
+            const brush = () => editor.storage.arteFormatBrush
 
             return [
                 new Plugin({
@@ -492,16 +461,13 @@ export default () => {
                                 // context menu - and in one-stroke mode disarm itself
                                 // afterwards, so the stroke they never asked for is also
                                 // the one they cannot repeat.
-                                if (
-                                    event.button !== 0 ||
-                                    brush().mode === null
-                                ) {
-                                    return false;
+                                if (event.button !== 0 || brush().mode === null) {
+                                    return false
                                 }
 
-                                schedule(editor);
+                                schedule(editor)
 
-                                return false;
+                                return false
                             },
 
                             keyup: (view, event) => {
@@ -510,38 +476,31 @@ export default () => {
                                 // shifted bracket and `Shift+Enter` all release a key with
                                 // `shiftKey` set, and reading only that asked a question
                                 // about the modifier rather than about the gesture.
-                                if (
-                                    brush().mode !== null &&
-                                    event.shiftKey &&
-                                    EXTENDS_SELECTION.includes(event.key)
-                                ) {
-                                    schedule(editor);
+                                if (brush().mode !== null && event.shiftKey && EXTENDS_SELECTION.includes(event.key)) {
+                                    schedule(editor)
                                 }
 
-                                return false;
+                                return false
                             },
 
                             keydown: (view, event) => {
-                                if (
-                                    event.key !== 'Escape' ||
-                                    brush().mode === null
-                                ) {
-                                    return false;
+                                if (event.key !== 'Escape' || brush().mode === null) {
+                                    return false
                                 }
 
                                 // Handled, so the key stops here: a modal above the field
                                 // would otherwise close on the same press.
-                                editor.commands.clearFormatBrush();
+                                editor.commands.clearFormatBrush()
 
-                                return true;
+                                return true
                             },
                         },
                     },
                 }),
-            ];
+            ]
         },
-    });
-};
+    })
+}
 
 /**
  * Painted after the browser has settled the selection.
@@ -559,19 +518,19 @@ function schedule(editor) {
     // ask for the same stroke - which in the armed-for-good mode painted twice, so one
     // gesture took two presses of undo to take back.
     if (pending.has(editor)) {
-        return;
+        return
     }
 
     pending.set(
         editor,
         window.setTimeout(() => {
-            pending.delete(editor);
+            pending.delete(editor)
 
-            if (!editor.isDestroyed) {
-                editor.commands.applyFormatBrush();
+            if (! editor.isDestroyed) {
+                editor.commands.applyFormatBrush()
             }
         }, 0),
-    );
+    )
 }
 
 /**
@@ -581,18 +540,12 @@ function schedule(editor) {
  * module's business and nothing a button or a theme should be reading, and a weak key means
  * a field that goes away takes its entry with it.
  */
-const pending = new WeakMap();
+const pending = new WeakMap()
 
 /**
  * The keys that move the edge of a selection, and so finish one.
  */
 const EXTENDS_SELECTION = [
-    'ArrowLeft',
-    'ArrowRight',
-    'ArrowUp',
-    'ArrowDown',
-    'Home',
-    'End',
-    'PageUp',
-    'PageDown',
-];
+    'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+    'Home', 'End', 'PageUp', 'PageDown',
+]

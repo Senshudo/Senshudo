@@ -20,7 +20,7 @@
  * The part of BCP 47 anybody types. Mirrors `Languages::CODE` in PHP; both halves have to
  * agree, because one writes what the other reads.
  */
-const CODE = /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/;
+const CODE = /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/
 
 /**
  * Lowercased throughout. `lang` is case-insensitive by specification, so `fr-CA` and
@@ -30,23 +30,23 @@ const CODE = /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/;
 export function languageCode(value) {
     const code = String(value ?? '')
         .trim()
-        .toLowerCase();
+        .toLowerCase()
 
-    return CODE.test(code) ? code : null;
+    return CODE.test(code) ? code : null
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor language extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Mark, mergeAttributes } = tiptap;
+    const { Mark, mergeAttributes } = tiptap
 
     return Mark.create({
         name: 'language',
@@ -54,22 +54,21 @@ export default () => {
         addOptions() {
             return {
                 HTMLAttributes: {},
-            };
+            }
         },
 
         addAttributes() {
             return {
                 code: {
                     default: null,
-                    parseHTML: (element) =>
-                        languageCode(element.getAttribute('lang')),
+                    parseHTML: (element) => languageCode(element.getAttribute('lang')),
                     renderHTML: (attributes) => {
-                        const code = languageCode(attributes.code);
+                        const code = languageCode(attributes.code)
 
-                        return code ? { lang: code } : {};
+                        return code ? { lang: code } : {}
                     },
                 },
-            };
+            }
         },
 
         parseHTML() {
@@ -81,7 +80,7 @@ export default () => {
                     getAttrs: (element) =>
                         languageCode(element.getAttribute('lang')) ? {} : false,
                 },
-            ];
+            ]
         },
 
         renderHTML({ HTMLAttributes }) {
@@ -89,7 +88,7 @@ export default () => {
                 'span',
                 mergeAttributes(this.options.HTMLAttributes, HTMLAttributes),
                 0,
-            ];
+            ]
         },
 
         addCommands() {
@@ -100,21 +99,17 @@ export default () => {
              * reason.
              */
             const range = (chain, editor) =>
-                editor.state.selection.empty
-                    ? chain.extendMarkRange(this.name)
-                    : chain;
+                editor.state.selection.empty ? chain.extendMarkRange(this.name) : chain
 
             return {
                 setLanguage:
                     (code) =>
                     ({ chain, editor }) => {
-                        const value = languageCode(code);
+                        const value = languageCode(code)
 
                         return value
-                            ? range(chain(), editor)
-                                  .setMark(this.name, { code: value })
-                                  .run()
-                            : false;
+                            ? range(chain(), editor).setMark(this.name, { code: value }).run()
+                            : false
                     },
 
                 unsetLanguage:
@@ -131,7 +126,7 @@ export default () => {
                         editor.isActive(this.name, { code: languageCode(code) })
                             ? commands.unsetLanguage()
                             : commands.setLanguage(code),
-            };
+            }
         },
-    });
-};
+    })
+}

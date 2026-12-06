@@ -22,10 +22,10 @@ const textPanel = () => ({
     caption: '',
 
     read() {
-        const image = this.image();
+        const image = this.image()
 
-        this.alt = image.alt ?? '';
-        this.caption = image.caption ?? '';
+        this.alt = image.alt ?? ''
+        this.caption = image.caption ?? ''
     },
 
     // Neither can be stored empty - the renderer drops falsy attributes - so clearing a field
@@ -34,9 +34,9 @@ const textPanel = () => ({
         this.update({
             alt: this.alt.trim() === '' ? null : this.alt,
             caption: this.caption.trim() === '' ? null : this.caption,
-        });
+        })
     },
-});
+})
 
 // The panel for the width and height, linked through the picture's ratio while it is locked.
 const sizePanel = () => ({
@@ -46,45 +46,32 @@ const sizePanel = () => ({
     locked: true,
 
     read() {
-        const attributes = this.image();
+        const attributes = this.image()
 
         // An image that has never been sized carries no width or height of its own, so the
         // rendered element answers for it.
-        const element = this.$getEditor()?.view?.nodeDOM?.(
-            this.position() ?? 0,
-        );
-        const image = element?.querySelector?.('img') ?? element ?? null;
+        const element = this.$getEditor()?.view?.nodeDOM?.(this.position() ?? 0)
+        const image = element?.querySelector?.('img') ?? element ?? null
 
-        this.width =
-            Number.parseInt(attributes.width, 10) || image?.offsetWidth || null;
-        this.height =
-            Number.parseInt(attributes.height, 10) ||
-            image?.offsetHeight ||
-            null;
-        this.ratio =
-            this.width > 0 && this.height > 0 ? this.width / this.height : null;
-        this.locked = !(
-            this.$getEditor()?.storage?.arteImageResize?.unlocked ?? false
-        );
+        this.width = Number.parseInt(attributes.width, 10) || image?.offsetWidth || null
+        this.height = Number.parseInt(attributes.height, 10) || image?.offsetHeight || null
+        this.ratio = this.width > 0 && this.height > 0 ? this.width / this.height : null
+        this.locked = !(this.$getEditor()?.storage?.arteImageResize?.unlocked ?? false)
     },
 
     toggleLock() {
-        const storage = this.$getEditor()?.storage?.arteImageResize;
+        const storage = this.$getEditor()?.storage?.arteImageResize
 
         if (!storage) {
-            return;
+            return
         }
 
-        storage.unlocked = !storage.unlocked;
-        this.locked = !storage.unlocked;
+        storage.unlocked = !storage.unlocked
+        this.locked = !storage.unlocked
 
         // The same switch also sits in the toolbar itself, where it is visible during a drag.
         // One state, two places to reach it.
-        window.dispatchEvent(
-            new CustomEvent('arte-image-lock', {
-                detail: { unlocked: storage.unlocked },
-            }),
-        );
+        window.dispatchEvent(new CustomEvent('arte-image-lock', { detail: { unlocked: storage.unlocked } }))
     },
 
     // The single writer for both fields. While the ratio is locked the other field follows
@@ -92,72 +79,60 @@ const sizePanel = () => ({
     // `x-model` would be a writer too, and it updates after this handler, so a bound model
     // would keep overwriting the linked value with the previous one.
     link(changed, raw) {
-        const value = Number.parseInt(raw, 10);
-        const valid = Number.isFinite(value) && value > 0;
+        const value = Number.parseInt(raw, 10)
+        const valid = Number.isFinite(value) && value > 0
 
         if (changed === 'height') {
-            this.height = valid ? value : null;
+            this.height = valid ? value : null
         } else {
-            this.width = valid ? value : null;
+            this.width = valid ? value : null
         }
 
         if (!valid || !this.locked || !this.ratio) {
-            return;
+            return
         }
 
         if (changed === 'height') {
-            this.width = Math.round(value * this.ratio);
+            this.width = Math.round(value * this.ratio)
         } else {
-            this.height = Math.round(value / this.ratio);
+            this.height = Math.round(value / this.ratio)
         }
     },
 
     isDirty() {
-        const attributes = this.image();
-        const width = Number.parseInt(this.width, 10);
-        const height = Number.parseInt(this.height, 10);
+        const attributes = this.image()
+        const width = Number.parseInt(this.width, 10)
+        const height = Number.parseInt(this.height, 10)
 
-        if (
-            !Number.isFinite(width) ||
-            !Number.isFinite(height) ||
-            width < 1 ||
-            height < 1
-        ) {
-            return false;
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width < 1 || height < 1) {
+            return false
         }
 
-        return (
-            width !== Number.parseInt(attributes.width, 10) ||
-            height !== Number.parseInt(attributes.height, 10)
-        );
+        return width !== Number.parseInt(attributes.width, 10) || height !== Number.parseInt(attributes.height, 10)
     },
 
     // Applied on demand rather than on every change: with the ratio locked, writing each field
     // on its own would undo the other one before both numbers had been entered.
     apply() {
         if (!this.isDirty()) {
-            return;
+            return
         }
 
-        const width = Number.parseInt(this.width, 10);
-        const height = Number.parseInt(this.height, 10);
+        const width = Number.parseInt(this.width, 10)
+        const height = Number.parseInt(this.height, 10)
 
-        this.update({ width, height });
-        this.ratio = width / height;
-        this.open = false;
+        this.update({ width, height })
+        this.ratio = width / height
+        this.open = false
     },
 
     reset() {
-        this.update({ width: null, height: null });
-        this.$nextTick(() => this.read());
+        this.update({ width: null, height: null })
+        this.$nextTick(() => this.read())
     },
-});
+})
 
-export default ({
-    mode = 'alt',
-    menuPosition = null,
-    menuUpClass = 'fi-arte-menu-up',
-} = {}) => ({
+export default ({ mode = 'alt', menuPosition = null, menuUpClass = 'fi-arte-menu-up' } = {}) => ({
     ...(mode === 'size' ? sizePanel() : textPanel()),
 
     open: false,
@@ -167,10 +142,10 @@ export default ({
     // Turned upwards where there is no room below; the measuring is `menu-position.js`, whose
     // URL the field hands over so it carries the version the field was rendered with.
     positionMenu() {
-        this.dropUp = false;
+        this.dropUp = false
 
         if (menuPosition) {
-            import(menuPosition).then(({ positionMenu }) => positionMenu(this));
+            import(menuPosition).then(({ positionMenu }) => positionMenu(this))
         }
     },
 
@@ -184,38 +159,35 @@ export default ({
     anchored: null,
 
     position() {
-        return this.anchored ?? this.$getEditor()?.state?.selection?.from;
+        return this.anchored ?? this.$getEditor()?.state?.selection?.from
     },
 
     // Re-taken on every tick while the panel is closed, so it holds the picture the toolbar is
     // currently on. Opening the panel freezes it.
     anchor() {
-        const from = this.$getEditor()?.state?.selection?.from;
+        const from = this.$getEditor()?.state?.selection?.from
 
-        this.anchored =
-            this.$getEditor()?.state?.doc?.nodeAt(from)?.type.name === 'image'
-                ? from
-                : null;
+        this.anchored = this.$getEditor()?.state?.doc?.nodeAt(from)?.type.name === 'image' ? from : null
     },
 
     node() {
-        const editor = this.$getEditor();
-        const position = this.position();
+        const editor = this.$getEditor()
+        const position = this.position()
 
         if (!editor || position === undefined || position === null) {
-            return null;
+            return null
         }
 
-        const node = editor.state.doc.nodeAt(position);
+        const node = editor.state.doc.nodeAt(position)
 
-        return node?.type.name === 'image' ? node : null;
+        return node?.type.name === 'image' ? node : null
     },
 
     // Read off the node rather than through `getAttributes()`: that one answers for the
     // selection, and the selection is a plain caret again as soon as anything focuses away
     // from the image.
     image() {
-        return this.node()?.attrs ?? {};
+        return this.node()?.attrs ?? {}
     },
 
     // Writing to the document is what closes this panel: the transaction makes the floating
@@ -226,34 +198,30 @@ export default ({
     // writes nothing; leaving writes once. The size panel writes on its own button instead.
     commitOnLeaving(event) {
         if (this.$root.contains(event.relatedTarget)) {
-            return;
+            return
         }
 
         if (typeof this.commit === 'function') {
-            this.commit();
+            this.commit()
         }
     },
 
     update(attributes) {
-        const editor = this.$getEditor();
-        const position = this.position();
+        const editor = this.$getEditor()
+        const position = this.position()
 
         if (!editor || position === undefined || position === null) {
-            return;
+            return
         }
 
         // Nothing to write to. The picture was deleted, or the document moved under the open
         // panel; writing anyway would put an alt text on whatever node sits there now.
         if (editor.state.doc.nodeAt(position)?.type.name !== 'image') {
-            return;
+            return
         }
 
         // Mirrors how a resize drag commits: the node selection is restored first, because
         // focusing the editor would collapse it to a caret.
-        editor
-            .chain()
-            .setNodeSelection(position)
-            .updateAttributes('image', attributes)
-            .run();
+        editor.chain().setNodeSelection(position).updateAttributes('image', attributes).run()
     },
-});
+})

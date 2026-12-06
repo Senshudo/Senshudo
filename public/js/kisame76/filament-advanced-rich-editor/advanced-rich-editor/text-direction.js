@@ -17,31 +17,25 @@
  * only, which is why they carry their own names instead of shadowing that one.
  */
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core;
+    const tiptap = window.FilamentRichEditor?.tiptap?.core
 
     if (!tiptap) {
         console.error(
             'The advanced rich editor text direction extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        );
+        )
 
-        return null;
+        return null
     }
 
-    const { Extension } = tiptap;
+    const { Extension } = tiptap
 
     return Extension.create({
         name: 'arteTextDirection',
 
         addOptions() {
             return {
-                types: [
-                    'paragraph',
-                    'heading',
-                    'blockquote',
-                    'listItem',
-                    'codeBlock',
-                ],
-            };
+                types: ['paragraph', 'heading', 'blockquote', 'listItem', 'codeBlock'],
+            }
         },
 
         addGlobalAttributes() {
@@ -52,20 +46,16 @@ export default () => {
                         dir: {
                             default: null,
                             parseHTML: (element) => {
-                                const dir = element
-                                    .getAttribute('dir')
-                                    ?.toLowerCase();
+                                const dir = element.getAttribute('dir')?.toLowerCase()
 
-                                return dir === 'ltr' || dir === 'rtl'
-                                    ? dir
-                                    : null;
+                                return dir === 'ltr' || dir === 'rtl' ? dir : null
                             },
                             renderHTML: (attributes) =>
                                 attributes.dir ? { dir: attributes.dir } : {},
                         },
                     },
                 },
-            ];
+            ]
         },
 
         addCommands() {
@@ -73,35 +63,27 @@ export default () => {
                 (dir) =>
                 ({ state, tr, dispatch }) => {
                     const types = new Set(
-                        this.options.types.filter(
-                            (type) => state.schema.nodes[type],
-                        ),
-                    );
+                        this.options.types.filter((type) => state.schema.nodes[type]),
+                    )
 
-                    const { from, to } = state.selection;
+                    const { from, to } = state.selection
 
-                    let changed = false;
+                    let changed = false
 
                     state.doc.nodesBetween(from, to, (node, pos) => {
-                        if (
-                            !types.has(node.type.name) ||
-                            node.attrs.dir === dir
-                        ) {
-                            return;
+                        if (!types.has(node.type.name) || node.attrs.dir === dir) {
+                            return
                         }
 
-                        changed = true;
+                        changed = true
 
                         if (dispatch) {
-                            tr.setNodeMarkup(pos, undefined, {
-                                ...node.attrs,
-                                dir,
-                            });
+                            tr.setNodeMarkup(pos, undefined, { ...node.attrs, dir })
                         }
-                    });
+                    })
 
-                    return changed;
-                };
+                    return changed
+                }
 
             return {
                 setBlockDirection: (dir) => write(dir),
@@ -118,7 +100,7 @@ export default () => {
                         editor.isActive({ dir })
                             ? commands.unsetBlockDirection()
                             : commands.setBlockDirection(dir),
-            };
+            }
         },
-    });
-};
+    })
+}

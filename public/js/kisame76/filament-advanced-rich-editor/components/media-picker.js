@@ -113,86 +113,79 @@ export default ({
         // Which layout somebody browses in is a habit rather than a setting, so it is
         // remembered where habits belong - in this browser - instead of being asked
         // again every time the dialog opens.
-        const remembered = window.localStorage?.getItem('arte-media-view');
+        const remembered = window.localStorage?.getItem('arte-media-view')
 
         if (remembered === 'list' || remembered === 'grid') {
-            this.list = remembered === 'list';
+            this.list = remembered === 'list'
         }
 
         this.$watch('list', (value) => {
             try {
-                window.localStorage?.setItem(
-                    'arte-media-view',
-                    value ? 'list' : 'grid',
-                );
+                window.localStorage?.setItem('arte-media-view', value ? 'list' : 'grid')
             } catch {
                 // Private browsing, or a full quota. Not remembering is survivable.
             }
-        });
+        })
 
-        this.load();
+        this.load()
 
-        this.watchUploads();
+        this.watchUploads()
 
-        this.watchReplacements();
+        this.watchReplacements()
 
-        this.watchAdded();
+        this.watchAdded()
 
         // Debounced by hand rather than with `x-model.debounce`, because a folder or a
         // filter change has to reload at once while typing must not fire a request per
         // keystroke.
         this.$watch('search', () => {
-            clearTimeout(this._timer);
-            this._timer = setTimeout(() => this.reload(), 300);
-        });
+            clearTimeout(this._timer)
+            this._timer = setTimeout(() => this.reload(), 300)
+        })
 
         this.$watch('type', () => {
             // Swallowed once when a tab change cleared it, or the two watchers would send
             // two overlapping requests and the later answer would win by luck.
             if (this._clearedByKind) {
-                this._clearedByKind = false;
+                this._clearedByKind = false
 
-                return;
+                return
             }
 
-            this.reload();
-        });
+            this.reload()
+        })
 
-        this.$watch('sort', () => this.reload());
+        this.$watch('sort', () => this.reload())
 
         // A tab narrows the pool, so the mime filter under it has to let go of a value that
         // is no longer in the pool - otherwise switching from Pictures to Video leaves
         // `image/png` selected and the grid is empty for a reason nothing on screen explains.
         this.$watch('kind', () => {
             if (this.type !== '') {
-                this._clearedByKind = true;
-                this.type = '';
+                this._clearedByKind = true
+                this.type = ''
             }
 
-            this.reload();
-        });
+            this.reload()
+        })
 
         // The panel follows the selection rather than the click, so it is also right
         // when the selection was restored from an image already in the document.
-        this.$watch('picked', (id) => this.loadDetails(id));
+        this.$watch('picked', (id) => this.loadDetails(id))
 
-        this.loadDetails(this.picked);
+        this.loadDetails(this.picked)
     },
 
     get pages() {
-        return Math.max(1, Math.ceil(this.total / Math.max(1, this.perPage)));
+        return Math.max(1, Math.ceil(this.total / Math.max(1, this.perPage)))
     },
 
     get isEmpty() {
-        return (
-            !this.loading &&
-            this.items.length === 0 &&
-            this.folders.length === 0
-        );
+        return ! this.loading && this.items.length === 0 && this.folders.length === 0
     },
 
     get isFiltered() {
-        return this.type !== '' || this.kind !== '' || this.sort !== 'newest';
+        return this.type !== '' || this.kind !== '' || this.sort !== 'newest'
     },
 
     /**
@@ -209,25 +202,21 @@ export default ({
      * takes it away.
      */
     get actions() {
-        const selected = this.selected;
+        const selected = this.selected
 
         if (!selected) {
-            return [];
+            return []
         }
 
-        const pending = Boolean(selected.pending);
-        const said = selected.replace !== undefined;
+        const pending = Boolean(selected.pending)
+        const said = selected.replace !== undefined
 
         return [
             !pending && 'copy',
             !this.isEmbed(selected) && 'download',
-            !pending &&
-                !this.isEmbed(selected) &&
-                this.canReplace &&
-                (!said || (selected.replace?.length ?? 0) > 0) &&
-                'replace',
+            !pending && !this.isEmbed(selected) && this.canReplace && (!said || (selected.replace?.length ?? 0) > 0) && 'replace',
             !pending && this.canDelete && 'delete',
-        ].filter(Boolean);
+        ].filter(Boolean)
     },
 
     /**
@@ -235,13 +224,13 @@ export default ({
      * something. Until then Replace is drawn and cannot be pressed.
      */
     get replaceReady() {
-        const accept = this.selected?.replace;
+        const accept = this.selected?.replace
 
-        return Array.isArray(accept) && accept.length > 0;
+        return Array.isArray(accept) && accept.length > 0
     },
 
     has(action) {
-        return this.actions.includes(action);
+        return this.actions.includes(action)
     },
 
     /**
@@ -249,11 +238,9 @@ export default ({
      * full row rather than a hole beside the last button.
      */
     wide(action) {
-        const actions = this.actions;
+        const actions = this.actions
 
-        return (
-            actions.length % 2 === 1 && actions[actions.length - 1] === action
-        );
+        return actions.length % 2 === 1 && actions[actions.length - 1] === action
     },
 
     get selected() {
@@ -261,10 +248,10 @@ export default ({
         // panel instantly, but it carries no size in pixels - that is the one field
         // worth a second request, and preferring the row would throw it away again.
         if (this.details && this.detailsFor === this.picked) {
-            return this.details;
+            return this.details
         }
 
-        return this.items.find((item) => item.id === this.picked) ?? null;
+        return this.items.find((item) => item.id === this.picked) ?? null
     },
 
     /**
@@ -273,13 +260,11 @@ export default ({
      * reads instead of the file name. One input, one label, decided by what is selected.
      */
     get descriptionKey() {
-        return (this.selected?.kind ?? 'image') === 'image' ? 'alt' : 'title';
+        return (this.selected?.kind ?? 'image') === 'image' ? 'alt' : 'title'
     },
 
     get descriptionLabel() {
-        return this.descriptionKey === 'alt'
-            ? this.labels.alt
-            : this.labels.title;
+        return this.descriptionKey === 'alt' ? this.labels.alt : this.labels.title
     },
 
     /**
@@ -288,23 +273,23 @@ export default ({
      * worse than no field, because it looks like it worked.
      */
     get describable() {
-        return (this.selected?.kind ?? 'image') !== 'file';
+        return (this.selected?.kind ?? 'image') !== 'file'
     },
 
     reload() {
-        this.page = 1;
+        this.page = 1
 
-        return this.load();
+        return this.load()
     },
 
     open(path) {
-        this.folder = path;
-        this.search = '';
-        this.reload();
+        this.folder = path
+        this.search = ''
+        this.reload()
     },
 
     async load() {
-        this.loading = true;
+        this.loading = true
 
         try {
             const result = await fetchPage({
@@ -314,90 +299,81 @@ export default ({
                 type: this.type || null,
                 sort: this.sort,
                 kind: this.kind || null,
-            });
+            })
 
-            this.items = result?.items ?? [];
-            this.hasMore = result?.hasMore ?? false;
-            this.total = result?.total ?? this.items.length;
-            this.types = result?.types ?? [];
+            this.items = result?.items ?? []
+            this.hasMore = result?.hasMore ?? false
+            this.total = result?.total ?? this.items.length
+            this.types = result?.types ?? []
 
             // Taken as answered, tab or no tab. Both sources read the families off the pool
             // BEFORE the tab narrows it, so the list does not collapse to the tab you are
             // standing on - and a guard here that kept the previous list instead never
             // populated it at all when the dialog opened on a tab, which left the row
             // hidden and no way back to All.
-            this.kinds = result?.kinds ?? [];
-            this.perPage = result?.perPage ?? this.perPage;
-            this.folders = result?.folders ?? [];
-            this.parent = result?.parent ?? null;
+            this.kinds = result?.kinds ?? []
+            this.perPage = result?.perPage ?? this.perPage
+            this.folders = result?.folders ?? []
+            this.parent = result?.parent ?? null
 
             // Added to rather than replaced: the server says it once, when it lets go of the
             // file, and the next page must not take the note away before anybody read it.
             for (const name of result?.rejected ?? []) {
-                this.reject(name);
+                this.reject(name)
             }
 
             // An upload the library already held was let go of in favour of the file that is
             // there. Said here for the same reason: the server says it once.
             for (const copy of result?.copies ?? []) {
-                this._arrivedCopy = copy.id;
-                this.notice = this.fill(this.labels.alreadyInLibrary, {
-                    name: copy.name,
-                    existing: copy.existing,
-                });
+                this._arrivedCopy = copy.id
+                this.notice = this.fill(this.labels.alreadyInLibrary, { name: copy.name, existing: copy.existing })
             }
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not read the media library:',
-                error,
-            );
+            console.error('The advanced rich editor could not read the media library:', error)
         } finally {
-            this.loading = false;
+            this.loading = false
         }
     },
 
     async loadDetails(id) {
-        if (!id) {
-            this.details = null;
-            this.detailsFor = null;
-            this.playing = false;
-            this.replaceError = null;
+        if (! id) {
+            this.details = null
+            this.detailsFor = null
+            this.playing = false
+            this.replaceError = null
 
-            return;
+            return
         }
 
         if (this.detailsFor === id) {
-            return;
+            return
         }
 
-        this.replaceError = null;
-        this.details = this.items.find((item) => item.id === id) ?? null;
-        this.detailsFor = id;
-        this.playing = false;
-        this.description = this.details?.[this.descriptionKey] ?? '';
+        this.replaceError = null
+        this.details = this.items.find((item) => item.id === id) ?? null
+        this.detailsFor = id
+        this.playing = false
+        this.description = this.details?.[this.descriptionKey] ?? ''
 
         try {
-            const result = await fetchDetails(id);
+            const result = await fetchDetails(id)
 
             if (result && this.detailsFor === id) {
-                this.details = result;
-                this.description = this.details?.[this.descriptionKey] ?? '';
+                this.details = result
+                this.description = this.details?.[this.descriptionKey] ?? ''
             }
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not read that picture:',
-                error,
-            );
+            console.error('The advanced rich editor could not read that picture:', error)
         }
     },
 
     go(page) {
         if (page < 1 || page > this.pages || page === this.page) {
-            return;
+            return
         }
 
-        this.page = page;
-        this.load();
+        this.page = page
+        this.load()
     },
 
     pick(item) {
@@ -411,7 +387,7 @@ export default ({
         //
         // Clicking the chosen one again unpicks it, so the dialog can be used to change
         // only the alt text of an image that is already in the document.
-        this.picked = this.picked === item.id ? null : item.id;
+        this.picked = this.picked === item.id ? null : item.id
     },
 
     /**
@@ -424,7 +400,7 @@ export default ({
      * protocol, the size and type checks and the progress behind it.
      */
     get pond() {
-        return this.pondIn('.fi-arte-media-uploader');
+        return this.pondIn('.fi-arte-media-uploader')
     },
 
     /**
@@ -433,15 +409,15 @@ export default ({
      * old one.
      */
     get replacer() {
-        return this.pondIn('.fi-arte-media-replacer');
+        return this.pondIn('.fi-arte-media-replacer')
     },
 
     pondIn(selector) {
-        const scope = this.$root.closest('.fi-modal') ?? document;
+        const scope = this.$root.closest('.fi-modal') ?? document
 
-        const element = scope.querySelector(selector);
+        const element = scope.querySelector(selector)
 
-        return element ? (window.Alpine.$data(element)?.pond ?? null) : null;
+        return element ? (window.Alpine.$data(element)?.pond ?? null) : null
     },
 
     /**
@@ -452,16 +428,16 @@ export default ({
      * dialog for. Waiting is what stops that drop from quietly doing nothing.
      */
     whenPond(callback, attempt = 0, which = 'pond') {
-        const pond = this[which];
+        const pond = this[which]
 
         if (pond) {
-            callback(pond);
+            callback(pond)
 
-            return;
+            return
         }
 
         if (attempt < 60) {
-            setTimeout(() => this.whenPond(callback, attempt + 1, which), 100);
+            setTimeout(() => this.whenPond(callback, attempt + 1, which), 100)
         }
     },
 
@@ -479,26 +455,26 @@ export default ({
      */
     watchAdded() {
         this._onAdded = (event) => {
-            const id = event.detail?.id ?? null;
+            const id = event.detail?.id ?? null
 
             this.revealUploads().then(() => {
                 if (id) {
-                    this.picked = id;
+                    this.picked = id
                 }
-            });
-        };
+            })
+        }
 
-        window.addEventListener('arte-media-added', this._onAdded);
+        window.addEventListener('arte-media-added', this._onAdded)
     },
 
     destroy() {
         if (this._onAdded) {
-            window.removeEventListener('arte-media-added', this._onAdded);
+            window.removeEventListener('arte-media-added', this._onAdded)
         }
 
         // A question nobody can answer any more is answered no, or the flow waiting on it
         // stays suspended in a picker that no longer exists.
-        this.settle(false);
+        this.settle(false)
     },
 
     watchUploads() {
@@ -511,22 +487,22 @@ export default ({
                 // Refused on the way, by size or by the server. There is nothing to reveal,
                 // and saying which file it was is the whole of what can be done about it.
                 if (error) {
-                    this.refuse(pond, file);
+                    this.refuse(pond, file)
 
-                    return;
+                    return
                 }
 
-                return this.revealUploads().then(() => this.selectNewest());
-            });
+                return this.revealUploads().then(() => this.selectNewest())
+            })
 
             // Turned away before it travelled, by what the browser says the file is. The
             // widget draws its own complaint, but the widget is kept off screen.
             pond.on('addfile', (error, file) => {
                 if (error) {
-                    this.refuse(pond, file);
+                    this.refuse(pond, file)
                 }
-            });
-        });
+            })
+        })
     },
 
     /**
@@ -537,21 +513,21 @@ export default ({
      * else in the dialog would then look fine and do nothing.
      */
     refuse(pond, file) {
-        this.reject(file?.filename);
+        this.reject(file?.filename)
 
         if (file?.id) {
-            pond.removeFile(file.id);
+            pond.removeFile(file.id)
         }
     },
 
     reject(name) {
-        if (name && !this.rejected.includes(name)) {
-            this.rejected = [...this.rejected, name];
+        if (name && ! this.rejected.includes(name)) {
+            this.rejected = [...this.rejected, name]
         }
     },
 
     dismissRejected() {
-        this.rejected = [];
+        this.rejected = []
     },
 
     /**
@@ -564,11 +540,11 @@ export default ({
      * without it: no tile, no selection, and no clue that anything had happened.
      */
     revealUploads() {
-        this.folder = null;
-        this.search = '';
-        this.type = '';
+        this.folder = null
+        this.search = ''
+        this.type = ''
 
-        return this.reload();
+        return this.reload()
     },
 
     /**
@@ -580,51 +556,49 @@ export default ({
      * that file is what arrived, and an older upload waiting beside it is not.
      */
     selectNewest() {
-        const copy = this._arrivedCopy;
-        this._arrivedCopy = null;
+        const copy = this._arrivedCopy
+        this._arrivedCopy = null
 
-        const arrived = this.items.find((item) =>
-            copy === null ? item.pending : item.id === copy,
-        );
+        const arrived = this.items.find((item) => (copy === null ? item.pending : item.id === copy))
 
         if (arrived) {
-            this.picked = arrived.id;
+            this.picked = arrived.id
         }
     },
 
     upload() {
-        this.whenPond((pond) => pond.browse());
+        this.whenPond((pond) => pond.browse())
     },
 
     onDragOver(event) {
         // Files only. Dragging selected text across the dialog is not an upload.
-        if (![...(event.dataTransfer?.types ?? [])].includes('Files')) {
-            return;
+        if (! [...(event.dataTransfer?.types ?? [])].includes('Files')) {
+            return
         }
 
-        event.preventDefault();
-        this.dropping = true;
+        event.preventDefault()
+        this.dropping = true
     },
 
     onDragLeave(event) {
         // `dragleave` fires for every child the pointer crosses, so the highlight is
         // only dropped once the pointer has actually left the area.
         if (event.currentTarget.contains(event.relatedTarget)) {
-            return;
+            return
         }
 
-        this.dropping = false;
+        this.dropping = false
     },
 
     onDrop(event) {
-        const files = [...(event.dataTransfer?.files ?? [])];
+        const files = [...(event.dataTransfer?.files ?? [])]
 
         if (files.length === 0) {
-            return;
+            return
         }
 
-        event.preventDefault();
-        this.dropping = false;
+        event.preventDefault()
+        this.dropping = false
 
         // Handed to the upload widget itself, which is the same thing the browse
         // button does - so a dropped picture and a chosen one travel one path. Held
@@ -634,26 +608,23 @@ export default ({
         // A drop holding one refused file rejects the widget's whole promise. The refusal is
         // told through `addfile` already, so the promise has nothing to add, and left alone
         // it is an unhandled error in the console on every refused drop.
-        this.whenPond((pond) => pond.addFiles(files)?.catch?.(() => {}));
+        this.whenPond((pond) => pond.addFiles(files)?.catch?.(() => {}))
     },
 
     async copy() {
-        const url = this.selected?.url;
+        const url = this.selected?.url
 
-        if (!url) {
-            return;
+        if (! url) {
+            return
         }
 
         try {
-            await navigator.clipboard.writeText(url);
+            await navigator.clipboard.writeText(url)
 
-            this.copied = true;
-            setTimeout(() => (this.copied = false), 1500);
+            this.copied = true
+            setTimeout(() => (this.copied = false), 1500)
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not copy that link:',
-                error,
-            );
+            console.error('The advanced rich editor could not copy that link:', error)
         }
     },
 
@@ -666,34 +637,26 @@ export default ({
      * browser, and a browser's idea of a document's type is not the server's.
      */
     replace() {
-        const id = this.picked;
-        const accept = this.selected?.replace;
+        const id = this.picked
+        const accept = this.selected?.replace
 
-        if (
-            !id ||
-            !this.canReplace ||
-            !Array.isArray(accept) ||
-            accept.length === 0 ||
-            this.replacing
-        ) {
-            return;
+        if (!id || !this.canReplace || !Array.isArray(accept) || accept.length === 0 || this.replacing) {
+            return
         }
 
-        this.replaceError = null;
+        this.replaceError = null
 
         this.whenPond(
             (pond) => {
-                this._replaceTarget = id;
-                this._replaceAccept = accept;
+                this._replaceTarget = id
+                this._replaceAccept = accept
 
-                pond.element
-                    ?.querySelector('input[type="file"]')
-                    ?.setAttribute('accept', accept.join(','));
-                pond.browse();
+                pond.element?.querySelector('input[type="file"]')?.setAttribute('accept', accept.join(','))
+                pond.browse()
             },
             0,
             'replacer',
-        );
+        )
     },
 
     watchReplacements() {
@@ -701,38 +664,33 @@ export default ({
             (pond) => {
                 pond.on('addfile', (error, file) => {
                     if (!this._replaceTarget) {
-                        return;
+                        return
                     }
 
                     // Turned away before it travelled - too big, most likely. The widget's
                     // own complaint is off screen with the widget.
                     if (error) {
-                        this.replaceError = this.fill(
-                            this.labels.replaceRefused,
-                            {
-                                name: file?.filename ?? '',
-                                accept: (this._replaceAccept ?? []).join(', '),
-                            },
-                        );
-                        this._replaceTarget = null;
+                        this.replaceError = this.fill(this.labels.replaceRefused, {
+                            name: file?.filename ?? '',
+                            accept: (this._replaceAccept ?? []).join(', '),
+                        })
+                        this._replaceTarget = null
 
                         if (file?.id) {
-                            pond.removeFile(file.id);
+                            pond.removeFile(file.id)
                         }
 
-                        return;
+                        return
                     }
 
-                    this.replacing = true;
-                });
+                    this.replacing = true
+                })
 
-                pond.on('processfile', (error, file) =>
-                    this.finishReplacing(pond, error, file),
-                );
+                pond.on('processfile', (error, file) => this.finishReplacing(pond, error, file))
             },
             0,
             'replacer',
-        );
+        )
     },
 
     /**
@@ -743,75 +701,67 @@ export default ({
      * letting go to the server, which takes the upload out of the dialog whatever it answers.
      */
     async finishReplacing(pond, error, file) {
-        const id = this._replaceTarget;
+        const id = this._replaceTarget
 
         if (!id) {
-            return;
+            return
         }
 
-        this._replaceTarget = null;
+        this._replaceTarget = null
 
         if (error) {
-            this.replacing = false;
-            this.replaceError = this.labels.replaceFailed;
+            this.replacing = false
+            this.replaceError = this.labels.replaceFailed
 
             if (file?.id) {
-                pond.removeFile(file.id);
+                pond.removeFile(file.id)
             }
 
-            return;
+            return
         }
 
-        const to = file?.filename ?? '';
-        const usage = await this.usageOf(id);
-        const names = { from: this.nameOf(id), to };
+        const to = file?.filename ?? ''
+        const usage = await this.usageOf(id)
+        const names = { from: this.nameOf(id), to }
 
         const confirmed = await this.ask({
             kind: 'replace',
             heading: this.fill(this.labels.replaceHeading, names),
             description:
                 usage.count > 0
-                    ? this.fill(
-                          usage.count === 1
-                              ? this.labels.confirmReplaceUsedOne
-                              : this.labels.confirmReplaceUsed,
-                          {
-                              ...names,
-                              count: usage.count,
-                              entries: this.listOf(usage),
-                          },
-                      )
+                    ? this.fill(usage.count === 1 ? this.labels.confirmReplaceUsedOne : this.labels.confirmReplaceUsed, {
+                          ...names,
+                          count: usage.count,
+                          entries: this.listOf(usage),
+                      })
                     : this.fill(this.labels.confirmReplace, names),
             confirm: this.labels.replace,
-        });
+        })
 
         if (!confirmed) {
-            this.replacing = false;
-            pond.removeFile(file?.id, { revert: true });
+            this.replacing = false
+            pond.removeFile(file?.id, { revert: true })
 
-            return;
+            return
         }
 
-        this.replacing = true;
+        this.replacing = true
 
         try {
-            const result = await replaceMedia(id);
+            const result = await replaceMedia(id)
 
             if (!result?.replaced) {
                 this.replaceError = Array.isArray(result?.accept)
-                    ? this.fill(this.labels.replaceRefused, {
-                          name: to,
-                          accept: result.accept.join(', '),
-                      })
-                    : this.labels.replaceFailed;
+                    ? this.fill(this.labels.replaceRefused, { name: to, accept: result.accept.join(', ') })
+                    : this.labels.replaceFailed
 
-                return;
+                return
             }
 
-            this.replacedAt = { ...this.replacedAt, [id]: Date.now() };
+            this.replacedAt = { ...this.replacedAt, [id]: Date.now() }
 
             if (result.item && this.detailsFor === id) {
-                this.details = result.item;
+                this.details = result.item
             }
 
             // Every open editor pointing at the file follows - see `media-replace.js`.
@@ -826,27 +776,20 @@ export default ({
                         height: result.item?.height ?? null,
                     },
                 }),
-            );
+            )
 
-            this.notice = this.reached(
-                result.documents,
-                this.labels.replacedIn,
-                this.labels.replacedInOne,
-            );
+            this.notice = this.reached(result.documents, this.labels.replacedIn, this.labels.replacedInOne)
 
-            await this.load();
+            await this.load()
         } catch (failure) {
-            console.error(
-                'The advanced rich editor could not replace that file:',
-                failure,
-            );
+            console.error('The advanced rich editor could not replace that file:', failure)
 
-            this.replaceError = this.labels.replaceFailed;
+            this.replaceError = this.labels.replaceFailed
         } finally {
-            this.replacing = false;
+            this.replacing = false
 
             // The server has let go of it already; this empties the widget itself.
-            pond.removeFiles();
+            pond.removeFiles()
         }
     },
 
@@ -857,13 +800,13 @@ export default ({
      * break its signature.
      */
     fresh(id, url) {
-        const stamp = this.replacedAt[id];
+        const stamp = this.replacedAt[id]
 
         if (!stamp || typeof url !== 'string' || url.includes('?')) {
-            return url;
+            return url
         }
 
-        return `${url}?v=${stamp}`;
+        return `${url}?v=${stamp}`
     },
 
     /**
@@ -872,69 +815,52 @@ export default ({
      */
     async usageOf(id) {
         try {
-            const usage = await fetchUsage(id);
+            const usage = await fetchUsage(id)
 
             return {
                 count: Number(usage?.count ?? 0) || 0,
-                entries: Array.isArray(usage?.entries)
-                    ? usage.entries
-                    : Object.values(usage?.entries ?? {}),
-            };
+                entries: Array.isArray(usage?.entries) ? usage.entries : Object.values(usage?.entries ?? {}),
+            }
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not find where that file is used:',
-                error,
-            );
+            console.error('The advanced rich editor could not find where that file is used:', error)
 
-            return { count: 0, entries: [] };
+            return { count: 0, entries: [] }
         }
     },
 
     /** The entries a question names, and how many more there are. */
     listOf(usage) {
-        const more = usage.count - usage.entries.length;
+        const more = usage.count - usage.entries.length
 
-        return [
-            ...usage.entries,
-            ...(more > 0
-                ? [this.fill(this.labels.usageMore, { count: more })]
-                : []),
-        ].join(', ');
+        return [...usage.entries, ...(more > 0 ? [this.fill(this.labels.usageMore, { count: more })] : [])].join(', ')
     },
 
     /** What a delete or a replacement reached, or nothing where it reached no entry. */
     reached(count, many, one) {
-        const documents = Number(count ?? 0) || 0;
+        const documents = Number(count ?? 0) || 0
 
         if (documents <= 0) {
-            return null;
+            return null
         }
 
-        return this.fill(documents === 1 ? one : many, { count: documents });
+        return this.fill(documents === 1 ? one : many, { count: documents })
     },
 
     dismissNotice() {
-        this.notice = null;
+        this.notice = null
     },
 
     nameOf(id) {
-        const described = this.detailsFor === id ? this.details : null;
+        const described = this.detailsFor === id ? this.details : null
 
         // Trimmed: a name can carry a space at its end, which the dialog then shows inside
         // its quotes.
-        return String(
-            described?.name ??
-                this.items.find((item) => item.id === id)?.name ??
-                '',
-        ).trim();
+        return String(described?.name ?? this.items.find((item) => item.id === id)?.name ?? '').trim()
     },
 
     /** A label with its `:placeholders` filled in, the way Laravel's own would have been. */
     fill(template, values) {
-        return String(template ?? '').replace(
-            /:([a-z]+)/g,
-            (match, key) => values[key] ?? match,
-        );
+        return String(template ?? '').replace(/:([a-z]+)/g, (match, key) => values[key] ?? match)
     },
 
     /**
@@ -946,50 +872,47 @@ export default ({
      * in the dialog is clicked.
      */
     async saveDescription() {
-        const id = this.picked;
+        const id = this.picked
 
         if (!id) {
-            return;
+            return
         }
 
-        const key = this.descriptionKey;
-        const previous = this.details?.[key] ?? '';
-        const value = this.description.trim();
+        const key = this.descriptionKey
+        const previous = this.details?.[key] ?? ''
+        const value = this.description.trim()
 
         if (value === previous) {
-            return;
+            return
         }
 
-        this.descriptionSaving = true;
+        this.descriptionSaving = true
 
         try {
-            const saved = await saveMetadata(id, { [key]: value });
+            const saved = await saveMetadata(id, { [key]: value })
 
             if (!saved) {
                 // Refused - a read-only disk, a row that is gone, a value the server would
                 // not take. Showing the value it did take is the only honest thing left.
-                this.description = previous;
+                this.description = previous
 
-                return;
+                return
             }
 
             // Written into the details as well, so leaving the file and coming back shows
             // what was saved rather than what the last fetch happened to carry.
             if (this.details && this.detailsFor === id) {
-                this.details = { ...this.details, [key]: value };
+                this.details = { ...this.details, [key]: value }
             }
 
-            this.descriptionSaved = true;
-            setTimeout(() => (this.descriptionSaved = false), 2000);
+            this.descriptionSaved = true
+            setTimeout(() => (this.descriptionSaved = false), 2000)
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not save that description:',
-                error,
-            );
+            console.error('The advanced rich editor could not save that description:', error)
 
-            this.description = previous;
+            this.description = previous
         } finally {
-            this.descriptionSaving = false;
+            this.descriptionSaving = false
         }
     },
 
@@ -1001,74 +924,57 @@ export default ({
      * otherwise said differently where it may be in documents nobody here can see.
      */
     async remove() {
-        const id = this.picked;
+        const id = this.picked
 
         if (!id || !this.canDelete || this.deleting) {
-            return;
+            return
         }
 
-        const usage = await this.usageOf(id);
+        const usage = await this.usageOf(id)
 
         const confirmed = await this.ask({
             kind: 'delete',
-            heading: this.fill(this.labels.deleteHeading, {
-                name: this.nameOf(id),
-            }),
+            heading: this.fill(this.labels.deleteHeading, { name: this.nameOf(id) }),
             description:
                 usage.count > 0
-                    ? this.fill(
-                          usage.count === 1
-                              ? this.labels.confirmDeleteUsedOne
-                              : this.labels.confirmDeleteUsed,
-                          {
-                              count: usage.count,
-                              entries: this.listOf(usage),
-                          },
-                      )
+                    ? this.fill(usage.count === 1 ? this.labels.confirmDeleteUsedOne : this.labels.confirmDeleteUsed, {
+                          count: usage.count,
+                          entries: this.listOf(usage),
+                      })
                     : this.shared
-                      ? (this.labels.confirmDeleteShared ??
-                        this.labels.confirmDelete)
+                      ? (this.labels.confirmDeleteShared ?? this.labels.confirmDelete)
                       : this.labels.confirmDelete,
             confirm: this.labels.delete,
-        });
+        })
 
         if (!confirmed) {
-            return;
+            return
         }
 
-        this.deleting = true;
+        this.deleting = true
 
         try {
-            const result = await deleteMedia(id);
+            const result = await deleteMedia(id)
 
             // `true` from a server built before the answer said how many entries it reached.
             if (!(result === true || result?.deleted === true)) {
-                return;
+                return
             }
 
-            this.picked = null;
-            this.details = null;
-            this.detailsFor = null;
+            this.picked = null
+            this.details = null
+            this.detailsFor = null
 
             // Every open editor pointing at the file lets go of it - see `media-replace.js`.
-            window.dispatchEvent(
-                new CustomEvent('arte-media-deleted', { detail: { id } }),
-            );
+            window.dispatchEvent(new CustomEvent('arte-media-deleted', { detail: { id } }))
 
-            this.notice = this.reached(
-                result?.documents,
-                this.labels.deletedFrom,
-                this.labels.deletedFromOne,
-            );
+            this.notice = this.reached(result?.documents, this.labels.deletedFrom, this.labels.deletedFromOne)
 
-            await this.reload();
+            await this.reload()
         } catch (error) {
-            console.error(
-                'The advanced rich editor could not delete that file:',
-                error,
-            );
+            console.error('The advanced rich editor could not delete that file:', error)
         } finally {
-            this.deleting = false;
+            this.deleting = false
         }
     },
 
@@ -1086,18 +992,18 @@ export default ({
     ask(question) {
         return new Promise((resolve) => {
             // Two dialogs at once would leave the first waiting for ever.
-            this.settle(false);
+            this.settle(false)
 
-            this.question = question;
-            this._answer = resolve;
+            this.question = question
+            this._answer = resolve
 
-            this.$dispatch('open-modal', { id: this.dialogId });
-        });
+            this.$dispatch('open-modal', { id: this.dialogId })
+        })
     },
 
     /** The id of the dialog the last question was asked in. */
     get dialogId() {
-        return `${confirmId}-${this.question.kind}`;
+        return `${confirmId}-${this.question.kind}`
     },
 
     /**
@@ -1105,20 +1011,20 @@ export default ({
      * that closing answers nothing, since it is already answered.
      */
     settle(answer) {
-        const resolve = this._answer;
+        const resolve = this._answer
 
-        this._answer = null;
+        this._answer = null
 
-        resolve?.(answer);
+        resolve?.(answer)
     },
 
     /** The dialog's confirm button. */
     yes() {
-        const id = this.dialogId;
+        const id = this.dialogId
 
-        this.settle(true);
+        this.settle(true)
 
-        this.$dispatch('close-modal', { id });
+        this.$dispatch('close-modal', { id })
     },
 
     /**
@@ -1126,7 +1032,7 @@ export default ({
      * which is the same one Escape and a click beside the dialog end in.
      */
     no() {
-        this.$dispatch('close-modal', { id: this.dialogId });
+        this.$dispatch('close-modal', { id: this.dialogId })
     },
 
     /**
@@ -1136,37 +1042,33 @@ export default ({
      */
     dismissed(id) {
         if (id === `${confirmId}-delete` || id === `${confirmId}-replace`) {
-            this.settle(false);
+            this.settle(false)
         }
     },
 
     bytes(value) {
-        if (!value) {
-            return '—';
+        if (! value) {
+            return '—'
         }
 
-        const units = ['B', 'KB', 'MB', 'GB'];
-        let size = value;
-        let unit = 0;
+        const units = ['B', 'KB', 'MB', 'GB']
+        let size = value
+        let unit = 0
 
         while (size >= 1024 && unit < units.length - 1) {
-            size /= 1024;
-            unit++;
+            size /= 1024
+            unit++
         }
 
-        return `${size < 10 && unit > 0 ? size.toFixed(1) : Math.round(size)} ${units[unit]}`;
+        return `${size < 10 && unit > 0 ? size.toFixed(1) : Math.round(size)} ${units[unit]}`
     },
 
     pixels(item) {
-        return item?.width && item?.height
-            ? `${item.width} × ${item.height}`
-            : null;
+        return (item?.width && item?.height) ? `${item.width} × ${item.height}` : null
     },
 
     meta(item) {
-        return [this.pixels(item), this.bytes(item.size)]
-            .filter(Boolean)
-            .join(' · ');
+        return [this.pixels(item), this.bytes(item.size)].filter(Boolean).join(' · ')
     },
 
     /**
@@ -1176,17 +1078,14 @@ export default ({
      */
     format(item) {
         if (item?.badge) {
-            return item.badge;
+            return item.badge
         }
 
         if ((item?.kind ?? '') === 'embed') {
-            return (item?.embed?.provider ?? 'embed').toUpperCase().slice(0, 7);
+            return (item?.embed?.provider ?? 'embed').toUpperCase().slice(0, 7)
         }
 
-        return (
-            (item?.mime ?? '').split('/')[1]?.toUpperCase().slice(0, 4) ||
-            'FILE'
-        );
+        return (item?.mime ?? '').split('/')[1]?.toUpperCase().slice(0, 4) || 'FILE'
     },
 
     /**
@@ -1200,12 +1099,10 @@ export default ({
      */
     thumbnailOf(item) {
         if (item?.thumbnail) {
-            return this.fresh(item.id, item.thumbnail);
+            return this.fresh(item.id, item.thumbnail)
         }
 
-        return (item?.kind ?? 'image') === 'image'
-            ? this.fresh(item?.id, item?.url ?? null)
-            : null;
+        return (item?.kind ?? 'image') === 'image' ? this.fresh(item?.id, item?.url ?? null) : null
     },
 
     /**
@@ -1215,24 +1112,24 @@ export default ({
     tileStyle(item) {
         return (item?.kind ?? '') === 'file' && item?.tint
             ? { backgroundColor: item.tint, color: '#ffffff' }
-            : {};
+            : {}
     },
 
     /** Whether this row is a video somebody else hosts rather than a file of ours. */
     isEmbed(item) {
-        return (item?.kind ?? '') === 'embed';
+        return (item?.kind ?? '') === 'embed'
     },
 
     /** Which service an embed comes from, in the reader's own language. */
     providerOf(item) {
-        const provider = item?.embed?.provider ?? '';
+        const provider = item?.embed?.provider ?? ''
 
-        return this.labels.providers?.[provider] ?? provider ?? '—';
+        return this.labels.providers?.[provider] ?? provider ?? '—'
     },
 
     /** Whether a tile has a picture to draw, or needs a sign standing in for one. */
     drawable(item) {
-        return Boolean(this.thumbnailOf(item));
+        return Boolean(this.thumbnailOf(item))
     },
 
     /**
@@ -1243,22 +1140,19 @@ export default ({
      * both - the player and an `<img>` pointing at the mp4 beside it.
      */
     isPicture(item) {
-        return (
-            (item?.kind ?? 'image') === 'image' &&
-            Boolean(item?.thumbnail ?? item?.url)
-        );
+        return (item?.kind ?? 'image') === 'image' && Boolean(item?.thumbnail ?? item?.url)
     },
 
     when(value) {
-        if (!value) {
-            return '—';
+        if (! value) {
+            return '—'
         }
 
         // Parsed as local time: the value is a plain `Y-m-d H:i:s` from the server, and
         // handing that to `Date` unchanged is read as UTC by some browsers and as local
         // by others.
-        const date = new Date(value.replace(' ', 'T'));
+        const date = new Date(value.replace(' ', 'T'))
 
-        return Number.isNaN(date.valueOf()) ? value : date.toLocaleString();
+        return Number.isNaN(date.valueOf()) ? value : date.toLocaleString()
     },
-});
+})

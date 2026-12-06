@@ -31,7 +31,7 @@ export default ({
     // rather than on the component, and that is the whole point: Alpine makes the
     // component's properties reactive and re-runs `follow()` when one it read changes - a
     // flag it reads and the frame resets set it off again every frame, for good.
-    let measuring = false;
+    let measuring = false
 
     return {
         size: fallback,
@@ -63,50 +63,39 @@ export default ({
         // Turned upwards where there is no room below; the measuring is `menu-position.js`, whose
         // URL the field hands over so it carries the version the field was rendered with.
         positionMenu() {
-            this.dropUp = false;
+            this.dropUp = false
 
             if (menuPosition) {
-                import(menuPosition).then(({ positionMenu }) =>
-                    positionMenu(this),
-                );
+                import(menuPosition).then(({ positionMenu }) => positionMenu(this))
             }
         },
 
         measure() {
-            const editor = this.$getEditor();
+            const editor = this.$getEditor()
 
             if (!editor?.view) {
-                return null;
+                return null
             }
 
             try {
-                const { node, offset } = editor.view.domAtPos(
-                    editor.state.selection.from,
-                );
-                let element = node;
+                const { node, offset } = editor.view.domAtPos(editor.state.selection.from)
+                let element = node
 
                 if (element?.nodeType === Node.TEXT_NODE) {
-                    element = element.parentElement;
+                    element = element.parentElement
                 } else if (element?.childNodes?.length) {
-                    element =
-                        element.childNodes[
-                            Math.min(offset, element.childNodes.length - 1)
-                        ] ?? element;
+                    element = element.childNodes[Math.min(offset, element.childNodes.length - 1)] ?? element
                 }
 
                 while (element && element.nodeType !== Node.ELEMENT_NODE) {
-                    element = element.parentElement;
+                    element = element.parentElement
                 }
 
-                const measured = element
-                    ? Number.parseFloat(
-                          window.getComputedStyle(element).fontSize,
-                      )
-                    : Number.NaN;
+                const measured = element ? Number.parseFloat(window.getComputedStyle(element).fontSize) : Number.NaN
 
-                return Number.isFinite(measured) ? Math.round(measured) : null;
+                return Number.isFinite(measured) ? Math.round(measured) : null
             } catch {
-                return null;
+                return null
             }
         },
 
@@ -123,42 +112,40 @@ export default ({
          */
         follow() {
             if (this.dirty) {
-                return;
+                return
             }
 
             if (this.readMark()) {
-                return;
+                return
             }
 
             if (measuring) {
-                return;
+                return
             }
 
-            measuring = true;
+            measuring = true
 
             requestAnimationFrame(() => {
-                measuring = false;
+                measuring = false
 
                 // Typed into, or given a mark, while the frame was coming.
                 if (!this.dirty && !this.isMarked) {
-                    this.size = this.measure() ?? this.fallback;
+                    this.size = this.measure() ?? this.fallback
                 }
-            });
+            })
         },
 
         // Whether the text at the caret was given a size, which then is the number on show.
         readMark() {
-            const marked = Number.parseFloat(
-                this.$getEditor()?.getAttributes('fontSize')?.size,
-            );
+            const marked = Number.parseFloat(this.$getEditor()?.getAttributes('fontSize')?.size)
 
-            this.isMarked = Number.isFinite(marked);
+            this.isMarked = Number.isFinite(marked)
 
             if (this.isMarked) {
-                this.size = Math.round(marked);
+                this.size = Math.round(marked)
             }
 
-            return this.isMarked;
+            return this.isMarked
         },
 
         // The same, at once - for when somebody acted on the field and the number has to be
@@ -166,77 +153,67 @@ export default ({
         sync() {
             // Somebody is typing a size: the number in the field is theirs until they leave it.
             if (this.dirty) {
-                return;
+                return
             }
 
             if (!this.readMark()) {
-                this.size = this.measure() ?? this.fallback;
+                this.size = this.measure() ?? this.fallback
             }
         },
 
         capture() {
-            this.selection =
-                this.$getEditor()?.state?.selection?.toJSON() ?? null;
+            this.selection = this.$getEditor()?.state?.selection?.toJSON() ?? null
         },
 
         // The field was reached: remember where from, and start with nothing typed.
         enter() {
-            this.capture();
-            this.dirty = false;
-            this.settled = false;
-            this.open = true;
+            this.capture()
+            this.dirty = false
+            this.settled = false
+            this.open = true
         },
 
         edited() {
-            this.dirty = true;
+            this.dirty = true
         },
 
         // Applied on the way out only when something was typed and nothing has settled it since.
         leave() {
             if (this.dirty && !this.settled) {
-                this.apply(this.size);
+                this.apply(this.size)
             }
 
-            this.dirty = false;
-            this.settled = false;
+            this.dirty = false
+            this.settled = false
         },
 
         // Escape throws away what was typed and shows the size in force again.
         cancel() {
-            this.dirty = false;
-            this.settled = true;
-            this.sync();
+            this.dirty = false
+            this.settled = true
+            this.sync()
         },
 
         restoreSelection() {
             if (this.selection) {
-                this.setEditorSelection(this.selection);
-                this.selection = null;
+                this.setEditorSelection(this.selection)
+                this.selection = null
             }
         },
 
         apply(value) {
-            const parsed = Number.parseFloat(value);
-            const current = Number.isFinite(parsed)
-                ? parsed
-                : (this.measure() ?? this.fallback);
-            const next = Math.min(
-                this.max,
-                Math.max(this.min, Math.round(current)),
-            );
+            const parsed = Number.parseFloat(value)
+            const current = Number.isFinite(parsed) ? parsed : (this.measure() ?? this.fallback)
+            const next = Math.min(this.max, Math.max(this.min, Math.round(current)))
 
-            this.size = next;
-            this.open = false;
+            this.size = next
+            this.open = false
 
-            this.settled = true;
+            this.settled = true
 
-            this.restoreSelection();
+            this.restoreSelection()
 
-            this.$getEditor()
-                ?.chain()
-                .focus()
-                .setFontSize(next + this.unit)
-                .run();
+            this.$getEditor()?.chain().focus().setFontSize(next + this.unit).run()
         },
 
         // Back to whatever the theme says, which is not the same as picking the number the theme
@@ -244,12 +221,12 @@ export default ({
         // follows a restyled theme afterwards. The field keeps showing the size in force, so it is
         // never blank and never asks anyone to retype what they can already see.
         clear() {
-            this.open = false;
-            this.settled = true;
+            this.open = false
+            this.settled = true
 
-            this.restoreSelection();
+            this.restoreSelection()
 
-            this.$getEditor()?.chain().focus().unsetFontSize().run();
+            this.$getEditor()?.chain().focus().unsetFontSize().run()
         },
-    };
-};
+    }
+}
