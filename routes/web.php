@@ -13,7 +13,7 @@ use App\Http\Controllers\VideoVerificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$ampDomain = app()->isProduction() ? 'amp.senshudo.tv' : 'amp.senshudo.local';
+$ampDomain = app()->isProduction() ? 'amp.senshudo.tv' : 'amp.senshudo.dev';
 
 Route::domain($ampDomain)->group(function () {
     // Route::get('/', [AmpController::class, 'index'])->name('amp.home');

@@ -1,8 +1,8 @@
 services:
-    senshudo.local:
+    senshudo.dev:
         container_name: senshudo_app
         build:
-            context: './docker/8.6'
+            context: './docker/8.5'
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
@@ -17,7 +17,7 @@ services:
             - 2019:2019
             - 9003:9003
         environment:
-            SUPERVISOR_PHP_COMMAND: '/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=frankenphp --host=senshudo.local --admin-port=2019 --port=443 --https --watch --caddyfile=/etc/caddy/Caddyfile'
+            SUPERVISOR_PHP_COMMAND: '/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=frankenphp --host=senshudo.dev --admin-port=2019 --port=443 --https --watch --caddyfile=/etc/caddy/Caddyfile'
             WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1
             XDG_CONFIG_HOME: /var/www/html/config
@@ -33,7 +33,6 @@ services:
         depends_on:
             - mysql
             - typesense
-            - minio
             - mailpit
     mysql:
         container_name: senshudo_db
@@ -81,28 +80,6 @@ services:
                 - 'exec 3<>/dev/tcp/localhost/8108 && printf ''GET /health HTTP/1.1\r\nConnection: close\r\n\r\n'' >&3 && head -n1 <&3 | grep ''200'' && exec 3>&-'
             retries: 5
             timeout: 7s
-    minio:
-        container_name: senshudo_minio
-        image: 'minio/minio:latest'
-        ports:
-            - '${FORWARD_MINIO_PORT:-9000}:9000'
-            - '${FORWARD_MINIO_CONSOLE_PORT:-8900}:8900'
-        environment:
-            MINIO_ROOT_USER: sail
-            MINIO_ROOT_PASSWORD: password
-        volumes:
-            - 'sail-minio:/data'
-        networks:
-            - sail
-        command: 'minio server /data --console-address ":8900"'
-        healthcheck:
-            test:
-                - CMD
-                - mc
-                - ready
-                - local
-            retries: 3
-            timeout: 5s
     mailpit:
         container_name: senshudo_mail
         image: 'axllent/mailpit:latest'
@@ -134,8 +111,6 @@ volumes:
     sail-mysql:
         driver: local
     sail-typesense:
-        driver: local
-    sail-minio:
         driver: local
     sail-redis:
         driver: local
