@@ -1,27 +1,32 @@
 {
     "compilerOptions": {
-        "allowJs": true,
-        "module": "ESNext",
-        "moduleResolution": "Node",
-        "strict": true,
+        "target": "ESNext",
+        "useDefineForClassFields": true,
+        "lib": ["ESNext", "DOM", "DOM.Iterable", "WebWorker"],
         "jsx": "preserve",
-        "sourceMap": true,
+        "jsxImportSource": "vue",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "types": ["vite/client", "node", "@inertiajs/vue3", "./resources/js/types/app.d.ts"],
         "resolveJsonModule": true,
+        "allowJs": true,
+        "sourceMap": true,
+        "noEmit": true,
         "isolatedModules": true,
         "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
-        "lib": ["ESNext", "DOM"],
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
         "skipLibCheck": true,
-        "types": ["vite/client", "node", "momentum-layout/macro", "@inertiajs/vue3"],
-        "baseUrl": ".",
         "paths": {
-            "@/*": ["resources/js/*"],
-            "~/*": ["node_modules/*"]
+            "@/*": ["./resources/js/*"],
+            "~/*": ["./node_modules/*"]
         }
     },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.d.ts", "resources/js/**/*.vue"],
-    "exclude": [
-        "./eslint.config.mjs",
-        "./tailwind.config.mjs"
-    ]
+    "include": [
+        "resources/js/**/*.ts",
+        "resources/js/**/*.d.ts",
+        "resources/js/**/*.tsx",
+        "resources/js/**/*.vue"
+    ],
+    "exclude": ["./oxlint.config.ts", "./oxfmt.config.ts"]
 }

@@ -74,7 +74,7 @@ function getPercentage(value: number) {
             >
                 <div class="absolute inset-px rounded-lg bg-white dark:bg-slate-700" />
                 <article
-                    class="prose dark:prose-invert relative flex h-full max-w-fit flex-col"
+                    class="relative prose flex h-full max-w-fit flex-col dark:prose-invert"
                     v-html="article?.content"
                 />
                 <div
@@ -119,7 +119,7 @@ function getPercentage(value: number) {
                         </p>
                         <div
                             v-if="article?.review?.quote"
-                            class="prose dark:text-base-content w-full max-w-full"
+                            class="prose w-full max-w-full dark:text-base-content"
                             v-html="article?.review?.quote"
                         />
 

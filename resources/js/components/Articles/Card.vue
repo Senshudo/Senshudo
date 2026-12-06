@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { useGetImage } from '@/composables/useGetImage'
 import { Link as InertiaLink } from '@inertiajs/vue3'
+import { useGetImage } from '@/composables/useGetImage'
 
 withDefaults(defineProps<{ article?: App.Article; author?: App.Author; isLoading?: boolean }>(), {
     article: undefined,
@@ -21,37 +21,37 @@ withDefaults(defineProps<{ article?: App.Article; author?: App.Author; isLoading
             class="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-lg)+1px)]"
         >
             <div
-                class="bg-base-100/30 h-[240px] w-full animate-pulse rounded rounded-b-none dark:bg-slate-300/25"
+                class="h-[240px] w-full animate-pulse rounded rounded-b-none bg-base-100/30 dark:bg-slate-300/25"
             ></div>
             <div class="p-6 pt-4 md:p-10">
                 <div
                     class="flex justify-between text-sm/4 font-semibold text-indigo-600 dark:text-gray-300"
                 >
                     <div
-                        class="bg-base-100/30 h-4 w-1/2 animate-pulse rounded dark:bg-slate-300"
+                        class="h-4 w-1/2 animate-pulse rounded bg-base-100/30 dark:bg-slate-300"
                     ></div>
                     <div
-                        class="bg-base-100/30 h-4 w-20 animate-pulse rounded dark:bg-slate-300"
+                        class="h-4 w-20 animate-pulse rounded bg-base-100/30 dark:bg-slate-300"
                     ></div>
                 </div>
                 <div
-                    class="bg-base-100/30 mt-2 h-6 w-full animate-pulse rounded dark:bg-slate-300"
+                    class="mt-2 h-6 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300"
                 ></div>
                 <div class="mt-4 space-y-2">
                     <div
-                        class="bg-base-100/30 mt-2 h-4 w-full animate-pulse rounded dark:bg-slate-300/25"
+                        class="mt-2 h-4 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300/25"
                     ></div>
                     <div
-                        class="bg-base-100/30 mt-2 h-4 w-full animate-pulse rounded dark:bg-slate-300/25"
+                        class="mt-2 h-4 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300/25"
                     ></div>
                     <div
-                        class="bg-base-100/30 mt-2 h-4 w-full animate-pulse rounded dark:bg-slate-300/25"
+                        class="mt-2 h-4 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300/25"
                     ></div>
                     <div
-                        class="bg-base-100/30 mt-2 h-4 w-full animate-pulse rounded dark:bg-slate-300/25"
+                        class="mt-2 h-4 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300/25"
                     ></div>
                     <div
-                        class="bg-base-100/30 mt-2 h-4 w-full animate-pulse rounded dark:bg-slate-300/25"
+                        class="mt-2 h-4 w-full animate-pulse rounded bg-base-100/30 dark:bg-slate-300/25"
                     ></div>
                 </div>
             </div>

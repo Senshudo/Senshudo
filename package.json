@@ -1,21 +1,14 @@
 {
     "private": true,
     "type": "module",
-    "browserslist": [
-        "> 0.2%",
-        "last 2 versions",
-        "Firefox ESR",
-        "not dead"
-    ],
     "scripts": {
-        "dev": "run-p routes lint && vite",
         "build:dev": "run-p routes lint && vite build --mode development && vite build --mode development --ssr",
         "build:prod": "run-p routes lint tsc && vite build && vite build --ssr",
-        "lint": "eslint . --fix",
-        "test:lint": "eslint .",
+        "dev": "run-p routes lint && vite",
+        "lint": "oxlint --type-aware --fix && oxfmt --write",
         "routes": "php artisan trail:generate",
-        "tsc": "vue-tsc --noEmit",
-        "pull-laravel-vite": "npm install ../vite-plugin/versions/laravel-vite-plugin-1.3.0.tgz"
+        "test:lint": "oxlint --type-aware && oxfmt --check",
+        "tsc": "vue-tsc --noEmit"
     },
     "dependencies": {
         "@headlessui/vue": "^1.7.19",
@@ -39,39 +32,34 @@
         "vue-demi": "^0.14.10"
     },
     "devDependencies": {
-        "@eslint/js": "^9.15.0",
-        "@types/eslint__js": "^8.42.3",
         "@types/lodash": "^4.17.14",
         "@types/node": "^22.10.1",
         "@types/pluralize": "^0.0.33",
-        "@typescript-eslint/eslint-plugin": "^8.16.0",
-        "@typescript-eslint/parser": "^8.16.0",
         "@vitejs/plugin-vue": "^6.0.0",
         "@vue/typescript-plugin": "^2.2.0",
         "axios": "^1.6.8",
         "chokidar": "^4.0.3",
         "cssnano": "^6.1.2",
-        "eslint": "^9.15.0",
-        "eslint-config-prettier": "9.1.0",
-        "eslint-plugin-prettier": "^5.2.1",
-        "eslint-plugin-promise": "^7.2.1",
-        "eslint-plugin-vue": "^9.31.0",
         "laravel-echo": "^1.16.1",
         "laravel-vite-plugin": "^1.3.0",
         "npm-run-all": "^4.1.5",
-        "prettier": "^3.4.1",
-        "prettier-plugin-organize-imports": "^4.1.0",
-        "prettier-plugin-tailwindcss": "^0.6.9",
+        "oxfmt": "^0.74.0",
+        "oxlint": "^1.89.0",
+        "oxlint-tsgolint": "^7.0.2004",
         "pusher-js": "^8.4.0-rc2",
         "sass": "^1.80.6",
-        "typescript": "^5.7.2",
-        "typescript-eslint": "^8.16.0",
+        "typescript": "^6.0.3",
         "unplugin-auto-import": "^0.17.8",
         "unplugin-vue-components": "^0.26.0",
         "vite": "^6.3.5",
         "vite-plugin-manifest-sri": "^0.2.0",
         "vite-plugin-watch": "^0.3.1",
-        "vue-eslint-parser": "^9.4.3",
         "vue-tsc": "^2.2.10"
-    }
+    },
+    "browserslist": [
+        "> 0.2%",
+        "last 2 versions",
+        "Firefox ESR",
+        "not dead"
+    ]
 }

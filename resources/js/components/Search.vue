@@ -84,7 +84,7 @@ function handleClose() {
             <input
                 id="search"
                 name="search"
-                class="dark:border-base-content/20 dark:ring-base-content/10 dark:focus:border-base-content dark:focus:ring-base-content block w-full rounded-md border-0 bg-white py-1.5 pr-3 pl-10 text-gray-900 ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-indigo-600 focus:ring-inset sm:text-sm sm:leading-6 dark:bg-gray-700 dark:text-gray-200 dark:placeholder:text-gray-200"
+                class="block w-full rounded-md border-0 bg-white py-1.5 pr-3 pl-10 text-gray-900 ring-1 ring-gray-300 ring-inset focus:ring-2 focus:ring-indigo-600 focus:ring-inset sm:text-sm sm:leading-6 dark:border-base-content/20 dark:bg-gray-700 dark:text-gray-200 dark:ring-base-content/10 dark:placeholder:text-gray-200 dark:focus:border-base-content dark:focus:ring-base-content"
                 placeholder="Search"
                 type="search"
                 @click="showModal = true"
@@ -125,11 +125,11 @@ function handleClose() {
             >
                 <div
                     ref="searchBox"
-                    class="ring-opacity-5 dark:divide-base-content dark:bg-neutral mx-auto max-w-xl transform divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black transition-all"
+                    class="ring-opacity-5 mx-auto max-w-xl transform divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black transition-all dark:divide-base-content dark:bg-neutral"
                 >
                     <div class="relative flex items-center gap-3 px-4">
                         <MagnifyingGlassIcon
-                            class="dark:text-base-content h-6 w-6 align-middle text-gray-500"
+                            class="h-6 w-6 align-middle text-gray-500 dark:text-base-content"
                             aria-hidden="true"
                         />
 
@@ -137,7 +137,7 @@ function handleClose() {
                             ref="searchInput"
                             v-model="search"
                             type="text"
-                            class="dark:text-base-content dark:placeholder-base-content/40 h-12 flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:border-0 focus:ring-0 focus:outline-none dark:focus:border-0 dark:focus:ring-0"
+                            class="h-12 flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:border-0 focus:ring-0 focus:outline-none dark:text-base-content dark:placeholder-base-content/40 dark:focus:border-0 dark:focus:ring-0"
                             placeholder="Search..."
                             role="combobox"
                             aria-expanded="false"
@@ -146,7 +146,7 @@ function handleClose() {
 
                         <ArrowPathIcon
                             v-if="isLoading"
-                            class="dark:text-base-content h-6 w-6 animate-spin align-middle text-gray-500"
+                            class="h-6 w-6 animate-spin align-middle text-gray-500 dark:text-base-content"
                         />
                     </div>
 
@@ -167,7 +167,7 @@ function handleClose() {
                                 v-for="(item, index) in results"
                                 :key="`searchResult${index}`"
                                 role="option"
-                                class="dark:text-base-content/80 dark:hover:bg-base-100 dark:hover:text-base-content flex cursor-pointer items-center gap-3 px-4 py-2 transition-all select-none hover:bg-gray-500 hover:text-white"
+                                class="flex cursor-pointer items-center gap-3 px-4 py-2 transition-all select-none hover:bg-gray-500 hover:text-white dark:text-base-content/80 dark:hover:bg-base-100 dark:hover:text-base-content"
                                 tabindex="-1"
                                 @click="handleRedirect(item)"
                             >

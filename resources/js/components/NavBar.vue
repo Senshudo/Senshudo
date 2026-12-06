@@ -1,8 +1,8 @@
 <script lang="ts" setup>
+import type { RouterGlobal } from 'momentum-trail/dist/types/router'
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { Link as InertiaLink } from '@inertiajs/vue3'
-import type { RouterGlobal } from 'momentum-trail/dist/types/router'
 
 const navigationItems = ref<
     {
@@ -46,7 +46,7 @@ onBeforeMount(() => {
 </script>
 
 <template>
-    <Disclosure v-slot="{ open }" as="header" class="dark:bg-neutral bg-white shadow">
+    <Disclosure v-slot="{ open }" as="header" class="bg-white shadow dark:bg-neutral">
         <div class="mx-auto max-w-7xl px-2 sm:px-4 lg:divide-y lg:divide-gray-700 lg:px-8">
             <div class="relative flex h-16 justify-between">
                 <div class="relative z-10 flex px-2 lg:px-0">

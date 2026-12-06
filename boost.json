@@ -1,18 +1,11 @@
 {
-    "agents": [
-        "copilot",
-        "cursor"
-    ],
+    "agents": ["copilot", "cursor"],
     "cloud": true,
     "guidelines": true,
     "herd_mcp": false,
     "mcp": true,
     "nightwatch_mcp": true,
-    "packages": [
-        "filament/filament",
-        "spatie/laravel-medialibrary",
-        "spatie/laravel-ray"
-    ],
+    "packages": ["filament/filament", "spatie/laravel-medialibrary", "spatie/laravel-ray"],
     "sail": false,
     "skills": [
         "infer-conventions",
