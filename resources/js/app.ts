@@ -11,7 +11,7 @@ configureEcho({
     broadcaster: 'reverb',
 });
 
-createInertiaApp({
+void createInertiaApp({
     progress: {
         color: '#4B5563',
     },
